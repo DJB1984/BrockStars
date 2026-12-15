@@ -512,5 +512,5 @@ function superMove(character) {
     const [move, spec] = built;
     return { move, name: move[0].toUpperCase() + move.slice(1), key: spec.key, locked: false, duration: spec.cooldown };
   }
-  return { move: null, name: fighter(character).special.name, key: '', locked: true, duration: 1 };
+  return { move: null, name: fighter(character).special.name || 'Special', key: '', locked: true, duration: 1 };
 }

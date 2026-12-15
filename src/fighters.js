@@ -18,6 +18,10 @@ export const FIGHTERS = [
     id: 'james', name: 'James', fullName: 'James Ricci', trait: 'Slow',
     special: { name: 'Bellow', text: 'S: A sound wave hits all opponents within 10 blocks for 10 damage, stopping movement and healing for 5 seconds. 25-second cooldown.', ready: true },
   },
+  {
+    id: 'clayton', name: 'Clayton', fullName: 'Clayton Stanley', trait: 'Faster',
+    special: { name: '', text: 'Ability to be decided.', ready: false },
+  },
 ].map(f => ({ ...f, ...CHARACTER_STATS[f.id] }));
 
 export const FIGHTER_IDS = FIGHTERS.map((f) => f.id);

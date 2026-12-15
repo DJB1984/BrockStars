@@ -1,5 +1,5 @@
 {
-  "next": 65,
+  "next": 68,
   "critiques": [
     {
       "id": 1,
@@ -1073,6 +1073,63 @@
       "created": "2026-11-20T04:11:51+00:00",
       "updated": "2026-11-20T04:28:34+00:00",
       "note": "Added left-hand punch_alt_down/up and the game now alternates right/left punches facing up and down (local and remote players); tested in game."
+    },
+    {
+      "id": 65,
+      "status": "fixed",
+      "text": "Ok everything looks good about the character except the head and neck. The actual build of the head and neck looks fine, but it is off center, can you center his head on his shoulders so it isn't off set like it is currently?",
+      "target": {
+        "asset": "clayton",
+        "anim": "idle_up",
+        "frame": 0,
+        "region": [
+          14,
+          3,
+          39,
+          19
+        ]
+      },
+      "created": "2026-12-15T00:37:22+00:00",
+      "updated": "2026-12-15T01:43:23+00:00",
+      "note": "Centered the head and neck over the shoulders in the rear pose."
+    },
+    {
+      "id": 66,
+      "status": "fixed",
+      "text": "Also, this animation looks weird because of the side to side motion of the head. Can you go up and down with the head motion, and less dramatic?",
+      "target": {
+        "asset": "clayton",
+        "anim": "stunned_up",
+        "frame": 0,
+        "region": [
+          11,
+          3,
+          47,
+          22
+        ]
+      },
+      "created": "2026-12-15T00:39:34+00:00",
+      "updated": "2026-12-15T01:43:26+00:00",
+      "note": "Changed the rear stun to a one-pixel vertical bob."
+    },
+    {
+      "id": 67,
+      "status": "fixed",
+      "text": "Ok last thing with Clayton. This kick looks super unnatural and kinda freaky because a leg isn't supposed to do that. Can you make this kick look more natural?",
+      "target": {
+        "asset": "clayton",
+        "anim": "kick_up",
+        "frame": 3,
+        "region": [
+          13,
+          27,
+          46,
+          31
+        ]
+      },
+      "created": "2026-12-15T00:44:17+00:00",
+      "updated": "2026-12-15T01:43:30+00:00",
+      "note": "Redrew the rear kick with a planted support foot, a forward strike, and a controlled return."
     }
   ]
 }
