@@ -21,6 +21,7 @@ import { RoomShadows } from '../roomShadows.js';
 import { hud, actions } from '../ui/bridge.ts';
 import { showLobby, mountHud } from '../ui/mount.tsx';
 import { currentSession } from '../ui/session.ts';
+import { DEV_BUILD } from '../devBuild.js';
 
 // Object type (a level object's "type") → the class that gives it behaviour. Add yours here.
 const TYPES = { enemy: Walker };
@@ -94,6 +95,7 @@ export class Level extends Phaser.Scene {
               super: { ...this.superMove, endsAt: 0 } });
     actions.changeFighter = () => this.openLobby({ session: currentSession() });
     actions.leave = () => { net.end('left'); this.openLobby({}); };
+    if (DEV_BUILD) actions.setDevCooldowns = (enabled) => { net.setDevCooldowns(enabled); this.pushHud(); };
     this.events.once('shutdown', () => { hud.set({ visible: false }); releaseTouch(); });
     this.selfBar = player ? new HeadBar(this) : null;
     this.actors = [];
@@ -136,7 +138,7 @@ export class Level extends Phaser.Scene {
     if (player) {
       const hittable = () => this.actors.filter((a) => a.hit && a.sprite.active).map((a) => a.sprite);
       if (FIGHTER_IDS.includes(this.character)) {
-        this.combat = new TitusCombat(this, player, { health: playerHealth, targets: hittable,
+        this.combat = new TitusCombat(this, player, { health: playerHealth, targets: hittable, cooldownsEnabled: () => net.cooldownsEnabled,
           onHit: (target, move, result) => this.hitFeel.land(player, target, move, result),
           onWhiff: (sprite, move, facing) => this.hitFeel.whiff(sprite, move, facing),
           others: () => this.remotes.sprites(),
@@ -146,7 +148,7 @@ export class Level extends Phaser.Scene {
           this.safeUntil = 0;   // swinging gives up the spawn safety (the host does the same)
           const attack = this.combat.rules.attack;
           if (attack) this.hitFeel.swing(player, attack.name);
-          if (attack) net.combatCommand(attack.name, attack.facing, this.remotes.seenTime());
+          if (attack) net.combatCommand(attack.name, attack.facing, this.remotes.seenTime(), attack.limb);
         });
         on(player, 'combat-dud', (move) => {
           hud.set({ dud: { move, id: (hud.get().dud?.id ?? 0) + 1 } });
@@ -183,6 +185,9 @@ export class Level extends Phaser.Scene {
           this.combat.rules.heldBy = self.held ? { attack: { facing: self.held.facing } } : null;
           if (self.held) { this.combat.rules.attack = null; this.combat.controller.busy = null; }
           this.combat.rules.readyAt.takedown = this.time.now + (self.takedownCooldown ?? 0);
+          if (!r.attack || r.attack.name !== 'sprintSlam' || self.sprintSlamCooldown) {
+            r.readyAt.sprintSlam = now + (self.sprintSlamCooldown ?? 0);
+          }
           // Back from a KO (or a new host that never saw it: up, with health, and no KO).
           if (self.life !== life || (this.koed && !self.ko && self.health > 0)) {
             life = self.life;
@@ -222,6 +227,7 @@ export class Level extends Phaser.Scene {
       for (const hit of hits) {
         const victim = hit.target === net.id ? player : this.remotes.sprite(hit.target);
         const attacker = hit.source === net.id ? player : this.remotes.sprite(hit.source);
+        if (hit.source === net.id && hit.move === 'sprintSlam') this.combat?.stopDash();
         if (hit.target === net.id && hit.source && hit.source !== net.id) this.pointAtHitter(attacker, hit.from);
         // Already felt the moment your swing reached them: the host's answer only brings the damage.
         // A perfect block always shows: it couldn't be predicted.
@@ -388,8 +394,8 @@ export class Level extends Phaser.Scene {
     if (p?.active && this.combat) {
       const r = this.combat.rules, special = this.superMove.move, alive = r.health.value > 0;
       out.push({ sprite: p, mine: true, alive,
-        superReady: alive && !!special && this.time.now >= (r.readyAt[special] ?? 0)
-          && !(special === 'enraged' && r.attack?.name === special),
+        superReady: alive && !!special && !r.isCoolingDown(special, this.time.now)
+          && !(special === 'enraged' && (r.attack?.name === special || r.isEnraged(this.time.now))),
         mash: !!r.heldBy || this.time.now < r.stunUntil });
     }
     for (const s of this.remotes.sprites()) out.push({ sprite: s, mine: false, alive: s.alive, superReady: s.superReady, mash: s.mash });
@@ -424,13 +430,15 @@ export class Level extends Phaser.Scene {
     const moves = Object.fromEntries(['punch', 'kick', 'headbutt'].map((name) => [name,
       { endsAt: snap.cooldowns[name] ? now + snap.cooldowns[name] : 0, duration: characterAttack(this.character, name).cooldown }]));
     const dodge = { endsAt: snap.cooldowns.dodge ? now + snap.cooldowns.dodge : 0, duration: DODGE.cooldown };
+    const devCooldowns = DEV_BUILD ? { enabled: net.cooldownsEnabled, canChange: net.role !== 'client' } : null;
     const shown = hud.get();
     const moved = (a, b) => a.phase !== b.phase || Math.abs((a.endsAt ?? 0) - (b.endsAt ?? 0)) > 120;
     const cooling = (t) => ({ phase: 'cooldown', ...t });
     const superPhase = (t) => t.activeUntil ? { phase: 'holding', endsAt: t.activeUntil } : cooling(t);
-    if (moved(shown.shield, shield) || moved(superPhase(shown.super), superPhase(special)) || moved(cooling(shown.dodge), cooling(dodge))
+    if (devCooldowns?.enabled !== shown.devCooldowns?.enabled || devCooldowns?.canChange !== shown.devCooldowns?.canChange
+        || moved(shown.shield, shield) || moved(superPhase(shown.super), superPhase(special)) || moved(cooling(shown.dodge), cooling(dodge))
         || Object.keys(moves).some((name) => moved(cooling(shown.moves[name]), cooling(moves[name])))) {
-      hud.set({ shield, super: special, moves, dodge });
+      hud.set({ shield, super: special, moves, dodge, devCooldowns });
     }
   }
 
@@ -518,7 +526,7 @@ function superMove(character) {
   const built = Object.entries(ATTACKS).find(([, spec]) => spec.character === character);
   if (built) {
     const [move, spec] = built;
-    return { move, name: move[0].toUpperCase() + move.slice(1), key: spec.key, locked: false, duration: spec.cooldown };
+    return { move, name: spec.label ?? move[0].toUpperCase() + move.slice(1), key: spec.key, locked: false, duration: spec.cooldown };
   }
   return { move: null, name: fighter(character).special.name || 'Special', key: '', locked: true, duration: 1 };
 }

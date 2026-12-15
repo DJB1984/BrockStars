@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { characterAttack, ATTACKS, BODY, DIRECTIONS, attackAnim, attackTargets, extendPath } from '../src/combat/rules.js';
+import { readFileSync } from 'node:fs';
+import { CHARACTERS } from '../src/characters.js';
+import { characterAttack, ATTACKS, BODY, CombatRules, DIRECTIONS, attackAnim, attackTargets, extendPath } from '../src/combat/rules.js';
 import { RoomCombat } from '../src/net/combat.js';
 import { TitusCombat } from '../src/combat/TitusCombat.js';
 
@@ -14,13 +16,13 @@ const toward = (facing, forward, across = 0) => {
 
 // ---- geometry -------------------------------------------------------------------------------------
 
-test('the zone credits the defender body on every side, in every facing', () => {
+test('attack zones credit the defender body and charges only travel forward', () => {
   for (const [name, spec] of Object.entries(ATTACKS).filter(([, spec]) => !spec.radial && !spec.self)) for (const facing of Object.keys(DIRECTIONS)) {
     const width = (spec.width ?? 18) + BODY, source = at(100, 100);
     const hit = (forward, across) => attackTargets(source, [at(...toward(facing, forward, across))], facing, spec).length === 1;
     const label = `${name} ${facing}`;
     assert.ok(hit(0, 0), `${label}: overlapping`);
-    assert.ok(hit(-BODY, 0), `${label}: body just behind the centre`);
+    assert.equal(hit(-BODY, 0), !spec.dash, `${label}: body just behind the centre`);
     assert.ok(hit(spec.reach + BODY, 0), `${label}: tip of the reach`);
     assert.ok(hit(spec.reach / 2, width), `${label}: edge of the width`);
     assert.ok(hit(spec.reach / 2, -width), `${label}: other edge of the width`);
@@ -227,14 +229,57 @@ test('local: a swing that would whiff turns toward an opponent in range and stil
   assert.deepEqual(hits.map(s => s.damage), [characterAttack('mason','headbutt').damage]);
 });
 
-test('punches alternate hands facing up and down, when the character has the other hand', () => {
-  const has = key => key.startsWith('titus_punch_alt_');
-  assert.deepEqual([0, 1, 2, 3].map(n => attackAnim('titus', 'punch', 'down', n, has)),
-    ['titus_punch_down', 'titus_punch_alt_down', 'titus_punch_down', 'titus_punch_alt_down']);
-  assert.equal(attackAnim('titus', 'punch', 'up', 1, has), 'titus_punch_alt_up');
-  assert.equal(attackAnim('titus', 'punch', 'left', 1, has), 'titus_punch_side', 'side punches keep the near hand');
-  assert.equal(attackAnim('titus', 'kick', 'down', 1, has), 'titus_kick_down');
-  assert.equal(attackAnim('mason', 'punch', 'down', 1, () => false), 'mason_punch_down', 'no alt art: same punch');
+test('each fighter has a timed punch and kick for each limb in every facing', () => {
+  for (const char of Object.keys(CHARACTERS)) {
+    const { frames, meta } = JSON.parse(readFileSync(new URL(`../export/${char}.json`, import.meta.url)));
+    const tags = new Map(meta.frameTags.map(tag => [tag.name, tag]));
+    const timeline = key => {
+      assert.ok(tags.has(key), key);
+      const { from, to } = tags.get(key);
+      return Array.from({ length: to - from + 1 }, (_, i) => {
+        const frame = frames[from + i];
+        return [frame.duration, frame.pixelforge.hit.length > 0];
+      });
+    };
+    for (const move of ['punch', 'kick']) for (const facing of Object.keys(DIRECTIONS)) {
+      const base = facing === 'up' || facing === 'down' ? facing : 'side';
+      const right = attackAnim(char, move, facing, 'right', key => tags.has(key));
+      const left = attackAnim(char, move, facing, 'left', key => tags.has(key));
+      const alternatesOnRight = facing === 'left' || facing === 'down';
+      assert.equal(right, `${char}_${move}_${alternatesOnRight ? 'alt_' : ''}${base}`);
+      assert.equal(left, `${char}_${move}_${alternatesOnRight ? '' : 'alt_'}${base}`);
+      assert.deepEqual(timeline(right), timeline(left));
+    }
+  }
+  assert.equal(attackAnim('mason', 'punch', 'down', 'right', () => false), 'mason_punch_down');
+});
+
+test('punches and kicks alternate independently as they start, including after a level change', () => {
+  const rules = new CombatRules();
+  rules.update(0, { kick: true }, 'right');
+  assert.equal(rules.attack.limb, 'right');
+  rules.finishAttack();
+  rules.update(500, { punch: true }, 'down');
+  assert.equal(rules.attack.limb, 'right');
+  const next = new CombatRules(rules.health);
+  next.update(1000, { kick: true }, 'left');
+  assert.equal(next.attack, null);
+  next.update(5000, {}, 'left');
+  next.update(5001, { kick: true }, 'left');
+  assert.equal(next.attack.limb, 'left');
+  next.finishAttack();
+  next.update(5500, { punch: true }, 'up');
+  assert.equal(next.attack.limb, 'left');
+});
+
+test('the host relays the chosen limb even when the attack was buffered', () => {
+  const players = { a: { x: 100, y: 100, level: 'test' } };
+  const room = new RoomCombat();
+  room.tick(players, 0);
+  room.command('a', { action: 'punch', facing: 'right', n: 1 }, 0);
+  room.command('a', { action: 'kick', facing: 'right', limb: 'left', n: 2 }, 300);
+  assert.equal(room.tick(players, 301).fighters.a.attack.limb, 'right');
+  assert.equal(room.tick(players, 320).fighters.a.attack.limb, 'left');
 });
 
 test('local: a swing that touches nobody whiffs once its active frames end; a hit never whiffs', () => {

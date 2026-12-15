@@ -1,5 +1,5 @@
 import { ShowerWorld, SHOWER } from '../showers.js';
-import { ATTACKS, CombatRules, DIRECTIONS, MASH, directionTo, attackTargets, extendPath } from '../combat/rules.js';
+import { ATTACKS, CombatRules, DIRECTIONS, MASH, directionTo, attackOrigin, attackTargets, targetOrder, extendPath } from '../combat/rules.js';
 import { levelWalls } from '../combat/walls.js';
 
 import { GrappleHold, grapplePosition, grabbable } from '../combat/grapple.js';
@@ -31,7 +31,15 @@ export function positionAt(history, t, current) {
 // of KOs since their last fall); ending a streak of KO.streak or more is worth a bonus KO. Every snapshot
 // carries the tallies, each fighter's KO and safe time, and the leader; `kos` lists the KOs since the last one.
 export class RoomCombat {
-  constructor({ walls = levelWalls } = {}) { this.fighters = new Map(); this.last = null; this.events = []; this.kos = []; this.walls = walls; this.showers = new ShowerWorld(); }
+  constructor({ walls = levelWalls, cooldownsEnabled = () => true } = {}) {
+    this.fighters = new Map();
+    this.last = null;
+    this.events = [];
+    this.kos = [];
+    this.walls = walls;
+    this.cooldownsEnabled = cooldownsEnabled;
+    this.showers = new ShowerWorld();
+  }
 
   sync(players, now, connected = Object.keys(players)) {
     const members = new Set(connected);
@@ -42,7 +50,7 @@ export class RoomCombat {
     for (const [id, position] of Object.entries(players)) {
       let f = this.fighters.get(id);
       if (!f) {
-        f = { rules: new CombatRules(undefined, position.char ?? 'titus'), life: 0, respawnAt: null, action: null, lastCommand: 0, score: newScore(), safeUntil: 0 };
+        f = { rules: new CombatRules(undefined, position.char ?? 'titus', this.cooldownsEnabled), life: 0, respawnAt: null, action: null, lastCommand: 0, score: newScore(), safeUntil: 0 };
         this.fighters.set(id, f);
       }
       f.position = { ...position };
@@ -88,7 +96,7 @@ export class RoomCombat {
     const rewind = Number.isFinite(command.seen) ? Math.min(MAX_REWIND, Math.max(0, now - command.seen)) : 0;
     f.want = { facing: command.facing, rewind };
     r.previous = {}; // these are distinct key presses, not a held input stream
-    this.act(f, { [command.action]: true }, now);
+    this.act(f, { [command.action]: true, limb: command.limb }, now);
   }
 
   // Run the fighter's rules on a press (or none: a buffered one, retried each tick until BUFFER_MS runs out, as
@@ -202,7 +210,7 @@ export class RoomCombat {
     for (const f of this.fighters.values()) {
       f.rules.health.update(delta);
       if (f.respawnAt !== null && now >= f.respawnAt) {
-        f.rules = new CombatRules(undefined, f.position.char ?? 'titus'); f.action = null; f.blockHeld = false; f.respawnAt = null; f.life++;
+        f.rules = new CombatRules(undefined, f.position.char ?? 'titus', this.cooldownsEnabled); f.action = null; f.blockHeld = false; f.respawnAt = null; f.life++;
         f.ko = null; f.safeUntil = now + KO.safe;
       }
     }
@@ -243,7 +251,7 @@ export class RoomCombat {
             const candidates = others.map(([id, other]) => ({ id, ...positionAt(other.history, t, other.position) }));
             for (const o of attackTargets(p, candidates, a.facing, spec, a.path, this.walls(f.level))) if (!found.has(o.id)) found.set(o.id, o);
           }
-          const hit = [...found.values()].sort((u, v) => Math.hypot(u.x-p.x, u.y-p.y) - Math.hypot(v.x-p.x, v.y-p.y));
+          const hit = [...found.values()].sort((u, v) => targetOrder(u, v, p, a.facing, spec));
           for (const other of hit) {
             if (a.struck.size >= (spec.maxTargets ?? Infinity)) break;
             const target = other.id;
@@ -254,7 +262,7 @@ export class RoomCombat {
               victim.action = null;
               victim.heldSource = id;
               f.hold = { hold, targetId: target, anchor: { x:p.x, y:p.y }, level: f.level, character: victim.rules.character };
-            } else this.damage(target, id, spec, {x:p.x,y:p.y}, now, a.name, contact);
+            } else this.damage(target, id, spec, attackOrigin({x:p.x,y:p.y}, victim.position, a.facing, spec), now, a.name, contact);
           }
         }
         a.checked = now;
@@ -264,13 +272,14 @@ export class RoomCombat {
     for (const f of this.fighters.values()) this.expire(f, now);
     const fighters = Object.fromEntries([...this.fighters].map(([id,f]) => [id, {
       health: f.rules.health.value, maxHealth: f.rules.health.max, life: f.life,
-      attack: f.action ? {name:f.action.name, facing:f.action.facing, elapsed:now-f.action.start} : null,
+      attack: f.action ? { name: f.action.name, facing: f.action.facing, elapsed: now - f.action.start, limb: f.action.limb } : null,
       block: f.rules.block?.facing ?? null,
       stun: Math.max(0, f.rules.stunUntil-now),
       stunPosition: now < f.rules.stunUntil ? { x:f.position.x, y:f.position.y } : null,
       stunFacing: f.rules.health.stunFacing ?? null,
       healingBlockedFor: f.rules.health.healingBlockedFor ?? 0,
       bellowCooldown: Math.max(0, (f.rules.readyAt.bellow ?? 0)-now),
+      sprintSlamCooldown: f.rules.cooldownRemaining('sprintSlam', now, true),
       stagger: Math.max(0, f.rules.staggerUntil-now),
       knockdown: Math.max(0, f.rules.knockedDownUntil-now),
       knockdownFacing: f.rules.knockdownFacing ?? null,
@@ -280,12 +289,12 @@ export class RoomCombat {
       held: f.rules.heldBy ? { source: f.heldSource, ...f.position, facing: f.rules.heldBy.attack.facing } : null,
       takedownCooldown: Math.max(0, (f.rules.readyAt.takedown ?? 0)-now),
       enraged: f.rules.health.value > 0 ? Math.max(0, (f.rules.health.enragedUntil ?? 0) - now) : 0,
-      enragedCooldown: f.rules.cooldownRemaining('enraged', now),
+      enragedCooldown: f.rules.cooldownRemaining('enraged', now, true),
       ko: f.respawnAt !== null ? { ...f.ko, left: Math.max(0, f.respawnAt - now) } : null,
       safe: Math.max(0, f.safeUntil - now),
       score: { kos: f.score.kos, falls: f.score.falls, streak: f.score.streak },
     }]));
     const leader = leaderOf([...this.fighters].map(([id, f]) => [id, f.score]));
-    return { fighters, hits: this.events.splice(0), kos: this.kos.splice(0), leader, showers: this.showers.levels };
+    return { fighters, hits: this.events.splice(0), kos: this.kos.splice(0), leader, showers: this.showers.levels, cooldownsEnabled: this.cooldownsEnabled() };
   }
 }

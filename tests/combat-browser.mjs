@@ -101,6 +101,39 @@ try {
   assert.equal(await page.evaluate(()=>window.pixelforgePlay.state().combat.blocking),true);
   await page.keyboard.up('v');
   await page.waitForTimeout(80);
+  if (character === 'bigred') {
+    await page.evaluate(() => {
+      window.pixelforgePlay.freeze();
+      setupFight('right', 45);
+      window.pixelforgePlay.release();
+    });
+    await page.keyboard.down('s');
+    await page.waitForFunction(() => window.pixelforgePlay.state().combat.attack === 'sprintSlam');
+    await page.keyboard.up('s');
+    await page.waitForFunction(() => window.pixelforgePlay.scene.partnerHealth.value === 110);
+    const impact = await page.evaluate(() => {
+      const { player, scene } = window.pixelforgePlay;
+      return { x: player.x, stun: scene.partnerCombat.rules.stunUntil - scene.time.now };
+    });
+    assert.ok(impact.x > 325 && impact.x < 345, JSON.stringify(impact));
+    assert.ok(impact.stun > 1800 && impact.stun <= 2000, JSON.stringify(impact));
+    await page.waitForFunction(() => {
+      const play = window.pixelforgePlay;
+      return !play.player.hitFreeze && !play.state().combat.attack;
+    });
+
+    const miss = await page.evaluate(() => {
+      const play = window.pixelforgePlay;
+      play.freeze();
+      setupFight('left', 90);
+      const start = play.player.x;
+      play.step(650, { sprintSlam: true });
+      return { distance: start - play.player.x, cooldown: play.state().combat.cooldowns.sprintSlam };
+    });
+    assert.ok(miss.distance >= 44 && miss.distance <= 52, JSON.stringify(miss));
+    assert.ok(miss.cooldown > 19000 && miss.cooldown < 20000, JSON.stringify(miss));
+    await page.evaluate(() => window.pixelforgePlay.release());
+  }
   assert.deepEqual(errors,[]);
   await page.screenshot({path:`previews/${character}-combat-practice.png`});
   await page.goto(`${process.env.TEST_BASE_URL ?? 'http://127.0.0.1:5173'}/?character=${character}&solo`);

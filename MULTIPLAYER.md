@@ -24,8 +24,15 @@ to bring them back. The home screen shows how many are in the shared game (`net.
 |---|---|---|
 | `npm run local` | test server: straight into Brock, no lobby. Every open tab joins room `LOCAL`, and other devices on your Wi-Fi can open the Network URL it prints | http://localhost:8001 |
 | `npm run dev` | the real flow with the lobby | http://localhost:5173 |
+| `npm run "dev build"` | opens the local playtest in your browser with its own matchmaking rooms and the regular fighter picker | http://localhost:5174 |
 | `npm run preview` | builds `dist/` and serves it with PHP, exactly what goes on HostGator | http://localhost:8002 |
 | `npm run package` | builds `dist/` and zips it into `brockstars-site.zip` for cPanel's File Manager | |
+
+Use `pnpm run "dev build"` if you use pnpm. The dev build uses the current checkout, including uncommitted
+game code and files in `export/`. Run `pixelforge export` after editing assets in `sprites/` or `levels/`,
+then reload the dev build to test them. For sparring, open `http://localhost:5174/?practice=1&character=clayton`.
+In a Dev Build match, use **Menu → Cooldowns**. The host controls the setting for the room. In Combat Practice,
+click **Cooldowns** or press **T**. With cooldowns off, you can use another move as soon as the current one ends.
 
 The Vite dev servers need PHP: set `PHP_BIN` to its executable path, place a portable Windows copy at
 `node_modules/php-runtime/php.exe`, or install PHP on the PATH (`php -v`). The portable copy is local to

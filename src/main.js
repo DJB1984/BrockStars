@@ -4,6 +4,7 @@ import { Boot } from './scenes/Boot.js';
 import { Level } from './scenes/Level.js';
 import { CombatPractice } from './scenes/CombatPractice.js';
 import { followSoundSettings } from './sound.js';
+import { DEV_BUILD } from './devBuild.js';
 
 // The screen fills the browser window: the game's size is the window divided by "zoom" from pixelforge.json
 // (default 3), how many screen pixels each game pixel gets. Whole zooms keep the pixels square, so the size is
@@ -35,3 +36,4 @@ followSoundSettings(game.sound);
 window.addEventListener('resize', () => game.scale.resize(...fit()));
 
 if (import.meta.env.DEV) window.pixelforgeGame = game;
+if (DEV_BUILD) document.title = 'BrockStars | Dev Build';

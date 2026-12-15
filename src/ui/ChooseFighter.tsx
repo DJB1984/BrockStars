@@ -11,7 +11,7 @@ import { Icon, Platform } from './Icon';
 type Fighter = (typeof FIGHTERS)[number];
 
 // UI-only: each fighter's color behind them on the stage, taken from their sprite
-const ACCENT: Record<string, string> = { mason: '#f0a040', titus: '#e8d0a8', clayton: '#a8b7df' };
+const ACCENT: Record<string, string> = { mason: '#f0a040', titus: '#e8d0a8', clayton: '#a8b7df', bigred: '#ef8536' };
 const MAX_SPEED = 200;
 const MAX_DAMAGE = 15;
 
@@ -176,7 +176,7 @@ export function ChooseFighter({ session, initialId, onFight, onBack }: Props) {
               <h3 className="card-sub">Special {f.special.name && <span className="special-name">{f.special.name}</span>}</h3>
               {!f.special.ready && <span className="stamp">Coming soon</span>}
             </div>
-            <p className="special-text">{f.special.text}</p>
+            {f.special.text && <p className="special-text">{f.special.text}</p>}
           </div>
         </div>
       </aside>

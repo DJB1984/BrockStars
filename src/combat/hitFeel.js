@@ -13,6 +13,7 @@ export const HIT_FEEL = Object.freeze({
   bellow: { freeze: 160, shake: [100, 2], spark: 'fx_hit_heavy' },
   grapple: { freeze: 160, shake: [100, 2], spark: 'fx_hit_heavy' },
   takedown: { freeze: 160, shake: [100, 2], spark: 'fx_hit_heavy' },
+  sprintSlam: { freeze: 140, shake: [110, 2], spark: 'fx_hit_heavy' },
 });
 // With this many fighters on screen the freeze shortens, as Smash does in party matches, so a crowded
 // brawl keeps moving.

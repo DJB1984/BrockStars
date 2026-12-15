@@ -19,7 +19,7 @@ export type NetBadge = { active: boolean; world: boolean; room: string | null; c
 export type Basic = 'punch' | 'kick' | 'headbutt';
 
 // A move pressed while it was still cooling down (`id` counts up, so the same move twice wiggles twice).
-export type Dud = { move: Basic | 'block' | 'bellow' | 'grapple' | 'takedown' | 'enraged'; id: number };
+export type Dud = { move: Basic | 'block' | 'bellow' | 'grapple' | 'takedown' | 'enraged' | 'sprintSlam'; id: number };
 
 // Hit by someone you can't see: `angle` (radians, screen axes) from you toward them, `from` where you are on
 // the screen (fractions of its width and height).
@@ -34,6 +34,7 @@ export type KillLine = { id: number; at: number; kind: 'ko' | 'streak'; by: stri
 
 // The session so far, one row a player, best first; `leader` holds the crown.
 export type ScoreRow = { id: string; name: string; kos: number; falls: number; streak: number; me: boolean; leader: boolean };
+export type DevCooldowns = { enabled: boolean; canChange: boolean };
 
 export type HudState = {
   visible: boolean;            // only while a level is being played (not over the lobby or practice)
@@ -49,6 +50,7 @@ export type HudState = {
   ko: KnockedOut | null;
   feed: KillLine[];            // the latest few lines, oldest first; each shows for KO.feed ms
   scores: ScoreRow[];          // online only
+  devCooldowns: DevCooldowns | null;
 };
 
 let state: HudState = {
@@ -65,6 +67,7 @@ let state: HudState = {
   ko: null,
   feed: [],
   scores: [],
+  devCooldowns: null,
 };
 
 const listeners = new Set<() => void>();
@@ -96,4 +99,5 @@ export const releaseTouch = rawRelease as () => void;
 export const actions = {
   changeFighter: () => {},
   leave: () => {},
+  setDevCooldowns: (_enabled: boolean) => {},
 };

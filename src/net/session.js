@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { call, beacon, pack, unpack, SignalError } from './signal.js';
 import { isCharacter } from '../characters.js';
 import { RoomCombat } from './combat.js';
+import { DEV_BUILD } from '../devBuild.js';
 
 // One multiplayer game, kept across level restarts (doors, character switches). The host's browser is the
 // hub: every joiner opens a WebRTC data channel to it, sends where it is ~15 times a second, and gets back
@@ -24,6 +25,7 @@ const QUIET_MS = 4000;       // a player not heard from in this long is hidden (
 const LOST_MS = 6000;        // a connection 'disconnected' this long is given up
 
 const REJOIN_MS = [500, 1500, 3000, 6000, 10000];   // stay(): waits between reconnect attempts, then the last one
+const DEV_COOLDOWNS_KEY = 'brockstars.devCooldowns';
 
 // The one game everyone plays in (the lobby's Play button). Its cap is WORLD_MAX in server/net.php.
 export const WORLD_ROOM = 'BROCK';
@@ -55,6 +57,10 @@ function opened(channel, pc, ms, message) {
 class NetSession extends Phaser.Events.EventEmitter {
   constructor() {
     super();
+    this.devCooldownsEnabled = true;
+    if (DEV_BUILD) {
+      try { this.devCooldownsEnabled = sessionStorage.getItem(DEV_COOLDOWNS_KEY) !== 'off'; } catch { /* storage unavailable */ }
+    }
     this.clear();
     addEventListener('pagehide', () => this.leave());
   }
@@ -71,7 +77,7 @@ class NetSession extends Phaser.Events.EventEmitter {
     this.sent = 0;           // sequence numbers: unreliable channels can deliver out of order
     this.heard = 0;
     this.commandNumber = 0;
-    this.arena = new RoomCombat();
+    this.arena = new RoomCombat({ cooldownsEnabled: () => this.cooldownsEnabled });
     this.combatState = { fighters: {}, hits: [], kos: [], leader: null };
     this.snapTime = null;    // client: the host's clock at the latest snapshot
     this.rosterKey = '';
@@ -79,6 +85,16 @@ class NetSession extends Phaser.Events.EventEmitter {
 
   get active() { return this.role !== null; }
   get count() { return 1 + Object.keys(this.players).length; }
+  get cooldownsEnabled() {
+    if (!DEV_BUILD) return true;
+    return this.role === 'client' ? this.combatState.cooldownsEnabled !== false : this.devCooldownsEnabled;
+  }
+
+  setDevCooldowns(enabled) {
+    if (!DEV_BUILD || this.role === 'client') return;
+    this.devCooldownsEnabled = enabled;
+    try { sessionStorage.setItem(DEV_COOLDOWNS_KEY, enabled ? 'on' : 'off'); } catch { /* storage unavailable */ }
+  }
 
   setLocal(state) { this.local = state; }
 
@@ -248,9 +264,9 @@ class NetSession extends Phaser.Events.EventEmitter {
   }
 
   // `seen`: the host time this player's screen shows the others at (RemotePlayers.seenTime), for attacks.
-  combatCommand(action, facing, seen) {
+  combatCommand(action, facing, seen, limb) {
     if (!this.active) return;
-    const command = { action, facing, n: ++this.commandNumber, ...(Number.isFinite(seen) ? { seen } : {}) };
+    const command = { action, facing, limb, n: ++this.commandNumber, ...(Number.isFinite(seen) ? { seen } : {}) };
     if (this.role === 'host') {
       this.arena.sync(this.roomPlayers(), performance.now(), [this.id,...this.peers.keys()]);
       this.arena.command(this.id, command, performance.now());

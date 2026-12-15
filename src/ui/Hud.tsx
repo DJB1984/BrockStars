@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { BLOCK, DODGE, ENRAGED } from '../combat/rules.js';
 import { KO } from '../combat/match.js';
-import { hud, touch, actions, releaseTouch, type Basic, type HudState, type HitArrow, type KillLine, type KnockedOut, type NetBadge, type ScoreRow, type TouchButton } from './bridge';
+import { hud, touch, actions, releaseTouch, type Basic, type DevCooldowns, type HudState, type HitArrow, type KillLine, type KnockedOut, type NetBadge, type ScoreRow, type TouchButton } from './bridge';
 import { CROWN, FLAME, badgePixels } from './badges.js';
 import { installFrames } from './pixel';
 import { Icon, type IconName } from './Icon';
@@ -119,6 +119,7 @@ export function Hud() {
               superIconName={superIcon(s)}
               touchFirst={touchMode}
               scores={s.net.active ? s.scores : null}
+              devCooldowns={s.devCooldowns}
             />
           )}
         </>
@@ -595,9 +596,10 @@ type MenuProps = {
   superIconName: IconName;
   touchFirst: boolean;
   scores: ScoreRow[] | null;   // online: the session's scores, over the buttons
+  devCooldowns: DevCooldowns | null;
 };
 
-function Menu({ view, onView, onClose, superName, superLocked, superKey, superIconName, touchFirst, scores }: MenuProps) {
+function Menu({ view, onView, onClose, superName, superLocked, superKey, superIconName, touchFirst, scores, devCooldowns }: MenuProps) {
   const first = useRef<HTMLButtonElement>(null);
   const fullscreen = useFullscreen();
   const [layout, keys] = useLayout();
@@ -629,6 +631,13 @@ function Menu({ view, onView, onClose, superName, superLocked, superKey, superIc
               </button>
             )}
             <SoundRow />
+            {devCooldowns && (
+              <button type="button" role="switch" aria-label="Cooldowns" aria-checked={devCooldowns.enabled}
+                className={`btn ${devCooldowns.enabled ? 'btn-pine' : 'btn-amber'}`} disabled={!devCooldowns.canChange}
+                onClick={() => actions.setDevCooldowns(!devCooldowns.enabled)}>
+                <span className="btn-face">Cooldowns {devCooldowns.enabled ? 'On' : 'Off'}{!devCooldowns.canChange && ' (host only)'}</span>
+              </button>
+            )}
             <button type="button" className="btn btn-pine" onClick={() => { onClose(); actions.changeFighter(); }}>
               <span className="btn-face">Change fighter</span>
             </button>

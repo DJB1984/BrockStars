@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev build": "vite --mode dev-build --open",
     "local": "vite --mode quick",
     "build": "vite build",
     "preview": "vite build && php -S 0.0.0.0:8002 -t dist",

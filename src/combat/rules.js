@@ -20,6 +20,7 @@ export const ATTACKS = Object.freeze({
   grapple: { key: 'S', character: 'mason', damage: 25, cooldown: 20000, frames: [450, 120, 2000, 300], reach: 22, width: 10, maxTargets: 1, speed: 0, knockback: 11, slide: 200, stagger: 250, hold: true },
   takedown: { key: 'S', character: 'titus', damage: 30, cooldown: 20000, frames: [500, 100, 180, 320], reach: 24, width: 10, maxTargets: 1, speed: 0, knockback: 4, slide: 80, stagger: 1500, knockdown: 1500 },
   enraged: { key: 'S', character: 'clayton', self: true, damage: 0, speed: 0, cooldown: ENRAGED.cooldown, frames: [ENRAGED.windup, 100, 120, 60] },
+  sprintSlam: { key: 'S', label: 'Sprint Slam', character: 'bigred', damage: 15, cooldown: 20000, frames: [100, 160, 110, 150], dash: 3 * 16, reach: 6, width: 3, maxTargets: 1, speed: 0, knockback: 0, stun: 2000 },
 });
 // A knockback's starting speed (px/s): sliding `knockback` px over `slide` ms, slowing evenly to a stop.
 export const pushSpeed = (knockback, slide) => slide > 0 ? 2 * knockback * 1000 / slide : 0;
@@ -50,13 +51,13 @@ export const OPPOSITE = Object.freeze({ up: 'down', down: 'up', left: 'right', r
 export const REGEN = Object.freeze({ delay: 45000, perSecond: 2 });
 export const DIRECTIONS = Object.freeze({ up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] });
 
-// The animation key for an attack. Facing up or down, every other punch (odd `count`) is thrown
-// with the other hand, if the character has it (`<char>_punch_alt_<dir>`).
-export function attackAnim(char, name, facing, count, exists) {
+// The base pose strikes on screen-right in the vertical views and with the near limb in profile.
+export function attackAnim(char, name, facing, limb, exists) {
   const dir = facing === 'left' || facing === 'right' ? 'side' : facing;
   if (name === 'enraged') return char + '_enraged_activate_' + dir;
   const alt = `${char}_${name}_alt_${dir}`;
-  return name === 'punch' && dir !== 'side' && count % 2 === 1 && exists(alt) ? alt : `${char}_${name}_${dir}`;
+  const alternateLimb = facing === 'down' || facing === 'left' ? 'right' : 'left';
+  return limb === alternateLimb && exists(alt) ? alt : `${char}_${name}_${dir}`;
 }
 
 export function directionTo(dx, dy) {
@@ -77,7 +78,7 @@ function clip(range, v0, dv, min, max) {
 function zoneAlong(a, b, target, fx, fy, spec) {
   const dx = target.x - a.x, dy = target.y - a.y, mx = b.x - a.x, my = b.y - a.y;
   const width = (spec.width ?? 18) + BODY, range = [0, 1];
-  return clip(range, dx * fx + dy * fy, mx * fx + my * fy, -BODY, spec.reach + BODY)
+  return clip(range, dx * fx + dy * fy, mx * fx + my * fy, spec.dash ? 0 : -BODY, spec.reach + BODY)
     && clip(range, dx * fy - dy * fx, mx * fy - my * fx, -width, width);
 }
 
@@ -90,10 +91,33 @@ export function attackTargets(source, targets, facing, spec, path = [], walls = 
   if (spec.self) return [];
   if (spec.radial) return targets.filter(t => Math.hypot(t.x-source.x, t.y-source.y) <= spec.reach && !wallBetween(walls, source, t))
     .sort((a,b) => Math.hypot(a.x-source.x,a.y-source.y)-Math.hypot(b.x-source.x,b.y-source.y));
-  const [fx, fy] = DIRECTIONS[facing], points = [...path, source];
+  const [fx, fy] = DIRECTIONS[facing], origin = path[0] ?? source;
+  const points = [...path, source];
+  if (spec.dash) {
+    // Snapshots can arrive after the dash ends. Sweep only the portion of the lane the charge can travel.
+    for (const [index, p] of points.entries()) {
+      const distance = Math.max(0, Math.min(spec.dash, (p.x - origin.x) * fx + (p.y - origin.y) * fy));
+      points[index] = { x: origin.x + distance * fx, y: origin.y + distance * fy };
+    }
+  }
   return targets.filter(target => points.some((point, i) => zoneAlong(points[i - 1] ?? point, point, target, fx, fy, spec)
-      && !wallBetween(walls, point, target)))
-    .sort((a, b) => Math.hypot(a.x-source.x, a.y-source.y) - Math.hypot(b.x-source.x, b.y-source.y));
+      && !wallBetween(walls, spec.dash ? points[0] : point, target)))
+    .sort((a, b) => targetOrder(a, b, source, facing, spec));
+}
+
+export function attackOrigin(source, target, facing, spec) {
+  if (!spec.dash) return source;
+  const [fx, fy] = DIRECTIONS[facing];
+  return { x: target.x - fx * BODY, y: target.y - fy * BODY };
+}
+
+// A charge hits the first body along its travel, even when a tick carries it past two fighters.
+export function targetOrder(a, b, source, facing, spec) {
+  if (spec.dash) {
+    const [fx, fy] = DIRECTIONS[facing];
+    return (a.x - b.x) * fx + (a.y - b.y) * fy;
+  }
+  return Math.hypot(a.x-source.x, a.y-source.y) - Math.hypot(b.x-source.x, b.y-source.y);
 }
 
 // A tap aims itself, as Brawl Stars' quick-fire does: the facing toward the nearest opponent within AIM_REACH of
@@ -102,7 +126,7 @@ export function attackTargets(source, targets, facing, spec, path = [], walls = 
 // keeps whichever of its two directions has someone in range, so aiming stays in the player's hands.
 export const AIM_REACH = 1.5;
 export function aimFacing(source, opponents, spec, held = [], walls = null) {
-  if (spec.radial || spec.self) return null;
+  if (spec.radial || spec.self || spec.dash) return null;
   if (held.length === 1) return held[0];
   if (held.length) {
     // The nearest opponent either held direction reaches; the direction that points at them if both do.
@@ -169,17 +193,19 @@ export class HealthPool {
 }
 
 export class CombatRules {
-  constructor(health = new HealthPool(), character = 'titus') {
+  constructor(health = new HealthPool(), character = 'titus', cooldownsEnabled = () => true) {
     this.health = health;
+    this.cooldownsEnabled = cooldownsEnabled;
     this.setCharacter(character);
     this.attack = null;
     this.block = null;
     this.readyAt = health.readyAt ??= {};
+    this.nextLimb = health.nextLimb ??= { punch: 'right', kick: 'right' };
     this.blockReadyAt = 0;
     this.staggerUntil = 0;
     this.knockedDownUntil = 0;
     this.previous = {};
-    this.buffered = null;   // { name, at }: the latest press, waiting for the fighter to be free (BUFFER_MS)
+    this.buffered = null;   // the latest press, waiting for the fighter to be free (BUFFER_MS)
     this.dodge = null;
   }
   setCharacter(character) {
@@ -194,9 +220,11 @@ export class CombatRules {
   enragedRemaining(now) {
     return this.isEnraged(now) ? this.health.enragedUntil - now : 0;
   }
-  cooldownRemaining(name, now) {
-    if (name === 'enraged' && now < this.health.enragedUntil) return 0;
-    return Math.max(0, (this.readyAt[name] ?? 0) - now);
+  cooldownDeadline(name) { return name === 'block' ? this.blockReadyAt : this.readyAt[name] ?? 0; }
+  isCoolingDown(name, now) { return this.cooldownsEnabled() && now < this.cooldownDeadline(name); }
+  cooldownRemaining(name, now, enabled = this.cooldownsEnabled()) {
+    if (!enabled || (name === 'enraged' && now < this.health.enragedUntil)) return 0;
+    return Math.max(0, this.cooldownDeadline(name) - now);
   }
   // The tap completes at the end of the windup. A hit that interrupts before
   // then cancels the activation. Once active, the buff keeps its own deadline.
@@ -221,7 +249,7 @@ export class CombatRules {
   // counts. Returns what was freshly pressed this frame.
   watch(now, input) {
     const fresh = ['block', ...this.moves(), ...(DODGE.enabled ? ['dodge'] : [])].filter(name => input[name] && !this.previous[name]);
-    if (fresh.length) this.buffered = { name: fresh[0], at: now };
+    if (fresh.length) this.buffered = { name: fresh[0], at: now, limb: input.limb };
     else if (this.buffered && now - this.buffered.at > BUFFER_MS) this.buffered = null;
     this.previous = { ...input };
     return fresh;
@@ -235,21 +263,21 @@ export class CombatRules {
     if (this.dodge && now >= this.dodge.until) this.dodge = null;
     const fresh = this.watch(now, input);
     if (this.health.value > 0 && !this.heldBy && now >= this.stunUntil) {
-      if (fresh.includes('block') && !this.block && now < this.blockReadyAt) this.dud = 'block';
-      for (const name of this.moves()) if (fresh.includes(name) && now < (this.readyAt[name] ?? 0) && this.attackSpec(name).cooldown >= 1000) this.dud = name;
+      if (fresh.includes('block') && !this.block && this.isCoolingDown('block', now)) this.dud = 'block';
+      for (const name of this.moves()) if (fresh.includes(name) && this.isCoolingDown(name, now) && this.attackSpec(name).cooldown >= 1000) this.dud = name;
     }
     // A dodge gets you out of a block.
-    if (this.block && this.buffered?.name === 'dodge' && now >= (this.readyAt.dodge ?? 0)) this.endBlock(now);
+    if (this.block && this.buffered?.name === 'dodge' && !this.isCoolingDown('dodge', now)) this.endBlock(now);
     const available = !this.heldBy && !this.attack && !this.block && !this.dodge && now >= this.staggerUntil && now >= this.stunUntil && this.health.value > 0;
-    if (available && this.buffered && this.start(this.buffered.name, now, input, facing)) this.buffered = null;
+    if (available && this.buffered && this.start(this.buffered.name, now, input, facing, this.buffered.limb)) this.buffered = null;
   }
   // Start a move if it's ready; false if it isn't (it stays buffered). A block only goes up while its key is held.
-  start(name, now, input, facing) {
+  start(name, now, input, facing, requestedLimb) {
     if (name === 'block') {
-      if (!input.block || now < this.blockReadyAt) return false;
+      if (!input.block || this.isCoolingDown('block', now)) return false;
       this.block = { facing, start: now, until: now + characterStats(this.character).blockDuration };
     } else if (name === 'dodge') {
-      if (now < (this.readyAt.dodge ?? 0)) return false;
+      if (this.isCoolingDown('dodge', now)) return false;
       // Where the arrows point (eight ways), or straight ahead.
       const dx = Number(!!input.right) - Number(!!input.left), dy = Number(!!input.down) - Number(!!input.up);
       const [fx, fy] = dx || dy ? [dx, dy] : DIRECTIONS[facing], length = Math.hypot(fx, fy);
@@ -257,8 +285,13 @@ export class CombatRules {
       this.invulnerableUntil = now + DODGE.invulnerable;
       this.readyAt.dodge = now + DODGE.cooldown;
     } else {
-      if (now < (this.readyAt[name] ?? 0)) return false;
+      if (this.isCoolingDown(name, now)) return false;
       this.attack = { name, facing, start: now };
+      if (name === 'punch' || name === 'kick') {
+        const limb = requestedLimb === 'left' || requestedLimb === 'right' ? requestedLimb : this.nextLimb[name];
+        this.attack.limb = limb;
+        this.nextLimb[name] = limb === 'right' ? 'left' : 'right';
+      }
       if (name !== 'enraged') this.readyAt[name] = now + this.attackSpec(name).cooldown;
     }
     return true;

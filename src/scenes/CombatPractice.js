@@ -5,6 +5,8 @@ import { HitFeel } from '../combat/hitFeel.js';
 import { FightMarks } from '../combat/fightMarks.js';
 import { CHARACTERS, isCharacter } from '../characters.js';
 import { HealthPool, directionTo, ATTACKS, DODGE } from '../combat/rules.js';
+import { DEV_BUILD } from '../devBuild.js';
+import { net } from '../net/session.js';
 
 export class CombatPractice extends Phaser.Scene {
   constructor() { super('combat-practice'); }
@@ -24,8 +26,16 @@ export class CombatPractice extends Phaser.Scene {
     text(24,14,`${this.characterLabel.toUpperCase()} / COMBAT PRACTICE`,16,'#f0bb7e');
     const stats = CHARACTERS[character];
     this.special = Object.entries(ATTACKS).find(([, spec]) => spec.character === character);
-    text(24,38,`C Punch ${stats.punch}  X Kick ${stats.kick}  Z Headbutt ${stats.headbutt}  Hold V Block${this.special ? `  S ${this.special[0]} ${this.special[1].damage}` : ''}${DODGE.enabled ? '  Shift Dodge' : ''}`,10);
+    text(24,38,`C Punch ${stats.punch}  X Kick ${stats.kick}  Z Headbutt ${stats.headbutt}  Hold V Block${this.special ? `  S ${this.special[1].label ?? this.special[0]} ${this.special[1].damage}` : ''}${DODGE.enabled ? '  Shift Dodge' : ''}`,10);
     this.status=text(24,58,'',11);
+    if (DEV_BUILD) {
+      this.cooldownControl = text(24, 74, this.cooldownLabel(), 11, '#f0bb7e').setInteractive({ useHandCursor: true });
+      const key = this.input.keyboard.addKey('T');
+      const toggle = () => this.toggleCooldowns();
+      this.cooldownControl.on('pointerdown', toggle);
+      key.on('down', toggle);
+      this.events.once('shutdown', () => key.off('down', toggle));
+    }
     this.message=text(24,320,'Approach the partner to test your attacks.',11,'#aabbd1');
     text(24,340,'Arrows Move   P Sparring on/off   R Reset   B Hitboxes',10,'#aabbd1');
     this.feel=pixelforgeFeel(this);
@@ -41,11 +51,16 @@ export class CombatPractice extends Phaser.Scene {
     this.hitFeel=new HitFeel(this,{me:()=>this.player});
     const landed=(attacker)=>(target,attack,result)=>{report(target,attack,result);this.hitFeel.land(attacker,target,attack,result);};
     const onWhiff=(sprite,move,facing)=>this.hitFeel.whiff(sprite,move,facing);
-    this.combat=new TitusCombat(this,this.player,{health:this.health,targets:()=>[this.partner],onHit:landed(this.player),onWhiff});
-    this.partnerCombat=new TitusCombat(this,this.partner,{health:this.partnerHealth,targets:()=>[this.player],onHit:landed(this.partner),onWhiff});
+    const combatOptions = { onWhiff, cooldownsEnabled: () => net.cooldownsEnabled };
+    this.combat=new TitusCombat(this,this.player,{...combatOptions,health:this.health,targets:()=>[this.partner],onHit:landed(this.player)});
+    this.partnerCombat=new TitusCombat(this,this.partner,{...combatOptions,health:this.partnerHealth,targets:()=>[this.player],onHit:landed(this.partner)});
     for(const c of [this.combat,this.partnerCombat]) c.sprite.on('pixelforge-attack',()=>{if(c.rules.attack)this.hitFeel.swing(c.sprite,c.rules.attack.name);});
     // Rings, "MASH!" and wind-up telegraphs for both fighters, as in a level.
-    const superReady=(c)=>{const move=Object.keys(ATTACKS).find(n=>ATTACKS[n].character===c.rules.character);return !!move&&c.rules.health.value>0&&this.time.now>=(c.rules.readyAt[move]??0);};
+    const superReady = ({ rules }) => {
+      const move = Object.keys(ATTACKS).find(name => ATTACKS[name].character === rules.character);
+      return !!move && rules.health.value > 0 && !rules.isCoolingDown(move, this.time.now)
+        && !(move === 'enraged' && rules.isEnraged(this.time.now));
+    };
     const marked=(c,mine)=>({sprite:c.sprite,mine,alive:c.rules.health.value>0,superReady:superReady(c),mash:!!c.rules.heldBy||this.time.now<c.rules.stunUntil});
     this.marks=new FightMarks(this,()=>[marked(this.combat,true),marked(this.partnerCombat,false)]);
     this.marks.follow(this.combat);this.marks.follow(this.partnerCombat);
@@ -60,6 +75,11 @@ export class CombatPractice extends Phaser.Scene {
     this.controls=this.input.keyboard.addKeys('P,R,B');
     this.debug=this.add.graphics().setDepth(199999);
     installPixelforgePlay(this,{name:'combat-practice',player:this.player},{extra:()=>({health:this.health.value,partnerHealth:this.partnerHealth.value,combat:this.combat.snapshot(),partnerCombat:this.partnerCombat.snapshot(),sparring:this.sparring})});
+  }
+  cooldownLabel() { return `Cooldowns ${net.cooldownsEnabled ? 'ON' : 'OFF'} (T)`; }
+  toggleCooldowns() {
+    net.setDevCooldowns(!net.cooldownsEnabled);
+    this.cooldownControl.setText(this.cooldownLabel());
   }
   update(time,delta) {
     this.health.update(delta); this.partnerHealth.update(delta);

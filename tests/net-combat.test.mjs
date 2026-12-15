@@ -7,6 +7,47 @@ const positions = () => ({a:{x:100,y:100,level:'brock3'}, b:{x:120,y:100,level:'
 function setup() { const room=new RoomCombat(), p=positions(); room.tick(p,0); return {room,p}; }
 const cmd=(room,id,action,facing,n,time)=>room.command(id,{action,facing,n},time);
 
+test('Sprint Slam charges through a bounded lane, hits the first fighter once, and stuns for two seconds', () => {
+  const p = positions(), room = new RoomCombat();
+  p.a.char = 'bigred';
+  p.b.x = 128;
+  p.c = { ...p.b, x: 146 };
+  p.behind = { ...p.b, x: 94 };
+  room.tick(p, 0);
+  cmd(room, 'b', 'sprintSlam', 'left', 1, 0);
+  cmd(room, 'a', 'sprintSlam', 'right', 1, 0);
+  assert.equal(room.tick(p, 99).hits.length, 0);
+  p.a.x = 150;
+  const impact = room.tick(p, 260);
+  assert.deepEqual(impact.hits.map(({ target, move, damage, stun }) => ({ target, move, damage, stun })),
+    [{ target: 'b', move: 'sprintSlam', damage: 15, stun: 2000 }]);
+  assert.equal(impact.fighters.b.stunFacing, 'left');
+  assert.equal(impact.fighters.b.attack, null);
+  assert.equal(impact.fighters.a.sprintSlamCooldown, 19740);
+  assert.equal(room.tick(p, 500).hits.length, 0);
+  assert.equal(room.tick(p, 2259).fighters.b.stun, 1);
+  assert.equal(room.tick(p, 2260).fighters.b.stun, 0);
+  cmd(room, 'a', 'sprintSlam', 'right', 2, 19999);
+  assert.equal(room.tick(p, 19999).fighters.a.attack, null);
+  cmd(room, 'a', 'sprintSlam', 'right', 3, 20000);
+  assert.equal(room.tick(p, 20000).fighters.a.attack?.name, 'sprintSlam');
+});
+
+test('Sprint Slam cannot land beyond its lane or through a wall', () => {
+  const cells = new Uint8Array(16 * 16);
+  cells[6 * 16 + 8] = 1;
+  const wall = { width: 16, height: 16, tileWidth: 16, tileHeight: 16, cells };
+  for (const [x, y, walls] of [[166, 100, null], [148, 114, null], [148, 100, wall]]) {
+    const p = positions(), room = new RoomCombat({ walls: () => walls });
+    p.a.char = 'bigred';
+    Object.assign(p.b, { x, y });
+    room.tick(p, 0);
+    cmd(room, 'a', 'sprintSlam', 'right', 1, 0);
+    p.a.x = 180;
+    assert.equal(room.tick(p, 260).hits.length, 0);
+  }
+});
+
 test('the host applies Enraged to Clayton only and starts cooldown after the buff', () => {
   const p = positions(), room = new RoomCombat();
   p.a.char = 'clayton';

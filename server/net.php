@@ -28,6 +28,7 @@ const MAX_INBOX = 40;
 const MAX_DATA = 24000;     // one handshake message (base64 SDP), in bytes
 
 $DATA = __DIR__ . '/net-data';
+if (getenv('BROCKSTARS_DEV_BUILD') === '1') $DATA .= '/dev-build';
 if (!is_dir($DATA)) {
   @mkdir($DATA, 0700, true);
   file_put_contents("$DATA/.htaccess", "<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n"

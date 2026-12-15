@@ -22,6 +22,10 @@ export const FIGHTERS = [
     id: 'clayton', name: 'Clayton', fullName: 'Clayton Stanley', trait: 'Faster',
     special: { name: 'Enraged', text: 'Tap the headphones for 10 seconds of +10% speed, +15% damage dealt, and 10% less damage taken. Cooldown begins when Enraged ends and lasts 25 seconds.', ready: true },
   },
+  {
+    id: 'bigred', name: 'Big Red', fullName: 'Nick Marinari', trait: 'Slightly slow',
+    special: { name: 'Sprint Slam', text: 'S: Dash up to 3 tiles and slam the first opponent for 15 damage and a 2-second stun. 20-second cooldown.', ready: true },
+  },
 ].map(f => ({ ...f, ...CHARACTER_STATS[f.id] }));
 
 export const FIGHTER_IDS = FIGHTERS.map((f) => f.id);

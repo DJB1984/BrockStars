@@ -126,7 +126,7 @@ test('every balance profile supplies health, damage, speed, and basic cooldowns'
     }
     r.update(20000,{block:true},'right');assert.equal(r.block.until,23000);
   }
-  assert.deepEqual(Object.keys(CHARACTERS),['titus','mason','james','clayton']);
+  assert.deepEqual(Object.keys(CHARACTERS),['titus','mason','james','clayton','bigred']);
 });
 
 test('character switches preserve health percentage, knockout, regen delay, and cooldowns',()=>{

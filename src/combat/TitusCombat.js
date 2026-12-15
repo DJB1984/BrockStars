@@ -1,5 +1,5 @@
 import { playFacing, pixelforgeBoxes } from '../../export/pixelforge.js';
-import { ATTACKS, BLOCK, BODY, DIRECTIONS, DODGE, ENRAGED, MASH, CombatRules, aimFacing, attackAnim, directionTo, attackTargets, extendPath, pushSpeed } from './rules.js';
+import { ATTACKS, BLOCK, BODY, DIRECTIONS, DODGE, ENRAGED, MASH, CombatRules, aimFacing, attackAnim, directionTo, attackOrigin, attackTargets, extendPath, pushSpeed } from './rules.js';
 import { GrappleHold, grapplePosition } from './grapple.js';
 import { showGrappleOverlay } from './grappleVisuals.js';
 import { updateBellowVisuals } from './bellowVisuals.js';
@@ -11,7 +11,7 @@ import { ALL_KEYS, layout } from '../controls.js';
 import { holdLying } from './match.js';
 
 // Everything a held or stunned fighter can press to mash out (MASH): any arrow or button.
-const MASH_KEYS = ['left', 'right', 'up', 'down', 'punch', 'kick', 'headbutt', 'block', 'dodge', 'takedown', 'bellow', 'grapple', 'enraged'];
+const MASH_KEYS = ['left', 'right', 'up', 'down', 'block', 'dodge', ...Object.keys(ATTACKS)];
 
 // Extend the existing Pixel Forge movement controller; keep its physics, input overrides and playtest API.
 // onHit(target, move, result) runs for every hit this fighter lands, and onWhiff(sprite, move, facing) for
@@ -28,10 +28,10 @@ const MASH_KEYS = ['left', 'right', 'up', 'down', 'punch', 'kick', 'headbutt', '
 // layout picked in the menu (controls.js). Set `online` while the host judges this fighter.
 // knockOut(facing) lays the fighter down after a KO (the knockdown pose held lying, no input) until revive().
 export class TitusCombat {
-  constructor(scene, sprite, { health, targets = () => [], onHit = () => {}, onWhiff = () => {}, others = () => [], onPredict = () => {} } = {}) {
+  constructor(scene, sprite, { health, cooldownsEnabled, targets = () => [], onHit = () => {}, onWhiff = () => {}, others = () => [], onPredict = () => {} } = {}) {
     this.scene = scene;
     this.sprite = sprite;
-    this.rules = new CombatRules(health, sprite.texture.key);
+    this.rules = new CombatRules(health, sprite.texture.key, cooldownsEnabled);
     this.targets = targets;
     this.onHit = onHit;
     this.onWhiff = onWhiff;
@@ -41,7 +41,6 @@ export class TitusCombat {
     this.push = null;    // a knockback slide in progress
     this.struck = new Set();
     this.path = [];
-    this.punches = 0;   // alternates hands facing up and down
     this.walls = levelWalls(scene.levelName);   // nobody is hit through a wall
     sprite.combat = this;
     const c = sprite.controller;
@@ -49,21 +48,21 @@ export class TitusCombat {
     const baseSpeed = c.opts.speed;
     const read = c.readInput.bind(c), move = c.updateTopdown.bind(c);
     const keys = scene.input.keyboard.addKeys(ALL_KEYS.join(','));
+    const specialMove = Object.keys(ATTACKS).find(name => ATTACKS[name].character === sprite.texture.key);
     // The HUD's touch controls (touch.js) count as keys: a held touch button is a held key.
     c.readInput = () => {
       const input = read();
       if (c.override) {
         const o = c.override;
-        return { ...input, attack: false, takedown: !!o.takedown, bellow: !!o.bellow, grapple: !!o.grapple, enraged: !!o.enraged, punch: !!o.punch,
+        return { ...input, attack: false, ...(specialMove && { [specialMove]: !!o[specialMove] }), punch: !!o.punch,
           kick: !!o.kick, headbutt: !!o.headbutt, block: !!o.block, dodge: !!o.dodge };
       }
       // Only the layout's own keys: the generated helper's default WASD bindings don't move you in the arrow layout.
-      const L = layout(), down = (k) => !!keys[k]?.isDown, special = down(L.super) || touch.takedown, char = sprite.texture.key;
+      const L = layout(), down = (k) => !!keys[k]?.isDown;
       return { ...input, attack: false,
         left: L.move.left.some(down) || touch.left, right: L.move.right.some(down) || touch.right,
         up: L.move.up.some(down) || touch.up, down: L.move.down.some(down) || touch.down,
-        takedown: char === 'titus' && special, bellow: char === 'james' && special, grapple: char === 'mason' && special,
-        enraged: char === 'clayton' && special,
+        ...(specialMove && { [specialMove]: down(L.super) || touch.takedown }),
         punch: down(L.punch) || touch.punch, kick: down(L.kick) || touch.kick, headbutt: down(L.headbutt) || touch.headbutt,
         block: down(L.block) || touch.block, dodge: down(L.dodge) || touch.dodge };
     };
@@ -146,8 +145,8 @@ export class TitusCombat {
         this.struck.clear();
         this.path = [{ x: sprite.x, y: sprite.y }];
         this.swing = { live: false, landed: false, predicted: new Set() };
-        const { name, facing } = this.rules.attack;
-        c.busy = attackAnim(sprite.texture.key, name, facing, name === 'punch' ? this.punches++ : 0, key => scene.anims.exists(key));
+        const { name, facing, limb } = this.rules.attack;
+        c.busy = attackAnim(sprite.texture.key, name, facing, limb, key => scene.anims.exists(key));
         sprite.setFlipX(facing === 'left').play(c.busy, true);
         sprite.emit('pixelforge-attack', sprite);
       }
@@ -175,6 +174,14 @@ export class TitusCombat {
         if (spec?.lunge && now <= (action.start ?? 0) + spec.frames[0] + spec.frames[1]) {
           const [fx, fy] = DIRECTIONS[action.facing];
           vx += fx * spec.lunge; vy += fy * spec.lunge;
+        }
+        if (spec?.dash && !action.dashHit) {
+          const [windup, duration] = spec.frames, elapsed = now - action.start;
+          if (elapsed >= windup && elapsed < windup + duration) {
+            const [fx, fy] = DIRECTIONS[action.facing];
+            vx = fx * spec.dash * 1000 / duration;
+            vy = fy * spec.dash * 1000 / duration;
+          }
         }
         sprite.body.setVelocity(vx, vy);
         sprite.setDepth(sprite.y);
@@ -217,6 +224,13 @@ export class TitusCombat {
     if (this.rules.heldBy?.mash) this.rules.heldBy.mash(time);
     else if (this.rules.shakeOff(time)) this.controller.stunnedUntil = Math.min(this.controller.stunnedUntil ?? 0, this.rules.staggerUntil);
   }
+  stopDash() {
+    const attack = this.rules.attack;
+    if (!ATTACKS[attack?.name]?.dash || attack.dashHit) return;
+    attack.dashHit = true;
+    this.sprite.body.setVelocity(0, 0);
+    this.sprite.anims.setProgress(0.6);
+  }
   checkHits() {
     this.updateGrapple();
     const heldFacing = this.grapple?.hold.attack.facing ?? this.networkGrapple?.facing;
@@ -231,7 +245,7 @@ export class TitusCombat {
     // Track the lunge from the wind-up on, so the strike covers everyone the swing carried us over.
     extendPath(this.path, this.sprite);
     const elapsed = now - attack.start;
-    const active = spec.radial ? elapsed >= spec.frames[0] && elapsed < spec.frames[0] + spec.frames[1]
+    const active = spec.dash || spec.radial ? elapsed >= spec.frames[0] && elapsed < spec.frames[0] + spec.frames[1]
       : pixelforgeBoxes(this.sprite, 'hit').length > 0;
     if (!active) {
       // The active frames just ended: a swing that touched nobody whiffs.
@@ -241,19 +255,24 @@ export class TitusCombat {
       }
       return;
     }
+    if (attack.dashHit) return;
+    const grabbable = target => !target.grappledBy && !target.combat?.rules.heldBy && now >= (target.combat?.rules.grabImmuneUntil ?? target.grabImmuneUntil ?? 0);
+    const candidates = this.targets().filter(target => target.active && target !== this.sprite && !this.struck.has(target) && (!spec.hold || grabbable(target)) && (target.combat ? target.combat.rules.health.value > 0 : true));
+    const seen = this.others().filter(o => o.active && o.visible !== false && o.alive !== false && !o.safe && !this.swing?.predicted.has(o));
+    const dashTarget = spec.dash && attackTargets(this.sprite, [...seen, ...candidates], attack.facing, spec, this.path, this.walls)[0];
     if (this.swing) {
       this.swing.live = true;
       // Online opponents this swing visibly reaches, as this screen draws them: each one's hit is felt now.
-      const seen = this.others().filter(o => o.active && o.visible !== false && o.alive !== false && !o.safe && !this.swing.predicted.has(o));
       for (const other of attackTargets(this.sprite, seen, attack.facing, spec, this.path, this.walls)) {
         if (this.swing.predicted.size >= (spec.maxTargets ?? Infinity)) break;
+        if (spec.dash && other !== dashTarget) break;
         this.swing.predicted.add(other);
         this.swing.landed = true;
+        if (spec.dash) this.stopDash();
         if (!spec.hold) this.onPredict(other, attack.name);   // a Grapple's damage waits for the hold to finish
+        if (spec.dash) return;
       }
     }
-    const grabbable = target => !target.grappledBy && !target.combat?.rules.heldBy && now >= (target.combat?.rules.grabImmuneUntil ?? target.grabImmuneUntil ?? 0);
-    const candidates = this.targets().filter(target => target.active && target !== this.sprite && !this.struck.has(target) && (!spec.hold || grabbable(target)) && (target.combat ? target.combat.rules.health.value > 0 : true));
     for (const target of attackTargets(this.sprite, candidates, attack.facing, spec, this.path, this.walls)) {
       // In this three-quarter view a head and boot have different drawn heights. Combat range
       // lives on the ground plane so rotating the same move never changes its reach.
@@ -261,6 +280,7 @@ export class TitusCombat {
       if (this.struck.size >= (spec.maxTargets ?? Infinity)) break;
       this.struck.add(target);
       if (this.swing) this.swing.landed = true;
+      if (spec.dash) this.stopDash();
       if (spec.hold && !target.combat?.rules.blocks(directionTo(this.sprite.x-target.x, this.sprite.y-target.y), this.scene.time.now)) {
         const rules = target.combat?.rules ?? (target.actor ? { health: { get value() { return target.actor.hp; } } } : null);
         if (rules) {
@@ -271,7 +291,7 @@ export class TitusCombat {
           continue;
         }
       }
-      const result = target.combat ? target.combat.receive(this.sprite, spec) : target.actor?.hit(this.sprite, spec);
+      const result = target.combat ? target.combat.receive(this.sprite, spec, attack.facing) : target.actor?.hit(this.sprite, spec);
       this.onHit(target, attack.name, result);
       this.sprite.emit('pixelforge-hit', target);
     }
@@ -354,14 +374,15 @@ export class TitusCombat {
     this.sprite.body.setVelocity(0, 0);
     playFacing(this.sprite, 'idle', this.controller.facing = 'down');
   }
-  receive(from, spec) {
-    const result = this.rules.receive(spec, directionTo(from.x - this.sprite.x, from.y - this.sprite.y), this.scene.time.now);
+  receive(from, spec, facing) {
+    const origin = attackOrigin(from, this.sprite, facing, spec);
+    const result = this.rules.receive(spec, directionTo(origin.x - this.sprite.x, origin.y - this.sprite.y), this.scene.time.now);
     // A perfect block staggers whoever swung.
     if (result.perfect) {
       if (from.combat) from.combat.applyHit(this.sprite, from.combat.rules.parried(this.scene.time.now));
       else from.actor?.parried?.(this.sprite);
     }
-    return this.applyHit(from, result);
+    return this.applyHit(origin, result);
   }
   // Network damage is already resolved by the host; apply its pose/physics result once. The flash, freeze
   // and spark are hitFeel.js's, run by whoever calls this. A parried swing (result.parried) has no damage
@@ -423,7 +444,7 @@ export class TitusCombat {
     const now = this.scene.time.now;
     return { held: !!this.rules.heldBy, holding: !!this.grapple || !!this.networkGrapple, attack: this.rules.attack?.name ?? null, blocking: !!this.rules.block,
       blockFacing: this.rules.block?.facing ?? null, blockRemaining: Math.max(0, (this.rules.block?.until ?? 0) - now),
-      blockCooldown: Math.max(0, this.rules.blockReadyAt - now), staggerRemaining: Math.max(0, this.rules.staggerUntil - now),
+      blockCooldown: this.rules.cooldownRemaining('block', now), staggerRemaining: Math.max(0, this.rules.staggerUntil - now),
       stunRemaining: Math.max(0, this.rules.stunUntil-now), healingBlockedFor: this.rules.health.healingBlockedFor ?? 0,
       knockdownRemaining: Math.max(0, this.rules.knockedDownUntil - now),
       enragedRemaining: this.rules.enragedRemaining(now),

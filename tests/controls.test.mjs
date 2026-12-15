@@ -7,6 +7,48 @@ import { LAYOUTS, ALL_KEYS, keyLabel } from '../src/controls.js';
 
 // ---- P0: the buffer ----------------------------------------------------------------------------------
 
+test('turning cooldowns off allows repeat attacks while preserving move lockout and timers', () => {
+  for (const [character, move] of [
+    ['titus', 'kick'], ['titus', 'headbutt'], ['titus', 'takedown'],
+    ['mason', 'grapple'], ['james', 'bellow'], ['clayton', 'enraged'],
+  ]) {
+    let enabled = true;
+    const rules = new CombatRules(undefined, character, () => enabled);
+    rules.update(0, { [move]: true }, 'right');
+    const first = rules.attack;
+    rules.advanceEnraged(220);
+    enabled = false;
+    rules.update(230, {}, 'right');
+    rules.update(231, { [move]: true }, 'right');
+    assert.equal(rules.attack, first, move);
+    rules.finishAttack();
+    enabled = true;
+    rules.update(500, {}, 'right');
+    rules.update(501, { [move]: true }, 'right');
+    assert.equal(rules.attack, null, move);
+    enabled = false;
+    assert.equal(rules.cooldownRemaining(move, 502), 0, move);
+    rules.update(502, {}, 'right');
+    assert.equal(rules.attack?.name, move);
+  }
+});
+
+test('the block can be raised again with cooldowns off', () => {
+  let enabled = true;
+  const rules = new CombatRules(undefined, 'titus', () => enabled);
+  rules.update(0, { block: true }, 'right');
+  rules.update(20, {}, 'right');
+  assert.ok(rules.cooldownRemaining('block', 20) > 0);
+  enabled = false;
+  rules.update(21, { block: true }, 'right');
+  assert.equal(rules.block.start, 21);
+  assert.equal(rules.cooldownRemaining('block', 21), 0);
+  enabled = true;
+  rules.update(40, {}, 'right');
+  rules.update(41, { block: true }, 'right');
+  assert.equal(rules.block, null);
+});
+
 test('a press made during a swing fires on the first free frame, within 150 ms', () => {
   const r = new CombatRules(new HealthPool(), 'titus');
   r.update(0, { punch: true }, 'right');
