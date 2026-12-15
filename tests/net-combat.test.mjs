@@ -7,6 +7,32 @@ const positions = () => ({a:{x:100,y:100,level:'brock3'}, b:{x:120,y:100,level:'
 function setup() { const room=new RoomCombat(), p=positions(); room.tick(p,0); return {room,p}; }
 const cmd=(room,id,action,facing,n,time)=>room.command(id,{action,facing,n},time);
 
+test('the host applies Enraged to Clayton only and starts cooldown after the buff', () => {
+  const p = positions(), room = new RoomCombat();
+  p.a.char = 'clayton';
+  room.tick(p, 0);
+  cmd(room, 'a', 'enraged', 'right', 1, 0);
+  cmd(room, 'b', 'enraged', 'left', 1, 0);
+  const started = room.tick(p, 220);
+  assert.equal(started.fighters.a.enraged, 10000);
+  assert.equal(started.fighters.a.enragedCooldown, 0);
+  assert.equal(started.fighters.b.enraged, 0);
+  assert.equal(started.hits.length, 0);
+  room.tick(p, 510);
+  cmd(room, 'a', 'punch', 'right', 2, 600);
+  assert.equal(room.tick(p, 720).fighters.b.health, 119.25);
+  cmd(room, 'b', 'punch', 'left', 2, 1000);
+  const defense = room.tick(p, 1100);
+  assert.ok(Math.abs(defense.fighters.a.health - 111.4) < 1e-9);
+  const expired = room.tick(p, 10220).fighters.a;
+  assert.equal(expired.enraged, 0);
+  assert.equal(expired.enragedCooldown, 25000);
+  cmd(room, 'a', 'enraged', 'right', 3, 35219);
+  assert.equal(room.tick(p, 35219).fighters.a.attack, null);
+  cmd(room, 'a', 'enraged', 'right', 4, 35220);
+  assert.equal(room.tick(p, 35220).fighters.a.attack?.name, 'enraged');
+});
+
 test('host resolves a short active frame between ticks once; duplicate commands cannot double-hit',()=>{
   const {room,p}=setup();
   cmd(room,'a','punch','right',1,0);

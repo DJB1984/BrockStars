@@ -1,6 +1,11 @@
 import { characterStats } from '../characters.js';
 import { wallBetween } from './walls.js';
 
+export const ENRAGED = Object.freeze({
+  windup: 220, duration: 10000, cooldown: 25000,
+  speed: 1.1, damage: 1.15, damageTaken: 0.9,
+});
+
 // frames = [windup, active, return, recovery] ms; the build scripts bake them into both sprites'
 // animations; rebuild Grapple with scripts/build-mason-grapple.mjs and re-export after timing changes.
 // lunge = px/s added toward the attack's facing through windup+active, closing the gap mid-swing.
@@ -14,6 +19,7 @@ export const ATTACKS = Object.freeze({
   bellow: { key: 'S', character: 'james', damage: 10, cooldown: 25000, frames: [350, 120, 180, 250], radial: true, reach: 10 * 16, speed: 0, knockback: 0, stagger: 5000, stun: 5000, unblockable: true },
   grapple: { key: 'S', character: 'mason', damage: 25, cooldown: 20000, frames: [450, 120, 2000, 300], reach: 22, width: 10, maxTargets: 1, speed: 0, knockback: 11, slide: 200, stagger: 250, hold: true },
   takedown: { key: 'S', character: 'titus', damage: 30, cooldown: 20000, frames: [500, 100, 180, 320], reach: 24, width: 10, maxTargets: 1, speed: 0, knockback: 4, slide: 80, stagger: 1500, knockdown: 1500 },
+  enraged: { key: 'S', character: 'clayton', self: true, damage: 0, speed: 0, cooldown: ENRAGED.cooldown, frames: [ENRAGED.windup, 100, 120, 60] },
 });
 // A knockback's starting speed (px/s): sliding `knockback` px over `slide` ms, slowing evenly to a stop.
 export const pushSpeed = (knockback, slide) => slide > 0 ? 2 * knockback * 1000 / slide : 0;
@@ -48,6 +54,7 @@ export const DIRECTIONS = Object.freeze({ up: [0, -1], down: [0, 1], left: [-1, 
 // with the other hand, if the character has it (`<char>_punch_alt_<dir>`).
 export function attackAnim(char, name, facing, count, exists) {
   const dir = facing === 'left' || facing === 'right' ? 'side' : facing;
+  if (name === 'enraged') return char + '_enraged_activate_' + dir;
   const alt = `${char}_${name}_alt_${dir}`;
   return name === 'punch' && dir !== 'side' && count % 2 === 1 && exists(alt) ? alt : `${char}_${name}_${dir}`;
 }
@@ -80,6 +87,7 @@ function zoneAlong(a, b, target, fx, fy, spec) {
 // anyone the swing passed over is hit, not only whoever is still in front at the active frame.
 // `walls` (walls.js) is the level's wall grid: nobody is hit through a wall, from any point on the path.
 export function attackTargets(source, targets, facing, spec, path = [], walls = null) {
+  if (spec.self) return [];
   if (spec.radial) return targets.filter(t => Math.hypot(t.x-source.x, t.y-source.y) <= spec.reach && !wallBetween(walls, source, t))
     .sort((a,b) => Math.hypot(a.x-source.x,a.y-source.y)-Math.hypot(b.x-source.x,b.y-source.y));
   const [fx, fy] = DIRECTIONS[facing], points = [...path, source];
@@ -94,7 +102,7 @@ export function attackTargets(source, targets, facing, spec, path = [], walls = 
 // keeps whichever of its two directions has someone in range, so aiming stays in the player's hands.
 export const AIM_REACH = 1.5;
 export function aimFacing(source, opponents, spec, held = [], walls = null) {
-  if (spec.radial) return null;
+  if (spec.radial || spec.self) return null;
   if (held.length === 1) return held[0];
   if (held.length) {
     // The nearest opponent either held direction reaches; the direction that points at them if both do.
@@ -130,7 +138,12 @@ export class HealthPool {
     this.max = max;
     this.onChange(this.value);
   }
-  reset() { this.value = this.max; this.quiet = 0; this.stunUntil = 0; this.healingBlockedFor = 0; for (const name of Object.keys(this.readyAt ?? {})) delete this.readyAt[name]; this.onChange(this.value); }
+  reset() {
+    this.value = this.max; this.quiet = 0; this.stunUntil = 0; this.healingBlockedFor = 0;
+    this.enragedSince = this.enragedUntil = 0;
+    for (const name of Object.keys(this.readyAt ?? {})) delete this.readyAt[name];
+    this.onChange(this.value);
+  }
   take(amount) {
     if (amount <= 0 || this.value <= 0) return 0;
     const before = this.value;
@@ -174,7 +187,33 @@ export class CombatRules {
     this.health.setMax(characterStats(character).health);
   }
   get stunUntil() { return this.health.stunUntil ?? 0; }
-  attackSpec(name) { return characterAttack(this.character, name); }
+  isEnraged(now) {
+    return this.character === 'clayton' && this.health.value > 0
+      && now >= this.health.enragedSince && now < this.health.enragedUntil;
+  }
+  enragedRemaining(now) {
+    return this.isEnraged(now) ? this.health.enragedUntil - now : 0;
+  }
+  cooldownRemaining(name, now) {
+    if (name === 'enraged' && now < this.health.enragedUntil) return 0;
+    return Math.max(0, (this.readyAt[name] ?? 0) - now);
+  }
+  // The tap completes at the end of the windup. A hit that interrupts before
+  // then cancels the activation. Once active, the buff keeps its own deadline.
+  advanceEnraged(now) {
+    const attack = this.attack;
+    if (attack?.name !== 'enraged' || attack.enraged || this.health.value <= 0) return;
+    const starts = attack.start + ENRAGED.windup;
+    if (now < starts) return;
+    attack.enraged = true;
+    this.health.enragedSince = starts;
+    this.health.enragedUntil = starts + ENRAGED.duration;
+    this.readyAt.enraged = this.health.enragedUntil + ENRAGED.cooldown;
+  }
+  attackSpec(name, now) {
+    const spec = characterAttack(this.character, name);
+    return this.isEnraged(now) ? { ...spec, damage: spec.damage * ENRAGED.damage } : spec;
+  }
   // The attacks this fighter has: the three basics and its own Super.
   moves() { return Object.keys(ATTACKS).filter(name => !ATTACKS[name].character || ATTACKS[name].character === this.character); }
   // Remember a fresh press for BUFFER_MS (block first, then the attacks in order, then the dodge). Run every
@@ -220,7 +259,7 @@ export class CombatRules {
     } else {
       if (now < (this.readyAt[name] ?? 0)) return false;
       this.attack = { name, facing, start: now };
-      this.readyAt[name] = now + this.attackSpec(name).cooldown;
+      if (name !== 'enraged') this.readyAt[name] = now + this.attackSpec(name).cooldown;
     }
     return true;
   }
@@ -250,7 +289,7 @@ export class CombatRules {
     if (blocked && contact - this.block.start < BLOCK.perfect) {
       return { damage: 0, blocked: true, perfect: true, stagger: 0, stun: 0, knockdown: 0, knockdownFacing: null, knockback: 0, slide: 0 };
     }
-    const damage = this.health.take(spec.damage * (blocked ? 1 - BLOCK.reduction : 1));
+    const damage = this.health.take(spec.damage * damageMultiplier(blocked, this.isEnraged(contact)));
     const stun = blocked ? 0 : (spec.stun ?? 0);
     if (damage && stun) {
       if (now >= this.stunUntil) this.health.stunSince = now;
@@ -273,4 +312,8 @@ export class CombatRules {
     return { damage, blocked, stagger, stun, knockdown, knockdownFacing: knockdown ? incomingSide : null,
       knockback: (spec.knockback ?? 0) * (blocked ? 0.25 : 1), slide: spec.slide ?? 0, ...(damage && !this.health.value ? { ko: true } : {}) };
   }
+}
+
+export function damageMultiplier(blocked, enraged) {
+  return (blocked ? 1 - BLOCK.reduction : 1) * (enraged ? ENRAGED.damageTaken : 1);
 }

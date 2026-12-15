@@ -1,6 +1,40 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CombatRules, HealthPool, ATTACKS, directionTo } from '../src/combat/rules.js';
+import { CombatRules, HealthPool, ATTACKS, ENRAGED, directionTo } from '../src/combat/rules.js';
+
+test('Enraged starts at the tap, lasts ten seconds through a scene change, then cools for 25 seconds', () => {
+  const health = new HealthPool();
+  const clayton = new CombatRules(health, 'clayton');
+  const tap = ENRAGED.windup, ends = tap + 10000, ready = ends + 25000;
+  clayton.update(0, { enraged: true }, 'down');
+  clayton.advanceEnraged(tap - 1);
+  assert.equal(clayton.enragedRemaining(tap - 1), 0);
+  clayton.advanceEnraged(tap);
+  clayton.advanceEnraged(tap + 30);
+  assert.equal(clayton.enragedRemaining(tap), 10000);
+  assert.equal(clayton.cooldownRemaining('enraged', tap), 0);
+
+  const afterDoor = new CombatRules(health, 'clayton');
+  assert.equal(afterDoor.attackSpec('punch', ends - 1).damage, 5.75);
+  assert.equal(afterDoor.receive({ damage: 10 }, null, ends - 1).damage, 9);
+  assert.equal(afterDoor.attackSpec('punch', ends).damage, 5);
+  assert.equal(afterDoor.receive({ damage: 10 }, null, ends).damage, 10);
+  assert.equal(afterDoor.cooldownRemaining('enraged', ends), 25000);
+  afterDoor.update(ends, { enraged: true }, 'down');
+  assert.equal(afterDoor.attack, null);
+  afterDoor.update(ready - 1, {}, 'down');
+  afterDoor.update(ready, { enraged: true }, 'down');
+  assert.equal(afterDoor.attack?.name, 'enraged');
+});
+
+test('an interrupted headphone tap stops before the buff or its cooldown starts', () => {
+  const clayton = new CombatRules(undefined, 'clayton');
+  clayton.update(0, { enraged: true }, 'down');
+  clayton.receive(ATTACKS.punch, 'up', 100);
+  clayton.advanceEnraged(ENRAGED.windup);
+  assert.equal(clayton.enragedRemaining(ENRAGED.windup), 0);
+  assert.equal(clayton.cooldownRemaining('enraged', ENRAGED.windup), 0);
+});
 
 test('attacks require a fresh press after the animation ends and respect their own cooldown', () => {
   const c=new CombatRules();

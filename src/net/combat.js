@@ -65,6 +65,7 @@ export class RoomCombat {
     if (!f?.present || !command || !Number.isSafeInteger(command.n) || command.n <= f.lastCommand) return;
     f.lastCommand = command.n;
     const r = f.rules;
+    r.advanceEnraged(now);
     if (command.action === 'release') { f.blockHeld = false; if (r.block) r.endBlock(now); return; }
     if (command.action === 'mash') { this.mash(f, now); return; }
     if (command.action === 'interact') {
@@ -207,6 +208,7 @@ export class RoomCombat {
     }
     this.showers.update(delta);
     this.updateGrapples(now);
+    for (const f of this.fighters.values()) f.rules.advanceEnraged(now);
     // A press that came in while the fighter was still busy here fires as soon as it's free.
     for (const f of this.fighters.values()) {
       if (!f.present || !f.rules.buffered) continue;
@@ -225,8 +227,10 @@ export class RoomCombat {
     }
     for (const [id, f] of this.fighters) {
       const a = f.action;
-      if (a && f.present && f.rules.health.value > 0) {
-        const spec = f.rules.attackSpec(a.name), begin = a.start+spec.frames[0], end = begin+spec.frames[1];
+      if (a && !ATTACKS[a.name].self && f.present && f.rules.health.value > 0) {
+        const frames = ATTACKS[a.name].frames, begin = a.start + frames[0], end = begin + frames[1];
+        const contact = Math.max(begin, a.checked);
+        const spec = f.rules.attackSpec(a.name, contact);
         // Every snapshot from the wind-up on, so a lunge through someone between checks still lands.
         if (a.checked <= end) extendPath(a.path, f.position);
         // Intersect the whole tick interval so a 60ms punch cannot fall between 66ms snapshots.
@@ -250,7 +254,7 @@ export class RoomCombat {
               victim.action = null;
               victim.heldSource = id;
               f.hold = { hold, targetId: target, anchor: { x:p.x, y:p.y }, level: f.level, character: victim.rules.character };
-            } else this.damage(target, id, spec, {x:p.x,y:p.y}, now, a.name, Math.max(begin, a.checked));
+            } else this.damage(target, id, spec, {x:p.x,y:p.y}, now, a.name, contact);
           }
         }
         a.checked = now;
@@ -275,6 +279,8 @@ export class RoomCombat {
       grapple: f.hold ? { target: f.hold.targetId, ...f.hold.anchor, facing: f.hold.hold.attack.facing } : null,
       held: f.rules.heldBy ? { source: f.heldSource, ...f.position, facing: f.rules.heldBy.attack.facing } : null,
       takedownCooldown: Math.max(0, (f.rules.readyAt.takedown ?? 0)-now),
+      enraged: f.rules.health.value > 0 ? Math.max(0, (f.rules.health.enragedUntil ?? 0) - now) : 0,
+      enragedCooldown: f.rules.cooldownRemaining('enraged', now),
       ko: f.respawnAt !== null ? { ...f.ko, left: Math.max(0, f.respawnAt - now) } : null,
       safe: Math.max(0, f.safeUntil - now),
       score: { kos: f.score.kos, falls: f.score.falls, streak: f.score.streak },

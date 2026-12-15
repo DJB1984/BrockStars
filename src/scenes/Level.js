@@ -6,7 +6,7 @@ import { state, bus, damage, addCoins, addItem, reset, playerHealth } from '../g
 import { TitusCombat } from '../combat/TitusCombat.js';
 import { HitFeel } from '../combat/hitFeel.js';
 import { FightMarks } from '../combat/fightMarks.js';
-import { ATTACKS, BLOCK, DODGE, OPPOSITE, characterAttack, directionTo } from '../combat/rules.js';
+import { ATTACKS, BLOCK, DODGE, ENRAGED, OPPOSITE, characterAttack, damageMultiplier, directionTo } from '../combat/rules.js';
 import { KO, koAlpha, safeAlpha } from '../combat/match.js';
 import { dudClick } from '../sound.js';
 import { releaseTouch } from '../combat/touch.js';
@@ -188,6 +188,10 @@ export class Level extends Phaser.Scene {
             life = self.life;
             this.respawn();
           }
+          const enraged = self.enraged ?? 0;
+          playerHealth.enragedSince = enraged ? now + enraged - ENRAGED.duration : 0;
+          playerHealth.enragedUntil = enraged ? now + enraged : 0;
+          r.readyAt.enraged = now + (enraged ? enraged + ENRAGED.cooldown : self.enragedCooldown ?? 0);
           if (!this.koed) this.safeUntil = Math.min(this.safeUntil, now + (self.safe ?? 0));   // only ever shortened (by your swing)
           if (playerHealth.value !== self.health) {
             playerHealth.value = self.health;
@@ -308,7 +312,8 @@ export class Level extends Phaser.Scene {
     // Their block covers every side but behind them.
     const blocked = !spec.unblockable && !!state.block && directionTo(player.x - other.x, player.y - other.y) !== OPPOSITE[state.block];
     // The last of their health: the KO is felt now too.
-    const ko = characterAttack(this.character, move).damage * (blocked ? 1 - BLOCK.reduction : 1) >= state.health;
+    const ko = this.combat.rules.attackSpec(move, this.time.now).damage
+      * damageMultiplier(blocked, other.texture.key === 'clayton' && !!state.enraged) >= state.health;
     this.hitFeel.land(player, other, move, { damage: 1, blocked, knockdown: blocked ? 0 : spec.knockdown ?? 0, ...(ko ? { ko } : {}) });
     this.predicted.set(other.netId, { move, at: this.time.now, ko });
   }
@@ -383,7 +388,8 @@ export class Level extends Phaser.Scene {
     if (p?.active && this.combat) {
       const r = this.combat.rules, special = this.superMove.move, alive = r.health.value > 0;
       out.push({ sprite: p, mine: true, alive,
-        superReady: alive && !!special && this.time.now >= (r.readyAt[special] ?? 0),
+        superReady: alive && !!special && this.time.now >= (r.readyAt[special] ?? 0)
+          && !(special === 'enraged' && r.attack?.name === special),
         mash: !!r.heldBy || this.time.now < r.stunUntil });
     }
     for (const s of this.remotes.sprites()) out.push({ sprite: s, mine: false, alive: s.alive, superReady: s.superReady, mash: s.mash });
@@ -413,14 +419,16 @@ export class Level extends Phaser.Scene {
       : snap.blockCooldown ? { phase: 'cooldown', endsAt: now + snap.blockCooldown, duration: BLOCK.cooldown }
       : { phase: 'ready' };
     const left = this.superMove.move ? snap.cooldowns[this.superMove.move] : 0;
-    const special = { ...this.superMove, endsAt: left ? now + left : 0 };
+    const active = this.superMove.move === 'enraged' ? snap.enragedRemaining : 0;
+    const special = { ...this.superMove, endsAt: left ? now + left : 0, activeUntil: active ? now + active : 0 };
     const moves = Object.fromEntries(['punch', 'kick', 'headbutt'].map((name) => [name,
       { endsAt: snap.cooldowns[name] ? now + snap.cooldowns[name] : 0, duration: characterAttack(this.character, name).cooldown }]));
     const dodge = { endsAt: snap.cooldowns.dodge ? now + snap.cooldowns.dodge : 0, duration: DODGE.cooldown };
     const shown = hud.get();
     const moved = (a, b) => a.phase !== b.phase || Math.abs((a.endsAt ?? 0) - (b.endsAt ?? 0)) > 120;
     const cooling = (t) => ({ phase: 'cooldown', ...t });
-    if (moved(shown.shield, shield) || moved(cooling(shown.super), cooling(special)) || moved(cooling(shown.dodge), cooling(dodge))
+    const superPhase = (t) => t.activeUntil ? { phase: 'holding', endsAt: t.activeUntil } : cooling(t);
+    if (moved(shown.shield, shield) || moved(superPhase(shown.super), superPhase(special)) || moved(cooling(shown.dodge), cooling(dodge))
         || Object.keys(moves).some((name) => moved(cooling(shown.moves[name]), cooling(moves[name])))) {
       hud.set({ shield, super: special, moves, dodge });
     }

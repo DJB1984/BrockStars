@@ -22,7 +22,15 @@
     "t": "#343549",
     "W": "#edeff4",
     "w": "#c5ccd9",
-    "T": "#8c96af"
+    "T": "#8c96af",
+    "j": "#301724",
+    "J": "#4b1b30",
+    "u": "#6b253d",
+    "U": "#98394e",
+    "r": "#c15565",
+    "R": "#e17661",
+    "A": "#ff9b80",
+    "I": "#ffcfbd"
   },
   "roles": {
     "hit_*": "hit",
@@ -55,6 +63,10 @@
       "knockdown_*",
       "grappled_*",
       "stunned_*"
+    ],
+    "Enraged": [
+      "enraged_activate_*",
+      "enraged_walk_*"
     ]
   },
   "animations": {
@@ -2165,6 +2177,868 @@
             }
           ],
           "duration": 260
+        }
+      ]
+    },
+    "enraged_activate_down": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            "front_shadow",
+            "front_legs_stand",
+            "front_torso",
+            "front_enraged_rest_arm",
+            "front_head",
+            "front_enraged_raise_arm"
+          ],
+          "duration": 120
+        },
+        {
+          "layers": [
+            "front_shadow",
+            "front_legs_stand",
+            "front_torso",
+            "front_enraged_rest_arm",
+            "front_head",
+            "front_enraged_tap_arm"
+          ],
+          "duration": 100
+        },
+        {
+          "layers": [
+            "front_shadow",
+            "front_legs_stand",
+            "front_torso",
+            "front_enraged_rest_arm",
+            "front_head",
+            "front_enraged_tap_arm",
+            "fx_front_enraged_tap"
+          ],
+          "replace": {
+            "k": "j",
+            "e": "J",
+            "n": "J",
+            "t": "J",
+            "Q": "J",
+            "B": "u",
+            "P": "u",
+            "d": "u",
+            "N": "U",
+            "D": "U",
+            "m": "U",
+            "b": "U",
+            "h": "r",
+            "g": "r",
+            "T": "r",
+            "S": "r",
+            "s": "R",
+            "a": "A",
+            "w": "A",
+            "W": "I"
+          },
+          "duration": 100
+        },
+        {
+          "layers": [
+            "front_shadow",
+            "front_legs_stand",
+            "front_torso",
+            "front_enraged_rest_arm",
+            "front_head",
+            "front_enraged_raise_arm"
+          ],
+          "replace": {
+            "k": "j",
+            "e": "J",
+            "n": "J",
+            "t": "J",
+            "Q": "J",
+            "B": "u",
+            "P": "u",
+            "d": "u",
+            "N": "U",
+            "D": "U",
+            "m": "U",
+            "b": "U",
+            "h": "r",
+            "g": "r",
+            "T": "r",
+            "S": "r",
+            "s": "R",
+            "a": "A",
+            "w": "A",
+            "W": "I"
+          },
+          "duration": 120
+        },
+        {
+          "layers": [
+            "front_shadow",
+            "front_legs_stand",
+            {
+              "layers": [
+                "front_torso",
+                "front_arms",
+                "front_head"
+              ]
+            }
+          ],
+          "replace": {
+            "k": "j",
+            "e": "J",
+            "n": "J",
+            "t": "J",
+            "Q": "J",
+            "B": "u",
+            "P": "u",
+            "d": "u",
+            "N": "U",
+            "D": "U",
+            "m": "U",
+            "b": "U",
+            "h": "r",
+            "g": "r",
+            "T": "r",
+            "S": "r",
+            "s": "R",
+            "a": "A",
+            "w": "A",
+            "W": "I"
+          },
+          "duration": 60
+        }
+      ]
+    },
+    "enraged_walk_down": {
+      "fps": 9,
+      "loop": true,
+      "frames": [
+        {
+          "layers": [
+            "front_shadow",
+            "front_walk_legs_a",
+            {
+              "layers": [
+                "front_torso",
+                "front_walk_arms_a",
+                "front_head"
+              ]
+            }
+          ],
+          "replace": {
+            "k": "j",
+            "e": "J",
+            "n": "J",
+            "t": "J",
+            "Q": "J",
+            "B": "u",
+            "P": "u",
+            "d": "u",
+            "N": "U",
+            "D": "U",
+            "m": "U",
+            "b": "U",
+            "h": "r",
+            "g": "r",
+            "T": "r",
+            "S": "r",
+            "s": "R",
+            "a": "A",
+            "w": "A",
+            "W": "I"
+          }
+        },
+        {
+          "layers": [
+            "front_shadow",
+            "front_walk_legs_pass_a",
+            {
+              "from": {
+                "layers": [
+                  "front_torso",
+                  "front_walk_arms_mid",
+                  "front_head"
+                ]
+              },
+              "offset": [
+                0,
+                -1
+              ]
+            }
+          ],
+          "replace": {
+            "k": "j",
+            "e": "J",
+            "n": "J",
+            "t": "J",
+            "Q": "J",
+            "B": "u",
+            "P": "u",
+            "d": "u",
+            "N": "U",
+            "D": "U",
+            "m": "U",
+            "b": "U",
+            "h": "r",
+            "g": "r",
+            "T": "r",
+            "S": "r",
+            "s": "R",
+            "a": "A",
+            "w": "A",
+            "W": "I"
+          }
+        },
+        {
+          "layers": [
+            "front_shadow",
+            "front_walk_legs_b",
+            {
+              "layers": [
+                "front_torso",
+                "front_walk_arms_b",
+                "front_head"
+              ]
+            }
+          ],
+          "replace": {
+            "k": "j",
+            "e": "J",
+            "n": "J",
+            "t": "J",
+            "Q": "J",
+            "B": "u",
+            "P": "u",
+            "d": "u",
+            "N": "U",
+            "D": "U",
+            "m": "U",
+            "b": "U",
+            "h": "r",
+            "g": "r",
+            "T": "r",
+            "S": "r",
+            "s": "R",
+            "a": "A",
+            "w": "A",
+            "W": "I"
+          }
+        },
+        {
+          "layers": [
+            "front_shadow",
+            "front_walk_legs_pass_b",
+            {
+              "from": {
+                "layers": [
+                  "front_torso",
+                  "front_walk_arms_mid",
+                  "front_head"
+                ]
+              },
+              "offset": [
+                0,
+                -1
+              ]
+            }
+          ],
+          "replace": {
+            "k": "j",
+            "e": "J",
+            "n": "J",
+            "t": "J",
+            "Q": "J",
+            "B": "u",
+            "P": "u",
+            "d": "u",
+            "N": "U",
+            "D": "U",
+            "m": "U",
+            "b": "U",
+            "h": "r",
+            "g": "r",
+            "T": "r",
+            "S": "r",
+            "s": "R",
+            "a": "A",
+            "w": "A",
+            "W": "I"
+          }
+        }
+      ]
+    },
+    "enraged_activate_up": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            "back_shadow",
+            "back_legs_stand",
+            "back_enraged_rest_arm",
+            "back_torso",
+            "back_head",
+            "back_enraged_raise_arm"
+          ],
+          "duration": 120
+        },
+        {
+          "layers": [
+            "back_shadow",
+            "back_legs_stand",
+            "back_enraged_rest_arm",
+            "back_torso",
+            "back_head",
+            "back_enraged_tap_arm"
+          ],
+          "duration": 100
+        },
+        {
+          "layers": [
+            "back_shadow",
+            "back_legs_stand",
+            "back_enraged_rest_arm",
+            "back_torso",
+            "back_head",
+            "back_enraged_tap_arm",
+            "fx_back_enraged_tap"
+          ],
+          "replace": {
+            "k": "j",
+            "e": "J",
+            "n": "J",
+            "t": "J",
+            "Q": "J",
+            "B": "u",
+            "P": "u",
+            "d": "u",
+            "N": "U",
+            "D": "U",
+            "m": "U",
+            "b": "U",
+            "h": "r",
+            "g": "r",
+            "T": "r",
+            "S": "r",
+            "s": "R",
+            "a": "A",
+            "w": "A",
+            "W": "I"
+          },
+          "duration": 100
+        },
+        {
+          "layers": [
+            "back_shadow",
+            "back_legs_stand",
+            "back_enraged_rest_arm",
+            "back_torso",
+            "back_head",
+            "back_enraged_raise_arm"
+          ],
+          "replace": {
+            "k": "j",
+            "e": "J",
+            "n": "J",
+            "t": "J",
+            "Q": "J",
+            "B": "u",
+            "P": "u",
+            "d": "u",
+            "N": "U",
+            "D": "U",
+            "m": "U",
+            "b": "U",
+            "h": "r",
+            "g": "r",
+            "T": "r",
+            "S": "r",
+            "s": "R",
+            "a": "A",
+            "w": "A",
+            "W": "I"
+          },
+          "duration": 120
+        },
+        {
+          "layers": [
+            "back_shadow",
+            "back_legs_stand",
+            {
+              "layers": [
+                "back_torso",
+                "back_arms",
+                "back_head"
+              ]
+            }
+          ],
+          "replace": {
+            "k": "j",
+            "e": "J",
+            "n": "J",
+            "t": "J",
+            "Q": "J",
+            "B": "u",
+            "P": "u",
+            "d": "u",
+            "N": "U",
+            "D": "U",
+            "m": "U",
+            "b": "U",
+            "h": "r",
+            "g": "r",
+            "T": "r",
+            "S": "r",
+            "s": "R",
+            "a": "A",
+            "w": "A",
+            "W": "I"
+          },
+          "duration": 60
+        }
+      ]
+    },
+    "enraged_walk_up": {
+      "fps": 9,
+      "loop": true,
+      "frames": [
+        {
+          "layers": [
+            "back_shadow",
+            "back_walk_legs_a",
+            {
+              "layers": [
+                "back_walk_arms_a",
+                "back_torso",
+                "back_head"
+              ]
+            }
+          ],
+          "replace": {
+            "k": "j",
+            "e": "J",
+            "n": "J",
+            "t": "J",
+            "Q": "J",
+            "B": "u",
+            "P": "u",
+            "d": "u",
+            "N": "U",
+            "D": "U",
+            "m": "U",
+            "b": "U",
+            "h": "r",
+            "g": "r",
+            "T": "r",
+            "S": "r",
+            "s": "R",
+            "a": "A",
+            "w": "A",
+            "W": "I"
+          }
+        },
+        {
+          "layers": [
+            "back_shadow",
+            "back_walk_legs_pass_a",
+            {
+              "from": {
+                "layers": [
+                  "back_walk_arms_mid",
+                  "back_torso",
+                  "back_head"
+                ]
+              },
+              "offset": [
+                0,
+                -1
+              ]
+            }
+          ],
+          "replace": {
+            "k": "j",
+            "e": "J",
+            "n": "J",
+            "t": "J",
+            "Q": "J",
+            "B": "u",
+            "P": "u",
+            "d": "u",
+            "N": "U",
+            "D": "U",
+            "m": "U",
+            "b": "U",
+            "h": "r",
+            "g": "r",
+            "T": "r",
+            "S": "r",
+            "s": "R",
+            "a": "A",
+            "w": "A",
+            "W": "I"
+          }
+        },
+        {
+          "layers": [
+            "back_shadow",
+            "back_walk_legs_b",
+            {
+              "layers": [
+                "back_walk_arms_b",
+                "back_torso",
+                "back_head"
+              ]
+            }
+          ],
+          "replace": {
+            "k": "j",
+            "e": "J",
+            "n": "J",
+            "t": "J",
+            "Q": "J",
+            "B": "u",
+            "P": "u",
+            "d": "u",
+            "N": "U",
+            "D": "U",
+            "m": "U",
+            "b": "U",
+            "h": "r",
+            "g": "r",
+            "T": "r",
+            "S": "r",
+            "s": "R",
+            "a": "A",
+            "w": "A",
+            "W": "I"
+          }
+        },
+        {
+          "layers": [
+            "back_shadow",
+            "back_walk_legs_pass_b",
+            {
+              "from": {
+                "layers": [
+                  "back_walk_arms_mid",
+                  "back_torso",
+                  "back_head"
+                ]
+              },
+              "offset": [
+                0,
+                -1
+              ]
+            }
+          ],
+          "replace": {
+            "k": "j",
+            "e": "J",
+            "n": "J",
+            "t": "J",
+            "Q": "J",
+            "B": "u",
+            "P": "u",
+            "d": "u",
+            "N": "U",
+            "D": "U",
+            "m": "U",
+            "b": "U",
+            "h": "r",
+            "g": "r",
+            "T": "r",
+            "S": "r",
+            "s": "R",
+            "a": "A",
+            "w": "A",
+            "W": "I"
+          }
+        }
+      ]
+    },
+    "enraged_activate_side": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            "side_shadow",
+            "side_legs_stand",
+            "side_torso",
+            "side_head",
+            "side_enraged_raise_arm"
+          ],
+          "duration": 120
+        },
+        {
+          "layers": [
+            "side_shadow",
+            "side_legs_stand",
+            "side_torso",
+            "side_head",
+            "side_enraged_tap_arm"
+          ],
+          "duration": 100
+        },
+        {
+          "layers": [
+            "side_shadow",
+            "side_legs_stand",
+            "side_torso",
+            "side_head",
+            "side_enraged_tap_arm",
+            "fx_side_enraged_tap"
+          ],
+          "replace": {
+            "k": "j",
+            "e": "J",
+            "n": "J",
+            "t": "J",
+            "Q": "J",
+            "B": "u",
+            "P": "u",
+            "d": "u",
+            "N": "U",
+            "D": "U",
+            "m": "U",
+            "b": "U",
+            "h": "r",
+            "g": "r",
+            "T": "r",
+            "S": "r",
+            "s": "R",
+            "a": "A",
+            "w": "A",
+            "W": "I"
+          },
+          "duration": 100
+        },
+        {
+          "layers": [
+            "side_shadow",
+            "side_legs_stand",
+            "side_torso",
+            "side_head",
+            "side_enraged_raise_arm"
+          ],
+          "replace": {
+            "k": "j",
+            "e": "J",
+            "n": "J",
+            "t": "J",
+            "Q": "J",
+            "B": "u",
+            "P": "u",
+            "d": "u",
+            "N": "U",
+            "D": "U",
+            "m": "U",
+            "b": "U",
+            "h": "r",
+            "g": "r",
+            "T": "r",
+            "S": "r",
+            "s": "R",
+            "a": "A",
+            "w": "A",
+            "W": "I"
+          },
+          "duration": 120
+        },
+        {
+          "layers": [
+            "side_shadow",
+            "side_legs_stand",
+            {
+              "layers": [
+                "side_torso",
+                "side_head",
+                "side_arm"
+              ]
+            }
+          ],
+          "replace": {
+            "k": "j",
+            "e": "J",
+            "n": "J",
+            "t": "J",
+            "Q": "J",
+            "B": "u",
+            "P": "u",
+            "d": "u",
+            "N": "U",
+            "D": "U",
+            "m": "U",
+            "b": "U",
+            "h": "r",
+            "g": "r",
+            "T": "r",
+            "S": "r",
+            "s": "R",
+            "a": "A",
+            "w": "A",
+            "W": "I"
+          },
+          "duration": 60
+        }
+      ]
+    },
+    "enraged_walk_side": {
+      "fps": 9,
+      "loop": true,
+      "frames": [
+        {
+          "layers": [
+            "side_shadow",
+            "side_walk_legs_a",
+            {
+              "layers": [
+                "side_walk_farm_fwd",
+                "side_torso",
+                "side_head",
+                "side_walk_arm_back"
+              ]
+            }
+          ],
+          "replace": {
+            "k": "j",
+            "e": "J",
+            "n": "J",
+            "t": "J",
+            "Q": "J",
+            "B": "u",
+            "P": "u",
+            "d": "u",
+            "N": "U",
+            "D": "U",
+            "m": "U",
+            "b": "U",
+            "h": "r",
+            "g": "r",
+            "T": "r",
+            "S": "r",
+            "s": "R",
+            "a": "A",
+            "w": "A",
+            "W": "I"
+          }
+        },
+        {
+          "layers": [
+            "side_shadow",
+            "side_walk_legs_pass_a",
+            {
+              "from": {
+                "layers": [
+                  "side_torso",
+                  "side_head",
+                  "side_walk_arm_mid"
+                ]
+              },
+              "offset": [
+                0,
+                -1
+              ]
+            }
+          ],
+          "replace": {
+            "k": "j",
+            "e": "J",
+            "n": "J",
+            "t": "J",
+            "Q": "J",
+            "B": "u",
+            "P": "u",
+            "d": "u",
+            "N": "U",
+            "D": "U",
+            "m": "U",
+            "b": "U",
+            "h": "r",
+            "g": "r",
+            "T": "r",
+            "S": "r",
+            "s": "R",
+            "a": "A",
+            "w": "A",
+            "W": "I"
+          }
+        },
+        {
+          "layers": [
+            "side_shadow",
+            "side_walk_legs_b",
+            {
+              "layers": [
+                "side_walk_farm_back",
+                "side_torso",
+                "side_head",
+                "side_walk_arm_fwd"
+              ]
+            }
+          ],
+          "replace": {
+            "k": "j",
+            "e": "J",
+            "n": "J",
+            "t": "J",
+            "Q": "J",
+            "B": "u",
+            "P": "u",
+            "d": "u",
+            "N": "U",
+            "D": "U",
+            "m": "U",
+            "b": "U",
+            "h": "r",
+            "g": "r",
+            "T": "r",
+            "S": "r",
+            "s": "R",
+            "a": "A",
+            "w": "A",
+            "W": "I"
+          }
+        },
+        {
+          "layers": [
+            "side_shadow",
+            "side_walk_legs_pass_b",
+            {
+              "from": {
+                "layers": [
+                  "side_torso",
+                  "side_head",
+                  "side_walk_arm_mid"
+                ]
+              },
+              "offset": [
+                0,
+                -1
+              ]
+            }
+          ],
+          "replace": {
+            "k": "j",
+            "e": "J",
+            "n": "J",
+            "t": "J",
+            "Q": "J",
+            "B": "u",
+            "P": "u",
+            "d": "u",
+            "N": "U",
+            "D": "U",
+            "m": "U",
+            "b": "U",
+            "h": "r",
+            "g": "r",
+            "T": "r",
+            "S": "r",
+            "s": "R",
+            "a": "A",
+            "w": "A",
+            "W": "I"
+          }
         }
       ]
     }

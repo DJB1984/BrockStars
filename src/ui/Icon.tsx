@@ -114,6 +114,16 @@ const ICONS = {
     '..x......x..',
     '...x....x...',
   ],
+  enraged: [
+    '...xxxx...',
+    '..xx..xx..',
+    '.x......x.',
+    '.x......x.',
+    'xxx....xxx',
+    'xox....xox',
+    'xox....xox',
+    'xxx....xxx',
+  ],
   grapple: [
     '..xxxxx..',
     '.x.....x.',

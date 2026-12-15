@@ -1,4 +1,5 @@
 import { updateBellowVisuals } from '../combat/bellowVisuals.js';
+import { updateEnragedTint } from '../combat/enragedVisuals.js';
 import { characterStats } from '../characters.js';
 import { showGrappleOverlay } from '../combat/grappleVisuals.js';
 import { ATTACKS, DODGE, attackAnim } from '../combat/rules.js';
@@ -90,7 +91,7 @@ export class RemotePlayers {
         anim = attackAnim(p.char, combat.attack.name, combat.attack.facing, r.punches ?? 0, key => scene.anims.exists(key));
         // Its active frames are over and it touched nobody since it started: a whiff.
         const [windup, active] = ATTACKS[combat.attack.name].frames;
-        if (!r.whiffed && combat.attack.elapsed >= windup + active && !((r.landedAt ?? -Infinity) >= r.swingStart)) {
+        if (!ATTACKS[combat.attack.name].self && !r.whiffed && combat.attack.elapsed >= windup + active && !((r.landedAt ?? -Infinity) >= r.swingStart)) {
           r.whiffed = true;
           scene.hitFeel?.whiff(sprite, combat.attack.name, combat.attack.facing);
         }
@@ -106,7 +107,9 @@ export class RemotePlayers {
       // A new dodge (each carries its own start): the same afterimages as yours.
       if (p.dodge && p.dodge !== r.dodge) dodgeTrail(scene, sprite, DODGE.duration);
       r.dodge = p.dodge;
-      sprite.superReady = !!combat && sprite.alive && !!special && !combat[`${special}Cooldown`];
+      const enraged = p.char === 'clayton' && !!combat?.enraged;
+      sprite.superReady = !!combat && sprite.alive && !!special && !combat[`${special}Cooldown`]
+        && !(special === 'enraged' && (enraged || combat.attack?.name === special));
       const frozen = sprite.hitFreeze;   // a hit's freeze (hitFeel.js) holds the sprite's spot and pose
       if (anim && scene.anims.exists(anim)) {
         if (frozen) {
@@ -136,6 +139,7 @@ export class RemotePlayers {
       r.bar.update((combat?.health ?? characterStats(p.char).health) / (combat?.maxHealth ?? characterStats(p.char).health), x, y - headroom(scene, p.char), delta);
       const seen = scene.rooms?.canSee(x, y) ?? true;   // hidden in a room you aren't in
       sprite.setVisible(seen);
+      updateEnragedTint(sprite, enraged);
       updateBellowVisuals(scene, sprite, combat?.attack ? { ...combat.attack, start:scene.time.now-combat.attack.elapsed } : null, combat?.stun ?? 0);
       showGrappleOverlay(sprite, combat?.grapple?.facing, !!combat?.grapple);
       r.bar.setVisible(seen && !(ko && koAlpha(now - r.koStart) <= 0));   // the tag goes with the body

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
-import { BLOCK, DODGE } from '../combat/rules.js';
+import { BLOCK, DODGE, ENRAGED } from '../combat/rules.js';
 import { KO } from '../combat/match.js';
 import { hud, touch, actions, releaseTouch, type Basic, type HudState, type HitArrow, type KillLine, type KnockedOut, type NetBadge, type ScoreRow, type TouchButton } from './bridge';
 import { CROWN, FLAME, badgePixels } from './badges.js';
@@ -127,7 +127,8 @@ export function Hud() {
   );
 }
 
-const superIcon = (s: HudState): IconName => (s.character === 'mason' ? 'grapple' : s.character === 'james' ? 'bellow' : 'takedown');
+const SUPER_ICONS: Record<string, IconName> = { mason: 'grapple', james: 'bellow', clayton: 'enraged' };
+const superIcon = (s: HudState): IconName => SUPER_ICONS[s.character] ?? 'takedown';
 
 function shieldTimer(s: HudState): Timer {
   return s.shield.phase === 'ready' ? { phase: 'ready', endsAt: 0, duration: 1 } : s.shield;
@@ -139,6 +140,7 @@ function moveTimer(s: HudState, move: Basic): Timer {
 
 function superTimer(s: HudState): Timer {
   if (s.super.locked) return { phase: 'locked', endsAt: 0, duration: 1 };
+  if (s.super.activeUntil) return { phase: 'holding', endsAt: s.super.activeUntil, duration: ENRAGED.duration };
   return { phase: 'cooldown', endsAt: s.super.endsAt, duration: s.super.duration };
 }
 
@@ -193,7 +195,7 @@ function MoveKey({ icon, tone, label, keyLabel, timer, count, hold, dud = 0, sty
         {timer && phase === 'cooldown' && <Fill key={`fill-${timer.endsAt}`} className="mk-fill" timer={timer} />}
         {timer && phase === 'holding' && <Fill key={`drain-${timer.endsAt}`} className="mk-drain" timer={timer} />}
         <Icon name={phase === 'locked' ? 'lock' : icon} size={hold ? 3 : 4} className="mk-icon" />
-        {count && timer && phase === 'cooldown' && timer.duration >= 3000 && <Seconds key={`secs-${timer.endsAt}`} endsAt={timer.endsAt} />}
+        {count && timer && (phase === 'cooldown' || phase === 'holding') && timer.duration >= 3000 && <Seconds key={`secs-${timer.endsAt}`} endsAt={timer.endsAt} />}
         {pops > 0 && <span className="mk-flash" aria-hidden="true" />}
       </span>
       {phase === 'locked' && <span className="mk-soon">Soon</span>}

@@ -20,7 +20,7 @@ export const FIGHTERS = [
   },
   {
     id: 'clayton', name: 'Clayton', fullName: 'Clayton Stanley', trait: 'Faster',
-    special: { name: '', text: 'Ability to be decided.', ready: false },
+    special: { name: 'Enraged', text: 'Tap the headphones for 10 seconds of +10% speed, +15% damage dealt, and 10% less damage taken. Cooldown begins when Enraged ends and lasts 25 seconds.', ready: true },
   },
 ].map(f => ({ ...f, ...CHARACTER_STATS[f.id] }));
 

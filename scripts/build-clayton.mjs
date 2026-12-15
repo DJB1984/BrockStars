@@ -2,6 +2,7 @@
 // Run node scripts/build-clayton.mjs from the game root, then pixelforge export clayton.
 import fs from 'node:fs';
 import path from 'node:path';
+import { ATTACKS } from '../src/combat/rules.js';
 
 const source = 'sprites/titus';
 const target = 'sprites/clayton';
@@ -295,6 +296,87 @@ function standing(view) {
   return result;
 }
 
+// A red palette with separate values for the outline, clothes, skin and headphones.
+// The same swap also works on the walk poses so the cue reads in motion.
+Object.assign(spec.palette, {
+  j: '#301724', J: '#4b1b30', u: '#6b253d', U: '#98394e',
+  r: '#c15565', R: '#e17661', A: '#ff9b80', I: '#ffcfbd',
+});
+const enragedColors = {
+  k: 'j', e: 'J', n: 'J', t: 'J', Q: 'J', B: 'u', P: 'u', d: 'u',
+  N: 'U', D: 'U', m: 'U', b: 'U', h: 'r', g: 'r', T: 'r',
+  S: 'r', s: 'R', a: 'A', w: 'A', W: 'I',
+};
+
+function armStroke(canvas, start, end, radius, color) {
+  const dx = end[0] - start[0];
+  const dy = end[1] - start[1];
+  for (let y = Math.floor(Math.min(start[1], end[1]) - radius); y <= Math.ceil(Math.max(start[1], end[1]) + radius); y++) {
+    for (let x = Math.floor(Math.min(start[0], end[0]) - radius); x <= Math.ceil(Math.max(start[0], end[0]) + radius); x++) {
+      const along = ((x - start[0]) * dx + (y - start[1]) * dy) / (dx * dx + dy * dy);
+      const t = Math.max(0, Math.min(1, along));
+      if (Math.hypot(x - start[0] - t * dx, y - start[1] - t * dy) <= radius) put(canvas, x, y, color);
+    }
+  }
+}
+
+function tapArm(shoulder, elbow, fingers, shaded) {
+  const canvas = grid();
+  const cuff = [
+    Math.round((shoulder[0] + elbow[0]) / 2),
+    Math.round((shoulder[1] + elbow[1]) / 2),
+  ];
+  armStroke(canvas, shoulder, elbow, 3.6, 'k');
+  armStroke(canvas, elbow, fingers, 2.6, 'k');
+  armStroke(canvas, shoulder, elbow, 2.6, 'S');
+  armStroke(canvas, elbow, fingers, 1.6, shaded ? 'S' : 's');
+  armStroke(canvas, shoulder, cuff, 3.2, 'k');
+  armStroke(canvas, shoulder, cuff, 2.2, shaded ? 'd' : 'm');
+  put(canvas, shoulder[0] - 1, shoulder[1] - 1, 'g');
+  put(canvas, fingers[0], fingers[1] - 1, 'a');
+  return canvas;
+}
+
+const tapPoses = {
+  down: { view: 'front', shoulder: [19, 21], lift: [[16, 29], [24, 24]], tap: [[16, 25], [24, 17]], sparks: [[20, 16], [22, 12], [25, 13]] },
+  up: { view: 'back', shoulder: [44, 21], lift: [[47, 29], [40, 24]], tap: [[47, 25], [39, 17]], sparks: [[43, 16], [41, 12], [38, 13]] },
+  side: { view: 'side', shoulder: [30, 22], lift: [[35, 28], [39, 24]], tap: [[34, 26], [36, 19]], sparks: [[39, 18], [40, 17], [41, 16]] },
+};
+const [tapWindup, tapFlash, tapLower, tapSettle] = ATTACKS.enraged.frames;
+const liftTime = 120;
+spec.groups ??= {};
+spec.groups.Enraged = ['enraged_activate_*', 'enraged_walk_*'];
+for (const [facing, pose] of Object.entries(tapPoses)) {
+  const { view, shoulder, lift, tap, sparks } = pose;
+  const rest = view + '_enraged_rest_arm';
+  const raised = view + '_enraged_raise_arm';
+  const contact = view + '_enraged_tap_arm';
+  const spark = 'fx_' + view + '_enraged_tap';
+  const base = [view + '_shadow', view + '_legs_stand', view + '_torso', view + '_head'];
+  if (view !== 'side') {
+    layers[rest] = layers[view + '_arms'].map(row =>
+      row.map((color, x) => (view === 'front' ? x >= 32 : x < 32) ? color : '.'));
+    base.splice(view === 'back' ? 2 : 3, 0, rest);
+  }
+  layers[raised] = tapArm(shoulder, ...lift, view === 'back');
+  layers[contact] = tapArm(shoulder, ...tap, view === 'back');
+  layers[spark] = grid();
+  for (const [index, [x, y]] of sparks.entries()) put(layers[spark], x, y, index === 0 ? 'I' : 'A');
+  const idle = spec.animations['idle_' + facing].frames[0].layers;
+  spec.animations['enraged_activate_' + facing] = { loop: false, frames: [
+    { layers: [...base, raised], duration: liftTime },
+    { layers: [...base, contact], duration: tapWindup - liftTime },
+    { layers: [...base, contact, spark], replace: enragedColors, duration: tapFlash },
+    { layers: [...base, raised], replace: enragedColors, duration: tapLower },
+    { layers: idle, replace: enragedColors, duration: tapSettle },
+  ] };
+  const walk = spec.animations['walk_' + facing];
+  spec.animations['enraged_walk_' + facing] = {
+    ...walk,
+    frames: walk.frames.map(frame => ({ ...frame, replace: enragedColors })),
+  };
+}
+
 function sample(canvas, inverse) {
   return Array.from({ length: size }, (_, y) => Array.from({ length: size }, (_, x) => {
     const [sx, sy] = inverse(x, y);
@@ -320,9 +402,10 @@ layers.takedown_on_back_down = sample(front, (x, y) => [x, 28 + (y - 34) / 0.84]
 layers.takedown_on_back_side = sample(layers.takedown_on_back, (x, y) => [y, 63 - x]);
 
 fs.mkdirSync(path.join(target, 'frames'), { recursive: true });
-for (const name of names) {
+const allNames = usedLayers();
+for (const name of allNames) {
   const canvas = layers[name];
   fs.writeFileSync(path.join(target, 'frames', name + '.txt'), canvas.map(row => row.join('')).join('\n') + '\n');
 }
 fs.writeFileSync(path.join(target, 'sprite.json'), JSON.stringify(spec, null, 2) + '\n');
-console.log('Clayton: ' + names.size + ' editable layers across ' + Object.keys(spec.animations).length + ' animations.');
+console.log('Clayton: ' + allNames.size + ' editable layers across ' + Object.keys(spec.animations).length + ' animations.');

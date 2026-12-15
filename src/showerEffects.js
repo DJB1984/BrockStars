@@ -1,6 +1,7 @@
 import { SHOWER, levelShowers, nearestShower, soloShowers } from './showers.js';
 import { net } from './net/session.js';
 import { damage, state as health } from './game.js';
+import { damageMultiplier } from './combat/rules.js';
 
 export class ShowerEffects {
   constructor(scene) {
@@ -36,7 +37,10 @@ export class ShowerEffects {
       soloShowers.update(delta);
       if (p?.active && health.health > 0 && soloShowers.burning(scene.levelName, p)) {
         this.burn += delta;
-        while (this.burn >= SHOWER.interval) { damage(SHOWER.damage); this.burn -= SHOWER.interval; }
+        while (this.burn >= SHOWER.interval) {
+          damage(SHOWER.damage * damageMultiplier(false, p.combat?.rules.isEnraged(time)));
+          this.burn -= SHOWER.interval;
+        }
       } else this.burn = 0;
     } else this.burn = 0;
     const state = this.state();
