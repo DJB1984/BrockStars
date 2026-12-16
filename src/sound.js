@@ -153,7 +153,8 @@ const HITS = {
     hiss(o, o.t, { filter: 'lowpass', freq: 1400 * p, to: 160 * p, peak: 0.36 * v, decay: 0.18 / p });
   },
 };
-const HIT_VOICE = { punch: 'punch', kick: 'kick', headbutt: 'headbutt', bellow: 'heavy', grapple: 'heavy', takedown: 'heavy', sprintSlam: 'heavy' };
+const HIT_VOICE = { punch: 'punch', kick: 'kick', headbutt: 'headbutt', bellow: 'heavy', grapple: 'heavy',
+  takedown: 'heavy', sprintSlam: 'heavy', pizza: 'punch', macbook: 'headbutt' };
 
 export function hitSound(scene, move, level = 1) {
   const o = out(scene, level), voice = HITS[HIT_VOICE[move]];

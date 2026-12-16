@@ -1,5 +1,5 @@
 {
-  "next": 68,
+  "next": 72,
   "critiques": [
     {
       "id": 1,
@@ -1130,6 +1130,75 @@
       "created": "2026-12-15T00:44:17+00:00",
       "updated": "2026-12-15T01:43:30+00:00",
       "note": "Redrew the rear kick with a planted support foot, a forward strike, and a controlled return."
+    },
+    {
+      "id": 68,
+      "status": "fixed",
+      "text": "Ok to start his shoulder are way too wide and muscular. He isn't supposed to be a muscle character.",
+      "target": {
+        "asset": "anand",
+        "anim": "idle_down"
+      },
+      "created": "2026-12-15T22:32:19+00:00",
+      "updated": "2026-12-15T22:34:42+00:00",
+      "note": "Narrowed and softened the shoulder line across the front and back poses."
+    },
+    {
+      "id": 69,
+      "status": "fixed",
+      "text": "He should have more of a belly and can the can of soda be larger or something, it seems too small for the character",
+      "target": {
+        "asset": "anand",
+        "anim": "idle_side",
+        "frame": 0,
+        "region": [
+          8,
+          1,
+          52,
+          52
+        ]
+      },
+      "created": "2026-12-15T22:32:53+00:00",
+      "updated": "2026-12-15T22:34:53+00:00",
+      "note": "Rounded out the belly in profile and enlarged the soda can, with a bent arm to keep both visible."
+    },
+    {
+      "id": 70,
+      "status": "fixed",
+      "text": "Ok that belly is a little too drastic can you half the size of the belly",
+      "target": {
+        "asset": "anand",
+        "anim": "hurt_side",
+        "frame": 1,
+        "region": [
+          17,
+          14,
+          29,
+          29
+        ]
+      },
+      "created": "2026-12-15T22:38:29+00:00",
+      "updated": "2026-12-15T22:39:31+00:00",
+      "note": "Reduced the added belly curve by about half across the side poses."
+    },
+    {
+      "id": 71,
+      "status": "fixed",
+      "text": "This throwing annimation looks weird",
+      "target": {
+        "asset": "anand",
+        "anim": "randomThrow_down",
+        "frame": 0,
+        "region": [
+          5,
+          3,
+          53,
+          50
+        ]
+      },
+      "created": "2026-12-15T23:01:18+00:00",
+      "updated": "2026-12-16T00:11:42+00:00",
+      "note": "Redrew the shoulder-to-wrist motion, added a swing frame before release, and opened the throwing hand on release."
     }
   ]
 }

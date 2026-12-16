@@ -26,6 +26,10 @@ export const FIGHTERS = [
     id: 'bigred', name: 'Big Red', fullName: 'Nick Marinari', trait: 'Slightly slow',
     special: { name: 'Sprint Slam', text: 'S: Dash up to 3 tiles and slam the first opponent for 15 damage and a 2-second stun. 20-second cooldown.', ready: true },
   },
+  {
+    id: 'anand', name: 'Anand', fullName: 'Anand Nedungadi', trait: 'Normal',
+    special: { name: 'Random Throw', text: 'Throw one random object up to 6 tiles. Pizza deals 20 damage. Soda leaves a poison puddle. MacBook deals 15 damage and can set the target on fire. 20-second cooldown.', ready: true },
+  },
 ].map(f => ({ ...f, ...CHARACTER_STATS[f.id] }));
 
 export const FIGHTER_IDS = FIGHTERS.map((f) => f.id);

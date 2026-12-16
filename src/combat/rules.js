@@ -21,6 +21,7 @@ export const ATTACKS = Object.freeze({
   takedown: { key: 'S', character: 'titus', damage: 30, cooldown: 20000, frames: [500, 100, 180, 320], reach: 24, width: 10, maxTargets: 1, speed: 0, knockback: 4, slide: 80, stagger: 1500, knockdown: 1500 },
   enraged: { key: 'S', character: 'clayton', self: true, damage: 0, speed: 0, cooldown: ENRAGED.cooldown, frames: [ENRAGED.windup, 100, 120, 60] },
   sprintSlam: { key: 'S', label: 'Sprint Slam', character: 'bigred', damage: 15, cooldown: 20000, frames: [100, 160, 110, 150], dash: 3 * 16, reach: 6, width: 3, maxTargets: 1, speed: 0, knockback: 0, stun: 2000 },
+  randomThrow: { key: 'S', label: 'Random Throw', character: 'anand', projectile: true, cooldown: 20000, frames: [220, 75, 95, 120], speed: 0.45 },
 });
 // A knockback's starting speed (px/s): sliding `knockback` px over `slide` ms, slowing evenly to a stop.
 export const pushSpeed = (knockback, slide) => slide > 0 ? 2 * knockback * 1000 / slide : 0;
@@ -88,7 +89,7 @@ function zoneAlong(a, b, target, fx, fy, spec) {
 // anyone the swing passed over is hit, not only whoever is still in front at the active frame.
 // `walls` (walls.js) is the level's wall grid: nobody is hit through a wall, from any point on the path.
 export function attackTargets(source, targets, facing, spec, path = [], walls = null) {
-  if (spec.self) return [];
+  if (spec.self || spec.projectile) return [];
   if (spec.radial) return targets.filter(t => Math.hypot(t.x-source.x, t.y-source.y) <= spec.reach && !wallBetween(walls, source, t))
     .sort((a,b) => Math.hypot(a.x-source.x,a.y-source.y)-Math.hypot(b.x-source.x,b.y-source.y));
   const [fx, fy] = DIRECTIONS[facing], origin = path[0] ?? source;
@@ -126,7 +127,7 @@ export function targetOrder(a, b, source, facing, spec) {
 // keeps whichever of its two directions has someone in range, so aiming stays in the player's hands.
 export const AIM_REACH = 1.5;
 export function aimFacing(source, opponents, spec, held = [], walls = null) {
-  if (spec.radial || spec.self || spec.dash) return null;
+  if (spec.radial || spec.self || spec.dash || spec.projectile) return null;
   if (held.length === 1) return held[0];
   if (held.length) {
     // The nearest opponent either held direction reaches; the direction that points at them if both do.

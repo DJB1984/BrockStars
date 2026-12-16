@@ -17,7 +17,7 @@ import { headroom } from '../objects/HeadBar.js';
 //   this.marks.pop(sprite, 'PERFECT', color);   // or 'KO!' bigger: pop(sprite, 'KO!', color, 24)
 // Nothing is drawn for a sprite that's hidden (a dark room you aren't in).
 
-export const GLINT = ['headbutt', 'bellow', 'grapple', 'takedown', 'sprintSlam'];
+export const GLINT = ['headbutt', 'bellow', 'grapple', 'takedown', 'sprintSlam', 'randomThrow'];
 const WORD = { fontFamily: '"Jersey 10", monospace', fontSize: '16px', color: '#ffffff', stroke: '#12212a', strokeThickness: 3 };
 const FLOOR_DEPTH = -3900;   // over the tile layers (-5000 + i) and room shadows (-4000), under every fighter
 const MINE = 0xfeae34, OTHER = 0xe43b44;

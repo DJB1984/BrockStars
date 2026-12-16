@@ -128,7 +128,7 @@ export function Hud() {
   );
 }
 
-const SUPER_ICONS: Record<string, IconName> = { mason: 'grapple', james: 'bellow', clayton: 'enraged' };
+const SUPER_ICONS: Record<string, IconName> = { mason: 'grapple', james: 'bellow', clayton: 'enraged', anand: 'randomThrow' };
 const superIcon = (s: HudState): IconName => SUPER_ICONS[s.character] ?? 'takedown';
 
 function shieldTimer(s: HudState): Timer {

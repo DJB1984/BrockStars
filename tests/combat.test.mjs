@@ -110,7 +110,7 @@ test('every balance profile supplies health, damage, speed, and basic cooldowns'
   const { CHARACTER_STATS, CHARACTERS } = await import('../src/characters.js');
   const expected = {
     mason: [90,3,7,9,1.1], titus: [125,4,9,10,1], james: [200,5,8,15,0.9],
-    ben: [185,6,7,12,0.8], clayton: [115,5,7,9,1.15], anand: [135,3,6,9,1],
+    ben: [185,6,7,12,0.8], clayton: [115,5,7,9,1.15], anand: [130,3,6,9,1],
     tj: [100,2,4,7,1.15], bigred: [150,5,8,14,0.95],
   };
   for (const [id, [hp,p,k,h,speed]] of Object.entries(expected)) {
@@ -126,7 +126,7 @@ test('every balance profile supplies health, damage, speed, and basic cooldowns'
     }
     r.update(20000,{block:true},'right');assert.equal(r.block.until,23000);
   }
-  assert.deepEqual(Object.keys(CHARACTERS),['titus','mason','james','clayton','bigred']);
+  assert.deepEqual(Object.keys(CHARACTERS),['titus','mason','james','clayton','bigred','anand']);
 });
 
 test('character switches preserve health percentage, knockout, regen delay, and cooldowns',()=>{

@@ -90,7 +90,8 @@ export class RemotePlayers {
         anim = attackAnim(p.char, name, facing, limb, key => scene.anims.exists(key));
         // Its active frames are over and it touched nobody since it started: a whiff.
         const [windup, active] = ATTACKS[combat.attack.name].frames;
-        if (!ATTACKS[combat.attack.name].self && !r.whiffed && combat.attack.elapsed >= windup + active && !((r.landedAt ?? -Infinity) >= r.swingStart)) {
+        const spec = ATTACKS[combat.attack.name];
+        if (!spec.self && !spec.projectile && !r.whiffed && combat.attack.elapsed >= windup + active && !((r.landedAt ?? -Infinity) >= r.swingStart)) {
           r.whiffed = true;
           scene.hitFeel?.whiff(sprite, combat.attack.name, combat.attack.facing);
         }

@@ -3,6 +3,7 @@ import { addPixelforgePlayer, pixelforgeFeel, installPixelforgePlay, drawPixelfo
 import { TitusCombat } from '../combat/TitusCombat.js';
 import { HitFeel } from '../combat/hitFeel.js';
 import { FightMarks } from '../combat/fightMarks.js';
+import { AnandThrowEffects } from '../combat/anandThrowEffects.js';
 import { CHARACTERS, isCharacter } from '../characters.js';
 import { HealthPool, directionTo, ATTACKS, DODGE } from '../combat/rules.js';
 import { DEV_BUILD } from '../devBuild.js';
@@ -26,7 +27,9 @@ export class CombatPractice extends Phaser.Scene {
     text(24,14,`${this.characterLabel.toUpperCase()} / COMBAT PRACTICE`,16,'#f0bb7e');
     const stats = CHARACTERS[character];
     this.special = Object.entries(ATTACKS).find(([, spec]) => spec.character === character);
-    text(24,38,`C Punch ${stats.punch}  X Kick ${stats.kick}  Z Headbutt ${stats.headbutt}  Hold V Block${this.special ? `  S ${this.special[1].label ?? this.special[0]} ${this.special[1].damage}` : ''}${DODGE.enabled ? '  Shift Dodge' : ''}`,10);
+    const spec = this.special?.[1];
+    const specialText = spec ? `  S ${spec.label ?? this.special[0]}${spec.projectile ? '' : ` ${spec.damage}`}` : '';
+    text(24,38,`C Punch ${stats.punch}  X Kick ${stats.kick}  Z Headbutt ${stats.headbutt}  Hold V Block${specialText}${DODGE.enabled ? '  Shift Dodge' : ''}`,10);
     this.status=text(24,58,'',11);
     if (DEV_BUILD) {
       this.cooldownControl = text(24, 74, this.cooldownLabel(), 11, '#f0bb7e').setInteractive({ useHandCursor: true });
@@ -51,9 +54,17 @@ export class CombatPractice extends Phaser.Scene {
     this.hitFeel=new HitFeel(this,{me:()=>this.player});
     const landed=(attacker)=>(target,attack,result)=>{report(target,attack,result);this.hitFeel.land(attacker,target,attack,result);};
     const onWhiff=(sprite,move,facing)=>this.hitFeel.whiff(sprite,move,facing);
-    const combatOptions = { onWhiff, cooldownsEnabled: () => net.cooldownsEnabled };
+    const combatOptions = { onWhiff, cooldownsEnabled: () => net.cooldownsEnabled,
+      onLaunch: (...args) => this.throwEffects.launch(...args) };
     this.combat=new TitusCombat(this,this.player,{...combatOptions,health:this.health,targets:()=>[this.partner],onHit:landed(this.player)});
     this.partnerCombat=new TitusCombat(this,this.partner,{...combatOptions,health:this.partnerHealth,targets:()=>[this.player],onHit:landed(this.partner)});
+    this.throwEffects = new AnandThrowEffects(this, {
+      fighters: () => [this.player, this.partner],
+      onHit: (attacker, target, move, result, origin) => {
+        report(target, move, result);
+        this.hitFeel.land(attacker, target, move, result, { origin });
+      },
+    });
     for(const c of [this.combat,this.partnerCombat]) c.sprite.on('pixelforge-attack',()=>{if(c.rules.attack)this.hitFeel.swing(c.sprite,c.rules.attack.name);});
     // Rings, "MASH!" and wind-up telegraphs for both fighters, as in a level.
     const superReady = ({ rules }) => {
@@ -98,7 +109,8 @@ export class CombatPractice extends Phaser.Scene {
     const block=c.blocking?`Blocking ${c.blockFacing} ${(c.blockRemaining/1000).toFixed(1)}s`:c.blockCooldown?`Block ready in ${(c.blockCooldown/1000).toFixed(1)}s`:'Block ready';
     const left = this.special ? c.cooldowns[this.special[0]] : 0;
     const special = this.special ? ` | S ${left ? `${(left/1000).toFixed(1)}s` : 'Ready'}` : '';
-    this.status.setText(`${block} | Sparring ${this.sparring?'ON':'OFF'} | ${c.stunRemaining ? `Stunned ${(c.stunRemaining/1000).toFixed(1)}s / healing blocked` : c.held ? 'In headlock' : c.knockdownRemaining ? 'Knocked down' : c.attack??'Ready'}${special}`);
+    const attack = ATTACKS[c.attack]?.label ?? c.attack;
+    this.status.setText(`${block} | Sparring ${this.sparring?'ON':'OFF'} | ${c.stunRemaining ? `Stunned ${(c.stunRemaining/1000).toFixed(1)}s / healing blocked` : c.held ? 'In headlock' : c.knockdownRemaining ? 'Knocked down' : attack??'Ready'}${special}`);
     [this.health,this.partnerHealth].forEach((health,i)=>this.labels[i].setText(`${i?'Partner':this.characterLabel} ${Math.round(health.value*10)/10}/${health.max}`));
     if (!this.health.value || !this.partnerHealth.value) this.message.setText('0 HP reached. Press R to reset this practice session.');
     this.debug.clear();

@@ -4,6 +4,7 @@ import { levelWalls } from '../combat/walls.js';
 
 import { GrappleHold, grapplePosition, grabbable } from '../combat/grapple.js';
 import { KO, newScore, leaderOf } from '../combat/match.js';
+import { AnandThrows } from '../combat/anandThrows.js';
 
 // Lag compensation. Everyone draws the other players a little in the past (remotes.js), so the host keeps
 // HISTORY_MS of each fighter's positions and judges an attack against where its victims stood at the moment
@@ -31,7 +32,7 @@ export function positionAt(history, t, current) {
 // of KOs since their last fall); ending a streak of KO.streak or more is worth a bonus KO. Every snapshot
 // carries the tallies, each fighter's KO and safe time, and the leader; `kos` lists the KOs since the last one.
 export class RoomCombat {
-  constructor({ walls = levelWalls, cooldownsEnabled = () => true } = {}) {
+  constructor({ walls = levelWalls, cooldownsEnabled = () => true, random = Math.random } = {}) {
     this.fighters = new Map();
     this.last = null;
     this.events = [];
@@ -39,6 +40,7 @@ export class RoomCombat {
     this.walls = walls;
     this.cooldownsEnabled = cooldownsEnabled;
     this.showers = new ShowerWorld();
+    this.anandThrows = new AnandThrows(random);
   }
 
   sync(players, now, connected = Object.keys(players)) {
@@ -50,7 +52,7 @@ export class RoomCombat {
     for (const [id, position] of Object.entries(players)) {
       let f = this.fighters.get(id);
       if (!f) {
-        f = { rules: new CombatRules(undefined, position.char ?? 'titus', this.cooldownsEnabled), life: 0, respawnAt: null, action: null, lastCommand: 0, score: newScore(), safeUntil: 0 };
+        f = { id, rules: new CombatRules(undefined, position.char ?? 'titus', this.cooldownsEnabled), life: 0, respawnAt: null, action: null, lastCommand: 0, score: newScore(), safeUntil: 0 };
         this.fighters.set(id, f);
       }
       f.position = { ...position };
@@ -121,10 +123,31 @@ export class RoomCombat {
   }
 
   expire(f, now) {
+    this.releaseThrow(f, now);
     if (f.action && now >= f.action.start + ATTACKS[f.action.name].frames.reduce((a,b) => a+b, 0)) {
       f.rules.finishAttack(); f.action = null;
     }
     if (f.rules.block && now >= f.rules.block.until) f.rules.endBlock(now);
+  }
+
+  releaseThrow(f, now) {
+    const action = f.action;
+    if (action?.name !== 'randomThrow' || action.released || !f.present || f.rules.health.value <= 0) return;
+    const release = action.start + ATTACKS.randomThrow.frames[0];
+    if (now < release) return;
+    action.released = true;
+    const { x, y } = positionAt(f.history, release, f.position);
+    this.anandThrows.release({ source: f.id, level: f.level, x, y, facing: action.facing }, release);
+  }
+
+  advanceThrows(now) {
+    this.anandThrows.update(now, {
+      walls: this.walls,
+      targets: level => [...this.fighters.values()].filter(f => f.present && f.level === level
+        && f.rules.health.value > 0 && now >= f.safeUntil)
+        .map(f => ({ id: f.id, life: f.life, x: f.position.x, y: f.position.y, invulnerable: now < (f.rules.invulnerableUntil ?? 0) })),
+      hit: ({ target, source, kind, spec, from, at }) => this.damage(target.id, source, spec, from, now, kind, at),
+    });
   }
 
   // `move` names the attack (punch, grapple...) so clients can make the hit feel right; null for hazards.
@@ -136,19 +159,21 @@ export class RoomCombat {
     const result = f.rules.receive(spec, from ? directionTo(from.x-p.x, from.y-p.y) : null, now, contact);
     // A perfect block: no damage, and the attacker is staggered (both told, so both screens feel it).
     const attacker = sourceId && this.fighters.get(sourceId);
-    if (result.perfect && attacker) {
+    if (result.perfect) {
+      this.events.push({ target: targetId, source: sourceId, from, move, ...result });
+      if (!attacker || spec.projectile) return result;
       attacker.action = null;
       const parry = attacker.rules.parried(now);
-      this.events.push({ target: targetId, source: sourceId, from, move, ...result });
       this.events.push({ target: sourceId, source: targetId, from: { x: p.x, y: p.y }, move: 'parry', ...parry });
-      return;
+      return result;
     }
-    if (!result.damage) return;
+    if (!result.damage) return result;
     if (result.stun) f.stunAnchor = { x:p.x, y:p.y, level:f.level };
     if (result.stagger) { f.action = null; f.rules.heldBy?.cancel(now); }
     this.events.push({ target: targetId, source: sourceId, from, move, ...result });
     if (sourceId && sourceId !== targetId && this.fighters.has(sourceId)) f.lastHit = { by: sourceId, at: now };
     if (result.ko) this.knockOut(targetId, from ? directionTo(from.x-p.x, from.y-p.y) : null, move, now);
+    return result;
   }
 
   // Credit the KO, keep the tally and start the respawn clock. The last player to hurt them within KO.credit
@@ -235,7 +260,8 @@ export class RoomCombat {
     }
     for (const [id, f] of this.fighters) {
       const a = f.action;
-      if (a && !ATTACKS[a.name].self && f.present && f.rules.health.value > 0) {
+      this.releaseThrow(f, now);
+      if (a && !ATTACKS[a.name].self && !ATTACKS[a.name].projectile && f.present && f.rules.health.value > 0) {
         const frames = ATTACKS[a.name].frames, begin = a.start + frames[0], end = begin + frames[1];
         const contact = Math.max(begin, a.checked);
         const spec = f.rules.attackSpec(a.name, contact);
@@ -270,6 +296,7 @@ export class RoomCombat {
     }
     this.updateGrapples(now);
     for (const f of this.fighters.values()) this.expire(f, now);
+    this.advanceThrows(now);
     const fighters = Object.fromEntries([...this.fighters].map(([id,f]) => [id, {
       health: f.rules.health.value, maxHealth: f.rules.health.max, life: f.life,
       attack: f.action ? { name: f.action.name, facing: f.action.facing, elapsed: now - f.action.start, limb: f.action.limb } : null,
@@ -280,6 +307,7 @@ export class RoomCombat {
       healingBlockedFor: f.rules.health.healingBlockedFor ?? 0,
       bellowCooldown: Math.max(0, (f.rules.readyAt.bellow ?? 0)-now),
       sprintSlamCooldown: f.rules.cooldownRemaining('sprintSlam', now, true),
+      randomThrowCooldown: f.rules.cooldownRemaining('randomThrow', now, true),
       stagger: Math.max(0, f.rules.staggerUntil-now),
       knockdown: Math.max(0, f.rules.knockedDownUntil-now),
       knockdownFacing: f.rules.knockdownFacing ?? null,
@@ -295,6 +323,7 @@ export class RoomCombat {
       score: { kos: f.score.kos, falls: f.score.falls, streak: f.score.streak },
     }]));
     const leader = leaderOf([...this.fighters].map(([id, f]) => [id, f.score]));
-    return { fighters, hits: this.events.splice(0), kos: this.kos.splice(0), leader, showers: this.showers.levels, cooldownsEnabled: this.cooldownsEnabled() };
+    return { fighters, hits: this.events.splice(0), kos: this.kos.splice(0), leader, showers: this.showers.levels,
+      anandThrows: this.anandThrows.snapshot(now), cooldownsEnabled: this.cooldownsEnabled() };
   }
 }

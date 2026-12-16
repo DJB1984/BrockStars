@@ -28,7 +28,7 @@ const MASH_KEYS = ['left', 'right', 'up', 'down', 'block', 'dodge', ...Object.ke
 // layout picked in the menu (controls.js). Set `online` while the host judges this fighter.
 // knockOut(facing) lays the fighter down after a KO (the knockdown pose held lying, no input) until revive().
 export class TitusCombat {
-  constructor(scene, sprite, { health, cooldownsEnabled, targets = () => [], onHit = () => {}, onWhiff = () => {}, others = () => [], onPredict = () => {} } = {}) {
+  constructor(scene, sprite, { health, cooldownsEnabled, targets = () => [], onHit = () => {}, onWhiff = () => {}, others = () => [], onPredict = () => {}, onLaunch = () => {} } = {}) {
     this.scene = scene;
     this.sprite = sprite;
     this.rules = new CombatRules(health, sprite.texture.key, cooldownsEnabled);
@@ -37,6 +37,8 @@ export class TitusCombat {
     this.onWhiff = onWhiff;
     this.others = others;
     this.onPredict = onPredict;
+    this.onLaunch = onLaunch;
+    this.life = 0;
     this.swing = null;   // the current attack: {live} once its active frames start, {landed} once it touches someone
     this.push = null;    // a knockback slide in progress
     this.struck = new Set();
@@ -242,6 +244,14 @@ export class TitusCombat {
     if (!attack || !this.sprite.active || this.rules.health.value <= 0) { this.swing = null; return; }
     const spec = this.rules.attackSpec(attack.name, now);
     if (spec.self) return;
+    if (spec.projectile) {
+      const release = attack.start + spec.frames[0];
+      if (!this.online && !attack.released && now >= release) {
+        attack.released = true;
+        this.onLaunch(this.sprite, attack.facing, release);
+      }
+      return;
+    }
     // Track the lunge from the wind-up on, so the strike covers everyone the swing carried us over.
     extendPath(this.path, this.sprite);
     const elapsed = now - attack.start;
@@ -366,6 +376,7 @@ export class TitusCombat {
   // Back on your feet (the scene has moved the body to the spawn).
   revive() {
     this.knockedOut = false;
+    this.life++;
     Object.assign(this.rules, { attack: null, staggerUntil: 0, knockedDownUntil: 0, buffered: null, heldBy: null });
     this.push = null;
     this.controller.stunnedUntil = 0;
@@ -378,7 +389,7 @@ export class TitusCombat {
     const origin = attackOrigin(from, this.sprite, facing, spec);
     const result = this.rules.receive(spec, directionTo(origin.x - this.sprite.x, origin.y - this.sprite.y), this.scene.time.now);
     // A perfect block staggers whoever swung.
-    if (result.perfect) {
+    if (result.perfect && !spec.projectile) {
       if (from.combat) from.combat.applyHit(this.sprite, from.combat.rules.parried(this.scene.time.now));
       else from.actor?.parried?.(this.sprite);
     }

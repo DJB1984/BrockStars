@@ -6,6 +6,7 @@ import { state, bus, damage, addCoins, addItem, reset, playerHealth } from '../g
 import { TitusCombat } from '../combat/TitusCombat.js';
 import { HitFeel } from '../combat/hitFeel.js';
 import { FightMarks } from '../combat/fightMarks.js';
+import { AnandThrowEffects } from '../combat/anandThrowEffects.js';
 import { ATTACKS, BLOCK, DODGE, ENRAGED, OPPOSITE, characterAttack, damageMultiplier, directionTo } from '../combat/rules.js';
 import { KO, koAlpha, safeAlpha } from '../combat/match.js';
 import { dudClick } from '../sound.js';
@@ -139,6 +140,7 @@ export class Level extends Phaser.Scene {
       const hittable = () => this.actors.filter((a) => a.hit && a.sprite.active).map((a) => a.sprite);
       if (FIGHTER_IDS.includes(this.character)) {
         this.combat = new TitusCombat(this, player, { health: playerHealth, targets: hittable, cooldownsEnabled: () => net.cooldownsEnabled,
+          onLaunch: (...args) => this.throwEffects.launch(...args),
           onHit: (target, move, result) => this.hitFeel.land(player, target, move, result),
           onWhiff: (sprite, move, facing) => this.hitFeel.whiff(sprite, move, facing),
           others: () => this.remotes.sprites(),
@@ -188,6 +190,9 @@ export class Level extends Phaser.Scene {
           if (!r.attack || r.attack.name !== 'sprintSlam' || self.sprintSlamCooldown) {
             r.readyAt.sprintSlam = now + (self.sprintSlamCooldown ?? 0);
           }
+          if (r.attack?.name !== 'randomThrow' || self.randomThrowCooldown) {
+            r.readyAt.randomThrow = now + (self.randomThrowCooldown ?? 0);
+          }
           // Back from a KO (or a new host that never saw it: up, with health, and no KO).
           if (self.life !== life || (this.koed && !self.ko && self.health > 0)) {
             life = self.life;
@@ -218,17 +223,24 @@ export class Level extends Phaser.Scene {
       // clipping a corner by a few pixels slides you around it instead of stopping you
       if (level.info?.view !== 'side') enableCornerSlide(player, { layers: Object.values(level.layers), props: level.props });
     }
+    this.throwEffects = new AnandThrowEffects(this, {
+      online: () => net.active && !this.inLobby,
+      fighters: () => [player, ...this.actors.map(actor => actor.sprite)],
+      spriteFor: id => id === net.id ? player : this.remotes.sprite(id),
+      onHit: (attacker, target, move, result, origin) => this.hitFeel.land(attacker, target, move, result, { origin }),
+    });
     // Every hit the host resolved in this level, felt here. This player's own hits were applied just above,
     // so their hurt pose is already playing when the freeze holds it.
-    on(net, 'combat', ({ hits, kos, fighters, leader }) => {
+    on(net, 'combat', ({ hits, kos, fighters, leader, anandThrows }) => {
       if (this.inLobby) return;
+      this.throwEffects.accept(anandThrows);
       for (const k of kos ?? []) this.feedKo(k);
       this.pushScores(fighters, leader);
       for (const hit of hits) {
         const victim = hit.target === net.id ? player : this.remotes.sprite(hit.target);
         const attacker = hit.source === net.id ? player : this.remotes.sprite(hit.source);
         if (hit.source === net.id && hit.move === 'sprintSlam') this.combat?.stopDash();
-        if (hit.target === net.id && hit.source && hit.source !== net.id) this.pointAtHitter(attacker, hit.from);
+        if (hit.target === net.id && hit.source && hit.source !== net.id && hit.from) this.pointAtHitter(attacker, hit.from);
         // Already felt the moment your swing reached them: the host's answer only brings the damage.
         // A perfect block always shows: it couldn't be predicted.
         const felt = hit.source === net.id && !hit.perfect && this.predicted.get(hit.target);
@@ -237,7 +249,7 @@ export class Level extends Phaser.Scene {
         const swing = this.combat?.swing;
         if (hit.source === net.id && victim && swing && this.combat.rules.attack?.name === hit.move) swing.predicted.add(victim);
         // Your own swing confirmed after it already ended: spark and shake, but don't stop you mid-step.
-        this.hitFeel.land(attacker, victim, hit.move, hit, { freezeAttacker: attacker !== player || !!this.combat?.rules.attack });
+        this.hitFeel.land(attacker, victim, hit.move, hit, { freezeAttacker: attacker !== player || !!this.combat?.rules.attack, origin: hit.from });
       }
     });
 

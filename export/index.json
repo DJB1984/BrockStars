@@ -1,5 +1,6 @@
 {
   "sprites": [
+    "anand",
     "bigred",
     "clayton",
     "james",
@@ -38,7 +39,9 @@
   "tilesets": [
     "dorm"
   ],
-  "icons": [],
+  "icons": [
+    "anand_objects"
+  ],
   "fonts": [],
   "levels": [
     "brock3"

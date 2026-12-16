@@ -1,0 +1,21 @@
+{
+  "name": "anand_objects",
+  "type": "icons",
+  "size": [24, 24],
+  "columns": 3,
+  "palette": {
+    "k": "outline",
+    "C": "clay",
+    "O": "amber",
+    "Y": "yellow",
+    "r": "crimson",
+    "R": "red",
+    "d": "dark_brown",
+    "W": "light_gray",
+    "n": "slate",
+    "w": "white",
+    "g": "gray",
+    "q": "dark_slate"
+  },
+  "icons": ["pizza", "soda", "macbook"]
+}

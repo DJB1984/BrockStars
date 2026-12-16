@@ -17,7 +17,7 @@ const toward = (facing, forward, across = 0) => {
 // ---- geometry -------------------------------------------------------------------------------------
 
 test('attack zones credit the defender body and charges only travel forward', () => {
-  for (const [name, spec] of Object.entries(ATTACKS).filter(([, spec]) => !spec.radial && !spec.self)) for (const facing of Object.keys(DIRECTIONS)) {
+  for (const [name, spec] of Object.entries(ATTACKS).filter(([, spec]) => !spec.radial && !spec.self && !spec.projectile)) for (const facing of Object.keys(DIRECTIONS)) {
     const width = (spec.width ?? 18) + BODY, source = at(100, 100);
     const hit = (forward, across) => attackTargets(source, [at(...toward(facing, forward, across))], facing, spec).length === 1;
     const label = `${name} ${facing}`;

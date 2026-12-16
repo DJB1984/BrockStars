@@ -47,16 +47,16 @@ export class Walker {
   hit(from, spec = { damage: 4, stagger: 250, knockback: 30 }) {
     const s = this.sprite;
     this.hp -= spec.damage;
-    this.recoverAt = Math.max(this.recoverAt, this.scene.time.now + Math.max(80, spec.stagger));
+    if (spec.stagger) this.recoverAt = Math.max(this.recoverAt, this.scene.time.now + Math.max(80, spec.stagger));
     if (spec.stun) this.stunUntil = Math.max(this.stunUntil ?? 0, this.scene.time.now + spec.stun);
     this.scene.feel.flash(s);
     if (spec.stun) s.body.setVelocity(0, 0);
-    else this.scene.feel.knockback(s, from, spec.knockback * 1000 / Math.max(80, spec.stagger));   // knockback px over the recovery
+    else if (spec.knockback) this.scene.feel.knockback(s, from, spec.knockback * 1000 / Math.max(80, spec.stagger));   // knockback px over the recovery
     if (this.hp <= 0) {
       s.body.enable = false;
       this.scene.tweens.add({ targets: s, alpha: 0, duration: 200, onComplete: () => s.destroy() });
     }
-    return { damage: spec.damage };
+    return { damage: spec.damage, ko: this.hp <= 0 };
   }
 
   // Its touch was stopped by a perfect block (`by` is the player): it reels back and stands still a moment.
