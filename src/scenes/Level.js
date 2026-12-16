@@ -1,4 +1,5 @@
 import { ShowerEffects } from '../showerEffects.js';
+import { StairTravel } from '../stairs.js';
 import Phaser from 'phaser';
 import { pixelforgeLevel, enablePixelforgeHits, drawPixelforgeBoxes, installPixelforgePlay, pixelforgeFeel, pixelforgeDialog,
          spawnPixelforgeFx } from '../../export/pixelforge.js';
@@ -63,7 +64,10 @@ const NAMES = new Map();
 // Rooms (roomShadows.js) are dark from the hall, with whoever's inside hidden; from a room you see out.
 // Dev only: B toggles the hit/hurt boxes, and window.pixelforgePlay drives the game for `pixelforge play`.
 export class Level extends Phaser.Scene {
-  constructor() { super('level'); }
+  constructor() {
+    super('level');
+    this.stairs = new StairTravel(this);
+  }
 
   init(data) {
     this.levelName = data.level;
@@ -71,6 +75,7 @@ export class Level extends Phaser.Scene {
     const requested = data.character ?? this.character ?? new URLSearchParams(location.search).get('character');
     this.character = FIGHTER_IDS.includes(requested) ? requested : FIGHTER_IDS[0];
     this.playerPosition = data.playerPosition;
+    this.arrivingByStairs = data.arrivingByStairs;
   }
 
   create() {
@@ -87,6 +92,7 @@ export class Level extends Phaser.Scene {
     if (player && this.playerPosition) player.body.reset(...this.playerPosition);
     this.rooms = new RoomShadows(this, level, player ? [player.x, player.y] : undefined);
     this.showers = new ShowerEffects(this);
+    this.stairs.create(this.arrivingByStairs);
     this.feel = pixelforgeFeel(this);
     this.hitFeel = new HitFeel(this, { me: () => this.level.player, crowd: () => this.fightersOnScreen() });
     this.hud = showHud(this);
@@ -114,6 +120,18 @@ export class Level extends Phaser.Scene {
 
     const on = (emitter, event, fn) => { emitter.on(event, fn); this.events.once('shutdown', () => emitter.off(event, fn)); };
     on(this.events, 'pixelforge-trigger', (obj) => this.trigger(obj));
+    // Phaser can dispatch earlier key events again if several arrive in the same frame.
+    const handled = new WeakSet();
+    const keyPress = action => event => {
+      if (event.repeat || handled.has(event)) return;
+      handled.add(event);
+      action();
+    };
+    on(this.input.keyboard, 'keydown-E', keyPress(() => {
+      if (!this.stairs.interact()) this.showers.interact();
+    }));
+    on(this.input.keyboard, 'keydown-UP', keyPress(() => this.stairs.choose('up')));
+    on(this.input.keyboard, 'keydown-DOWN', keyPress(() => this.stairs.choose('down')));
     on(bus, 'dead', () => {
       // After this hit's own pose and freeze are set (the call that emptied the health is still running).
       if (!net.active) this.time.delayedCall(0, () => this.knockedOut(null, null));
@@ -140,6 +158,7 @@ export class Level extends Phaser.Scene {
       const hittable = () => this.actors.filter((a) => a.hit && a.sprite.active).map((a) => a.sprite);
       if (FIGHTER_IDS.includes(this.character)) {
         this.combat = new TitusCombat(this, player, { health: playerHealth, targets: hittable, cooldownsEnabled: () => net.cooldownsEnabled,
+          acceptsInput: () => !this.stairs.active,
           onLaunch: (...args) => this.throwEffects.launch(...args),
           onHit: (target, move, result) => this.hitFeel.land(player, target, move, result),
           onWhiff: (sprite, move, facing) => this.hitFeel.whiff(sprite, move, facing),
@@ -280,6 +299,7 @@ export class Level extends Phaser.Scene {
     else if (p?.active && this.blinking) { p.setAlpha(1); this.blinking = false; }
     this.remotes.update(delta);
     this.showers.update(time, delta);
+    this.stairs.update(time);
     for (const a of this.actors) {
       if (!a.sprite.active) continue;
       const seen = this.rooms.canSee(a.sprite.x, a.sprite.y);
@@ -459,7 +479,7 @@ export class Level extends Phaser.Scene {
   // your place where you stood; a different game starts the level over.
   async openLobby({ session }) {
     const player = this.level.player;
-    if (this.inLobby || !player) return;
+    if (this.inLobby || this.stairs.active || !player) return;
     this.inLobby = true;
     const room = net.room, at = [player.x, player.y];
     hud.set({ visible: false });

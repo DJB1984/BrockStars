@@ -28,7 +28,7 @@ const MASH_KEYS = ['left', 'right', 'up', 'down', 'block', 'dodge', ...Object.ke
 // layout picked in the menu (controls.js). Set `online` while the host judges this fighter.
 // knockOut(facing) lays the fighter down after a KO (the knockdown pose held lying, no input) until revive().
 export class TitusCombat {
-  constructor(scene, sprite, { health, cooldownsEnabled, targets = () => [], onHit = () => {}, onWhiff = () => {}, others = () => [], onPredict = () => {}, onLaunch = () => {} } = {}) {
+  constructor(scene, sprite, { health, cooldownsEnabled, acceptsInput = () => true, targets = () => [], onHit = () => {}, onWhiff = () => {}, others = () => [], onPredict = () => {}, onLaunch = () => {} } = {}) {
     this.scene = scene;
     this.sprite = sprite;
     this.rules = new CombatRules(health, sprite.texture.key, cooldownsEnabled);
@@ -71,6 +71,7 @@ export class TitusCombat {
     const update = c.update.bind(c);
     c.update = (time) => {
       if (!this.online) this.rules.advanceEnraged(time);
+      if (!acceptsInput()) return;
       c.opts.speed = baseSpeed * (this.rules.isEnraged(time) ? ENRAGED.speed : 1);
       // A hit's freeze (hitFeel.js) holds the fighter still: no movement, the pose paused. A press still buffers.
       if (sprite.hitFreeze) { this.rules.watch(time, c.readInput()); return; }

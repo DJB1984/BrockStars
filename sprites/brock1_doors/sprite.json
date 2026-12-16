@@ -1,0 +1,41 @@
+{
+ "name": "brock1_doors",
+ "type": "prop",
+ "view": "topdown",
+ "size": [
+  64,
+  64
+ ],
+ "origin": [
+  32,
+  32
+ ],
+ "solid": false,
+ "palette": {
+  "k": "outline",
+  "n": "night",
+  "d": "dark_slate",
+  "m": "slate",
+  "l": "gray",
+  "h": "light_gray",
+  "w": "white",
+  "g": "deep_teal",
+  "f": "forest",
+  "b": "navy",
+  "u": "blue",
+  "c": "cyan",
+  "a": "amber"
+ },
+ "animations": {
+  "entrance": {
+   "frames": [
+    "entrance"
+   ]
+  },
+  "elevator": {
+   "frames": [
+    "elevator"
+   ]
+  }
+ }
+}

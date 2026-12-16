@@ -1,0 +1,1651 @@
+{
+ "name": "brock1",
+ "view": "topdown",
+ "tileset": "dorm",
+ "background": {
+  "color": "#265c42"
+ },
+ "legend": {
+  "c": "hall",
+  "r": "rug",
+  "b": "bathroom_floor",
+  "o": "rug",
+  "x": "rug",
+  "S": "stairs",
+  "A": "wall_cap_nw",
+  "B": "wall_face_hi_n",
+  "C": "wall_cap_n",
+  "D": "wall_cap_ne",
+  "E": "wall_cap_w",
+  "F": "wall_face_lo",
+  "G": "wall_cap",
+  "H": "wall_cap_e",
+  "I": "wall_cap_ew",
+  "J": "wall_face_hi_ne",
+  "K": "wall_face_hi_nw",
+  "L": "wall_face_hi",
+  "M": "wall_face_lo_e",
+  "N": "wall_face_lo_w",
+  "O": "wall_face_hi_ew",
+  "P": "wall_face_lo_ew",
+  "Q": "wall_cap_new",
+  "R": "wall_face_hi_e",
+  "T": "wall_face_hi_w",
+  "U": "win_hi_l",
+  "V": "win_hi_m",
+  "W": "win_hi_r",
+  "X": "win_lo_l",
+  "Y": "win_lo_m",
+  "Z": "win_lo_r",
+  "a": "jamb_hl",
+  "d": "jamb_hr",
+  "e": "board_l",
+  "f": "jamb_l",
+  "g": "sill",
+  "h": "jamb_r",
+  "i": "board_r",
+  "j": "wall_cap_n_j",
+  "k": "concrete",
+  "l": "wall_cap_n_je",
+  "m": "wall_cap_nw_je",
+  "n": "wall_cap_ne_jw",
+  "p": "wall_cap_w_je",
+  "q": "wall_cap_e_jw",
+  "w": "wood"
+ },
+ "layers": [
+  {
+   "name": "ground",
+   "rows": [
+    "                                                                               CCCCCCCC                                                                  ",
+    "                                   ABBBBBBBBABBBBBBBBABBBBBBBBABBBBBBBBABBBBBBBIkFFFFkIBBBBBBBABBBBBBBBBBBBBBBBBBBBBBBBBBBD                              ",
+    "                                   IFFFFFFFFIFFFFFFFFIFFFFFFFFIFFFFFFFFIFFFFFFFIkkkkkkIFFFFFFFIFFFFFFFFFFFFFFFFFFFFFFFFFFFI                              ",
+    "                                   IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIwwwwwwwIkkkkkkIwwwwwwwIrrrrrrrrrrrrrrrrrrrrrrrrrrrI                              ",
+    "                                   IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIwwwwwwwIkkkkkkIwwwwwwwIrrrrrrrrrrrrrrrrrrrrrrrrrrrI                              ",
+    "                                   IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIwwwwwwwwwwwwwwwwwwwwwwIrrrrrrrrrrrrrrrrrrrrrrrrrrrI                              ",
+    "                                   IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIwwwwwwwwwwwwwwwwwwwwwwIrrrrrrrrrrrrrrrrrrrrrrrrrrrI                              ",
+    "                                   IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIwwwwwwwwwwwwwwwwwwwwwwIrrrrrrrrrrrrrrrrrrrrrrrrrrrI                              ",
+    "                                   IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIwwwwwwwwwwwwwwwwwwwwwwIrrrrrrrrrrrrrrrrrrrrrrrrrrrI                              ",
+    "                                   IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIwwwwwwwwwwwwwwwwwwwwwwIrrrrrrrrrrrrrrrrrrrrrrrrrrrI                              ",
+    "                                   IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIwwwwwwwwwwwwwwwwwwwwwwIrrrrrrrrrrrrrrrrrrrrrrrrrrrI                              ",
+    "                                   IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIwwwwwwwwwwwwwwwwwwwwwwIrrrrrrrrrrrrrrrrrrrrrrrrrrrI                              ",
+    "                                   IBJrrrKBBIBJrrrKBBIBJrrrKBBIBJrrrKBBIwwwwwwwwwwwwwwwwwwwwwwIrrrrrrrrrrrrrrrrrrrrrrrrrrrI                              ",
+    "                                   AFMrrrNFFAFMrrrNFFAFMrrrNFFAFMrrrNFFIwwwwwwwwwwwwwwwwwwwwwwcrrrrrrrrrrrrrrrrrrrrrrrrrrrI                              ",
+    "                                  EccccccccccccccccccccccccccccccccccccwwwwwwwwwwwwwwwwwwwwwwwcrrrrrrrrrrrrrrrrrrrrrrrrrrrI                              ",
+    "                                  EccccccccccccccccccccccccccccccccccccwwwwwwwwwwwwwwwwwwwwwwwcrrrrrrrrrrrrrrrrrrrrrrrrrrrI                              ",
+    "ABBBBBBBBABBBBBBBBABBBBBBBBABBBBBBBBDccccccccccccccccccccccccccccccccccACCCCCwwwwwwwwwACCCCCCCDCCCCCCCCCCCCCCCCCCCCCABBBBBBBBABBBBBBBBABBBBBBBBABBBBBBBBD",
+    "IFFFFFFFFIFFFFFFFFIFFFFFFFFIFFFFFFFFIcccABBBBBBBBBBBBBBBBBBBBBBBBBBBBBDcccccccccccccccIFFFFFFFABBBBBBBBBBBBBBBBBBBBBDFFFFFFFFIFFFFFFFFIFFFFFFFFIFFFFFFFFI",
+    "IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIcccIFFFFFFFFFFFFFFFFFFFFFFFFFFFFFIcccccccccccccccIkkkkSSSIFFFFFFFFFFFFFFFFFFFFFIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrI",
+    "IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIcccIbbbbbbbbbbbbbbbbbbbbbbbbbbbbbIcccccccccccccccIkkkkSSSIbbbbbbbbbbbbbbbbbbbbbIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrI",
+    "IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIcccIbbbbbbbbbbbbbbbbbbbbbbbbbbbbbICCCCCDcccccccccIkkkkSSSIbbbbbbbbbbbbbbbbbbbbbIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrI",
+    "IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIcccbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbIGGGGGIcccccccccIkkkkSSSIbbbbbbbbbbbbbbbbbbbbbIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrI",
+    "IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIcccbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbIGGGGGIccccccccckkkkkkkkIbbbbbbbbbbbbbbbbbbbbbIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrI",
+    "IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIcccbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbIGGGGGIccccccccckkkkkkkkIbbbbbbbbbbbbbbbbbbbbbIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrI",
+    "IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIcccIbbbbbbbbbbbbbbbbbbbbbbbbbbbbbIGGGGGIccccccccckkkkkkkkIbbbbbbbbbbbbbbbbbbbbbIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrI",
+    "IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIcccIbbbbbbbbbbbbbbbbbbbbbbbbbbbbbIGGGGGIccccccccckkkkkkkkIbbbbbbbbbbbbbbbbbbbbbIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrI",
+    "IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIcccIbbbbbbbbbbbbbbbbbbbbbbbbbbbbbICCCCCDcccccccccIkkkkkkkIbbbbbbbbbbbbbbbbbbbbbIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrI",
+    "IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIcccIbbbbbbbbbbbbbbbbbbbbbbbbbbbbbIcccccccccccccccIkkkkSSSIbbbbbbbbbbbbbbbbbbbbbIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrI",
+    "IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIcccIbbbbbbbbbbbbbbbbbbbbbbbbbbbbbIcccccccccccccccIkkkkSSSIbbbbbbbbbbbbbbbbbbbbbIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrI",
+    "IBJrrrKBBIBJrrrKBBIBJrrrKBBIBJrrrKBBIcccIbbbbbbbbbbbbbbbbbbbbbbbbbbbbbIcccccccccccccccIkkkkSSSIbbbbbbbbbbbbbbbbbbbbbIBJrrrKBBIBJrrrKBBIBJrrrKBBIBJrrrKBBI",
+    "AFMrrrNFFAFMrrrNFFAFMrrrNFFAFMrrrNFFDcccACCCCbbbbCCCCCCCCCCCCCCCCCCCCCDcccccccccccccccIkkkkSSSACCCCCCCCCbbbbCCCCCCCCDFMrrrNFFAFMrrrNFFAFMrrrNFFAFMrrrNFFD",
+    "EcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccIcccccccccccccccACCCCCCCDcccccccIcccccccccccccccccccccccccccccccccccccccccccccccccH",
+    "EcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccH",
+    "EcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccH",
+    "EcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccH",
+    "EcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccQcccccccccccccccccccccccccccccccQcccccccccccccccccccccccccccccccccccccccccccccccccH",
+    "ABJrrrKBBABBkkkkBBBDBJrrrKBBABJrrrKBBABJrrrKBBABJrrrKBBAJrrrKBjBJrrrKBDcccccccccccccccccccccccccABJrrrKBBABJrrrKBBABJrrrKBBABJrrrKBBABBkkkkBBDBBJrrrKBBBD",
+    "IFMrrrNFFIFFkkkkFFFIFMrrrNFFIFMrrrNFFIFMrrrNFFIFMrrrNFFIMrrrNFIFMrrrNFAcccccccccccccccccABrrrrBBDFMrrrNFFIFMrrrNFFIFMrrrNFFIFMrrrNFFIFFkkkkFFIFFMrrrNFFFI",
+    "IrrrrrrrrIkkkkkkkkkIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrIrrrrrrrIcccccccccccccccccIFrrrrFFIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIkkkkkkkkIrrrrrrrrrrI",
+    "IrrrrrrrrIkkkkkkkkkIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrIrrrrrrrIcccccccccccccccccIrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIkkkkkkkkIrrrrrrrrrrI",
+    "IrrrrrrrrIkkkkkkkkkIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrIrrrrrrrIcccccccccccccccccIrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIkkkkkkkkIrrrrrrrrrrI",
+    "IrrrrrrrrIkkkkkkkkkIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrIrrrrrrrIcccccccccccccccccIrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIkkkkkkkkIrrrrrrrrrrI",
+    "IrrrrrrrrIkkkkSSSkkIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrIrrrrrrrIcccccccccccccccccIrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIkkkSSSkkIrrrrrrrrrrI",
+    "IrrrrrrrrIkkkkSSSkkIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrIrrrrrrrIcccccccccccccccccIrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIkkkSSSkkIrrrrrrrrrrI",
+    "IrrrrrrrrIkkkkSSSkkIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrIrrrrrrrIcccccccccccccccccIrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIkkkSSSkkIrrrrrrrrrrI",
+    "IrrrrrrrrIkkkkSSSkkIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrIrrrrrrrIcccccccccckkkkkkkkrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIkkkSSSkkIrrrrrrrrrrI",
+    "IrrrrrrrrIkkkkSSSkkIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrIrrrrrrrIcccccccccckkkkkkkkrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIkkkSSSkkIrrrrrrrrrrI",
+    "IrrrrrrrrIkkkkSSSkkIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrIrrrrrrrIccccccccccIccccccIrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIkkkSSSkkIrrrrrrrrrrI",
+    "IrrrrrrrrIkkkkSSSkkIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrIrrrrrrrIccccccccccIccccccIrrrrrrrHrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIkkkSSSkkIrrrrrrrrrrI",
+    "IrrrrrrrrIkkkkSSSkkIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrIrrrrrrrHccccccccccIccccccICCCCCCCErrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIkkkSSSkkIrrrrrrrrrrI",
+    "IrrrrrrrrIkkkkSSSkkIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrIrrrrrrrHCCCCCCCCCCIkkkkkkI       ACCCCCCCCACCCCCCCCACCCCCCCCACCCCCCCCIkkkkkkkkICCCCCCCCCCD",
+    "ACCCCCCCCIkkkkkkkkkICCCCCCCCACCCCCCCCACCCCCCCCACCCCCCCCACCCCCCGCCCCCCCD          IkkkkkkI                                           ACCCCCCCCD           ",
+    "         ACCCCCCCCCD                                                             CCCCCCCC                                                                ",
+    "                                                                                                                                                         ",
+    "                                                                                                                                                         "
+   ]
+  },
+  {
+   "name": "decor",
+   "rows": [
+    ".........................................................................................................................................................",
+    "......................................UVW......UVW......UVW......UVW......UVW............UVW......UVW.........UVW....UVW.................................",
+    "......................................XYZ......XYZ......XYZ......XYZ......XYZ....e..i....XYZ......XYZ.........XYZ....XYZ.................................",
+    ".........................................................................................................................................................",
+    ".........................................................................................................................................................",
+    ".........................................................................................................................................................",
+    ".........................................................................................................................................................",
+    ".........................................................................................................................................................",
+    ".........................................................................................................................................................",
+    ".........................................................................................................................................................",
+    ".........................................................................................................................................................",
+    ".........................................................................................................................................................",
+    ".........................................................................................................................................................",
+    ".........................................................................................................................................................",
+    ".........................................................................................................................................................",
+    ".........................................................................................................................................................",
+    "...UVW......UVW......UVW......UVW............................................f.......h.................................UVW......UVW......UVW......UVW....",
+    "...XYZ......XYZ......XYZ......XYZ......................................................................................XYZ......XYZ......XYZ......XYZ....",
+    ".........................................................................................................................................................",
+    ".........................................................................................................................................................",
+    ".........................................................................................................................................................",
+    ".........................................................................................................................................................",
+    ".........................................................................................................................................................",
+    ".........................................................................................................................................................",
+    ".........................................................................................................................................................",
+    ".........................................................................................................................................................",
+    ".........................................................................................................................................................",
+    ".........................................................................................................................................................",
+    ".........................................................................................................................................................",
+    ".........................................................................................................................................................",
+    ".............................................f..h.......................................................f..h.............................................",
+    ".........................................................................................................................................................",
+    ".........................................................................................................................................................",
+    ".........................................................................................................................................................",
+    ".........................................................................................................................................................",
+    ".........................................................................................................................................................",
+    "............a..d.......................................................................................................................a..d..............",
+    ".......................................................................wwwwwwwwwww........a..d...........................................................",
+    ".......................................................................wwwwwwwwwww.......................................................................",
+    ".......................................................................wwwwwwwwwww.......................................................................",
+    ".......................................................................wwwwwwwwwww.......................................................................",
+    ".......................................................................wwwwwwwwwww.......................................................................",
+    ".......................................................................wwwwwwwwwww.......................................................................",
+    ".......................................................................wwwwwwwwwww.......................................................................",
+    ".......................................................................wwwwwwwwwww.......................................................................",
+    ".......................................................................wwwwwwwwww........................................................................",
+    ".......................................................................wwwwwwwwww........................................................................",
+    ".......................................................................wwwwwwwwww........................................................................",
+    ".......................................................................wwwwwwwwww........................................................................",
+    ".......................................................................wwwwwwwwww........................................................................",
+    "...................................................................................e..i..................................................................",
+    ".........................................................................................................................................................",
+    ".........................................................................................................................................................",
+    ".........................................................................................................................................................",
+    "........................................................................................................................................................."
+   ]
+  }
+ ],
+ "objects": {
+  "list": [
+   {
+    "prop": "desk",
+    "at": [
+     591,
+     58
+    ],
+    "state": "front"
+   },
+   {
+    "prop": "bed",
+    "at": [
+     592,
+     160
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     587,
+     192
+    ],
+    "state": "east"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     735,
+     58
+    ],
+    "state": "front"
+   },
+   {
+    "prop": "bed_green",
+    "at": [
+     736,
+     160
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     731,
+     192
+    ],
+    "state": "east"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     879,
+     58
+    ],
+    "state": "front"
+   },
+   {
+    "prop": "bed_red",
+    "at": [
+     880,
+     160
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     875,
+     192
+    ],
+    "state": "east"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     1023,
+     58
+    ],
+    "state": "front"
+   },
+   {
+    "prop": "bed_purple",
+    "at": [
+     1024,
+     160
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     1019,
+     192
+    ],
+    "state": "east"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     31,
+     298
+    ],
+    "state": "front"
+   },
+   {
+    "prop": "bed_gray",
+    "at": [
+     32,
+     400
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     27,
+     464
+    ],
+    "state": "east"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     175,
+     298
+    ],
+    "state": "front"
+   },
+   {
+    "prop": "bed",
+    "at": [
+     176,
+     400
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     171,
+     464
+    ],
+    "state": "east"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     319,
+     298
+    ],
+    "state": "front"
+   },
+   {
+    "prop": "bed_green",
+    "at": [
+     320,
+     400
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     315,
+     464
+    ],
+    "state": "east"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     463,
+     298
+    ],
+    "state": "front"
+   },
+   {
+    "prop": "bed_red",
+    "at": [
+     464,
+     400
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     459,
+     464
+    ],
+    "state": "east"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     1887,
+     298
+    ],
+    "state": "front"
+   },
+   {
+    "prop": "bed_purple",
+    "at": [
+     1888,
+     400
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     1883,
+     464
+    ],
+    "state": "east"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     2031,
+     298
+    ],
+    "state": "front"
+   },
+   {
+    "prop": "bed_gray",
+    "at": [
+     2032,
+     400
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     2027,
+     464
+    ],
+    "state": "east"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     2175,
+     298
+    ],
+    "state": "front"
+   },
+   {
+    "prop": "bed",
+    "at": [
+     2176,
+     400
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     2171,
+     464
+    ],
+    "state": "east"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     2319,
+     298
+    ],
+    "state": "front"
+   },
+   {
+    "prop": "bed_green",
+    "at": [
+     2320,
+     400
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     2315,
+     464
+    ],
+    "state": "east"
+   },
+   {
+    "prop": "couch",
+    "at": [
+     1212,
+     98
+    ]
+   },
+   {
+    "prop": "couch",
+    "at": [
+     1432,
+     98
+    ]
+   },
+   {
+    "prop": "table",
+    "at": [
+     1216,
+     160
+    ]
+   },
+   {
+    "prop": "table",
+    "at": [
+     1432,
+     164
+    ]
+   },
+   {
+    "prop": "desk",
+    "at": [
+     1552,
+     80
+    ],
+    "state": "front"
+   },
+   {
+    "prop": "couch",
+    "at": [
+     1654,
+     101
+    ]
+   },
+   {
+    "name": "North entrance",
+    "type": "landmark",
+    "at": [
+     1320,
+     37
+    ],
+    "prop": "brock1_doors",
+    "state": "entrance"
+   },
+   {
+    "name": "North lounge",
+    "type": "landmark",
+    "at": [
+     1328,
+     168
+    ]
+   },
+   {
+    "prop": "bathroom_sink_compact",
+    "at": [
+     672,
+     323
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "bathroom_sink_compact",
+    "at": [
+     704,
+     323
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "bathroom_sink_compact",
+    "at": [
+     736,
+     323
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "toilet_stall_compact",
+    "at": [
+     832,
+     379
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "toilet_stall_compact",
+    "at": [
+     880,
+     379
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "toilet_stall_compact",
+    "at": [
+     928,
+     379
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "shower_stall_central",
+    "at": [
+     888,
+     472
+    ],
+    "state": "south"
+   },
+   {
+    "prop": "shower_stall_central",
+    "at": [
+     944,
+     472
+    ],
+    "state": "south"
+   },
+   {
+    "prop": "bathroom_sink_compact",
+    "at": [
+     1616,
+     324
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "bathroom_sink_compact",
+    "at": [
+     1648,
+     324
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "toilet_stall_compact",
+    "at": [
+     1736,
+     379
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "toilet_stall_compact",
+    "at": [
+     1784,
+     379
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "toilet_stall_compact",
+    "at": [
+     1824,
+     379
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "shower_stall_central",
+    "at": [
+     1760,
+     472
+    ],
+    "state": "south"
+   },
+   {
+    "prop": "shower_stall_central",
+    "at": [
+     1816,
+     472
+    ],
+    "state": "south"
+   },
+   {
+    "name": "West washroom",
+    "type": "landmark",
+    "at": [
+     792,
+     408
+    ]
+   },
+   {
+    "name": "East washroom",
+    "type": "landmark",
+    "at": [
+     1680,
+     408
+    ]
+   },
+   {
+    "name": "Elevator",
+    "type": "landmark",
+    "at": [
+     1224,
+     376
+    ],
+    "prop": "brock1_doors",
+    "state": "elevator"
+   },
+   {
+    "name": "central_stairs",
+    "type": "stairs",
+    "at": [
+     1440,
+     354
+    ],
+    "to": "brock2",
+    "props": {
+     "direction": "up"
+    }
+   },
+   {
+    "prop": "desk",
+    "at": [
+     31,
+     816
+    ],
+    "state": "back"
+   },
+   {
+    "prop": "bed_gray",
+    "at": [
+     32,
+     720
+    ],
+    "state": "south"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     27,
+     632
+    ],
+    "state": "east"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     335,
+     816
+    ],
+    "state": "back"
+   },
+   {
+    "prop": "bed",
+    "at": [
+     336,
+     720
+    ],
+    "state": "south"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     331,
+     632
+    ],
+    "state": "east"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     479,
+     816
+    ],
+    "state": "back"
+   },
+   {
+    "prop": "bed_green",
+    "at": [
+     480,
+     720
+    ],
+    "state": "south"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     475,
+     632
+    ],
+    "state": "east"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     623,
+     816
+    ],
+    "state": "back"
+   },
+   {
+    "prop": "bed_red",
+    "at": [
+     624,
+     720
+    ],
+    "state": "south"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     619,
+     632
+    ],
+    "state": "east"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     767,
+     816
+    ],
+    "state": "back"
+   },
+   {
+    "prop": "bed_purple",
+    "at": [
+     768,
+     720
+    ],
+    "state": "south"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     763,
+     632
+    ],
+    "state": "east"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     911,
+     816
+    ],
+    "state": "back"
+   },
+   {
+    "prop": "bed_gray",
+    "at": [
+     912,
+     720
+    ],
+    "state": "south"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     907,
+     632
+    ],
+    "state": "east"
+   },
+   {
+    "prop": "bed",
+    "at": [
+     1024,
+     720
+    ],
+    "state": "south"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     1019,
+     632
+    ],
+    "state": "east"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     1567,
+     800
+    ],
+    "state": "back"
+   },
+   {
+    "prop": "bed_green",
+    "at": [
+     1568,
+     720
+    ],
+    "state": "south"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     1563,
+     632
+    ],
+    "state": "east"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     1711,
+     800
+    ],
+    "state": "back"
+   },
+   {
+    "prop": "bed_red",
+    "at": [
+     1712,
+     720
+    ],
+    "state": "south"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     1707,
+     632
+    ],
+    "state": "east"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     1855,
+     800
+    ],
+    "state": "back"
+   },
+   {
+    "prop": "bed_purple",
+    "at": [
+     1856,
+     720
+    ],
+    "state": "south"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     1851,
+     632
+    ],
+    "state": "east"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     1999,
+     800
+    ],
+    "state": "back"
+   },
+   {
+    "prop": "bed_gray",
+    "at": [
+     2000,
+     720
+    ],
+    "state": "south"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     1995,
+     632
+    ],
+    "state": "east"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     2287,
+     800
+    ],
+    "state": "back"
+   },
+   {
+    "prop": "bed",
+    "at": [
+     2288,
+     720
+    ],
+    "state": "south"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     2283,
+     632
+    ],
+    "state": "east"
+   },
+   {
+    "name": "west_stairs",
+    "type": "stairs",
+    "at": [
+     248,
+     662
+    ],
+    "to": "brock2",
+    "props": {
+     "direction": "up"
+    }
+   },
+   {
+    "name": "east_stairs",
+    "type": "stairs",
+    "at": [
+     2200,
+     662
+    ],
+    "to": "brock2",
+    "props": {
+     "direction": "up"
+    }
+   },
+   {
+    "prop": "couch",
+    "at": [
+     1208,
+     672
+    ]
+   },
+   {
+    "prop": "table",
+    "at": [
+     1208,
+     746
+    ]
+   },
+   {
+    "prop": "desk",
+    "at": [
+     1488,
+     682
+    ],
+    "state": "front"
+   },
+   {
+    "name": "South lounge",
+    "type": "landmark",
+    "at": [
+     1216,
+     704
+    ]
+   },
+   {
+    "name": "South entrance",
+    "type": "landmark",
+    "at": [
+     1352,
+     840
+    ],
+    "prop": "brock1_doors",
+    "state": "entrance"
+   },
+   {
+    "name": "player",
+    "type": "spawn",
+    "at": [
+     1304,
+     540
+    ]
+   },
+   {
+    "prop": "desk",
+    "at": [
+     680,
+     58
+    ],
+    "state": "front"
+   },
+   {
+    "prop": "bed",
+    "at": [
+     688,
+     160
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     693,
+     192
+    ],
+    "state": "west"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     824,
+     58
+    ],
+    "state": "front"
+   },
+   {
+    "prop": "bed_gray",
+    "at": [
+     832,
+     160
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     837,
+     192
+    ],
+    "state": "west"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     968,
+     58
+    ],
+    "state": "front"
+   },
+   {
+    "prop": "bed_red",
+    "at": [
+     976,
+     160
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     981,
+     192
+    ],
+    "state": "west"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     1112,
+     58
+    ],
+    "state": "front"
+   },
+   {
+    "prop": "bed_green",
+    "at": [
+     1120,
+     160
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     1125,
+     192
+    ],
+    "state": "west"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     120,
+     298
+    ],
+    "state": "front"
+   },
+   {
+    "prop": "bed_purple",
+    "at": [
+     128,
+     400
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     133,
+     464
+    ],
+    "state": "west"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     264,
+     298
+    ],
+    "state": "front"
+   },
+   {
+    "prop": "bed",
+    "at": [
+     272,
+     400
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     277,
+     464
+    ],
+    "state": "west"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     408,
+     298
+    ],
+    "state": "front"
+   },
+   {
+    "prop": "bed_gray",
+    "at": [
+     416,
+     400
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     421,
+     464
+    ],
+    "state": "west"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     552,
+     298
+    ],
+    "state": "front"
+   },
+   {
+    "prop": "bed_red",
+    "at": [
+     560,
+     400
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     565,
+     464
+    ],
+    "state": "west"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     1976,
+     298
+    ],
+    "state": "front"
+   },
+   {
+    "prop": "bed_green",
+    "at": [
+     1984,
+     400
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     1989,
+     464
+    ],
+    "state": "west"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     2120,
+     298
+    ],
+    "state": "front"
+   },
+   {
+    "prop": "bed_purple",
+    "at": [
+     2128,
+     400
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     2133,
+     464
+    ],
+    "state": "west"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     2264,
+     298
+    ],
+    "state": "front"
+   },
+   {
+    "prop": "bed",
+    "at": [
+     2272,
+     400
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     2277,
+     464
+    ],
+    "state": "west"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     2408,
+     298
+    ],
+    "state": "front"
+   },
+   {
+    "prop": "bed_gray",
+    "at": [
+     2416,
+     400
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     2421,
+     464
+    ],
+    "state": "west"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     133,
+     632
+    ],
+    "state": "west"
+   },
+   {
+    "prop": "bed_purple",
+    "at": [
+     128,
+     720
+    ],
+    "state": "south"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     120,
+     816
+    ],
+    "state": "back"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     437,
+     632
+    ],
+    "state": "west"
+   },
+   {
+    "prop": "bed",
+    "at": [
+     432,
+     720
+    ],
+    "state": "south"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     424,
+     816
+    ],
+    "state": "back"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     581,
+     632
+    ],
+    "state": "west"
+   },
+   {
+    "prop": "bed_gray",
+    "at": [
+     576,
+     720
+    ],
+    "state": "south"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     568,
+     816
+    ],
+    "state": "back"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     725,
+     632
+    ],
+    "state": "west"
+   },
+   {
+    "prop": "bed_red",
+    "at": [
+     720,
+     720
+    ],
+    "state": "south"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     712,
+     816
+    ],
+    "state": "back"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     869,
+     632
+    ],
+    "state": "west"
+   },
+   {
+    "prop": "bed_green",
+    "at": [
+     864,
+     720
+    ],
+    "state": "south"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     856,
+     816
+    ],
+    "state": "back"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     981,
+     632
+    ],
+    "state": "west"
+   },
+   {
+    "prop": "bed_purple",
+    "at": [
+     976,
+     720
+    ],
+    "state": "south"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     968,
+     816
+    ],
+    "state": "back"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     1109,
+     632
+    ],
+    "state": "west"
+   },
+   {
+    "prop": "bed",
+    "at": [
+     1104,
+     720
+    ],
+    "state": "south"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     1023,
+     816
+    ],
+    "state": "back"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     1096,
+     816
+    ],
+    "state": "back"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     1669,
+     632
+    ],
+    "state": "west"
+   },
+   {
+    "prop": "bed_gray",
+    "at": [
+     1664,
+     720
+    ],
+    "state": "south"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     1656,
+     800
+    ],
+    "state": "back"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     1813,
+     632
+    ],
+    "state": "west"
+   },
+   {
+    "prop": "bed_red",
+    "at": [
+     1808,
+     720
+    ],
+    "state": "south"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     1800,
+     800
+    ],
+    "state": "back"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     1957,
+     632
+    ],
+    "state": "west"
+   },
+   {
+    "prop": "bed_green",
+    "at": [
+     1952,
+     720
+    ],
+    "state": "south"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     1944,
+     800
+    ],
+    "state": "back"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     2101,
+     632
+    ],
+    "state": "west"
+   },
+   {
+    "prop": "bed_purple",
+    "at": [
+     2096,
+     720
+    ],
+    "state": "south"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     2088,
+     800
+    ],
+    "state": "back"
+   },
+   {
+    "prop": "wardrobe_side",
+    "at": [
+     2421,
+     632
+    ],
+    "state": "west"
+   },
+   {
+    "prop": "bed",
+    "at": [
+     2416,
+     720
+    ],
+    "state": "south"
+   },
+   {
+    "prop": "desk",
+    "at": [
+     2408,
+     800
+    ],
+    "state": "back"
+   },
+   {
+    "name": "TJ's apartment door",
+    "type": "locked_door",
+    "prop": "brock1_apartment_door",
+    "at": [
+     1512,
+     264
+    ],
+    "state": "locked"
+   },
+   {
+    "name": "basement_stairs",
+    "type": "stairs",
+    "at": [
+     1440,
+     472
+    ],
+    "to": "brock_basement",
+    "props": {
+     "direction": "down"
+    }
+   }
+  ]
+ },
+ "player": "titus",
+ "camera": {
+  "zoom": 1
+ }
+}

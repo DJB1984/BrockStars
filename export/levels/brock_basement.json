@@ -1,0 +1,1976 @@
+{
+ "type": "map",
+ "version": "1.10",
+ "tiledversion": "1.10.2",
+ "orientation": "orthogonal",
+ "renderorder": "right-down",
+ "infinite": false,
+ "width": 40,
+ "height": 23,
+ "tilewidth": 16,
+ "tileheight": 16,
+ "nextlayerid": 3,
+ "nextobjectid": 3,
+ "layers": [
+  {
+   "type": "tilelayer",
+   "id": 1,
+   "name": "ground",
+   "x": 0,
+   "y": 0,
+   "width": 40,
+   "height": 23,
+   "opacity": 1,
+   "visible": true,
+   "data": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    12,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    11,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    13,
+    23,
+    23,
+    23,
+    23,
+    23,
+    23,
+    23,
+    23,
+    23,
+    23,
+    23,
+    23,
+    23,
+    23,
+    23,
+    23,
+    23,
+    23,
+    23,
+    23,
+    23,
+    23,
+    23,
+    23,
+    23,
+    23,
+    23,
+    23,
+    23,
+    23,
+    23,
+    23,
+    13,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    13,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    13,
+    6,
+    6,
+    13,
+    6,
+    6,
+    6,
+    13,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    13,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    13,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    13,
+    6,
+    6,
+    13,
+    6,
+    6,
+    6,
+    13,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    13,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    13,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    13,
+    6,
+    6,
+    13,
+    6,
+    6,
+    6,
+    13,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    13,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    13,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    13,
+    6,
+    6,
+    13,
+    6,
+    6,
+    6,
+    13,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    13,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    13,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    13,
+    6,
+    6,
+    13,
+    6,
+    6,
+    6,
+    13,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    13,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    13,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    13,
+    6,
+    6,
+    13,
+    6,
+    6,
+    6,
+    13,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    13,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    13,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    13,
+    6,
+    6,
+    13,
+    6,
+    6,
+    6,
+    13,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    13,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    13,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    13,
+    5,
+    5,
+    14,
+    5,
+    5,
+    5,
+    13,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    13,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    13,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    13,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    13,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    13,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    13,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    13,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    13,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    13,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    13,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    13,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    13,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    13,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    13,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    13,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "properties": [
+    {
+     "name": "above",
+     "type": "bool",
+     "value": false
+    }
+   ]
+  },
+  {
+   "type": "objectgroup",
+   "id": 2,
+   "name": "objects",
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "draworder": "topdown",
+   "objects": [
+    {
+     "id": 1,
+     "name": "player",
+     "type": "spawn",
+     "class": "spawn",
+     "visible": true,
+     "rotation": 0,
+     "properties": [],
+     "x": 328,
+     "y": 256,
+     "width": 0,
+     "height": 0,
+     "point": true
+    },
+    {
+     "id": 2,
+     "name": "basement_stairs",
+     "type": "stairs",
+     "class": "stairs",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "to",
+       "type": "string",
+       "value": "brock1"
+      },
+      {
+       "name": "direction",
+       "type": "string",
+       "value": "up"
+      }
+     ],
+     "x": 328,
+     "y": 215,
+     "width": 0,
+     "height": 0,
+     "point": true
+    }
+   ]
+  }
+ ],
+ "tilesets": [
+  {
+   "firstgid": 1,
+   "name": "dorm",
+   "image": "../dorm.png",
+   "imagewidth": 135,
+   "imageheight": 101,
+   "tilewidth": 16,
+   "tileheight": 16,
+   "margin": 0,
+   "spacing": 1,
+   "columns": 8,
+   "tilecount": 48,
+   "tiles": [
+    {
+     "id": 0,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "carpet"
+      }
+     ]
+    },
+    {
+     "id": 1,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "rug"
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "bath"
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "wood"
+      }
+     ]
+    },
+    {
+     "id": 4,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "concrete"
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "stairs"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 6,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "wall_cap"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wall",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "top",
+       "type": "int",
+       "value": 16
+      }
+     ]
+    },
+    {
+     "id": 7,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "wall_cap_n"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wall",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "top",
+       "type": "int",
+       "value": 16
+      }
+     ]
+    },
+    {
+     "id": 8,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "wall_cap_e"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wall",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "top",
+       "type": "int",
+       "value": 16
+      }
+     ]
+    },
+    {
+     "id": 9,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "wall_cap_w"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wall",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "top",
+       "type": "int",
+       "value": 16
+      }
+     ]
+    },
+    {
+     "id": 10,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "wall_cap_ne"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wall",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "top",
+       "type": "int",
+       "value": 16
+      }
+     ]
+    },
+    {
+     "id": 11,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "wall_cap_nw"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wall",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "top",
+       "type": "int",
+       "value": 16
+      }
+     ]
+    },
+    {
+     "id": 12,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "wall_cap_ew"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wall",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "top",
+       "type": "int",
+       "value": 16
+      }
+     ]
+    },
+    {
+     "id": 13,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "wall_cap_new"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wall",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "top",
+       "type": "int",
+       "value": 16
+      }
+     ]
+    },
+    {
+     "id": 14,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "wall_face_hi"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wall",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "top",
+       "type": "int",
+       "value": 3
+      }
+     ]
+    },
+    {
+     "id": 15,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "wall_face_hi_n"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wall",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "top",
+       "type": "int",
+       "value": 3
+      }
+     ]
+    },
+    {
+     "id": 16,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "wall_face_hi_e"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wall",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "top",
+       "type": "int",
+       "value": 3
+      }
+     ]
+    },
+    {
+     "id": 17,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "wall_face_hi_w"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wall",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "top",
+       "type": "int",
+       "value": 3
+      }
+     ]
+    },
+    {
+     "id": 18,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "wall_face_hi_ne"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wall",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "top",
+       "type": "int",
+       "value": 3
+      }
+     ]
+    },
+    {
+     "id": 19,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "wall_face_hi_nw"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wall",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "top",
+       "type": "int",
+       "value": 3
+      }
+     ]
+    },
+    {
+     "id": 20,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "wall_face_hi_ew"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wall",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "top",
+       "type": "int",
+       "value": 3
+      }
+     ]
+    },
+    {
+     "id": 21,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "wall_face_hi_new"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wall",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "top",
+       "type": "int",
+       "value": 3
+      }
+     ]
+    },
+    {
+     "id": 22,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "wall_face_lo"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wall",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 23,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "wall_face_lo_e"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wall",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 24,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "wall_face_lo_w"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wall",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 25,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "wall_face_lo_ew"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wall",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 26,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "win_hi_l"
+      }
+     ]
+    },
+    {
+     "id": 27,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "win_hi_m"
+      }
+     ]
+    },
+    {
+     "id": 28,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "win_hi_r"
+      }
+     ]
+    },
+    {
+     "id": 29,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "win_lo_l"
+      }
+     ]
+    },
+    {
+     "id": 30,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "win_lo_m"
+      }
+     ]
+    },
+    {
+     "id": 31,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "win_lo_r"
+      }
+     ]
+    },
+    {
+     "id": 32,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "board_l"
+      }
+     ]
+    },
+    {
+     "id": 33,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "board_r"
+      }
+     ]
+    },
+    {
+     "id": 34,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "jamb_l"
+      }
+     ]
+    },
+    {
+     "id": 35,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "jamb_r"
+      }
+     ]
+    },
+    {
+     "id": 36,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "sill"
+      }
+     ]
+    },
+    {
+     "id": 37,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "jamb_hl"
+      }
+     ]
+    },
+    {
+     "id": 38,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "jamb_hr"
+      }
+     ]
+    },
+    {
+     "id": 39,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "wall_cap_n_j"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wall",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "top",
+       "type": "int",
+       "value": 16
+      }
+     ]
+    },
+    {
+     "id": 40,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "wall_cap_n_jw"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wall",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "top",
+       "type": "int",
+       "value": 16
+      }
+     ]
+    },
+    {
+     "id": 41,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "wall_cap_n_je"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wall",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "top",
+       "type": "int",
+       "value": 16
+      }
+     ]
+    },
+    {
+     "id": 42,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "wall_cap_nw_je"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wall",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "top",
+       "type": "int",
+       "value": 16
+      }
+     ]
+    },
+    {
+     "id": 43,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "wall_cap_ne_jw"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wall",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "top",
+       "type": "int",
+       "value": 16
+      }
+     ]
+    },
+    {
+     "id": 44,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "wall_cap_w_je"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wall",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "top",
+       "type": "int",
+       "value": 16
+      }
+     ]
+    },
+    {
+     "id": 45,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "wall_cap_e_jw"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wall",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "top",
+       "type": "int",
+       "value": 16
+      }
+     ]
+    },
+    {
+     "id": 46,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "bathroom_floor"
+      }
+     ]
+    },
+    {
+     "id": 47,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "hall"
+      },
+      {
+       "name": "hall",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "properties": [
+  {
+   "name": "name",
+   "type": "string",
+   "value": "brock_basement"
+  },
+  {
+   "name": "view",
+   "type": "string",
+   "value": "topdown"
+  },
+  {
+   "name": "background",
+   "type": "string",
+   "value": "{\"color\": \"#181425\"}"
+  },
+  {
+   "name": "player",
+   "type": "string",
+   "value": "titus"
+  },
+  {
+   "name": "camera",
+   "type": "string",
+   "value": "{\"zoom\": 1}"
+  }
+ ],
+ "pixelforge": {
+  "name": "brock_basement",
+  "view": "topdown",
+  "background": {
+   "color": "#181425"
+  },
+  "accents": [],
+  "player": "titus",
+  "camera": {
+   "zoom": 1
+  },
+  "tileset": "dorm",
+  "tilesets": [
+   "dorm"
+  ],
+  "layers": [
+   {
+    "name": "ground",
+    "above": false
+   }
+  ],
+  "objects": [
+   {
+    "id": 1,
+    "name": "player",
+    "type": "spawn",
+    "x": 328,
+    "y": 256
+   },
+   {
+    "id": 2,
+    "name": "basement_stairs",
+    "type": "stairs",
+    "x": 328,
+    "y": 215,
+    "to": "brock1",
+    "props": {
+     "direction": "up"
+    }
+   }
+  ],
+  "size": [
+   640,
+   368
+  ],
+  "screen": [
+   640,
+   360
+  ]
+ }
+}

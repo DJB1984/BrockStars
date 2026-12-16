@@ -1,0 +1,149 @@
+{
+  "frames": {
+    "0": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "duration": 125,
+      "pixelforge": {
+        "hurt": [
+          [
+            1,
+            4,
+            62,
+            28
+          ]
+        ],
+        "hit": []
+      }
+    },
+    "1": {
+      "frame": {
+        "x": 0,
+        "y": 65,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "duration": 125,
+      "pixelforge": {
+        "hurt": [
+          [
+            21,
+            3,
+            28,
+            58
+          ]
+        ],
+        "hit": []
+      }
+    }
+  },
+  "meta": {
+    "app": "pixelforge",
+    "version": "1.0",
+    "image": "brock1_doors.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 64,
+      "h": 129
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "brock1_doors_entrance",
+        "from": 0,
+        "to": 0,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "brock1_doors_elevator",
+        "from": 1,
+        "to": 1,
+        "direction": "forward",
+        "color": "#000000ff"
+      }
+    ],
+    "layers": [],
+    "slices": [],
+    "pixelforge": {
+      "sprite": "brock1_doors",
+      "kind": "prop",
+      "view": "topdown",
+      "class": null,
+      "origin": [
+        32,
+        32
+      ],
+      "anchor": "feet",
+      "body": {
+        "x": 1,
+        "y": 4,
+        "w": 62,
+        "h": 28
+      },
+      "animations": {
+        "brock1_doors_entrance": {
+          "anim": "entrance",
+          "loop": true,
+          "fps": 8.0,
+          "frames": 1
+        },
+        "brock1_doors_elevator": {
+          "anim": "elevator",
+          "loop": true,
+          "fps": 8.0,
+          "frames": 1
+        }
+      },
+      "prop": {
+        "layer": "world",
+        "scroll": 1.0,
+        "solid": false,
+        "footprint": [
+          1,
+          4,
+          62,
+          28
+        ],
+        "ysort": true,
+        "tiles": null
+      }
+    }
+  }
+}

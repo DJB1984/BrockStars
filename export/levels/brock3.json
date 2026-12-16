@@ -10,7 +10,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 4,
- "nextobjectid": 244,
+ "nextobjectid": 247,
  "layers": [
   {
    "type": "tilelayer",
@@ -23231,6 +23231,81 @@
      "width": 0,
      "height": 0,
      "point": true
+    },
+    {
+     "id": 244,
+     "name": "west_stairs",
+     "type": "stairs",
+     "class": "stairs",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "to",
+       "type": "string",
+       "value": "brock2"
+      },
+      {
+       "name": "direction",
+       "type": "string",
+       "value": "down"
+      }
+     ],
+     "x": 216,
+     "y": 726,
+     "width": 0,
+     "height": 0,
+     "point": true
+    },
+    {
+     "id": 245,
+     "name": "central_stairs",
+     "type": "stairs",
+     "class": "stairs",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "to",
+       "type": "string",
+       "value": "brock2"
+      },
+      {
+       "name": "direction",
+       "type": "string",
+       "value": "down"
+      }
+     ],
+     "x": 1296,
+     "y": 504,
+     "width": 0,
+     "height": 0,
+     "point": true
+    },
+    {
+     "id": 246,
+     "name": "east_stairs",
+     "type": "stairs",
+     "class": "stairs",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "to",
+       "type": "string",
+       "value": "brock2"
+      },
+      {
+       "name": "direction",
+       "type": "string",
+       "value": "down"
+      }
+     ],
+     "x": 2232,
+     "y": 726,
+     "width": 0,
+     "height": 0,
+     "point": true
     }
    ]
   }
@@ -27810,6 +27885,39 @@
      4,
      32
     ]
+   },
+   {
+    "id": 244,
+    "name": "west_stairs",
+    "type": "stairs",
+    "x": 216,
+    "y": 726,
+    "to": "brock2",
+    "props": {
+     "direction": "down"
+    }
+   },
+   {
+    "id": 245,
+    "name": "central_stairs",
+    "type": "stairs",
+    "x": 1296,
+    "y": 504,
+    "to": "brock2",
+    "props": {
+     "direction": "down"
+    }
+   },
+   {
+    "id": 246,
+    "name": "east_stairs",
+    "type": "stairs",
+    "x": 2232,
+    "y": 726,
+    "to": "brock2",
+    "props": {
+     "direction": "down"
+    }
    }
   ],
   "size": [

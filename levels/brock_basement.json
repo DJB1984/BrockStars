@@ -1,0 +1,78 @@
+{
+ "name": "brock_basement",
+ "view": "topdown",
+ "tileset": "dorm",
+ "background": {
+  "color": "#181425"
+ },
+ "legend": {
+  "c": "hall",
+  "S": "stairs",
+  "A": "wall_cap_nw",
+  "B": "wall_face_hi_n",
+  "C": "wall_cap_n",
+  "D": "wall_cap_ne",
+  "F": "wall_face_lo",
+  "I": "wall_cap_ew",
+  "Q": "wall_cap_new",
+  "k": "concrete"
+ },
+ "layers": [
+  {
+   "name": "ground",
+   "rows": [
+    "                                        ",
+    "                                        ",
+    "                                        ",
+    "   ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBD   ",
+    "   IFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFI   ",
+    "   IkkkkkkkkkkkkkISSISSSIkkkkkkkkkkkI   ",
+    "   IkkkkkkkkkkkkkISSISSSIkkkkkkkkkkkI   ",
+    "   IkkkkkkkkkkkkkISSISSSIkkkkkkkkkkkI   ",
+    "   IkkkkkkkkkkkkkISSISSSIkkkkkkkkkkkI   ",
+    "   IkkkkkkkkkkkkkISSISSSIkkkkkkkkkkkI   ",
+    "   IkkkkkkkkkkkkkISSISSSIkkkkkkkkkkkI   ",
+    "   IkkkkkkkkkkkkkISSISSSIkkkkkkkkkkkI   ",
+    "   IkkkkkkkkkkkkkIkkQkkkIkkkkkkkkkkkI   ",
+    "   IkkkkkkkkkkkkkcccccccckkkkkkkkkkkI   ",
+    "   IkkkkkkkkkkkkkcccccccckkkkkkkkkkkI   ",
+    "   IkkkkkkkkkkkkkcccccccckkkkkkkkkkkI   ",
+    "   IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkI   ",
+    "   IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkI   ",
+    "   IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkI   ",
+    "   ICCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCI   ",
+    "                                        ",
+    "                                        ",
+    "                                        "
+   ]
+  }
+ ],
+ "objects": {
+  "list": [
+   {
+    "name": "player",
+    "type": "spawn",
+    "at": [
+     328,
+     256
+    ]
+   },
+   {
+    "name": "basement_stairs",
+    "type": "stairs",
+    "at": [
+     328,
+     215
+    ],
+    "to": "brock1",
+    "props": {
+     "direction": "up"
+    }
+   }
+  ]
+ },
+ "player": "titus",
+ "camera": {
+  "zoom": 1
+ }
+}

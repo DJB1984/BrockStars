@@ -1,0 +1,38 @@
+{
+ "name": "brock1_apartment_door",
+ "type": "prop",
+ "view": "topdown",
+ "size": [
+  48,
+  80
+ ],
+ "origin": [
+  24,
+  72
+ ],
+ "footprint": [
+  16,
+  16,
+  16,
+  48
+ ],
+ "palette": {
+  "k": "outline",
+  "n": "night",
+  "d": "dark_slate",
+  "m": "slate",
+  "l": "gray",
+  "h": "light_gray",
+  "r": "rust",
+  "u": "deep_teal",
+  "a": "amber",
+  "y": "yellow"
+ },
+ "animations": {
+  "locked": {
+   "frames": [
+    "locked"
+   ]
+  }
+ }
+}

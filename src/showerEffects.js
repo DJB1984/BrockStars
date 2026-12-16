@@ -18,16 +18,13 @@ export class ShowerEffects {
       backgroundColor: '#272338', padding: { x: 5, y: 3 }, align: 'center' })
       .setOrigin(0.5, 1).setDepth(11000).setVisible(false).setInteractive({ useHandCursor: true });
     this.bubble.on('pointerdown', () => this.interact());
-    this.onKey = event => { if (!event.repeat) this.interact(); };
-    scene.input.keyboard.on('keydown-E', this.onKey);
-    scene.events.once('shutdown', () => scene.input.keyboard.off('keydown-E', this.onKey));
   }
   state() {
     return net.active ? net.combatState.showers?.[this.scene.levelName] ?? { on: [], fog: [] } : soloShowers.state(this.scene.levelName);
   }
   interact() {
     const p = this.scene.level.player;
-    if (!p?.active || this.scene.inLobby || health.health <= 0 || p.combat?.snapshot().held || p.combat?.snapshot().stunRemaining) return;
+    if (!p?.active || this.scene.inLobby || this.scene.stairs.active || health.health <= 0 || p.combat?.snapshot().held || p.combat?.snapshot().stunRemaining) return;
     if (net.active) net.combatCommand('interact');
     else soloShowers.toggle(this.scene.levelName, p);
   }

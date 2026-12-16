@@ -1,5 +1,5 @@
 {
-  "next": 72,
+  "next": 86,
   "critiques": [
     {
       "id": 1,
@@ -1199,6 +1199,258 @@
       "created": "2026-12-15T23:01:18+00:00",
       "updated": "2026-12-16T00:11:42+00:00",
       "note": "Redrew the shoulder-to-wrist motion, added a swing frame before release, and opened the throwing hand on release."
+    },
+    {
+      "id": 72,
+      "status": "fixed",
+      "text": "Ok so to start all of the rooms should still have the same looks as the other rooms",
+      "target": {
+        "asset": "brock1",
+        "level": true,
+        "region": [
+          2,
+          249,
+          175,
+          289
+        ]
+      },
+      "created": "2026-12-16T05:25:31+00:00",
+      "updated": "2026-12-16T05:28:46+00:00",
+      "note": "Matched the upper-floor dorms with paired desks, beds, wardrobes, and the same doorway trim."
+    },
+    {
+      "id": 73,
+      "status": "fixed",
+      "text": "There should be a doorway here",
+      "target": {
+        "asset": "brock1",
+        "level": true,
+        "region": [
+          1081,
+          468,
+          83,
+          125
+        ]
+      },
+      "created": "2026-12-16T05:26:04+00:00",
+      "updated": "2026-12-16T05:28:51+00:00",
+      "note": "Framed a walk-through doorway where the west corridor meets the south hall."
+    },
+    {
+      "id": 74,
+      "status": "fixed",
+      "text": "Also a doorway here as well",
+      "target": {
+        "asset": "brock1",
+        "level": true,
+        "region": [
+          1092,
+          229,
+          142,
+          55
+        ]
+      },
+      "created": "2026-12-16T05:26:18+00:00",
+      "updated": "2026-12-16T05:28:57+00:00",
+      "note": "Opened a doorway from the northwest hallway into the north lounge."
+    },
+    {
+      "id": 75,
+      "status": "fixed",
+      "text": "This is TJ's apartment so there shouldn't be any rooms here",
+      "target": {
+        "asset": "brock1",
+        "level": true,
+        "region": [
+          1509,
+          9,
+          464,
+          253
+        ]
+      },
+      "created": "2026-12-16T05:28:50+00:00",
+      "updated": "2026-12-16T05:30:22+00:00",
+      "note": "Made TJ's apartment one open space and removed the dorm partitions and furniture."
+    },
+    {
+      "id": 76,
+      "status": "fixed",
+      "text": "This would be a doorway as well",
+      "target": {
+        "asset": "brock1",
+        "level": true,
+        "region": [
+          1575,
+          482,
+          78,
+          102
+        ]
+      },
+      "created": "2026-12-16T05:30:52+00:00",
+      "updated": "2026-12-16T05:31:43+00:00",
+      "note": "Framed a walk-through doorway where the east corridor joins the central hall."
+    },
+    {
+      "id": 77,
+      "status": "fixed",
+      "text": "Could you put a super beefy door here, I want to make a little easter egg in the game so that you can eventually unlock the apartment",
+      "target": {
+        "asset": "brock1",
+        "level": true,
+        "region": [
+          1488,
+          190,
+          51,
+          78
+        ]
+      },
+      "created": "2026-12-16T05:31:45+00:00",
+      "updated": "2026-12-16T05:33:06+00:00",
+      "note": "Added a reinforced locked door that blocks entry and conceals the apartment."
+    },
+    {
+      "id": 78,
+      "status": "fixed",
+      "text": "These rooms are unnecesary, you can absorb these into the bathroom",
+      "target": {
+        "asset": "brock1",
+        "level": true,
+        "region": [
+          1475,
+          272,
+          125,
+          246
+        ]
+      },
+      "created": "2026-12-16T05:35:08+00:00",
+      "updated": "2026-12-16T05:36:15+00:00",
+      "note": "Merged both side rooms into the east washroom and kept its hallway entrance."
+    },
+    {
+      "id": 79,
+      "status": "fixed",
+      "text": "The elevator actually faces east and should be touching the bathroom",
+      "target": {
+        "asset": "brock1",
+        "level": true,
+        "region": [
+          1151,
+          305,
+          130,
+          149
+        ]
+      },
+      "created": "2026-12-16T05:35:59+00:00",
+      "updated": "2026-12-16T05:38:28+00:00",
+      "note": "Attached the elevator to the west washroom and turned its doors toward the east hall."
+    },
+    {
+      "id": 80,
+      "status": "fixed",
+      "text": "additional bathrooms are unnecessary.",
+      "target": {
+        "asset": "brock1",
+        "level": true,
+        "region": [
+          1018,
+          260,
+          135,
+          256
+        ]
+      },
+      "created": "2026-12-16T05:36:29+00:00",
+      "updated": "2026-12-16T05:38:38+00:00",
+      "note": "Removed the auxiliary rooms by merging their space into the west washroom."
+    },
+    {
+      "id": 81,
+      "status": "fixed",
+      "text": "There is no wall here this is just an open lounge",
+      "target": {
+        "asset": "brock1",
+        "level": true,
+        "region": [
+          1238,
+          581,
+          102,
+          81
+        ]
+      },
+      "created": "2026-12-16T05:39:09+00:00",
+      "updated": "2026-12-16T05:40:08+00:00",
+      "note": "Opened the south lounge to the lobby and kept its wood floor visible from the hall."
+    },
+    {
+      "id": 82,
+      "status": "fixed",
+      "text": "There needs to be stairs here that go down and up because there is a basement, also you can shift them over so that they aren't quite so pushed into the middle area",
+      "target": {
+        "asset": "brock1",
+        "level": true,
+        "region": [
+          1326,
+          279,
+          167,
+          252
+        ]
+      },
+      "created": "2026-12-16T05:40:06+00:00",
+      "updated": "2026-12-16T05:42:28+00:00",
+      "note": "Moved the two stair flights beside the east washroom and connected them to floor 2 and a playable basement landing."
+    },
+    {
+      "id": 83,
+      "status": "fixed",
+      "text": "They should be on opposite sides of the room and they can be shorter.",
+      "target": {
+        "asset": "brock1",
+        "level": true,
+        "region": [
+          1386,
+          329,
+          128,
+          126
+        ]
+      },
+      "created": "2026-12-16T05:42:58+00:00",
+      "updated": "2026-12-16T05:43:56+00:00",
+      "note": "Shortened both flights and placed them at opposite ends of the stairwell with a clear landing between them."
+    },
+    {
+      "id": 84,
+      "status": "fixed",
+      "text": "Can you make the stairs that go up be in the top right corner and the ones that go down be in the bottom right. also you can extend them up to the wall of the lounge that is above",
+      "target": {
+        "asset": "brock1",
+        "level": true,
+        "region": [
+          1342,
+          266,
+          180,
+          253
+        ]
+      },
+      "created": "2026-12-16T06:03:01+00:00",
+      "updated": "2026-12-16T06:04:54+00:00",
+      "note": "Extended the stairwell to the lounge wall and gave the upper-right and lower-right flights their own prompts."
+    },
+    {
+      "id": 85,
+      "status": "fixed",
+      "text": "There should be an entrance here and the south side should be a wall",
+      "target": {
+        "asset": "brock1",
+        "level": true,
+        "region": [
+          1351,
+          343,
+          161,
+          84
+        ]
+      },
+      "created": "2026-12-16T06:04:53+00:00",
+      "updated": "2026-12-16T06:06:01+00:00",
+      "note": "Opened the west side of the stairwell to the lobby and closed the south side with a wall."
     }
   ]
 }

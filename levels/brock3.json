@@ -2166,6 +2166,27 @@
      512
     ],
     "state": "south"
+   },
+   {
+    "name": "west_stairs",
+    "type": "stairs",
+    "at": [216, 726],
+    "to": "brock2",
+    "props": {"direction": "down"}
+   },
+   {
+    "name": "central_stairs",
+    "type": "stairs",
+    "at": [1296, 504],
+    "to": "brock2",
+    "props": {"direction": "down"}
+   },
+   {
+    "name": "east_stairs",
+    "type": "stairs",
+    "at": [2232, 726],
+    "to": "brock2",
+    "props": {"direction": "down"}
    }
   ]
  },

@@ -9,8 +9,7 @@ import { registerLevelWalls } from '../combat/walls.js';
 const QUICK_ROOM = 'LOCAL';
 
 // Loads everything `pixelforge export` wrote (export/index.json lists it) with a progress bar, makes every
-// animation, then starts the first level: ?level=NAME in the URL, else a level called "start", else the
-// first one in the index.
+// animation, then starts the requested level, a level called "start", or Brock's third floor by default.
 // Before the level, the lobby (src/ui) puts the player in the shared game (net.stay, WORLD_ROOM). It's skipped:
 //   on the local test server (`npm run local`, or ?quick): straight into the level, joining room LOCAL in
 //     the background, so every open tab plays together;
@@ -42,7 +41,7 @@ export class Boot extends Phaser.Scene {
     }
     const params = new URLSearchParams(location.search);
     const asked = params.get('level');
-    const first = [asked, 'start'].find((n) => levels.includes(n)) ?? levels[0];
+    const first = [asked, 'start', 'brock3'].find((n) => levels.includes(n)) ?? levels[0];
     if (!first) {
       this.add.text(8, 8, 'No levels yet.\nRun: pixelforge new-level start\nthen: pixelforge export',
                     { fontFamily: 'monospace', fontSize: '10px', color: '#c0cbdc' });
