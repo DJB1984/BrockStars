@@ -1,12 +1,21 @@
 // Shared shower rules for solo play and the multiplayer host.
 export const SHOWER = Object.freeze({ damage: 5, interval: 1000, fogIn: 20000, fogOut: 15000, reach: 38 });
+const showerBasinSizes = new Map([
+  ['shower_stall_central', { width: 34, height: 32 }],
+  ['shower_stall_deep', { width: 34, height: 48 }],
+  ['shower_stall_large', { width: 50, height: 48 }],
+  ['shower_stall_accessible', { width: 72, height: 56 }],
+]);
 const levels = new Map();
 export const levelShowers = name => levels.get(name) ?? { showers: [], rooms: [] };
 export function registerLevelShowers(name, data) {
   if (!data) return;
   const gids = new Set();
-  for (const set of data.tilesets ?? []) for (const tile of set.tiles ?? [])
-    if (tile.properties?.some(p => p.name === 'name' && p.value === 'bathroom_floor')) gids.add(set.firstgid + tile.id);
+  for (const set of data.tilesets ?? []) for (const tile of set.tiles ?? []) {
+    if (tile.properties?.some(p =>
+      (p.name === 'name' && p.value === 'bathroom_floor') || (p.name === 'showerRoom' && p.value === true)
+    )) gids.add(set.firstgid + tile.id);
+  }
   const cells = new Int32Array(data.width * data.height).fill(-1), floor = new Set();
   for (const layer of data.layers ?? []) if (layer.type === 'tilelayer')
     layer.data?.forEach((gid, i) => { if (gids.has(gid & 0x1fffffff)) floor.add(i); });
@@ -23,9 +32,10 @@ export function registerLevelShowers(name, data) {
     }
     rooms.push(rects);
   }
-  const showers = (data.pixelforge?.objects ?? []).filter(o => o.prop === 'shower_stall_central').map(o => {
-    // Art is 44x50, origin (22,18), with a solid left divider.
-    const zone = { x: o.x-16, y: o.y, width: 34, height: 32 };
+  const showers = (data.pixelforge?.objects ?? []).filter(o => showerBasinSizes.has(o.prop)).map(o => {
+    // The usable basin excludes the divider and outer trim.
+    const { width, height } = showerBasinSizes.get(o.prop);
+    const zone = { x: o.x - width / 2 + 1, y: o.y, width, height };
     const x = zone.x+zone.width/2, y = zone.y+zone.height/2;
     return { id: o.id, x, y, zone, room: cells[Math.floor(y/th)*data.width+Math.floor(x/tw)] };
   });
@@ -36,6 +46,7 @@ export function nearestShower(def, position) {
   for (const s of def.showers) {
     const room = def.rooms[s.room];
     if (!room?.some(r => position.x >= r.x && position.x < r.x+r.width && position.y-1 >= r.y && position.y-1 < r.y+r.height)) continue;
+    if (underShower(s, position)) return s;
     const d = Math.hypot(s.x-position.x, s.y-position.y);
     if (d < distance) { nearest = s; distance = d; }
   }

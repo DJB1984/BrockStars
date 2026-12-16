@@ -5,13 +5,13 @@
   "name": "dorm",
   "image": "dorm.png",
   "imagewidth": 135,
-  "imageheight": 101,
+  "imageheight": 118,
   "tilewidth": 16,
   "tileheight": 16,
   "margin": 0,
   "spacing": 1,
   "columns": 8,
-  "tilecount": 48,
+  "tilecount": 49,
   "tiles": [
     {
       "id": 0,
@@ -887,6 +887,21 @@
           "value": true
         }
       ]
+    },
+    {
+      "id": 48,
+      "properties": [
+        {
+          "name": "name",
+          "type": "string",
+          "value": "bathroom_carpet"
+        },
+        {
+          "name": "showerRoom",
+          "type": "bool",
+          "value": true
+        }
+      ]
     }
   ],
   "pixelforge": {
@@ -939,7 +954,8 @@
       "wall_cap_w_je",
       "wall_cap_e_jw",
       "bathroom_floor",
-      "hall"
+      "hall",
+      "bathroom_carpet"
     ],
     "properties": [
       {},
@@ -1097,6 +1113,9 @@
       {},
       {
         "hall": true
+      },
+      {
+        "showerRoom": true
       }
     ],
     "animations": {},

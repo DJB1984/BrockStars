@@ -1,0 +1,37 @@
+{
+ "name": "bed_double_white",
+ "type": "prop",
+ "view": "topdown",
+ "size": [
+  64,
+  80
+ ],
+ "origin": [
+  32,
+  80
+ ],
+ "footprint": [
+  1,
+  11,
+  62,
+  67
+ ],
+ "palette": {
+  "k": "outline",
+  "T": "tan",
+  "o": "clay",
+  "b": "brown",
+  "e": "dark_brown",
+  "w": "white",
+  "W": "#eef1f7",
+  "h": "light_gray",
+  "l": "gray"
+ },
+ "animations": {
+  "idle": {
+   "frames": [
+    "idle"
+   ]
+  }
+ }
+}

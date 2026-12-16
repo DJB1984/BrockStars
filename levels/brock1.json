@@ -51,48 +51,49 @@
   "n": "wall_cap_ne_jw",
   "p": "wall_cap_w_je",
   "q": "wall_cap_e_jw",
-  "w": "wood"
+  "w": "wood",
+  "s": "bathroom_carpet"
  },
  "layers": [
   {
    "name": "ground",
    "rows": [
-    "                                                                               CCCCCCCC                                                                  ",
-    "                                   ABBBBBBBBABBBBBBBBABBBBBBBBABBBBBBBBABBBBBBBIkFFFFkIBBBBBBBABBBBBBBBBBBBBBBBBBBBBBBBBBBD                              ",
-    "                                   IFFFFFFFFIFFFFFFFFIFFFFFFFFIFFFFFFFFIFFFFFFFIkkkkkkIFFFFFFFIFFFFFFFFFFFFFFFFFFFFFFFFFFFI                              ",
-    "                                   IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIwwwwwwwIkkkkkkIwwwwwwwIrrrrrrrrrrrrrrrrrrrrrrrrrrrI                              ",
-    "                                   IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIwwwwwwwIkkkkkkIwwwwwwwIrrrrrrrrrrrrrrrrrrrrrrrrrrrI                              ",
-    "                                   IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIwwwwwwwwwwwwwwwwwwwwwwIrrrrrrrrrrrrrrrrrrrrrrrrrrrI                              ",
-    "                                   IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIwwwwwwwwwwwwwwwwwwwwwwIrrrrrrrrrrrrrrrrrrrrrrrrrrrI                              ",
-    "                                   IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIwwwwwwwwwwwwwwwwwwwwwwIrrrrrrrrrrrrrrrrrrrrrrrrrrrI                              ",
-    "                                   IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIwwwwwwwwwwwwwwwwwwwwwwIrrrrrrrrrrrrrrrrrrrrrrrrrrrI                              ",
-    "                                   IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIwwwwwwwwwwwwwwwwwwwwwwIrrrrrrrrrrrrrrrrrrrrrrrrrrrI                              ",
-    "                                   IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIwwwwwwwwwwwwwwwwwwwwwwIrrrrrrrrrrrrrrrrrrrrrrrrrrrI                              ",
-    "                                   IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIwwwwwwwwwwwwwwwwwwwwwwIrrrrrrrrrrrrrrrrrrrrrrrrrrrI                              ",
-    "                                   IBJrrrKBBIBJrrrKBBIBJrrrKBBIBJrrrKBBIwwwwwwwwwwwwwwwwwwwwwwIrrrrrrrrrrrrrrrrrrrrrrrrrrrI                              ",
-    "                                   AFMrrrNFFAFMrrrNFFAFMrrrNFFAFMrrrNFFIwwwwwwwwwwwwwwwwwwwwwwcrrrrrrrrrrrrrrrrrrrrrrrrrrrI                              ",
-    "                                  EccccccccccccccccccccccccccccccccccccwwwwwwwwwwwwwwwwwwwwwwwcrrrrrrrrrrrrrrrrrrrrrrrrrrrI                              ",
-    "                                  EccccccccccccccccccccccccccccccccccccwwwwwwwwwwwwwwwwwwwwwwwcrrrrrrrrrrrrrrrrrrrrrrrrrrrI                              ",
+    "                                                                                 CCCCCCCC                                                                ",
+    "                                   ABBBBBBBBABBBBBBBBABBBBBBBBABBBBBBBBABBBBBBBBBIkFFFFkIBBBBBABBBBBBBBBBBBBBBBBBBBBBBBBBBD                              ",
+    "                                   IFFFFFFFFIFFFFFFFFIFFFFFFFFIFFFFFFFFIFFFFFFFFFIkkkkkkIFFFFFIFFFFFFFFFFFFFFFFFFFFFFFFFFFI                              ",
+    "                                   IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIwwwwwwwwwIkkkkkkIwwwwwIwwwwwwwwwwwrrrrrrrrrrrrrrrrI                              ",
+    "                                   IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIwwwwwwwwwIkkkkkkIwwwwwIwwwwwwwwwwwrrrrrrrrrrrrrrrrI                              ",
+    "                                   IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIwwwwwwwwwwwwwwwwwwwwwwIwwwwwwwwwwwrrrrrrrrrrrrrrrrI                              ",
+    "                                   IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIwwwwwwwwwwwwwwwwwwwwwwIwwwwwwwwwwwrrrrrrrrrrrrrrrrI                              ",
+    "                                   IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIwwwwwwwwwwwwwwwwwwwwwwIwwwwwwwwwwwrrrrrrrrrrrrrrrrI                              ",
+    "                                   IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIwwwwwwwwwwwwwwwwwwwwwwIwwwwwwwwwwwrrrrrrrrrrrrrrrrI                              ",
+    "                                   IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIwwwwwwwwwwwwwwwwwwwwwwIrrrrrrrrrrrrrrrrrrABBBBBBBBD                              ",
+    "                                   IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIwwwwwwwwwwwwwwwwwwwwwwIrrrrrrrrrrrrrrrrrrIFFFFFFFFI                              ",
+    "                                   IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIwwwwwwwwwwwwwwwwwwwwwwIrrrrrrrrrrrrrrrrrrIssssssssI                              ",
+    "                                   IBJrrrKBBIBJrrrKBBIBJrrrKBBIBJrrrKBBIwwwwwwwwwwwwwwwwwwwwwwIrrrrrrrrrrrrrrrrrrIssssssssI                              ",
+    "                                   AFMrrrNFFAFMrrrNFFAFMrrrNFFAFMrrrNFFIwwwwwwwwwwwwwwwwwwwwwwcrrrrrrrrrrrrrrrrrrrssssssssI                              ",
+    "                                  EccccccccccccccccccccccccccccccccccccwwwwwwwwwwwwwwwwwwwwwwwcrrrrrrrrrrrrrrrrrrrssssssssI                              ",
+    "                                  EccccccccccccccccccccccccccccccccccccwwwwwwwwwwwwwwwwwwwwwwwcrrrrrrrrrrrrrrrrrrrssssssssI                              ",
     "ABBBBBBBBABBBBBBBBABBBBBBBBABBBBBBBBDccccccccccccccccccccccccccccccccccACCCCCwwwwwwwwwACCCCCCCDCCCCCCCCCCCCCCCCCCCCCABBBBBBBBABBBBBBBBABBBBBBBBABBBBBBBBD",
     "IFFFFFFFFIFFFFFFFFIFFFFFFFFIFFFFFFFFIcccABBBBBBBBBBBBBBBBBBBBBBBBBBBBBDcccccccccccccccIFFFFFFFABBBBBBBBBBBBBBBBBBBBBDFFFFFFFFIFFFFFFFFIFFFFFFFFIFFFFFFFFI",
     "IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIcccIFFFFFFFFFFFFFFFFFFFFFFFFFFFFFIcccccccccccccccIkkkkSSSIFFFFFFFFFFFFFFFFFFFFFIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrI",
     "IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIcccIbbbbbbbbbbbbbbbbbbbbbbbbbbbbbIcccccccccccccccIkkkkSSSIbbbbbbbbbbbbbbbbbbbbbIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrI",
     "IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIcccIbbbbbbbbbbbbbbbbbbbbbbbbbbbbbICCCCCDcccccccccIkkkkSSSIbbbbbbbbbbbbbbbbbbbbbIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrI",
-    "IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIcccbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbIGGGGGIcccccccccIkkkkSSSIbbbbbbbbbbbbbbbbbbbbbIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrI",
-    "IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIcccbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbIGGGGGIccccccccckkkkkkkkIbbbbbbbbbbbbbbbbbbbbbIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrI",
-    "IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIcccbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbIGGGGGIccccccccckkkkkkkkIbbbbbbbbbbbbbbbbbbbbbIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrI",
+    "IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIcccIbbbbbbbbbbbbbbbbbbbbbbbbbbbbbIGGGGGIcccccccccIkkkkSSSIbbbbbbbbbbbbbbbbbbbbbIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrI",
     "IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIcccIbbbbbbbbbbbbbbbbbbbbbbbbbbbbbIGGGGGIccccccccckkkkkkkkIbbbbbbbbbbbbbbbbbbbbbIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrI",
     "IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIcccIbbbbbbbbbbbbbbbbbbbbbbbbbbbbbIGGGGGIccccccccckkkkkkkkIbbbbbbbbbbbbbbbbbbbbbIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrI",
-    "IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIcccIbbbbbbbbbbbbbbbbbbbbbbbbbbbbbICCCCCDcccccccccIkkkkkkkIbbbbbbbbbbbbbbbbbbbbbIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrI",
+    "IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIcccbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbIGGGGGIccccccccckkkkkkkkIbbbbbbbbbbbbbbbbbbbbbIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrI",
+    "IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIcccbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbIGGGGGIccccccccckkkkkkkkIbbbbbbbbbbbbbbbbbbbbbIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrI",
+    "IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIcccbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbICCCCCDcccccccccIkkkkkkkIbbbbbbbbbbbbbbbbbbbbbIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrI",
     "IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIcccIbbbbbbbbbbbbbbbbbbbbbbbbbbbbbIcccccccccccccccIkkkkSSSIbbbbbbbbbbbbbbbbbbbbbIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrI",
     "IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIcccIbbbbbbbbbbbbbbbbbbbbbbbbbbbbbIcccccccccccccccIkkkkSSSIbbbbbbbbbbbbbbbbbbbbbIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrI",
     "IBJrrrKBBIBJrrrKBBIBJrrrKBBIBJrrrKBBIcccIbbbbbbbbbbbbbbbbbbbbbbbbbbbbbIcccccccccccccccIkkkkSSSIbbbbbbbbbbbbbbbbbbbbbIBJrrrKBBIBJrrrKBBIBJrrrKBBIBJrrrKBBI",
-    "AFMrrrNFFAFMrrrNFFAFMrrrNFFAFMrrrNFFDcccACCCCbbbbCCCCCCCCCCCCCCCCCCCCCDcccccccccccccccIkkkkSSSACCCCCCCCCbbbbCCCCCCCCDFMrrrNFFAFMrrrNFFAFMrrrNFFAFMrrrNFFD",
-    "EcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccIcccccccccccccccACCCCCCCDcccccccIcccccccccccccccccccccccccccccccccccccccccccccccccH",
+    "AFMrrrNFFAFMrrrNFFAFMrrrNFFAFMrrrNFFDcccACCCCCCCbbbbCCCCCCCCCCCCCCCCCCDcccccccccccccccIkkkkSSSACCCCCCCCCCCbbbbCCCCCCDFMrrrNFFAFMrrrNFFAFMrrrNFFAFMrrrNFFD",
+    "EcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccIcccccccccccccccACCCCCCCCCDcccccccccccccccccccccccccccccccccccccccccccccccccccccccH",
     "EcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccH",
     "EcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccH",
     "EcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccH",
-    "EcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccQcccccccccccccccccccccccccccccccQcccccccccccccccccccccccccccccccccccccccccccccccccH",
+    "EcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccQcccccccccccccccccccccccccQcccccccccccccccccccccccccccccccccccccccccccccccccccccccH",
     "ABJrrrKBBABBkkkkBBBDBJrrrKBBABJrrrKBBABJrrrKBBABJrrrKBBAJrrrKBjBJrrrKBDcccccccccccccccccccccccccABJrrrKBBABJrrrKBBABJrrrKBBABJrrrKBBABBkkkkBBDBBJrrrKBBBD",
     "IFMrrrNFFIFFkkkkFFFIFMrrrNFFIFMrrrNFFIFMrrrNFFIFMrrrNFFIMrrrNFIFMrrrNFAcccccccccccccccccABrrrrBBDFMrrrNFFIFMrrrNFFIFMrrrNFFIFMrrrNFFIFFkkkkFFIFFMrrrNFFFI",
     "IrrrrrrrrIkkkkkkkkkIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrIrrrrrrrIcccccccccccccccccIFrrrrFFIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIkkkkkkkkIrrrrrrrrrrI",
@@ -102,8 +103,8 @@
     "IrrrrrrrrIkkkkSSSkkIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrIrrrrrrrIcccccccccccccccccIrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIkkkSSSkkIrrrrrrrrrrI",
     "IrrrrrrrrIkkkkSSSkkIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrIrrrrrrrIcccccccccccccccccIrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIkkkSSSkkIrrrrrrrrrrI",
     "IrrrrrrrrIkkkkSSSkkIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrIrrrrrrrIcccccccccccccccccIrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIkkkSSSkkIrrrrrrrrrrI",
-    "IrrrrrrrrIkkkkSSSkkIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrIrrrrrrrIcccccccccckkkkkkkkrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIkkkSSSkkIrrrrrrrrrrI",
-    "IrrrrrrrrIkkkkSSSkkIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrIrrrrrrrIcccccccccckkkkkkkkrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIkkkSSSkkIrrrrrrrrrrI",
+    "IrrrrrrrrIkkkkSSSkkIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrIrrrrrrrIccccccccccIccccccIrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIkkkSSSkkIrrrrrrrrrrI",
+    "IrrrrrrrrIkkkkSSSkkIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrIrrrrrrrIccccccccccIccccccIrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIkkkSSSkkIrrrrrrrrrrI",
     "IrrrrrrrrIkkkkSSSkkIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrIrrrrrrrIccccccccccIccccccIrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIkkkSSSkkIrrrrrrrrrrI",
     "IrrrrrrrrIkkkkSSSkkIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrIrrrrrrrIccccccccccIccccccIrrrrrrrHrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIkkkSSSkkIrrrrrrrrrrI",
     "IrrrrrrrrIkkkkSSSkkIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrIrrrrrrrHccccccccccIccccccICCCCCCCErrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIkkkSSSkkIrrrrrrrrrrI",
@@ -119,7 +120,7 @@
    "rows": [
     ".........................................................................................................................................................",
     "......................................UVW......UVW......UVW......UVW......UVW............UVW......UVW.........UVW....UVW.................................",
-    "......................................XYZ......XYZ......XYZ......XYZ......XYZ....e..i....XYZ......XYZ.........XYZ....XYZ.................................",
+    "......................................XYZ......XYZ......XYZ......XYZ......XYZ......e..i..XYZ......XYZ.........XYZ....XYZ.................................",
     ".........................................................................................................................................................",
     ".........................................................................................................................................................",
     ".........................................................................................................................................................",
@@ -147,7 +148,7 @@
     ".........................................................................................................................................................",
     ".........................................................................................................................................................",
     ".........................................................................................................................................................",
-    ".............................................f..h.......................................................f..h.............................................",
+    "................................................f..h......................................................f..h...........................................",
     ".........................................................................................................................................................",
     ".........................................................................................................................................................",
     ".........................................................................................................................................................",
@@ -473,13 +474,6 @@
     ]
    },
    {
-    "prop": "couch",
-    "at": [
-     1432,
-     98
-    ]
-   },
-   {
     "prop": "table",
     "at": [
      1216,
@@ -490,30 +484,79 @@
     "prop": "table",
     "at": [
      1432,
-     164
+     196
     ]
    },
    {
-    "prop": "desk",
+    "prop": "apartment_kitchen",
     "at": [
-     1552,
-     80
-    ],
-    "state": "front"
+     1604,
+     92
+    ]
    },
    {
-    "prop": "couch",
+    "prop": "couch_east",
     "at": [
-     1654,
-     101
+     1600,
+     240
+    ]
+   },
+   {
+    "prop": "apartment_tv",
+    "at": [
+     1795,
+     208
+    ]
+   },
+   {
+    "prop": "toilet",
+    "at": [
+     1854,
+     208
+    ]
+   },
+   {
+    "prop": "shower_stall_central",
+    "at": [
+     1917,
+     194
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "table",
+    "at": [
+     1680,
+     214
+    ]
+   },
+   {
+    "prop": "apartment_nightstand",
+    "at": [
+     1840,
+     84
+    ]
+   },
+   {
+    "prop": "bed_double_white",
+    "at": [
+     1888,
+     128
+    ]
+   },
+   {
+    "prop": "apartment_nightstand",
+    "at": [
+     1936,
+     84
     ]
    },
    {
     "name": "North entrance",
     "type": "landmark",
     "at": [
-     1320,
-     37
+     1360,
+     38
     ],
     "prop": "brock1_doors",
     "state": "entrance"
@@ -529,24 +572,72 @@
    {
     "prop": "bathroom_sink_compact",
     "at": [
+     670,
+     480
+    ],
+    "state": "south"
+   },
+   {
+    "prop": "bathroom_sink_compact",
+    "at": [
+     698,
+     480
+    ],
+    "state": "south"
+   },
+   {
+    "prop": "bathroom_sink_compact",
+    "at": [
+     726,
+     480
+    ],
+    "state": "south"
+   },
+   {
+    "prop": "bathroom_sink_compact",
+    "at": [
+     754,
+     480
+    ],
+    "state": "south"
+   },
+   {
+    "prop": "urinal",
+    "at": [
      672,
-     323
+     332
     ],
     "state": "north"
    },
    {
-    "prop": "bathroom_sink_compact",
+    "prop": "urinal",
     "at": [
      704,
-     323
+     332
     ],
     "state": "north"
    },
    {
-    "prop": "bathroom_sink_compact",
+    "prop": "urinal",
     "at": [
      736,
-     323
+     332
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "urinal",
+    "at": [
+     768,
+     332
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "toilet_stall_compact",
+    "at": [
+     800,
+     340
     ],
     "state": "north"
    },
@@ -554,55 +645,111 @@
     "prop": "toilet_stall_compact",
     "at": [
      832,
-     379
+     340
     ],
     "state": "north"
    },
    {
     "prop": "toilet_stall_compact",
     "at": [
-     880,
-     379
+     864,
+     340
     ],
     "state": "north"
    },
    {
     "prop": "toilet_stall_compact",
     "at": [
-     928,
-     379
+     896,
+     340
     ],
     "state": "north"
    },
    {
-    "prop": "shower_stall_central",
-    "at": [
-     888,
-     472
-    ],
-    "state": "south"
-   },
-   {
-    "prop": "shower_stall_central",
+    "prop": "shower_stall_large",
     "at": [
      944,
-     472
-    ],
-    "state": "south"
-   },
-   {
-    "prop": "bathroom_sink_compact",
-    "at": [
-     1616,
-     324
+     322
     ],
     "state": "north"
    },
    {
-    "prop": "bathroom_sink_compact",
+    "prop": "shower_stall_large",
     "at": [
-     1648,
-     324
+     1014,
+     322
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "shower_stall_large",
+    "at": [
+     1084,
+     322
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "shower_stall_large",
+    "at": [
+     944,
+     432
+    ],
+    "state": "south"
+   },
+   {
+    "prop": "shower_stall_large",
+    "at": [
+     1005,
+     432
+    ],
+    "state": "south"
+   },
+   {
+    "prop": "shower_stall_accessible",
+    "at": [
+     1077,
+     424
+    ],
+    "state": "south"
+   },
+   {
+    "prop": "shower_stall_deep",
+    "at": [
+     1542,
+     322
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "shower_stall_deep",
+    "at": [
+     1587,
+     322
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "shower_stall_deep",
+    "at": [
+     1632,
+     322
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "toilet_stall_compact",
+    "at": [
+     1672,
+     340
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "toilet_stall_compact",
+    "at": [
+     1704,
+     340
     ],
     "state": "north"
    },
@@ -610,39 +757,103 @@
     "prop": "toilet_stall_compact",
     "at": [
      1736,
-     379
+     340
     ],
     "state": "north"
    },
    {
     "prop": "toilet_stall_compact",
     "at": [
-     1784,
-     379
+     1768,
+     340
     ],
     "state": "north"
    },
    {
-    "prop": "toilet_stall_compact",
+    "prop": "urinal",
     "at": [
-     1824,
-     379
+     1793,
+     332
     ],
     "state": "north"
    },
    {
-    "prop": "shower_stall_central",
+    "prop": "urinal",
     "at": [
-     1760,
-     472
+     1810,
+     332
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "urinal",
+    "at": [
+     1827,
+     332
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "urinal",
+    "at": [
+     1844,
+     332
+    ],
+    "state": "north"
+   },
+   {
+    "prop": "shower_stall_accessible",
+    "at": [
+     1561,
+     424
     ],
     "state": "south"
    },
    {
-    "prop": "shower_stall_central",
+    "prop": "shower_stall_deep",
     "at": [
-     1816,
-     472
+     1628,
+     432
+    ],
+    "state": "south"
+   },
+   {
+    "prop": "shower_stall_deep",
+    "at": [
+     1673,
+     432
+    ],
+    "state": "south"
+   },
+   {
+    "prop": "bathroom_sink_compact",
+    "at": [
+     1772,
+     480
+    ],
+    "state": "south"
+   },
+   {
+    "prop": "bathroom_sink_compact",
+    "at": [
+     1796,
+     480
+    ],
+    "state": "south"
+   },
+   {
+    "prop": "bathroom_sink_compact",
+    "at": [
+     1820,
+     480
+    ],
+    "state": "south"
+   },
+   {
+    "prop": "bathroom_sink_compact",
+    "at": [
+     1844,
+     480
     ],
     "state": "south"
    },
@@ -1022,8 +1233,8 @@
     "name": "South entrance",
     "type": "landmark",
     "at": [
-     1352,
-     840
+     1360,
+     838
     ],
     "prop": "brock1_doors",
     "state": "entrance"

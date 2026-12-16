@@ -1,0 +1,35 @@
+{
+ "name": "apartment_nightstand",
+ "type": "prop",
+ "view": "topdown",
+ "size": [
+  24,
+  28
+ ],
+ "origin": [
+  12,
+  28
+ ],
+ "footprint": [
+  1,
+  11,
+  22,
+  15
+ ],
+ "palette": {
+  "k": "outline",
+  "T": "tan",
+  "o": "clay",
+  "b": "brown",
+  "e": "dark_brown",
+  "s": "sand",
+  "w": "white"
+ },
+ "animations": {
+  "idle": {
+   "frames": [
+    "idle"
+   ]
+  }
+ }
+}

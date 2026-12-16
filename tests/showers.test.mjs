@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { registerLevelShowers, levelShowers, ShowerWorld, nearestShower } from '../src/showers.js';
 import { RoomCombat } from '../src/net/combat.js';
 registerLevelShowers('brock3', JSON.parse(readFileSync(new URL('../export/levels/brock3.json', import.meta.url))));
+registerLevelShowers('brock1', JSON.parse(readFileSync(new URL('../export/levels/brock1.json', import.meta.url))));
 const def = levelShowers('brock3'), shower = def.showers[0];
 
 test('map has 12 individually toggled showers in two isolated bathrooms', () => {
@@ -81,4 +82,40 @@ test('all six bottom showers toggle and burn at the back wall, without reaching 
     assert.equal(arena.tick(players,1000).fighters.a.health,120);
     assert.equal(arena.tick(players,2000).fighters.a.health,115);
   }
+});
+
+test('each Brock 1 dorm bathroom has six working showers including a wider stall', () => {
+  const level = levelShowers('brock1');
+  const widest = Math.max(...level.showers.map(s => s.zone.width));
+  const accessibleStalls = level.showers.filter(s => s.zone.width === widest);
+  assert.equal(accessibleStalls.length, 2);
+  assert.equal(new Set(accessibleStalls.map(s => s.room)).size, 2);
+  for (const accessible of accessibleStalls) {
+    assert.ok(level.rooms[accessible.room]);
+    const stalls = level.showers.filter(s => s.room === accessible.room);
+    assert.equal(stalls.length, 6);
+    assert.equal(stalls.filter(s => s.zone.width < accessible.zone.width).length, 5);
+    for (const stall of stalls) {
+      assert.ok(stall.zone.height > shower.zone.height);
+      assert.equal(nearestShower(level, stall)?.id, stall.id);
+    }
+    const world = new ShowerWorld();
+    const corner = { x: accessible.zone.x + 1, y: accessible.zone.y + accessible.zone.height };
+    assert.equal(world.toggle('brock1', corner), true);
+    assert.equal(world.burning('brock1', corner), true);
+    assert.equal(world.burning('brock1', { x: accessible.zone.x + accessible.zone.width - 1, y: accessible.y }), true);
+    assert.equal(world.burning('brock1', { x: accessible.zone.x + accessible.zone.width, y: accessible.y }), false);
+  }
+});
+
+test('the apartment shower works over carpet and steams only its own bathroom', () => {
+  const level = levelShowers('brock1');
+  const apartment = level.showers.find(s => s.y < 256);
+  assert.ok(apartment && level.rooms[apartment.room]);
+  assert.equal(level.showers.filter(s => s.room === apartment.room).length, 1);
+  const world = new ShowerWorld();
+  assert.equal(world.toggle('brock1', apartment), true);
+  assert.equal(world.burning('brock1', apartment), true);
+  world.update(20000);
+  assert.deepEqual(world.state('brock1').fog, level.rooms.map((_, room) => Number(room === apartment.room)));
 });

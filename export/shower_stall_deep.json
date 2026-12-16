@@ -1,0 +1,149 @@
+{
+  "frames": {
+    "0": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 44,
+        "h": 66
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 44,
+        "h": 66
+      },
+      "sourceSize": {
+        "w": 44,
+        "h": 66
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.2727272727272727
+      },
+      "duration": 125,
+      "pixelforge": {
+        "hurt": [
+          [
+            0,
+            0,
+            44,
+            66
+          ]
+        ],
+        "hit": []
+      }
+    },
+    "1": {
+      "frame": {
+        "x": 0,
+        "y": 67,
+        "w": 44,
+        "h": 66
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 44,
+        "h": 66
+      },
+      "sourceSize": {
+        "w": 44,
+        "h": 66
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.2727272727272727
+      },
+      "duration": 125,
+      "pixelforge": {
+        "hurt": [
+          [
+            0,
+            2,
+            44,
+            64
+          ]
+        ],
+        "hit": []
+      }
+    }
+  },
+  "meta": {
+    "app": "pixelforge",
+    "version": "1.0",
+    "image": "shower_stall_deep.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 44,
+      "h": 133
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "shower_stall_deep_north",
+        "from": 0,
+        "to": 0,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "shower_stall_deep_south",
+        "from": 1,
+        "to": 1,
+        "direction": "forward",
+        "color": "#000000ff"
+      }
+    ],
+    "layers": [],
+    "slices": [],
+    "pixelforge": {
+      "sprite": "shower_stall_deep",
+      "kind": "prop",
+      "view": "topdown",
+      "class": null,
+      "origin": [
+        22,
+        18
+      ],
+      "anchor": "feet",
+      "body": {
+        "x": 0,
+        "y": 18,
+        "w": 4,
+        "h": 48
+      },
+      "animations": {
+        "shower_stall_deep_north": {
+          "anim": "north",
+          "loop": true,
+          "fps": 8.0,
+          "frames": 1
+        },
+        "shower_stall_deep_south": {
+          "anim": "south",
+          "loop": true,
+          "fps": 8.0,
+          "frames": 1
+        }
+      },
+      "prop": {
+        "layer": "world",
+        "scroll": 1.0,
+        "solid": true,
+        "footprint": [
+          0,
+          18,
+          4,
+          48
+        ],
+        "ysort": true,
+        "tiles": null
+      }
+    }
+  }
+}

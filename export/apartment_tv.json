@@ -1,0 +1,100 @@
+{
+  "frames": {
+    "0": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 26,
+        "h": 56
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 26,
+        "h": 56
+      },
+      "sourceSize": {
+        "w": 26,
+        "h": 56
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "duration": 125,
+      "pixelforge": {
+        "hurt": [
+          [
+            0,
+            2,
+            26,
+            53
+          ]
+        ],
+        "hit": []
+      }
+    }
+  },
+  "meta": {
+    "app": "pixelforge",
+    "version": "1.0",
+    "image": "apartment_tv.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 26,
+      "h": 56
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "apartment_tv_idle",
+        "from": 0,
+        "to": 0,
+        "direction": "forward",
+        "color": "#000000ff"
+      }
+    ],
+    "layers": [],
+    "slices": [],
+    "pixelforge": {
+      "sprite": "apartment_tv",
+      "kind": "prop",
+      "view": "topdown",
+      "class": null,
+      "origin": [
+        13,
+        56
+      ],
+      "anchor": "feet",
+      "body": {
+        "x": 0,
+        "y": 11,
+        "w": 26,
+        "h": 42
+      },
+      "animations": {
+        "apartment_tv_idle": {
+          "anim": "idle",
+          "loop": true,
+          "fps": 8.0,
+          "frames": 1
+        }
+      },
+      "prop": {
+        "layer": "world",
+        "scroll": 1.0,
+        "solid": true,
+        "footprint": [
+          0,
+          11,
+          26,
+          42
+        ],
+        "ysort": true,
+        "tiles": null
+      }
+    }
+  }
+}

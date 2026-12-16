@@ -1,0 +1,38 @@
+{
+ "name": "apartment_kitchen",
+ "type": "prop",
+ "view": "topdown",
+ "size": [
+  144,
+  44
+ ],
+ "origin": [
+  72,
+  44
+ ],
+ "footprint": [
+  0,
+  15,
+  144,
+  26
+ ],
+ "palette": {
+  "w": "white",
+  "W": "#eef1f7",
+  "h": "light_gray",
+  "l": "gray",
+  "k": "outline",
+  "g": "slate",
+  "d": "deep_teal",
+  "f": "forest",
+  "B": "navy",
+  "R": "red"
+ },
+ "animations": {
+  "idle": {
+   "frames": [
+    "idle"
+   ]
+  }
+ }
+}

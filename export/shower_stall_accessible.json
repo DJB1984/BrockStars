@@ -1,0 +1,100 @@
+{
+  "frames": {
+    "0": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 82,
+        "h": 74
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 82,
+        "h": 74
+      },
+      "sourceSize": {
+        "w": 82,
+        "h": 74
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.24324324324324326
+      },
+      "duration": 125,
+      "pixelforge": {
+        "hurt": [
+          [
+            0,
+            2,
+            82,
+            72
+          ]
+        ],
+        "hit": []
+      }
+    }
+  },
+  "meta": {
+    "app": "pixelforge",
+    "version": "1.0",
+    "image": "shower_stall_accessible.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 82,
+      "h": 74
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "shower_stall_accessible_south",
+        "from": 0,
+        "to": 0,
+        "direction": "forward",
+        "color": "#000000ff"
+      }
+    ],
+    "layers": [],
+    "slices": [],
+    "pixelforge": {
+      "sprite": "shower_stall_accessible",
+      "kind": "prop",
+      "view": "topdown",
+      "class": null,
+      "origin": [
+        41,
+        18
+      ],
+      "anchor": "feet",
+      "body": {
+        "x": 0,
+        "y": 18,
+        "w": 4,
+        "h": 56
+      },
+      "animations": {
+        "shower_stall_accessible_south": {
+          "anim": "south",
+          "loop": true,
+          "fps": 8.0,
+          "frames": 1
+        }
+      },
+      "prop": {
+        "layer": "world",
+        "scroll": 1.0,
+        "solid": true,
+        "footprint": [
+          0,
+          18,
+          4,
+          56
+        ],
+        "ysort": true,
+        "tiles": null
+      }
+    }
+  }
+}

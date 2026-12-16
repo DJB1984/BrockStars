@@ -1,5 +1,5 @@
 {
-  "next": 86,
+  "next": 104,
   "critiques": [
     {
       "id": 1,
@@ -1451,6 +1451,312 @@
       "created": "2026-12-16T06:04:53+00:00",
       "updated": "2026-12-16T06:06:01+00:00",
       "note": "Opened the west side of the stairwell to the lobby and closed the south side with a wall."
+    },
+    {
+      "id": 86,
+      "status": "fixed",
+      "text": "OK we are going to start working on the bathrooms. The sinks should be in the bottom lefts, and the door should be moved down at least 3 tiles so you can put 4 sinks in.",
+      "target": {
+        "asset": "brock1",
+        "level": true,
+        "region": [
+          628,
+          263,
+          515,
+          259
+        ]
+      },
+      "created": "2026-12-16T18:49:57+00:00",
+      "updated": "2026-12-16T18:51:30+00:00",
+      "note": "I put four sinks at the lower left of each bathroom, moved the west entrance down three tiles, and shifted its south doorway right to clear the sinks."
+    },
+    {
+      "id": 87,
+      "status": "fixed",
+      "text": "Ok this corner should have 4 urinals for lined up against the top wall. Then further down there should be 4 stall toilets on the same north wall",
+      "target": {
+        "asset": "brock1",
+        "level": true,
+        "region": [
+          628,
+          265,
+          200,
+          114
+        ]
+      },
+      "created": "2026-12-16T18:52:40+00:00",
+      "updated": "2026-12-16T18:53:29+00:00",
+      "note": "I lined up four urinals in the northwest corner and four toilet stalls farther east along the same north wall."
+    },
+    {
+      "id": 88,
+      "status": "fixed",
+      "text": "These stalls need to be much closer to the urinals, and not so far apart. We need to make room for the showers",
+      "target": {
+        "asset": "brock1",
+        "level": true,
+        "region": [
+          771,
+          259,
+          239,
+          139
+        ]
+      },
+      "created": "2026-12-16T18:54:14+00:00",
+      "updated": "2026-12-16T18:54:57+00:00",
+      "note": "I grouped the four stalls next to the urinals, freeing another five tiles along the north wall for showers."
+    },
+    {
+      "id": 89,
+      "status": "fixed",
+      "text": "Can you put 6 showers in here. One of them should be a disability stall that is bigger than the other ones",
+      "target": {
+        "asset": "brock1",
+        "level": true,
+        "region": [
+          912,
+          292,
+          220,
+          195
+        ]
+      },
+      "created": "2026-12-16T19:03:47+00:00",
+      "updated": "2026-12-16T19:05:38+00:00",
+      "note": "I placed six working showers in the marked area, including a wider accessible stall with a seat and grab bar."
+    },
+    {
+      "id": 90,
+      "status": "fixed",
+      "text": "Can you make these showers bigger so they fill the space better",
+      "target": {
+        "asset": "brock1",
+        "level": true,
+        "region": [
+          903,
+          291,
+          235,
+          203
+        ]
+      },
+      "created": "2026-12-16T19:09:32+00:00",
+      "updated": "2026-12-16T19:12:35+00:00",
+      "note": "I widened and deepened all six showers, with the larger accessible stall at the southeast end and an open aisle between the two rows."
+    },
+    {
+      "id": 91,
+      "status": "fixed",
+      "text": "Can you go ahead and mirror this to the other bathroom on the east side",
+      "target": {
+        "asset": "brock1",
+        "level": true,
+        "region": [
+          624,
+          275,
+          517,
+          238
+        ]
+      },
+      "created": "2026-12-16T19:16:33+00:00",
+      "updated": "2026-12-16T19:18:31+00:00",
+      "note": "I mirrored the fixtures in the east bathroom, using narrower standard showers and shifting the south doorway two tiles east to fit the four sinks."
+    },
+    {
+      "id": 92,
+      "status": "fixed",
+      "text": "Can you move the doorway up to the first door, it isn't in the right spot right now",
+      "target": {
+        "asset": "brock1",
+        "level": true,
+        "region": [
+          1497,
+          483,
+          192,
+          103
+        ]
+      },
+      "created": "2026-12-16T19:24:58+00:00",
+      "updated": "2026-12-16T19:26:10+00:00",
+      "note": "I aligned the east bathroom doorway with the first dorm-room doorway across the hall and moved the south showers to keep the new entrance clear."
+    },
+    {
+      "id": 93,
+      "status": "fixed",
+      "text": "You also can get rid of this weird walkway, and close this opening into the office",
+      "target": {
+        "asset": "brock1",
+        "level": true,
+        "region": [
+          1294,
+          705,
+          141,
+          57
+        ]
+      },
+      "created": "2026-12-16T19:25:39+00:00",
+      "updated": "2026-12-16T19:27:12+00:00",
+      "note": "I removed the concrete strip and extended the office wall across the side opening."
+    },
+    {
+      "id": 95,
+      "status": "fixed",
+      "text": "Un do what you just did, I'm not refering to the bathroom doorway, I was referring to the doorway to enter into the rooms. That needs to be moved up",
+      "target": {
+        "asset": "brock1",
+        "level": true,
+        "region": [
+          1510,
+          475,
+          165,
+          107
+        ]
+      },
+      "created": "2026-12-16T19:29:58+00:00",
+      "updated": "2026-12-16T19:30:57+00:00",
+      "note": "I restored the bathroom doorway and moved the two hallway doorposts six tiles west to the office corner, just before the dorm rooms."
+    },
+    {
+      "id": 96,
+      "status": "fixed",
+      "text": "You can go ahead and fill this gap with a wall and make it streamline (one object)",
+      "target": {
+        "asset": "brock1",
+        "level": true,
+        "region": [
+          1494,
+          481,
+          72,
+          42
+        ]
+      },
+      "created": "2026-12-16T19:31:20+00:00",
+      "updated": "2026-12-16T19:32:14+00:00",
+      "note": "I joined the stairwell wall to the north doorpost as one continuous wall beside the hall opening."
+    },
+    {
+      "id": 97,
+      "status": "fixed",
+      "text": "In this apartment, Can you put a double white bed in the top right corner with 2 night stands on either side of the bed. You can remove the desk and bed though. This area is going to become TJ's apartment, so we need to add a kitchen and a common area",
+      "target": {
+        "asset": "brock1",
+        "level": true,
+        "region": [
+          1517,
+          46,
+          436,
+          212
+        ]
+      },
+      "created": "2026-12-16T19:34:09+00:00",
+      "updated": "2026-12-16T19:35:52+00:00",
+      "note": "I removed the desk, added a white double bed with two nightstands, and furnished the kitchen and seating area."
+    },
+    {
+      "id": 98,
+      "status": "fixed",
+      "text": "This couch can be moved to the bottom right with the couch facing the east. Can you also add a tv against the wall.",
+      "target": {
+        "asset": "brock1",
+        "level": true,
+        "region": [
+          1686,
+          104,
+          119,
+          123
+        ]
+      },
+      "created": "2026-12-16T19:38:09+00:00",
+      "updated": "2026-12-16T19:39:15+00:00",
+      "note": "I moved the couch to the southeast corner and turned it east toward the TV against the wall."
+    },
+    {
+      "id": 99,
+      "status": "fixed",
+      "text": "Actually can you put a bathroom in this corner with one shower and one toilet . Just move the couch and tv closer to the door",
+      "target": {
+        "asset": "brock1",
+        "level": true,
+        "region": [
+          1718,
+          129,
+          257,
+          131
+        ]
+      },
+      "created": "2026-12-16T19:40:42+00:00",
+      "updated": "2026-12-16T19:42:09+00:00",
+      "note": "I added the corner bathroom with one shower and one toilet, and moved the couch, TV and table closer to the apartment entrance."
+    },
+    {
+      "id": 100,
+      "status": "fixed",
+      "text": "You can keep the bathroom floor grey carpet like the rest of the dorm",
+      "target": {
+        "asset": "brock1",
+        "level": true,
+        "region": [
+          1802,
+          133,
+          175,
+          137
+        ]
+      },
+      "created": "2026-12-16T19:42:52+00:00",
+      "updated": "2026-12-16T19:44:10+00:00",
+      "note": "I matched the apartment bathroom floor to the dorm carpet and kept the shower working within that room."
+    },
+    {
+      "id": 101,
+      "status": "fixed",
+      "text": "the front and back doors need to be centered on the y and x axis that is protrayed",
+      "target": {
+        "asset": "brock1",
+        "level": true,
+        "region": [
+          1291,
+          715,
+          146,
+          139
+        ]
+      },
+      "created": "2026-12-16T19:49:38+00:00",
+      "updated": "2026-12-16T19:50:44+00:00",
+      "note": "I centered both exterior door sprites between their side walls and aligned their visible centers to the entrance thresholds."
+    },
+    {
+      "id": 102,
+      "status": "fixed",
+      "text": "Ok these doors aren't arent centered with each other the north doors are slightly to the left of the south doors. Please line them up to the best of you ability",
+      "target": {
+        "asset": "brock1",
+        "level": true,
+        "region": [
+          1263,
+          4,
+          134,
+          103
+        ]
+      },
+      "created": "2026-12-16T19:53:32+00:00",
+      "updated": "2026-12-16T19:54:33+00:00",
+      "note": "I shifted the north vestibule two tiles east to align both exterior doors and moved the nearby couch and table down to clear it."
+    },
+    {
+      "id": 103,
+      "status": "fixed",
+      "text": "just go ahead and delete this couch",
+      "target": {
+        "asset": "brock1",
+        "level": true,
+        "region": [
+          1373,
+          77,
+          122,
+          49
+        ]
+      },
+      "created": "2026-12-16T20:20:14+00:00",
+      "updated": "2026-12-16T20:21:06+00:00",
+      "note": "I removed the marked couch to the right of the north entrance."
     }
   ]
 }

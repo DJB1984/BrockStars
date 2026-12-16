@@ -1,0 +1,33 @@
+{
+ "name": "couch_east",
+ "type": "prop",
+ "view": "topdown",
+ "size": [
+  44,
+  96
+ ],
+ "origin": [
+  22,
+  96
+ ],
+ "footprint": [
+  3,
+  4,
+  39,
+  89
+ ],
+ "palette": {
+  "k": "outline",
+  "R": "salmon",
+  "r": "red",
+  "C": "crimson",
+  "e": "deep_brown"
+ },
+ "animations": {
+  "idle": {
+   "frames": [
+    "idle"
+   ]
+  }
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "name": "apartment_tv",
+ "type": "prop",
+ "view": "topdown",
+ "size": [
+  26,
+  56
+ ],
+ "origin": [
+  13,
+  56
+ ],
+ "footprint": [
+  0,
+  11,
+  26,
+  42
+ ],
+ "palette": {
+  "k": "outline",
+  "T": "tan",
+  "o": "clay",
+  "b": "brown",
+  "e": "dark_brown",
+  "l": "gray",
+  "d": "night",
+  "N": "navy",
+  "g": "slate",
+  "u": "blue",
+  "B": "cyan",
+  "G": "green"
+ },
+ "animations": {
+  "idle": {
+   "frames": [
+    "idle"
+   ]
+  }
+ }
+}

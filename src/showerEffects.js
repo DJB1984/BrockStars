@@ -47,7 +47,8 @@ export class ShowerEffects {
       const z = s.zone;
       this.water.fillStyle(0xffaa77, 0.16).fillRect(z.x, z.y, z.width, z.height);
       this.water.lineStyle(1, 0xaee5ff, 0.75);
-      for (let i = 0; i < 7; i++) {
+      const drops = Math.floor((z.width - 6) / 4);
+      for (let i = 0; i < drops; i++) {
         const x = z.x + 3 + i*4, y = z.y + ((time*0.06+i*5) % (z.height-7));
         this.water.lineBetween(x, y, x-1, y+6);
       }

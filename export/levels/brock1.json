@@ -10,7 +10,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 4,
- "nextobjectid": 182,
+ "nextobjectid": 209,
  "layers": [
   {
    "type": "tilelayer",
@@ -102,16 +102,16 @@
     0,
     0,
     0,
-    8,
-    8,
-    8,
-    8,
-    8,
-    8,
-    8,
-    8,
     0,
     0,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
     0,
     0,
     0,
@@ -248,6 +248,8 @@
     16,
     16,
     12,
+    16,
+    16,
     16,
     16,
     16,
@@ -263,8 +265,6 @@
     23,
     5,
     13,
-    16,
-    16,
     16,
     16,
     16,
@@ -408,6 +408,8 @@
     23,
     23,
     23,
+    23,
+    23,
     13,
     5,
     5,
@@ -421,8 +423,6 @@
     23,
     23,
     23,
-    23,
-    23,
     13,
     23,
     23,
@@ -556,157 +556,6 @@
     13,
     4,
     4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    13,
-    5,
-    5,
-    5,
-    5,
-    5,
-    5,
-    13,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    13,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    13,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    13,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    13,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    13,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    13,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    13,
     4,
     4,
     4,
@@ -727,20 +576,18 @@
     4,
     4,
     4,
-    4,
-    4,
     13,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
     2,
     2,
     2,
@@ -869,31 +716,31 @@
     4,
     4,
     4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
+    13,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    13,
     4,
     4,
     4,
     4,
     4,
     13,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
     2,
     2,
     2,
@@ -1036,17 +883,17 @@
     4,
     4,
     13,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
     2,
     2,
     2,
@@ -1189,17 +1036,17 @@
     4,
     4,
     13,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
     2,
     2,
     2,
@@ -1342,17 +1189,17 @@
     4,
     4,
     13,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
     2,
     2,
     2,
@@ -1495,17 +1342,17 @@
     4,
     4,
     13,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
     2,
     2,
     2,
@@ -1666,6 +1513,141 @@
     2,
     2,
     2,
+    12,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    11,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    13,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    13,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    13,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    13,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    13,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    13,
     2,
     2,
     2,
@@ -1675,6 +1657,24 @@
     2,
     2,
     2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    13,
+    23,
+    23,
+    23,
+    23,
+    23,
+    23,
+    23,
+    23,
     13,
     0,
     0,
@@ -1819,15 +1819,15 @@
     2,
     2,
     2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
+    13,
+    49,
+    49,
+    49,
+    49,
+    49,
+    49,
+    49,
+    49,
     13,
     0,
     0,
@@ -1972,15 +1972,15 @@
     2,
     2,
     2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
+    13,
+    49,
+    49,
+    49,
+    49,
+    49,
+    49,
+    49,
+    49,
     13,
     0,
     0,
@@ -2126,14 +2126,14 @@
     2,
     2,
     2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
+    49,
+    49,
+    49,
+    49,
+    49,
+    49,
+    49,
+    49,
     13,
     0,
     0,
@@ -2279,14 +2279,14 @@
     2,
     2,
     2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
+    49,
+    49,
+    49,
+    49,
+    49,
+    49,
+    49,
+    49,
     13,
     0,
     0,
@@ -2432,14 +2432,14 @@
     2,
     2,
     2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
+    49,
+    49,
+    49,
+    49,
+    49,
+    49,
+    49,
+    49,
     13,
     0,
     0,
@@ -3276,7 +3276,7 @@
     48,
     48,
     48,
-    47,
+    13,
     47,
     47,
     47,
@@ -3429,312 +3429,6 @@
     48,
     48,
     48,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    13,
-    7,
-    7,
-    7,
-    7,
-    7,
-    13,
-    48,
-    48,
-    48,
-    48,
-    48,
-    48,
-    48,
-    48,
-    48,
-    5,
-    5,
-    5,
-    5,
-    5,
-    5,
-    5,
-    5,
-    13,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    13,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    13,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    13,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    13,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    13,
-    13,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    13,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    13,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    13,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    13,
-    48,
-    48,
-    48,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    13,
-    7,
-    7,
-    7,
-    7,
-    7,
-    13,
-    48,
-    48,
-    48,
-    48,
-    48,
-    48,
-    48,
-    48,
-    48,
-    5,
-    5,
-    5,
-    5,
-    5,
-    5,
-    5,
-    5,
-    13,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    47,
-    13,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    13,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    13,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    13,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    13,
-    13,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    13,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    13,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    13,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    13,
-    48,
-    48,
-    48,
     13,
     47,
     47,
@@ -4041,7 +3735,313 @@
     48,
     48,
     48,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
     13,
+    7,
+    7,
+    7,
+    7,
+    7,
+    13,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    13,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    13,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    13,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    13,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    13,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    13,
+    13,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    13,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    13,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    13,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    13,
+    48,
+    48,
+    48,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    13,
+    7,
+    7,
+    7,
+    7,
+    7,
+    13,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    13,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    47,
+    13,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    13,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    13,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    13,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    13,
+    13,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    13,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    13,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    13,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    13,
+    48,
+    48,
+    48,
+    47,
     47,
     47,
     47,
@@ -4658,13 +4658,13 @@
     8,
     8,
     8,
-    47,
-    47,
-    47,
-    47,
     8,
     8,
     8,
+    47,
+    47,
+    47,
+    47,
     8,
     8,
     8,
@@ -4717,12 +4717,12 @@
     8,
     8,
     8,
-    47,
-    47,
-    47,
-    47,
     8,
     8,
+    47,
+    47,
+    47,
+    47,
     8,
     8,
     8,
@@ -4860,6 +4860,8 @@
     8,
     8,
     8,
+    8,
+    8,
     11,
     48,
     48,
@@ -4867,8 +4869,6 @@
     48,
     48,
     48,
-    48,
-    13,
     48,
     48,
     48,
@@ -5474,13 +5474,13 @@
     48,
     48,
     48,
-    48,
-    48,
-    48,
-    48,
-    48,
-    48,
     14,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
     48,
     48,
     48,
@@ -6989,14 +6989,14 @@
     48,
     48,
     48,
-    5,
-    5,
-    5,
-    5,
-    5,
-    5,
-    5,
-    5,
+    13,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    13,
     2,
     2,
     2,
@@ -7142,14 +7142,14 @@
     48,
     48,
     48,
-    5,
-    5,
-    5,
-    5,
-    5,
-    5,
-    5,
-    5,
+    13,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    13,
     2,
     2,
     2,
@@ -8845,14 +8845,14 @@
     0,
     0,
     0,
+    0,
+    0,
     33,
     0,
     0,
     34,
     0,
     0,
-    0,
-    0,
     30,
     31,
     32,
@@ -13093,62 +13093,6 @@
     0,
     0,
     0,
-    35,
-    0,
-    0,
-    36,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
     0,
     0,
     0,
@@ -13158,6 +13102,62 @@
     36,
     0,
     0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    35,
+    0,
+    0,
+    36,
     0,
     0,
     0,
@@ -17814,26 +17814,6 @@
     },
     {
      "id": 38,
-     "name": "couch",
-     "type": "prop",
-     "class": "prop",
-     "visible": true,
-     "rotation": 0,
-     "properties": [
-      {
-       "name": "prop",
-       "type": "string",
-       "value": "couch"
-      }
-     ],
-     "x": 1432,
-     "y": 98,
-     "width": 0,
-     "height": 0,
-     "point": true
-    },
-    {
-     "id": 39,
      "name": "table",
      "type": "prop",
      "class": "prop",
@@ -17853,7 +17833,7 @@
      "point": true
     },
     {
-     "id": 40,
+     "id": 39,
      "name": "table",
      "type": "prop",
      "class": "prop",
@@ -17867,14 +17847,34 @@
       }
      ],
      "x": 1432,
-     "y": 164,
+     "y": 196,
+     "width": 0,
+     "height": 0,
+     "point": true
+    },
+    {
+     "id": 40,
+     "name": "apartment_kitchen",
+     "type": "prop",
+     "class": "prop",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "apartment_kitchen"
+      }
+     ],
+     "x": 1604,
+     "y": 92,
      "width": 0,
      "height": 0,
      "point": true
     },
     {
      "id": 41,
-     "name": "desk",
+     "name": "couch_east",
      "type": "prop",
      "class": "prop",
      "visible": true,
@@ -17883,23 +17883,18 @@
       {
        "name": "prop",
        "type": "string",
-       "value": "desk"
-      },
-      {
-       "name": "state",
-       "type": "string",
-       "value": "front"
+       "value": "couch_east"
       }
      ],
-     "x": 1552,
-     "y": 80,
+     "x": 1600,
+     "y": 240,
      "width": 0,
      "height": 0,
      "point": true
     },
     {
      "id": 42,
-     "name": "couch",
+     "name": "apartment_tv",
      "type": "prop",
      "class": "prop",
      "visible": true,
@@ -17908,17 +17903,142 @@
       {
        "name": "prop",
        "type": "string",
-       "value": "couch"
+       "value": "apartment_tv"
       }
      ],
-     "x": 1654,
-     "y": 101,
+     "x": 1795,
+     "y": 208,
      "width": 0,
      "height": 0,
      "point": true
     },
     {
      "id": 43,
+     "name": "toilet",
+     "type": "prop",
+     "class": "prop",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "toilet"
+      }
+     ],
+     "x": 1854,
+     "y": 208,
+     "width": 0,
+     "height": 0,
+     "point": true
+    },
+    {
+     "id": 44,
+     "name": "shower_stall_central",
+     "type": "prop",
+     "class": "prop",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "shower_stall_central"
+      },
+      {
+       "name": "state",
+       "type": "string",
+       "value": "north"
+      }
+     ],
+     "x": 1917,
+     "y": 194,
+     "width": 0,
+     "height": 0,
+     "point": true
+    },
+    {
+     "id": 45,
+     "name": "table",
+     "type": "prop",
+     "class": "prop",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "table"
+      }
+     ],
+     "x": 1680,
+     "y": 214,
+     "width": 0,
+     "height": 0,
+     "point": true
+    },
+    {
+     "id": 46,
+     "name": "apartment_nightstand",
+     "type": "prop",
+     "class": "prop",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "apartment_nightstand"
+      }
+     ],
+     "x": 1840,
+     "y": 84,
+     "width": 0,
+     "height": 0,
+     "point": true
+    },
+    {
+     "id": 47,
+     "name": "bed_double_white",
+     "type": "prop",
+     "class": "prop",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "bed_double_white"
+      }
+     ],
+     "x": 1888,
+     "y": 128,
+     "width": 0,
+     "height": 0,
+     "point": true
+    },
+    {
+     "id": 48,
+     "name": "apartment_nightstand",
+     "type": "prop",
+     "class": "prop",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "apartment_nightstand"
+      }
+     ],
+     "x": 1936,
+     "y": 84,
+     "width": 0,
+     "height": 0,
+     "point": true
+    },
+    {
+     "id": 49,
      "name": "North entrance",
      "type": "landmark",
      "class": "landmark",
@@ -17936,14 +18056,14 @@
        "value": "entrance"
       }
      ],
-     "x": 1320,
-     "y": 37,
+     "x": 1360,
+     "y": 38,
      "width": 0,
      "height": 0,
      "point": true
     },
     {
-     "id": 44,
+     "id": 50,
      "name": "North lounge",
      "type": "landmark",
      "class": "landmark",
@@ -17957,158 +18077,8 @@
      "point": true
     },
     {
-     "id": 45,
-     "name": "bathroom_sink_compact",
-     "type": "prop",
-     "class": "prop",
-     "visible": true,
-     "rotation": 0,
-     "properties": [
-      {
-       "name": "prop",
-       "type": "string",
-       "value": "bathroom_sink_compact"
-      },
-      {
-       "name": "state",
-       "type": "string",
-       "value": "north"
-      }
-     ],
-     "x": 672,
-     "y": 323,
-     "width": 0,
-     "height": 0,
-     "point": true
-    },
-    {
-     "id": 46,
-     "name": "bathroom_sink_compact",
-     "type": "prop",
-     "class": "prop",
-     "visible": true,
-     "rotation": 0,
-     "properties": [
-      {
-       "name": "prop",
-       "type": "string",
-       "value": "bathroom_sink_compact"
-      },
-      {
-       "name": "state",
-       "type": "string",
-       "value": "north"
-      }
-     ],
-     "x": 704,
-     "y": 323,
-     "width": 0,
-     "height": 0,
-     "point": true
-    },
-    {
-     "id": 47,
-     "name": "bathroom_sink_compact",
-     "type": "prop",
-     "class": "prop",
-     "visible": true,
-     "rotation": 0,
-     "properties": [
-      {
-       "name": "prop",
-       "type": "string",
-       "value": "bathroom_sink_compact"
-      },
-      {
-       "name": "state",
-       "type": "string",
-       "value": "north"
-      }
-     ],
-     "x": 736,
-     "y": 323,
-     "width": 0,
-     "height": 0,
-     "point": true
-    },
-    {
-     "id": 48,
-     "name": "toilet_stall_compact",
-     "type": "prop",
-     "class": "prop",
-     "visible": true,
-     "rotation": 0,
-     "properties": [
-      {
-       "name": "prop",
-       "type": "string",
-       "value": "toilet_stall_compact"
-      },
-      {
-       "name": "state",
-       "type": "string",
-       "value": "north"
-      }
-     ],
-     "x": 832,
-     "y": 379,
-     "width": 0,
-     "height": 0,
-     "point": true
-    },
-    {
-     "id": 49,
-     "name": "toilet_stall_compact",
-     "type": "prop",
-     "class": "prop",
-     "visible": true,
-     "rotation": 0,
-     "properties": [
-      {
-       "name": "prop",
-       "type": "string",
-       "value": "toilet_stall_compact"
-      },
-      {
-       "name": "state",
-       "type": "string",
-       "value": "north"
-      }
-     ],
-     "x": 880,
-     "y": 379,
-     "width": 0,
-     "height": 0,
-     "point": true
-    },
-    {
-     "id": 50,
-     "name": "toilet_stall_compact",
-     "type": "prop",
-     "class": "prop",
-     "visible": true,
-     "rotation": 0,
-     "properties": [
-      {
-       "name": "prop",
-       "type": "string",
-       "value": "toilet_stall_compact"
-      },
-      {
-       "name": "state",
-       "type": "string",
-       "value": "north"
-      }
-     ],
-     "x": 928,
-     "y": 379,
-     "width": 0,
-     "height": 0,
-     "point": true
-    },
-    {
      "id": 51,
-     "name": "shower_stall_central",
+     "name": "bathroom_sink_compact",
      "type": "prop",
      "class": "prop",
      "visible": true,
@@ -18117,7 +18087,7 @@
       {
        "name": "prop",
        "type": "string",
-       "value": "shower_stall_central"
+       "value": "bathroom_sink_compact"
       },
       {
        "name": "state",
@@ -18125,15 +18095,15 @@
        "value": "south"
       }
      ],
-     "x": 888,
-     "y": 472,
+     "x": 670,
+     "y": 480,
      "width": 0,
      "height": 0,
      "point": true
     },
     {
      "id": 52,
-     "name": "shower_stall_central",
+     "name": "bathroom_sink_compact",
      "type": "prop",
      "class": "prop",
      "visible": true,
@@ -18142,7 +18112,7 @@
       {
        "name": "prop",
        "type": "string",
-       "value": "shower_stall_central"
+       "value": "bathroom_sink_compact"
       },
       {
        "name": "state",
@@ -18150,8 +18120,8 @@
        "value": "south"
       }
      ],
-     "x": 944,
-     "y": 472,
+     "x": 698,
+     "y": 480,
      "width": 0,
      "height": 0,
      "point": true
@@ -18172,11 +18142,11 @@
       {
        "name": "state",
        "type": "string",
-       "value": "north"
+       "value": "south"
       }
      ],
-     "x": 1616,
-     "y": 324,
+     "x": 726,
+     "y": 480,
      "width": 0,
      "height": 0,
      "point": true
@@ -18197,17 +18167,492 @@
       {
        "name": "state",
        "type": "string",
-       "value": "north"
+       "value": "south"
       }
      ],
-     "x": 1648,
-     "y": 324,
+     "x": 754,
+     "y": 480,
      "width": 0,
      "height": 0,
      "point": true
     },
     {
      "id": 55,
+     "name": "urinal",
+     "type": "prop",
+     "class": "prop",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "urinal"
+      },
+      {
+       "name": "state",
+       "type": "string",
+       "value": "north"
+      }
+     ],
+     "x": 672,
+     "y": 332,
+     "width": 0,
+     "height": 0,
+     "point": true
+    },
+    {
+     "id": 56,
+     "name": "urinal",
+     "type": "prop",
+     "class": "prop",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "urinal"
+      },
+      {
+       "name": "state",
+       "type": "string",
+       "value": "north"
+      }
+     ],
+     "x": 704,
+     "y": 332,
+     "width": 0,
+     "height": 0,
+     "point": true
+    },
+    {
+     "id": 57,
+     "name": "urinal",
+     "type": "prop",
+     "class": "prop",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "urinal"
+      },
+      {
+       "name": "state",
+       "type": "string",
+       "value": "north"
+      }
+     ],
+     "x": 736,
+     "y": 332,
+     "width": 0,
+     "height": 0,
+     "point": true
+    },
+    {
+     "id": 58,
+     "name": "urinal",
+     "type": "prop",
+     "class": "prop",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "urinal"
+      },
+      {
+       "name": "state",
+       "type": "string",
+       "value": "north"
+      }
+     ],
+     "x": 768,
+     "y": 332,
+     "width": 0,
+     "height": 0,
+     "point": true
+    },
+    {
+     "id": 59,
+     "name": "toilet_stall_compact",
+     "type": "prop",
+     "class": "prop",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "toilet_stall_compact"
+      },
+      {
+       "name": "state",
+       "type": "string",
+       "value": "north"
+      }
+     ],
+     "x": 800,
+     "y": 340,
+     "width": 0,
+     "height": 0,
+     "point": true
+    },
+    {
+     "id": 60,
+     "name": "toilet_stall_compact",
+     "type": "prop",
+     "class": "prop",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "toilet_stall_compact"
+      },
+      {
+       "name": "state",
+       "type": "string",
+       "value": "north"
+      }
+     ],
+     "x": 832,
+     "y": 340,
+     "width": 0,
+     "height": 0,
+     "point": true
+    },
+    {
+     "id": 61,
+     "name": "toilet_stall_compact",
+     "type": "prop",
+     "class": "prop",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "toilet_stall_compact"
+      },
+      {
+       "name": "state",
+       "type": "string",
+       "value": "north"
+      }
+     ],
+     "x": 864,
+     "y": 340,
+     "width": 0,
+     "height": 0,
+     "point": true
+    },
+    {
+     "id": 62,
+     "name": "toilet_stall_compact",
+     "type": "prop",
+     "class": "prop",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "toilet_stall_compact"
+      },
+      {
+       "name": "state",
+       "type": "string",
+       "value": "north"
+      }
+     ],
+     "x": 896,
+     "y": 340,
+     "width": 0,
+     "height": 0,
+     "point": true
+    },
+    {
+     "id": 63,
+     "name": "shower_stall_large",
+     "type": "prop",
+     "class": "prop",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "shower_stall_large"
+      },
+      {
+       "name": "state",
+       "type": "string",
+       "value": "north"
+      }
+     ],
+     "x": 944,
+     "y": 322,
+     "width": 0,
+     "height": 0,
+     "point": true
+    },
+    {
+     "id": 64,
+     "name": "shower_stall_large",
+     "type": "prop",
+     "class": "prop",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "shower_stall_large"
+      },
+      {
+       "name": "state",
+       "type": "string",
+       "value": "north"
+      }
+     ],
+     "x": 1014,
+     "y": 322,
+     "width": 0,
+     "height": 0,
+     "point": true
+    },
+    {
+     "id": 65,
+     "name": "shower_stall_large",
+     "type": "prop",
+     "class": "prop",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "shower_stall_large"
+      },
+      {
+       "name": "state",
+       "type": "string",
+       "value": "north"
+      }
+     ],
+     "x": 1084,
+     "y": 322,
+     "width": 0,
+     "height": 0,
+     "point": true
+    },
+    {
+     "id": 66,
+     "name": "shower_stall_large",
+     "type": "prop",
+     "class": "prop",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "shower_stall_large"
+      },
+      {
+       "name": "state",
+       "type": "string",
+       "value": "south"
+      }
+     ],
+     "x": 944,
+     "y": 432,
+     "width": 0,
+     "height": 0,
+     "point": true
+    },
+    {
+     "id": 67,
+     "name": "shower_stall_large",
+     "type": "prop",
+     "class": "prop",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "shower_stall_large"
+      },
+      {
+       "name": "state",
+       "type": "string",
+       "value": "south"
+      }
+     ],
+     "x": 1005,
+     "y": 432,
+     "width": 0,
+     "height": 0,
+     "point": true
+    },
+    {
+     "id": 68,
+     "name": "shower_stall_accessible",
+     "type": "prop",
+     "class": "prop",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "shower_stall_accessible"
+      },
+      {
+       "name": "state",
+       "type": "string",
+       "value": "south"
+      }
+     ],
+     "x": 1077,
+     "y": 424,
+     "width": 0,
+     "height": 0,
+     "point": true
+    },
+    {
+     "id": 69,
+     "name": "shower_stall_deep",
+     "type": "prop",
+     "class": "prop",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "shower_stall_deep"
+      },
+      {
+       "name": "state",
+       "type": "string",
+       "value": "north"
+      }
+     ],
+     "x": 1542,
+     "y": 322,
+     "width": 0,
+     "height": 0,
+     "point": true
+    },
+    {
+     "id": 70,
+     "name": "shower_stall_deep",
+     "type": "prop",
+     "class": "prop",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "shower_stall_deep"
+      },
+      {
+       "name": "state",
+       "type": "string",
+       "value": "north"
+      }
+     ],
+     "x": 1587,
+     "y": 322,
+     "width": 0,
+     "height": 0,
+     "point": true
+    },
+    {
+     "id": 71,
+     "name": "shower_stall_deep",
+     "type": "prop",
+     "class": "prop",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "shower_stall_deep"
+      },
+      {
+       "name": "state",
+       "type": "string",
+       "value": "north"
+      }
+     ],
+     "x": 1632,
+     "y": 322,
+     "width": 0,
+     "height": 0,
+     "point": true
+    },
+    {
+     "id": 72,
+     "name": "toilet_stall_compact",
+     "type": "prop",
+     "class": "prop",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "toilet_stall_compact"
+      },
+      {
+       "name": "state",
+       "type": "string",
+       "value": "north"
+      }
+     ],
+     "x": 1672,
+     "y": 340,
+     "width": 0,
+     "height": 0,
+     "point": true
+    },
+    {
+     "id": 73,
+     "name": "toilet_stall_compact",
+     "type": "prop",
+     "class": "prop",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "toilet_stall_compact"
+      },
+      {
+       "name": "state",
+       "type": "string",
+       "value": "north"
+      }
+     ],
+     "x": 1704,
+     "y": 340,
+     "width": 0,
+     "height": 0,
+     "point": true
+    },
+    {
+     "id": 74,
      "name": "toilet_stall_compact",
      "type": "prop",
      "class": "prop",
@@ -18226,13 +18671,13 @@
       }
      ],
      "x": 1736,
-     "y": 379,
+     "y": 340,
      "width": 0,
      "height": 0,
      "point": true
     },
     {
-     "id": 56,
+     "id": 75,
      "name": "toilet_stall_compact",
      "type": "prop",
      "class": "prop",
@@ -18250,15 +18695,15 @@
        "value": "north"
       }
      ],
-     "x": 1784,
-     "y": 379,
+     "x": 1768,
+     "y": 340,
      "width": 0,
      "height": 0,
      "point": true
     },
     {
-     "id": 57,
-     "name": "toilet_stall_compact",
+     "id": 76,
+     "name": "urinal",
      "type": "prop",
      "class": "prop",
      "visible": true,
@@ -18267,7 +18712,7 @@
       {
        "name": "prop",
        "type": "string",
-       "value": "toilet_stall_compact"
+       "value": "urinal"
       },
       {
        "name": "state",
@@ -18275,15 +18720,15 @@
        "value": "north"
       }
      ],
-     "x": 1824,
-     "y": 379,
+     "x": 1793,
+     "y": 332,
      "width": 0,
      "height": 0,
      "point": true
     },
     {
-     "id": 58,
-     "name": "shower_stall_central",
+     "id": 77,
+     "name": "urinal",
      "type": "prop",
      "class": "prop",
      "visible": true,
@@ -18292,23 +18737,23 @@
       {
        "name": "prop",
        "type": "string",
-       "value": "shower_stall_central"
+       "value": "urinal"
       },
       {
        "name": "state",
        "type": "string",
-       "value": "south"
+       "value": "north"
       }
      ],
-     "x": 1760,
-     "y": 472,
+     "x": 1810,
+     "y": 332,
      "width": 0,
      "height": 0,
      "point": true
     },
     {
-     "id": 59,
-     "name": "shower_stall_central",
+     "id": 78,
+     "name": "urinal",
      "type": "prop",
      "class": "prop",
      "visible": true,
@@ -18317,7 +18762,57 @@
       {
        "name": "prop",
        "type": "string",
-       "value": "shower_stall_central"
+       "value": "urinal"
+      },
+      {
+       "name": "state",
+       "type": "string",
+       "value": "north"
+      }
+     ],
+     "x": 1827,
+     "y": 332,
+     "width": 0,
+     "height": 0,
+     "point": true
+    },
+    {
+     "id": 79,
+     "name": "urinal",
+     "type": "prop",
+     "class": "prop",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "urinal"
+      },
+      {
+       "name": "state",
+       "type": "string",
+       "value": "north"
+      }
+     ],
+     "x": 1844,
+     "y": 332,
+     "width": 0,
+     "height": 0,
+     "point": true
+    },
+    {
+     "id": 80,
+     "name": "shower_stall_accessible",
+     "type": "prop",
+     "class": "prop",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "shower_stall_accessible"
       },
       {
        "name": "state",
@@ -18325,14 +18820,164 @@
        "value": "south"
       }
      ],
-     "x": 1816,
-     "y": 472,
+     "x": 1561,
+     "y": 424,
      "width": 0,
      "height": 0,
      "point": true
     },
     {
-     "id": 60,
+     "id": 81,
+     "name": "shower_stall_deep",
+     "type": "prop",
+     "class": "prop",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "shower_stall_deep"
+      },
+      {
+       "name": "state",
+       "type": "string",
+       "value": "south"
+      }
+     ],
+     "x": 1628,
+     "y": 432,
+     "width": 0,
+     "height": 0,
+     "point": true
+    },
+    {
+     "id": 82,
+     "name": "shower_stall_deep",
+     "type": "prop",
+     "class": "prop",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "shower_stall_deep"
+      },
+      {
+       "name": "state",
+       "type": "string",
+       "value": "south"
+      }
+     ],
+     "x": 1673,
+     "y": 432,
+     "width": 0,
+     "height": 0,
+     "point": true
+    },
+    {
+     "id": 83,
+     "name": "bathroom_sink_compact",
+     "type": "prop",
+     "class": "prop",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "bathroom_sink_compact"
+      },
+      {
+       "name": "state",
+       "type": "string",
+       "value": "south"
+      }
+     ],
+     "x": 1772,
+     "y": 480,
+     "width": 0,
+     "height": 0,
+     "point": true
+    },
+    {
+     "id": 84,
+     "name": "bathroom_sink_compact",
+     "type": "prop",
+     "class": "prop",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "bathroom_sink_compact"
+      },
+      {
+       "name": "state",
+       "type": "string",
+       "value": "south"
+      }
+     ],
+     "x": 1796,
+     "y": 480,
+     "width": 0,
+     "height": 0,
+     "point": true
+    },
+    {
+     "id": 85,
+     "name": "bathroom_sink_compact",
+     "type": "prop",
+     "class": "prop",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "bathroom_sink_compact"
+      },
+      {
+       "name": "state",
+       "type": "string",
+       "value": "south"
+      }
+     ],
+     "x": 1820,
+     "y": 480,
+     "width": 0,
+     "height": 0,
+     "point": true
+    },
+    {
+     "id": 86,
+     "name": "bathroom_sink_compact",
+     "type": "prop",
+     "class": "prop",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "bathroom_sink_compact"
+      },
+      {
+       "name": "state",
+       "type": "string",
+       "value": "south"
+      }
+     ],
+     "x": 1844,
+     "y": 480,
+     "width": 0,
+     "height": 0,
+     "point": true
+    },
+    {
+     "id": 87,
      "name": "West washroom",
      "type": "landmark",
      "class": "landmark",
@@ -18346,7 +18991,7 @@
      "point": true
     },
     {
-     "id": 61,
+     "id": 88,
      "name": "East washroom",
      "type": "landmark",
      "class": "landmark",
@@ -18360,7 +19005,7 @@
      "point": true
     },
     {
-     "id": 62,
+     "id": 89,
      "name": "Elevator",
      "type": "landmark",
      "class": "landmark",
@@ -18385,7 +19030,7 @@
      "point": true
     },
     {
-     "id": 63,
+     "id": 90,
      "name": "central_stairs",
      "type": "stairs",
      "class": "stairs",
@@ -18410,7 +19055,7 @@
      "point": true
     },
     {
-     "id": 64,
+     "id": 91,
      "name": "desk",
      "type": "prop",
      "class": "prop",
@@ -18435,7 +19080,7 @@
      "point": true
     },
     {
-     "id": 65,
+     "id": 92,
      "name": "bed_gray",
      "type": "prop",
      "class": "prop",
@@ -18460,7 +19105,7 @@
      "point": true
     },
     {
-     "id": 66,
+     "id": 93,
      "name": "wardrobe_side",
      "type": "prop",
      "class": "prop",
@@ -18485,7 +19130,7 @@
      "point": true
     },
     {
-     "id": 67,
+     "id": 94,
      "name": "desk",
      "type": "prop",
      "class": "prop",
@@ -18510,7 +19155,7 @@
      "point": true
     },
     {
-     "id": 68,
+     "id": 95,
      "name": "bed",
      "type": "prop",
      "class": "prop",
@@ -18535,7 +19180,7 @@
      "point": true
     },
     {
-     "id": 69,
+     "id": 96,
      "name": "wardrobe_side",
      "type": "prop",
      "class": "prop",
@@ -18560,7 +19205,7 @@
      "point": true
     },
     {
-     "id": 70,
+     "id": 97,
      "name": "desk",
      "type": "prop",
      "class": "prop",
@@ -18585,7 +19230,7 @@
      "point": true
     },
     {
-     "id": 71,
+     "id": 98,
      "name": "bed_green",
      "type": "prop",
      "class": "prop",
@@ -18610,7 +19255,7 @@
      "point": true
     },
     {
-     "id": 72,
+     "id": 99,
      "name": "wardrobe_side",
      "type": "prop",
      "class": "prop",
@@ -18635,7 +19280,7 @@
      "point": true
     },
     {
-     "id": 73,
+     "id": 100,
      "name": "desk",
      "type": "prop",
      "class": "prop",
@@ -18660,7 +19305,7 @@
      "point": true
     },
     {
-     "id": 74,
+     "id": 101,
      "name": "bed_red",
      "type": "prop",
      "class": "prop",
@@ -18685,7 +19330,7 @@
      "point": true
     },
     {
-     "id": 75,
+     "id": 102,
      "name": "wardrobe_side",
      "type": "prop",
      "class": "prop",
@@ -18710,7 +19355,7 @@
      "point": true
     },
     {
-     "id": 76,
+     "id": 103,
      "name": "desk",
      "type": "prop",
      "class": "prop",
@@ -18735,7 +19380,7 @@
      "point": true
     },
     {
-     "id": 77,
+     "id": 104,
      "name": "bed_purple",
      "type": "prop",
      "class": "prop",
@@ -18760,7 +19405,7 @@
      "point": true
     },
     {
-     "id": 78,
+     "id": 105,
      "name": "wardrobe_side",
      "type": "prop",
      "class": "prop",
@@ -18785,7 +19430,7 @@
      "point": true
     },
     {
-     "id": 79,
+     "id": 106,
      "name": "desk",
      "type": "prop",
      "class": "prop",
@@ -18810,7 +19455,7 @@
      "point": true
     },
     {
-     "id": 80,
+     "id": 107,
      "name": "bed_gray",
      "type": "prop",
      "class": "prop",
@@ -18835,7 +19480,7 @@
      "point": true
     },
     {
-     "id": 81,
+     "id": 108,
      "name": "wardrobe_side",
      "type": "prop",
      "class": "prop",
@@ -18860,7 +19505,7 @@
      "point": true
     },
     {
-     "id": 82,
+     "id": 109,
      "name": "bed",
      "type": "prop",
      "class": "prop",
@@ -18885,7 +19530,7 @@
      "point": true
     },
     {
-     "id": 83,
+     "id": 110,
      "name": "wardrobe_side",
      "type": "prop",
      "class": "prop",
@@ -18910,7 +19555,7 @@
      "point": true
     },
     {
-     "id": 84,
+     "id": 111,
      "name": "desk",
      "type": "prop",
      "class": "prop",
@@ -18935,7 +19580,7 @@
      "point": true
     },
     {
-     "id": 85,
+     "id": 112,
      "name": "bed_green",
      "type": "prop",
      "class": "prop",
@@ -18960,7 +19605,7 @@
      "point": true
     },
     {
-     "id": 86,
+     "id": 113,
      "name": "wardrobe_side",
      "type": "prop",
      "class": "prop",
@@ -18985,7 +19630,7 @@
      "point": true
     },
     {
-     "id": 87,
+     "id": 114,
      "name": "desk",
      "type": "prop",
      "class": "prop",
@@ -19010,7 +19655,7 @@
      "point": true
     },
     {
-     "id": 88,
+     "id": 115,
      "name": "bed_red",
      "type": "prop",
      "class": "prop",
@@ -19035,7 +19680,7 @@
      "point": true
     },
     {
-     "id": 89,
+     "id": 116,
      "name": "wardrobe_side",
      "type": "prop",
      "class": "prop",
@@ -19060,7 +19705,7 @@
      "point": true
     },
     {
-     "id": 90,
+     "id": 117,
      "name": "desk",
      "type": "prop",
      "class": "prop",
@@ -19085,7 +19730,7 @@
      "point": true
     },
     {
-     "id": 91,
+     "id": 118,
      "name": "bed_purple",
      "type": "prop",
      "class": "prop",
@@ -19110,7 +19755,7 @@
      "point": true
     },
     {
-     "id": 92,
+     "id": 119,
      "name": "wardrobe_side",
      "type": "prop",
      "class": "prop",
@@ -19135,7 +19780,7 @@
      "point": true
     },
     {
-     "id": 93,
+     "id": 120,
      "name": "desk",
      "type": "prop",
      "class": "prop",
@@ -19160,7 +19805,7 @@
      "point": true
     },
     {
-     "id": 94,
+     "id": 121,
      "name": "bed_gray",
      "type": "prop",
      "class": "prop",
@@ -19185,7 +19830,7 @@
      "point": true
     },
     {
-     "id": 95,
+     "id": 122,
      "name": "wardrobe_side",
      "type": "prop",
      "class": "prop",
@@ -19210,7 +19855,7 @@
      "point": true
     },
     {
-     "id": 96,
+     "id": 123,
      "name": "desk",
      "type": "prop",
      "class": "prop",
@@ -19235,7 +19880,7 @@
      "point": true
     },
     {
-     "id": 97,
+     "id": 124,
      "name": "bed",
      "type": "prop",
      "class": "prop",
@@ -19260,7 +19905,7 @@
      "point": true
     },
     {
-     "id": 98,
+     "id": 125,
      "name": "wardrobe_side",
      "type": "prop",
      "class": "prop",
@@ -19285,7 +19930,7 @@
      "point": true
     },
     {
-     "id": 99,
+     "id": 126,
      "name": "west_stairs",
      "type": "stairs",
      "class": "stairs",
@@ -19310,7 +19955,7 @@
      "point": true
     },
     {
-     "id": 100,
+     "id": 127,
      "name": "east_stairs",
      "type": "stairs",
      "class": "stairs",
@@ -19335,7 +19980,7 @@
      "point": true
     },
     {
-     "id": 101,
+     "id": 128,
      "name": "couch",
      "type": "prop",
      "class": "prop",
@@ -19355,7 +20000,7 @@
      "point": true
     },
     {
-     "id": 102,
+     "id": 129,
      "name": "table",
      "type": "prop",
      "class": "prop",
@@ -19375,7 +20020,7 @@
      "point": true
     },
     {
-     "id": 103,
+     "id": 130,
      "name": "desk",
      "type": "prop",
      "class": "prop",
@@ -19400,7 +20045,7 @@
      "point": true
     },
     {
-     "id": 104,
+     "id": 131,
      "name": "South lounge",
      "type": "landmark",
      "class": "landmark",
@@ -19414,7 +20059,7 @@
      "point": true
     },
     {
-     "id": 105,
+     "id": 132,
      "name": "South entrance",
      "type": "landmark",
      "class": "landmark",
@@ -19432,14 +20077,14 @@
        "value": "entrance"
       }
      ],
-     "x": 1352,
-     "y": 840,
+     "x": 1360,
+     "y": 838,
      "width": 0,
      "height": 0,
      "point": true
     },
     {
-     "id": 106,
+     "id": 133,
      "name": "player",
      "type": "spawn",
      "class": "spawn",
@@ -19453,7 +20098,7 @@
      "point": true
     },
     {
-     "id": 107,
+     "id": 134,
      "name": "desk",
      "type": "prop",
      "class": "prop",
@@ -19478,7 +20123,7 @@
      "point": true
     },
     {
-     "id": 108,
+     "id": 135,
      "name": "bed",
      "type": "prop",
      "class": "prop",
@@ -19503,7 +20148,7 @@
      "point": true
     },
     {
-     "id": 109,
+     "id": 136,
      "name": "wardrobe_side",
      "type": "prop",
      "class": "prop",
@@ -19528,7 +20173,7 @@
      "point": true
     },
     {
-     "id": 110,
+     "id": 137,
      "name": "desk",
      "type": "prop",
      "class": "prop",
@@ -19553,7 +20198,7 @@
      "point": true
     },
     {
-     "id": 111,
+     "id": 138,
      "name": "bed_gray",
      "type": "prop",
      "class": "prop",
@@ -19578,7 +20223,7 @@
      "point": true
     },
     {
-     "id": 112,
+     "id": 139,
      "name": "wardrobe_side",
      "type": "prop",
      "class": "prop",
@@ -19603,7 +20248,7 @@
      "point": true
     },
     {
-     "id": 113,
+     "id": 140,
      "name": "desk",
      "type": "prop",
      "class": "prop",
@@ -19628,7 +20273,7 @@
      "point": true
     },
     {
-     "id": 114,
+     "id": 141,
      "name": "bed_red",
      "type": "prop",
      "class": "prop",
@@ -19653,7 +20298,7 @@
      "point": true
     },
     {
-     "id": 115,
+     "id": 142,
      "name": "wardrobe_side",
      "type": "prop",
      "class": "prop",
@@ -19678,7 +20323,7 @@
      "point": true
     },
     {
-     "id": 116,
+     "id": 143,
      "name": "desk",
      "type": "prop",
      "class": "prop",
@@ -19703,7 +20348,7 @@
      "point": true
     },
     {
-     "id": 117,
+     "id": 144,
      "name": "bed_green",
      "type": "prop",
      "class": "prop",
@@ -19728,7 +20373,7 @@
      "point": true
     },
     {
-     "id": 118,
+     "id": 145,
      "name": "wardrobe_side",
      "type": "prop",
      "class": "prop",
@@ -19753,7 +20398,7 @@
      "point": true
     },
     {
-     "id": 119,
+     "id": 146,
      "name": "desk",
      "type": "prop",
      "class": "prop",
@@ -19778,7 +20423,7 @@
      "point": true
     },
     {
-     "id": 120,
+     "id": 147,
      "name": "bed_purple",
      "type": "prop",
      "class": "prop",
@@ -19803,7 +20448,7 @@
      "point": true
     },
     {
-     "id": 121,
+     "id": 148,
      "name": "wardrobe_side",
      "type": "prop",
      "class": "prop",
@@ -19828,7 +20473,7 @@
      "point": true
     },
     {
-     "id": 122,
+     "id": 149,
      "name": "desk",
      "type": "prop",
      "class": "prop",
@@ -19853,7 +20498,7 @@
      "point": true
     },
     {
-     "id": 123,
+     "id": 150,
      "name": "bed",
      "type": "prop",
      "class": "prop",
@@ -19878,7 +20523,7 @@
      "point": true
     },
     {
-     "id": 124,
+     "id": 151,
      "name": "wardrobe_side",
      "type": "prop",
      "class": "prop",
@@ -19903,7 +20548,7 @@
      "point": true
     },
     {
-     "id": 125,
+     "id": 152,
      "name": "desk",
      "type": "prop",
      "class": "prop",
@@ -19928,7 +20573,7 @@
      "point": true
     },
     {
-     "id": 126,
+     "id": 153,
      "name": "bed_gray",
      "type": "prop",
      "class": "prop",
@@ -19953,7 +20598,7 @@
      "point": true
     },
     {
-     "id": 127,
+     "id": 154,
      "name": "wardrobe_side",
      "type": "prop",
      "class": "prop",
@@ -19978,7 +20623,7 @@
      "point": true
     },
     {
-     "id": 128,
+     "id": 155,
      "name": "desk",
      "type": "prop",
      "class": "prop",
@@ -20003,7 +20648,7 @@
      "point": true
     },
     {
-     "id": 129,
+     "id": 156,
      "name": "bed_red",
      "type": "prop",
      "class": "prop",
@@ -20028,7 +20673,7 @@
      "point": true
     },
     {
-     "id": 130,
+     "id": 157,
      "name": "wardrobe_side",
      "type": "prop",
      "class": "prop",
@@ -20053,7 +20698,7 @@
      "point": true
     },
     {
-     "id": 131,
+     "id": 158,
      "name": "desk",
      "type": "prop",
      "class": "prop",
@@ -20078,7 +20723,7 @@
      "point": true
     },
     {
-     "id": 132,
+     "id": 159,
      "name": "bed_green",
      "type": "prop",
      "class": "prop",
@@ -20103,7 +20748,7 @@
      "point": true
     },
     {
-     "id": 133,
+     "id": 160,
      "name": "wardrobe_side",
      "type": "prop",
      "class": "prop",
@@ -20128,7 +20773,7 @@
      "point": true
     },
     {
-     "id": 134,
+     "id": 161,
      "name": "desk",
      "type": "prop",
      "class": "prop",
@@ -20153,7 +20798,7 @@
      "point": true
     },
     {
-     "id": 135,
+     "id": 162,
      "name": "bed_purple",
      "type": "prop",
      "class": "prop",
@@ -20178,7 +20823,7 @@
      "point": true
     },
     {
-     "id": 136,
+     "id": 163,
      "name": "wardrobe_side",
      "type": "prop",
      "class": "prop",
@@ -20203,7 +20848,7 @@
      "point": true
     },
     {
-     "id": 137,
+     "id": 164,
      "name": "desk",
      "type": "prop",
      "class": "prop",
@@ -20228,7 +20873,7 @@
      "point": true
     },
     {
-     "id": 138,
+     "id": 165,
      "name": "bed",
      "type": "prop",
      "class": "prop",
@@ -20253,7 +20898,7 @@
      "point": true
     },
     {
-     "id": 139,
+     "id": 166,
      "name": "wardrobe_side",
      "type": "prop",
      "class": "prop",
@@ -20278,7 +20923,7 @@
      "point": true
     },
     {
-     "id": 140,
+     "id": 167,
      "name": "desk",
      "type": "prop",
      "class": "prop",
@@ -20303,7 +20948,7 @@
      "point": true
     },
     {
-     "id": 141,
+     "id": 168,
      "name": "bed_gray",
      "type": "prop",
      "class": "prop",
@@ -20328,7 +20973,7 @@
      "point": true
     },
     {
-     "id": 142,
+     "id": 169,
      "name": "wardrobe_side",
      "type": "prop",
      "class": "prop",
@@ -20353,7 +20998,7 @@
      "point": true
     },
     {
-     "id": 143,
+     "id": 170,
      "name": "wardrobe_side",
      "type": "prop",
      "class": "prop",
@@ -20378,7 +21023,7 @@
      "point": true
     },
     {
-     "id": 144,
+     "id": 171,
      "name": "bed_purple",
      "type": "prop",
      "class": "prop",
@@ -20403,7 +21048,7 @@
      "point": true
     },
     {
-     "id": 145,
+     "id": 172,
      "name": "desk",
      "type": "prop",
      "class": "prop",
@@ -20428,7 +21073,7 @@
      "point": true
     },
     {
-     "id": 146,
+     "id": 173,
      "name": "wardrobe_side",
      "type": "prop",
      "class": "prop",
@@ -20453,7 +21098,7 @@
      "point": true
     },
     {
-     "id": 147,
+     "id": 174,
      "name": "bed",
      "type": "prop",
      "class": "prop",
@@ -20478,7 +21123,7 @@
      "point": true
     },
     {
-     "id": 148,
+     "id": 175,
      "name": "desk",
      "type": "prop",
      "class": "prop",
@@ -20503,7 +21148,7 @@
      "point": true
     },
     {
-     "id": 149,
+     "id": 176,
      "name": "wardrobe_side",
      "type": "prop",
      "class": "prop",
@@ -20528,7 +21173,7 @@
      "point": true
     },
     {
-     "id": 150,
+     "id": 177,
      "name": "bed_gray",
      "type": "prop",
      "class": "prop",
@@ -20553,7 +21198,7 @@
      "point": true
     },
     {
-     "id": 151,
+     "id": 178,
      "name": "desk",
      "type": "prop",
      "class": "prop",
@@ -20578,7 +21223,7 @@
      "point": true
     },
     {
-     "id": 152,
+     "id": 179,
      "name": "wardrobe_side",
      "type": "prop",
      "class": "prop",
@@ -20603,7 +21248,7 @@
      "point": true
     },
     {
-     "id": 153,
+     "id": 180,
      "name": "bed_red",
      "type": "prop",
      "class": "prop",
@@ -20628,7 +21273,7 @@
      "point": true
     },
     {
-     "id": 154,
+     "id": 181,
      "name": "desk",
      "type": "prop",
      "class": "prop",
@@ -20653,7 +21298,7 @@
      "point": true
     },
     {
-     "id": 155,
+     "id": 182,
      "name": "wardrobe_side",
      "type": "prop",
      "class": "prop",
@@ -20678,7 +21323,7 @@
      "point": true
     },
     {
-     "id": 156,
+     "id": 183,
      "name": "bed_green",
      "type": "prop",
      "class": "prop",
@@ -20703,7 +21348,7 @@
      "point": true
     },
     {
-     "id": 157,
+     "id": 184,
      "name": "desk",
      "type": "prop",
      "class": "prop",
@@ -20728,7 +21373,7 @@
      "point": true
     },
     {
-     "id": 158,
+     "id": 185,
      "name": "wardrobe_side",
      "type": "prop",
      "class": "prop",
@@ -20753,7 +21398,7 @@
      "point": true
     },
     {
-     "id": 159,
+     "id": 186,
      "name": "bed_purple",
      "type": "prop",
      "class": "prop",
@@ -20778,7 +21423,7 @@
      "point": true
     },
     {
-     "id": 160,
+     "id": 187,
      "name": "desk",
      "type": "prop",
      "class": "prop",
@@ -20803,7 +21448,7 @@
      "point": true
     },
     {
-     "id": 161,
+     "id": 188,
      "name": "wardrobe_side",
      "type": "prop",
      "class": "prop",
@@ -20828,7 +21473,7 @@
      "point": true
     },
     {
-     "id": 162,
+     "id": 189,
      "name": "bed",
      "type": "prop",
      "class": "prop",
@@ -20853,7 +21498,7 @@
      "point": true
     },
     {
-     "id": 163,
+     "id": 190,
      "name": "desk",
      "type": "prop",
      "class": "prop",
@@ -20878,7 +21523,7 @@
      "point": true
     },
     {
-     "id": 164,
+     "id": 191,
      "name": "desk",
      "type": "prop",
      "class": "prop",
@@ -20903,7 +21548,7 @@
      "point": true
     },
     {
-     "id": 165,
+     "id": 192,
      "name": "wardrobe_side",
      "type": "prop",
      "class": "prop",
@@ -20928,7 +21573,7 @@
      "point": true
     },
     {
-     "id": 166,
+     "id": 193,
      "name": "bed_gray",
      "type": "prop",
      "class": "prop",
@@ -20953,7 +21598,7 @@
      "point": true
     },
     {
-     "id": 167,
+     "id": 194,
      "name": "desk",
      "type": "prop",
      "class": "prop",
@@ -20978,7 +21623,7 @@
      "point": true
     },
     {
-     "id": 168,
+     "id": 195,
      "name": "wardrobe_side",
      "type": "prop",
      "class": "prop",
@@ -21003,7 +21648,7 @@
      "point": true
     },
     {
-     "id": 169,
+     "id": 196,
      "name": "bed_red",
      "type": "prop",
      "class": "prop",
@@ -21028,7 +21673,7 @@
      "point": true
     },
     {
-     "id": 170,
+     "id": 197,
      "name": "desk",
      "type": "prop",
      "class": "prop",
@@ -21053,7 +21698,7 @@
      "point": true
     },
     {
-     "id": 171,
+     "id": 198,
      "name": "wardrobe_side",
      "type": "prop",
      "class": "prop",
@@ -21078,7 +21723,7 @@
      "point": true
     },
     {
-     "id": 172,
+     "id": 199,
      "name": "bed_green",
      "type": "prop",
      "class": "prop",
@@ -21103,7 +21748,7 @@
      "point": true
     },
     {
-     "id": 173,
+     "id": 200,
      "name": "desk",
      "type": "prop",
      "class": "prop",
@@ -21128,7 +21773,7 @@
      "point": true
     },
     {
-     "id": 174,
+     "id": 201,
      "name": "wardrobe_side",
      "type": "prop",
      "class": "prop",
@@ -21153,7 +21798,7 @@
      "point": true
     },
     {
-     "id": 175,
+     "id": 202,
      "name": "bed_purple",
      "type": "prop",
      "class": "prop",
@@ -21178,7 +21823,7 @@
      "point": true
     },
     {
-     "id": 176,
+     "id": 203,
      "name": "desk",
      "type": "prop",
      "class": "prop",
@@ -21203,7 +21848,7 @@
      "point": true
     },
     {
-     "id": 177,
+     "id": 204,
      "name": "wardrobe_side",
      "type": "prop",
      "class": "prop",
@@ -21228,7 +21873,7 @@
      "point": true
     },
     {
-     "id": 178,
+     "id": 205,
      "name": "bed",
      "type": "prop",
      "class": "prop",
@@ -21253,7 +21898,7 @@
      "point": true
     },
     {
-     "id": 179,
+     "id": 206,
      "name": "desk",
      "type": "prop",
      "class": "prop",
@@ -21278,7 +21923,7 @@
      "point": true
     },
     {
-     "id": 180,
+     "id": 207,
      "name": "TJ's apartment door",
      "type": "locked_door",
      "class": "locked_door",
@@ -21303,7 +21948,7 @@
      "point": true
     },
     {
-     "id": 181,
+     "id": 208,
      "name": "basement_stairs",
      "type": "stairs",
      "class": "stairs",
@@ -21336,13 +21981,13 @@
    "name": "dorm",
    "image": "../dorm.png",
    "imagewidth": 135,
-   "imageheight": 101,
+   "imageheight": 118,
    "tilewidth": 16,
    "tileheight": 16,
    "margin": 0,
    "spacing": 1,
    "columns": 8,
-   "tilecount": 48,
+   "tilecount": 49,
    "tiles": [
     {
      "id": 0,
@@ -22218,6 +22863,21 @@
        "value": true
       }
      ]
+    },
+    {
+     "id": 48,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "bathroom_carpet"
+      },
+      {
+       "name": "showerRoom",
+       "type": "bool",
+       "value": true
+      }
+     ]
     }
    ]
   }
@@ -22831,20 +23491,6 @@
    },
    {
     "id": 38,
-    "name": "couch",
-    "type": "prop",
-    "x": 1432,
-    "y": 98,
-    "prop": "couch",
-    "footprint": [
-     1384,
-     66,
-     96,
-     28
-    ]
-   },
-   {
-    "id": 39,
     "name": "table",
     "type": "prop",
     "x": 1216,
@@ -22858,195 +23504,203 @@
     ]
    },
    {
-    "id": 40,
+    "id": 39,
     "name": "table",
     "type": "prop",
     "x": 1432,
-    "y": 164,
+    "y": 196,
     "prop": "table",
     "footprint": [
      1400,
-     132,
+     164,
      64,
      32
     ]
    },
    {
-    "id": 41,
-    "name": "desk",
+    "id": 40,
+    "name": "apartment_kitchen",
     "type": "prop",
-    "x": 1552,
-    "y": 80,
-    "prop": "desk",
-    "state": "front",
+    "x": 1604,
+    "y": 92,
+    "prop": "apartment_kitchen",
     "footprint": [
-     1537,
-     70,
+     1532,
+     63,
+     144,
+     26
+    ]
+   },
+   {
+    "id": 41,
+    "name": "couch_east",
+    "type": "prop",
+    "x": 1600,
+    "y": 240,
+    "prop": "couch_east",
+    "footprint": [
+     1581,
+     148,
      39,
-     10
+     89
     ]
    },
    {
     "id": 42,
-    "name": "couch",
+    "name": "apartment_tv",
     "type": "prop",
-    "x": 1654,
-    "y": 101,
-    "prop": "couch",
+    "x": 1795,
+    "y": 208,
+    "prop": "apartment_tv",
     "footprint": [
-     1606,
-     69,
-     96,
-     28
+     1782,
+     163,
+     26,
+     42
     ]
    },
    {
     "id": 43,
+    "name": "toilet",
+    "type": "prop",
+    "x": 1854,
+    "y": 208,
+    "prop": "toilet",
+    "footprint": [
+     1844,
+     184,
+     20,
+     20
+    ]
+   },
+   {
+    "id": 44,
+    "name": "shower_stall_central",
+    "type": "prop",
+    "x": 1917,
+    "y": 194,
+    "prop": "shower_stall_central",
+    "state": "north",
+    "footprint": [
+     1895,
+     194,
+     4,
+     32
+    ]
+   },
+   {
+    "id": 45,
+    "name": "table",
+    "type": "prop",
+    "x": 1680,
+    "y": 214,
+    "prop": "table",
+    "footprint": [
+     1648,
+     182,
+     64,
+     32
+    ]
+   },
+   {
+    "id": 46,
+    "name": "apartment_nightstand",
+    "type": "prop",
+    "x": 1840,
+    "y": 84,
+    "prop": "apartment_nightstand",
+    "footprint": [
+     1829,
+     67,
+     22,
+     15
+    ]
+   },
+   {
+    "id": 47,
+    "name": "bed_double_white",
+    "type": "prop",
+    "x": 1888,
+    "y": 128,
+    "prop": "bed_double_white",
+    "footprint": [
+     1857,
+     59,
+     62,
+     67
+    ]
+   },
+   {
+    "id": 48,
+    "name": "apartment_nightstand",
+    "type": "prop",
+    "x": 1936,
+    "y": 84,
+    "prop": "apartment_nightstand",
+    "footprint": [
+     1925,
+     67,
+     22,
+     15
+    ]
+   },
+   {
+    "id": 49,
     "name": "North entrance",
     "type": "landmark",
-    "x": 1320,
-    "y": 37,
+    "x": 1360,
+    "y": 38,
     "prop": "brock1_doors",
     "state": "entrance"
    },
    {
-    "id": 44,
+    "id": 50,
     "name": "North lounge",
     "type": "landmark",
     "x": 1328,
     "y": 168
    },
    {
-    "id": 45,
-    "name": "bathroom_sink_compact",
-    "type": "prop",
-    "x": 672,
-    "y": 323,
-    "prop": "bathroom_sink_compact",
-    "state": "north",
-    "footprint": [
-     660,
-     299,
-     24,
-     24
-    ]
-   },
-   {
-    "id": 46,
-    "name": "bathroom_sink_compact",
-    "type": "prop",
-    "x": 704,
-    "y": 323,
-    "prop": "bathroom_sink_compact",
-    "state": "north",
-    "footprint": [
-     692,
-     299,
-     24,
-     24
-    ]
-   },
-   {
-    "id": 47,
-    "name": "bathroom_sink_compact",
-    "type": "prop",
-    "x": 736,
-    "y": 323,
-    "prop": "bathroom_sink_compact",
-    "state": "north",
-    "footprint": [
-     724,
-     299,
-     24,
-     24
-    ]
-   },
-   {
-    "id": 48,
-    "name": "toilet_stall_compact",
-    "type": "prop",
-    "x": 832,
-    "y": 379,
-    "prop": "toilet_stall_compact",
-    "state": "north",
-    "footprint": [
-     816,
-     343,
-     32,
-     34
-    ]
-   },
-   {
-    "id": 49,
-    "name": "toilet_stall_compact",
-    "type": "prop",
-    "x": 880,
-    "y": 379,
-    "prop": "toilet_stall_compact",
-    "state": "north",
-    "footprint": [
-     864,
-     343,
-     32,
-     34
-    ]
-   },
-   {
-    "id": 50,
-    "name": "toilet_stall_compact",
-    "type": "prop",
-    "x": 928,
-    "y": 379,
-    "prop": "toilet_stall_compact",
-    "state": "north",
-    "footprint": [
-     912,
-     343,
-     32,
-     34
-    ]
-   },
-   {
     "id": 51,
-    "name": "shower_stall_central",
+    "name": "bathroom_sink_compact",
     "type": "prop",
-    "x": 888,
-    "y": 472,
-    "prop": "shower_stall_central",
+    "x": 670,
+    "y": 480,
+    "prop": "bathroom_sink_compact",
     "state": "south",
     "footprint": [
-     866,
-     472,
-     4,
-     32
+     658,
+     456,
+     24,
+     24
     ]
    },
    {
     "id": 52,
-    "name": "shower_stall_central",
+    "name": "bathroom_sink_compact",
     "type": "prop",
-    "x": 944,
-    "y": 472,
-    "prop": "shower_stall_central",
+    "x": 698,
+    "y": 480,
+    "prop": "bathroom_sink_compact",
     "state": "south",
     "footprint": [
-     922,
-     472,
-     4,
-     32
+     686,
+     456,
+     24,
+     24
     ]
    },
    {
     "id": 53,
     "name": "bathroom_sink_compact",
     "type": "prop",
-    "x": 1616,
-    "y": 324,
+    "x": 726,
+    "y": 480,
     "prop": "bathroom_sink_compact",
-    "state": "north",
+    "state": "south",
     "footprint": [
-     1604,
-     300,
+     714,
+     456,
      24,
      24
     ]
@@ -23055,108 +23709,513 @@
     "id": 54,
     "name": "bathroom_sink_compact",
     "type": "prop",
-    "x": 1648,
-    "y": 324,
+    "x": 754,
+    "y": 480,
     "prop": "bathroom_sink_compact",
-    "state": "north",
+    "state": "south",
     "footprint": [
-     1636,
-     300,
+     742,
+     456,
      24,
      24
     ]
    },
    {
     "id": 55,
-    "name": "toilet_stall_compact",
+    "name": "urinal",
     "type": "prop",
-    "x": 1736,
-    "y": 379,
-    "prop": "toilet_stall_compact",
+    "x": 672,
+    "y": 332,
+    "prop": "urinal",
     "state": "north",
     "footprint": [
-     1720,
-     343,
-     32,
-     34
+     667,
+     305,
+     13,
+     26
     ]
    },
    {
     "id": 56,
-    "name": "toilet_stall_compact",
+    "name": "urinal",
     "type": "prop",
-    "x": 1784,
-    "y": 379,
-    "prop": "toilet_stall_compact",
+    "x": 704,
+    "y": 332,
+    "prop": "urinal",
     "state": "north",
     "footprint": [
-     1768,
-     343,
-     32,
-     34
+     699,
+     305,
+     13,
+     26
     ]
    },
    {
     "id": 57,
+    "name": "urinal",
+    "type": "prop",
+    "x": 736,
+    "y": 332,
+    "prop": "urinal",
+    "state": "north",
+    "footprint": [
+     731,
+     305,
+     13,
+     26
+    ]
+   },
+   {
+    "id": 58,
+    "name": "urinal",
+    "type": "prop",
+    "x": 768,
+    "y": 332,
+    "prop": "urinal",
+    "state": "north",
+    "footprint": [
+     763,
+     305,
+     13,
+     26
+    ]
+   },
+   {
+    "id": 59,
     "name": "toilet_stall_compact",
     "type": "prop",
-    "x": 1824,
-    "y": 379,
+    "x": 800,
+    "y": 340,
     "prop": "toilet_stall_compact",
     "state": "north",
     "footprint": [
-     1808,
-     343,
+     784,
+     304,
      32,
      34
     ]
    },
    {
-    "id": 58,
-    "name": "shower_stall_central",
-    "type": "prop",
-    "x": 1760,
-    "y": 472,
-    "prop": "shower_stall_central",
-    "state": "south",
-    "footprint": [
-     1738,
-     472,
-     4,
-     32
-    ]
-   },
-   {
-    "id": 59,
-    "name": "shower_stall_central",
-    "type": "prop",
-    "x": 1816,
-    "y": 472,
-    "prop": "shower_stall_central",
-    "state": "south",
-    "footprint": [
-     1794,
-     472,
-     4,
-     32
-    ]
-   },
-   {
     "id": 60,
+    "name": "toilet_stall_compact",
+    "type": "prop",
+    "x": 832,
+    "y": 340,
+    "prop": "toilet_stall_compact",
+    "state": "north",
+    "footprint": [
+     816,
+     304,
+     32,
+     34
+    ]
+   },
+   {
+    "id": 61,
+    "name": "toilet_stall_compact",
+    "type": "prop",
+    "x": 864,
+    "y": 340,
+    "prop": "toilet_stall_compact",
+    "state": "north",
+    "footprint": [
+     848,
+     304,
+     32,
+     34
+    ]
+   },
+   {
+    "id": 62,
+    "name": "toilet_stall_compact",
+    "type": "prop",
+    "x": 896,
+    "y": 340,
+    "prop": "toilet_stall_compact",
+    "state": "north",
+    "footprint": [
+     880,
+     304,
+     32,
+     34
+    ]
+   },
+   {
+    "id": 63,
+    "name": "shower_stall_large",
+    "type": "prop",
+    "x": 944,
+    "y": 322,
+    "prop": "shower_stall_large",
+    "state": "north",
+    "footprint": [
+     914,
+     322,
+     4,
+     48
+    ]
+   },
+   {
+    "id": 64,
+    "name": "shower_stall_large",
+    "type": "prop",
+    "x": 1014,
+    "y": 322,
+    "prop": "shower_stall_large",
+    "state": "north",
+    "footprint": [
+     984,
+     322,
+     4,
+     48
+    ]
+   },
+   {
+    "id": 65,
+    "name": "shower_stall_large",
+    "type": "prop",
+    "x": 1084,
+    "y": 322,
+    "prop": "shower_stall_large",
+    "state": "north",
+    "footprint": [
+     1054,
+     322,
+     4,
+     48
+    ]
+   },
+   {
+    "id": 66,
+    "name": "shower_stall_large",
+    "type": "prop",
+    "x": 944,
+    "y": 432,
+    "prop": "shower_stall_large",
+    "state": "south",
+    "footprint": [
+     914,
+     432,
+     4,
+     48
+    ]
+   },
+   {
+    "id": 67,
+    "name": "shower_stall_large",
+    "type": "prop",
+    "x": 1005,
+    "y": 432,
+    "prop": "shower_stall_large",
+    "state": "south",
+    "footprint": [
+     975,
+     432,
+     4,
+     48
+    ]
+   },
+   {
+    "id": 68,
+    "name": "shower_stall_accessible",
+    "type": "prop",
+    "x": 1077,
+    "y": 424,
+    "prop": "shower_stall_accessible",
+    "state": "south",
+    "footprint": [
+     1036,
+     424,
+     4,
+     56
+    ]
+   },
+   {
+    "id": 69,
+    "name": "shower_stall_deep",
+    "type": "prop",
+    "x": 1542,
+    "y": 322,
+    "prop": "shower_stall_deep",
+    "state": "north",
+    "footprint": [
+     1520,
+     322,
+     4,
+     48
+    ]
+   },
+   {
+    "id": 70,
+    "name": "shower_stall_deep",
+    "type": "prop",
+    "x": 1587,
+    "y": 322,
+    "prop": "shower_stall_deep",
+    "state": "north",
+    "footprint": [
+     1565,
+     322,
+     4,
+     48
+    ]
+   },
+   {
+    "id": 71,
+    "name": "shower_stall_deep",
+    "type": "prop",
+    "x": 1632,
+    "y": 322,
+    "prop": "shower_stall_deep",
+    "state": "north",
+    "footprint": [
+     1610,
+     322,
+     4,
+     48
+    ]
+   },
+   {
+    "id": 72,
+    "name": "toilet_stall_compact",
+    "type": "prop",
+    "x": 1672,
+    "y": 340,
+    "prop": "toilet_stall_compact",
+    "state": "north",
+    "footprint": [
+     1656,
+     304,
+     32,
+     34
+    ]
+   },
+   {
+    "id": 73,
+    "name": "toilet_stall_compact",
+    "type": "prop",
+    "x": 1704,
+    "y": 340,
+    "prop": "toilet_stall_compact",
+    "state": "north",
+    "footprint": [
+     1688,
+     304,
+     32,
+     34
+    ]
+   },
+   {
+    "id": 74,
+    "name": "toilet_stall_compact",
+    "type": "prop",
+    "x": 1736,
+    "y": 340,
+    "prop": "toilet_stall_compact",
+    "state": "north",
+    "footprint": [
+     1720,
+     304,
+     32,
+     34
+    ]
+   },
+   {
+    "id": 75,
+    "name": "toilet_stall_compact",
+    "type": "prop",
+    "x": 1768,
+    "y": 340,
+    "prop": "toilet_stall_compact",
+    "state": "north",
+    "footprint": [
+     1752,
+     304,
+     32,
+     34
+    ]
+   },
+   {
+    "id": 76,
+    "name": "urinal",
+    "type": "prop",
+    "x": 1793,
+    "y": 332,
+    "prop": "urinal",
+    "state": "north",
+    "footprint": [
+     1788,
+     305,
+     13,
+     26
+    ]
+   },
+   {
+    "id": 77,
+    "name": "urinal",
+    "type": "prop",
+    "x": 1810,
+    "y": 332,
+    "prop": "urinal",
+    "state": "north",
+    "footprint": [
+     1805,
+     305,
+     13,
+     26
+    ]
+   },
+   {
+    "id": 78,
+    "name": "urinal",
+    "type": "prop",
+    "x": 1827,
+    "y": 332,
+    "prop": "urinal",
+    "state": "north",
+    "footprint": [
+     1822,
+     305,
+     13,
+     26
+    ]
+   },
+   {
+    "id": 79,
+    "name": "urinal",
+    "type": "prop",
+    "x": 1844,
+    "y": 332,
+    "prop": "urinal",
+    "state": "north",
+    "footprint": [
+     1839,
+     305,
+     13,
+     26
+    ]
+   },
+   {
+    "id": 80,
+    "name": "shower_stall_accessible",
+    "type": "prop",
+    "x": 1561,
+    "y": 424,
+    "prop": "shower_stall_accessible",
+    "state": "south",
+    "footprint": [
+     1520,
+     424,
+     4,
+     56
+    ]
+   },
+   {
+    "id": 81,
+    "name": "shower_stall_deep",
+    "type": "prop",
+    "x": 1628,
+    "y": 432,
+    "prop": "shower_stall_deep",
+    "state": "south",
+    "footprint": [
+     1606,
+     432,
+     4,
+     48
+    ]
+   },
+   {
+    "id": 82,
+    "name": "shower_stall_deep",
+    "type": "prop",
+    "x": 1673,
+    "y": 432,
+    "prop": "shower_stall_deep",
+    "state": "south",
+    "footprint": [
+     1651,
+     432,
+     4,
+     48
+    ]
+   },
+   {
+    "id": 83,
+    "name": "bathroom_sink_compact",
+    "type": "prop",
+    "x": 1772,
+    "y": 480,
+    "prop": "bathroom_sink_compact",
+    "state": "south",
+    "footprint": [
+     1760,
+     456,
+     24,
+     24
+    ]
+   },
+   {
+    "id": 84,
+    "name": "bathroom_sink_compact",
+    "type": "prop",
+    "x": 1796,
+    "y": 480,
+    "prop": "bathroom_sink_compact",
+    "state": "south",
+    "footprint": [
+     1784,
+     456,
+     24,
+     24
+    ]
+   },
+   {
+    "id": 85,
+    "name": "bathroom_sink_compact",
+    "type": "prop",
+    "x": 1820,
+    "y": 480,
+    "prop": "bathroom_sink_compact",
+    "state": "south",
+    "footprint": [
+     1808,
+     456,
+     24,
+     24
+    ]
+   },
+   {
+    "id": 86,
+    "name": "bathroom_sink_compact",
+    "type": "prop",
+    "x": 1844,
+    "y": 480,
+    "prop": "bathroom_sink_compact",
+    "state": "south",
+    "footprint": [
+     1832,
+     456,
+     24,
+     24
+    ]
+   },
+   {
+    "id": 87,
     "name": "West washroom",
     "type": "landmark",
     "x": 792,
     "y": 408
    },
    {
-    "id": 61,
+    "id": 88,
     "name": "East washroom",
     "type": "landmark",
     "x": 1680,
     "y": 408
    },
    {
-    "id": 62,
+    "id": 89,
     "name": "Elevator",
     "type": "landmark",
     "x": 1224,
@@ -23165,7 +24224,7 @@
     "state": "elevator"
    },
    {
-    "id": 63,
+    "id": 90,
     "name": "central_stairs",
     "type": "stairs",
     "x": 1440,
@@ -23176,7 +24235,7 @@
     }
    },
    {
-    "id": 64,
+    "id": 91,
     "name": "desk",
     "type": "prop",
     "x": 31,
@@ -23191,7 +24250,7 @@
     ]
    },
    {
-    "id": 65,
+    "id": 92,
     "name": "bed_gray",
     "type": "prop",
     "x": 32,
@@ -23206,7 +24265,7 @@
     ]
    },
    {
-    "id": 66,
+    "id": 93,
     "name": "wardrobe_side",
     "type": "prop",
     "x": 27,
@@ -23221,7 +24280,7 @@
     ]
    },
    {
-    "id": 67,
+    "id": 94,
     "name": "desk",
     "type": "prop",
     "x": 335,
@@ -23236,7 +24295,7 @@
     ]
    },
    {
-    "id": 68,
+    "id": 95,
     "name": "bed",
     "type": "prop",
     "x": 336,
@@ -23251,7 +24310,7 @@
     ]
    },
    {
-    "id": 69,
+    "id": 96,
     "name": "wardrobe_side",
     "type": "prop",
     "x": 331,
@@ -23266,7 +24325,7 @@
     ]
    },
    {
-    "id": 70,
+    "id": 97,
     "name": "desk",
     "type": "prop",
     "x": 479,
@@ -23281,7 +24340,7 @@
     ]
    },
    {
-    "id": 71,
+    "id": 98,
     "name": "bed_green",
     "type": "prop",
     "x": 480,
@@ -23296,7 +24355,7 @@
     ]
    },
    {
-    "id": 72,
+    "id": 99,
     "name": "wardrobe_side",
     "type": "prop",
     "x": 475,
@@ -23311,7 +24370,7 @@
     ]
    },
    {
-    "id": 73,
+    "id": 100,
     "name": "desk",
     "type": "prop",
     "x": 623,
@@ -23326,7 +24385,7 @@
     ]
    },
    {
-    "id": 74,
+    "id": 101,
     "name": "bed_red",
     "type": "prop",
     "x": 624,
@@ -23341,7 +24400,7 @@
     ]
    },
    {
-    "id": 75,
+    "id": 102,
     "name": "wardrobe_side",
     "type": "prop",
     "x": 619,
@@ -23356,7 +24415,7 @@
     ]
    },
    {
-    "id": 76,
+    "id": 103,
     "name": "desk",
     "type": "prop",
     "x": 767,
@@ -23371,7 +24430,7 @@
     ]
    },
    {
-    "id": 77,
+    "id": 104,
     "name": "bed_purple",
     "type": "prop",
     "x": 768,
@@ -23386,7 +24445,7 @@
     ]
    },
    {
-    "id": 78,
+    "id": 105,
     "name": "wardrobe_side",
     "type": "prop",
     "x": 763,
@@ -23401,7 +24460,7 @@
     ]
    },
    {
-    "id": 79,
+    "id": 106,
     "name": "desk",
     "type": "prop",
     "x": 911,
@@ -23416,7 +24475,7 @@
     ]
    },
    {
-    "id": 80,
+    "id": 107,
     "name": "bed_gray",
     "type": "prop",
     "x": 912,
@@ -23431,7 +24490,7 @@
     ]
    },
    {
-    "id": 81,
+    "id": 108,
     "name": "wardrobe_side",
     "type": "prop",
     "x": 907,
@@ -23446,7 +24505,7 @@
     ]
    },
    {
-    "id": 82,
+    "id": 109,
     "name": "bed",
     "type": "prop",
     "x": 1024,
@@ -23461,7 +24520,7 @@
     ]
    },
    {
-    "id": 83,
+    "id": 110,
     "name": "wardrobe_side",
     "type": "prop",
     "x": 1019,
@@ -23476,7 +24535,7 @@
     ]
    },
    {
-    "id": 84,
+    "id": 111,
     "name": "desk",
     "type": "prop",
     "x": 1567,
@@ -23491,7 +24550,7 @@
     ]
    },
    {
-    "id": 85,
+    "id": 112,
     "name": "bed_green",
     "type": "prop",
     "x": 1568,
@@ -23506,7 +24565,7 @@
     ]
    },
    {
-    "id": 86,
+    "id": 113,
     "name": "wardrobe_side",
     "type": "prop",
     "x": 1563,
@@ -23521,7 +24580,7 @@
     ]
    },
    {
-    "id": 87,
+    "id": 114,
     "name": "desk",
     "type": "prop",
     "x": 1711,
@@ -23536,7 +24595,7 @@
     ]
    },
    {
-    "id": 88,
+    "id": 115,
     "name": "bed_red",
     "type": "prop",
     "x": 1712,
@@ -23551,7 +24610,7 @@
     ]
    },
    {
-    "id": 89,
+    "id": 116,
     "name": "wardrobe_side",
     "type": "prop",
     "x": 1707,
@@ -23566,7 +24625,7 @@
     ]
    },
    {
-    "id": 90,
+    "id": 117,
     "name": "desk",
     "type": "prop",
     "x": 1855,
@@ -23581,7 +24640,7 @@
     ]
    },
    {
-    "id": 91,
+    "id": 118,
     "name": "bed_purple",
     "type": "prop",
     "x": 1856,
@@ -23596,7 +24655,7 @@
     ]
    },
    {
-    "id": 92,
+    "id": 119,
     "name": "wardrobe_side",
     "type": "prop",
     "x": 1851,
@@ -23611,7 +24670,7 @@
     ]
    },
    {
-    "id": 93,
+    "id": 120,
     "name": "desk",
     "type": "prop",
     "x": 1999,
@@ -23626,7 +24685,7 @@
     ]
    },
    {
-    "id": 94,
+    "id": 121,
     "name": "bed_gray",
     "type": "prop",
     "x": 2000,
@@ -23641,7 +24700,7 @@
     ]
    },
    {
-    "id": 95,
+    "id": 122,
     "name": "wardrobe_side",
     "type": "prop",
     "x": 1995,
@@ -23656,7 +24715,7 @@
     ]
    },
    {
-    "id": 96,
+    "id": 123,
     "name": "desk",
     "type": "prop",
     "x": 2287,
@@ -23671,7 +24730,7 @@
     ]
    },
    {
-    "id": 97,
+    "id": 124,
     "name": "bed",
     "type": "prop",
     "x": 2288,
@@ -23686,7 +24745,7 @@
     ]
    },
    {
-    "id": 98,
+    "id": 125,
     "name": "wardrobe_side",
     "type": "prop",
     "x": 2283,
@@ -23701,7 +24760,7 @@
     ]
    },
    {
-    "id": 99,
+    "id": 126,
     "name": "west_stairs",
     "type": "stairs",
     "x": 248,
@@ -23712,7 +24771,7 @@
     }
    },
    {
-    "id": 100,
+    "id": 127,
     "name": "east_stairs",
     "type": "stairs",
     "x": 2200,
@@ -23723,7 +24782,7 @@
     }
    },
    {
-    "id": 101,
+    "id": 128,
     "name": "couch",
     "type": "prop",
     "x": 1208,
@@ -23737,7 +24796,7 @@
     ]
    },
    {
-    "id": 102,
+    "id": 129,
     "name": "table",
     "type": "prop",
     "x": 1208,
@@ -23751,7 +24810,7 @@
     ]
    },
    {
-    "id": 103,
+    "id": 130,
     "name": "desk",
     "type": "prop",
     "x": 1488,
@@ -23766,30 +24825,30 @@
     ]
    },
    {
-    "id": 104,
+    "id": 131,
     "name": "South lounge",
     "type": "landmark",
     "x": 1216,
     "y": 704
    },
    {
-    "id": 105,
+    "id": 132,
     "name": "South entrance",
     "type": "landmark",
-    "x": 1352,
-    "y": 840,
+    "x": 1360,
+    "y": 838,
     "prop": "brock1_doors",
     "state": "entrance"
    },
    {
-    "id": 106,
+    "id": 133,
     "name": "player",
     "type": "spawn",
     "x": 1304,
     "y": 540
    },
    {
-    "id": 107,
+    "id": 134,
     "name": "desk",
     "type": "prop",
     "x": 680,
@@ -23804,7 +24863,7 @@
     ]
    },
    {
-    "id": 108,
+    "id": 135,
     "name": "bed",
     "type": "prop",
     "x": 688,
@@ -23819,7 +24878,7 @@
     ]
    },
    {
-    "id": 109,
+    "id": 136,
     "name": "wardrobe_side",
     "type": "prop",
     "x": 693,
@@ -23834,7 +24893,7 @@
     ]
    },
    {
-    "id": 110,
+    "id": 137,
     "name": "desk",
     "type": "prop",
     "x": 824,
@@ -23849,7 +24908,7 @@
     ]
    },
    {
-    "id": 111,
+    "id": 138,
     "name": "bed_gray",
     "type": "prop",
     "x": 832,
@@ -23864,7 +24923,7 @@
     ]
    },
    {
-    "id": 112,
+    "id": 139,
     "name": "wardrobe_side",
     "type": "prop",
     "x": 837,
@@ -23879,7 +24938,7 @@
     ]
    },
    {
-    "id": 113,
+    "id": 140,
     "name": "desk",
     "type": "prop",
     "x": 968,
@@ -23894,7 +24953,7 @@
     ]
    },
    {
-    "id": 114,
+    "id": 141,
     "name": "bed_red",
     "type": "prop",
     "x": 976,
@@ -23909,7 +24968,7 @@
     ]
    },
    {
-    "id": 115,
+    "id": 142,
     "name": "wardrobe_side",
     "type": "prop",
     "x": 981,
@@ -23924,7 +24983,7 @@
     ]
    },
    {
-    "id": 116,
+    "id": 143,
     "name": "desk",
     "type": "prop",
     "x": 1112,
@@ -23939,7 +24998,7 @@
     ]
    },
    {
-    "id": 117,
+    "id": 144,
     "name": "bed_green",
     "type": "prop",
     "x": 1120,
@@ -23954,7 +25013,7 @@
     ]
    },
    {
-    "id": 118,
+    "id": 145,
     "name": "wardrobe_side",
     "type": "prop",
     "x": 1125,
@@ -23969,7 +25028,7 @@
     ]
    },
    {
-    "id": 119,
+    "id": 146,
     "name": "desk",
     "type": "prop",
     "x": 120,
@@ -23984,7 +25043,7 @@
     ]
    },
    {
-    "id": 120,
+    "id": 147,
     "name": "bed_purple",
     "type": "prop",
     "x": 128,
@@ -23999,7 +25058,7 @@
     ]
    },
    {
-    "id": 121,
+    "id": 148,
     "name": "wardrobe_side",
     "type": "prop",
     "x": 133,
@@ -24014,7 +25073,7 @@
     ]
    },
    {
-    "id": 122,
+    "id": 149,
     "name": "desk",
     "type": "prop",
     "x": 264,
@@ -24029,7 +25088,7 @@
     ]
    },
    {
-    "id": 123,
+    "id": 150,
     "name": "bed",
     "type": "prop",
     "x": 272,
@@ -24044,7 +25103,7 @@
     ]
    },
    {
-    "id": 124,
+    "id": 151,
     "name": "wardrobe_side",
     "type": "prop",
     "x": 277,
@@ -24059,7 +25118,7 @@
     ]
    },
    {
-    "id": 125,
+    "id": 152,
     "name": "desk",
     "type": "prop",
     "x": 408,
@@ -24074,7 +25133,7 @@
     ]
    },
    {
-    "id": 126,
+    "id": 153,
     "name": "bed_gray",
     "type": "prop",
     "x": 416,
@@ -24089,7 +25148,7 @@
     ]
    },
    {
-    "id": 127,
+    "id": 154,
     "name": "wardrobe_side",
     "type": "prop",
     "x": 421,
@@ -24104,7 +25163,7 @@
     ]
    },
    {
-    "id": 128,
+    "id": 155,
     "name": "desk",
     "type": "prop",
     "x": 552,
@@ -24119,7 +25178,7 @@
     ]
    },
    {
-    "id": 129,
+    "id": 156,
     "name": "bed_red",
     "type": "prop",
     "x": 560,
@@ -24134,7 +25193,7 @@
     ]
    },
    {
-    "id": 130,
+    "id": 157,
     "name": "wardrobe_side",
     "type": "prop",
     "x": 565,
@@ -24149,7 +25208,7 @@
     ]
    },
    {
-    "id": 131,
+    "id": 158,
     "name": "desk",
     "type": "prop",
     "x": 1976,
@@ -24164,7 +25223,7 @@
     ]
    },
    {
-    "id": 132,
+    "id": 159,
     "name": "bed_green",
     "type": "prop",
     "x": 1984,
@@ -24179,7 +25238,7 @@
     ]
    },
    {
-    "id": 133,
+    "id": 160,
     "name": "wardrobe_side",
     "type": "prop",
     "x": 1989,
@@ -24194,7 +25253,7 @@
     ]
    },
    {
-    "id": 134,
+    "id": 161,
     "name": "desk",
     "type": "prop",
     "x": 2120,
@@ -24209,7 +25268,7 @@
     ]
    },
    {
-    "id": 135,
+    "id": 162,
     "name": "bed_purple",
     "type": "prop",
     "x": 2128,
@@ -24224,7 +25283,7 @@
     ]
    },
    {
-    "id": 136,
+    "id": 163,
     "name": "wardrobe_side",
     "type": "prop",
     "x": 2133,
@@ -24239,7 +25298,7 @@
     ]
    },
    {
-    "id": 137,
+    "id": 164,
     "name": "desk",
     "type": "prop",
     "x": 2264,
@@ -24254,7 +25313,7 @@
     ]
    },
    {
-    "id": 138,
+    "id": 165,
     "name": "bed",
     "type": "prop",
     "x": 2272,
@@ -24269,7 +25328,7 @@
     ]
    },
    {
-    "id": 139,
+    "id": 166,
     "name": "wardrobe_side",
     "type": "prop",
     "x": 2277,
@@ -24284,7 +25343,7 @@
     ]
    },
    {
-    "id": 140,
+    "id": 167,
     "name": "desk",
     "type": "prop",
     "x": 2408,
@@ -24299,7 +25358,7 @@
     ]
    },
    {
-    "id": 141,
+    "id": 168,
     "name": "bed_gray",
     "type": "prop",
     "x": 2416,
@@ -24314,7 +25373,7 @@
     ]
    },
    {
-    "id": 142,
+    "id": 169,
     "name": "wardrobe_side",
     "type": "prop",
     "x": 2421,
@@ -24329,7 +25388,7 @@
     ]
    },
    {
-    "id": 143,
+    "id": 170,
     "name": "wardrobe_side",
     "type": "prop",
     "x": 133,
@@ -24344,7 +25403,7 @@
     ]
    },
    {
-    "id": 144,
+    "id": 171,
     "name": "bed_purple",
     "type": "prop",
     "x": 128,
@@ -24359,7 +25418,7 @@
     ]
    },
    {
-    "id": 145,
+    "id": 172,
     "name": "desk",
     "type": "prop",
     "x": 120,
@@ -24374,7 +25433,7 @@
     ]
    },
    {
-    "id": 146,
+    "id": 173,
     "name": "wardrobe_side",
     "type": "prop",
     "x": 437,
@@ -24389,7 +25448,7 @@
     ]
    },
    {
-    "id": 147,
+    "id": 174,
     "name": "bed",
     "type": "prop",
     "x": 432,
@@ -24404,7 +25463,7 @@
     ]
    },
    {
-    "id": 148,
+    "id": 175,
     "name": "desk",
     "type": "prop",
     "x": 424,
@@ -24419,7 +25478,7 @@
     ]
    },
    {
-    "id": 149,
+    "id": 176,
     "name": "wardrobe_side",
     "type": "prop",
     "x": 581,
@@ -24434,7 +25493,7 @@
     ]
    },
    {
-    "id": 150,
+    "id": 177,
     "name": "bed_gray",
     "type": "prop",
     "x": 576,
@@ -24449,7 +25508,7 @@
     ]
    },
    {
-    "id": 151,
+    "id": 178,
     "name": "desk",
     "type": "prop",
     "x": 568,
@@ -24464,7 +25523,7 @@
     ]
    },
    {
-    "id": 152,
+    "id": 179,
     "name": "wardrobe_side",
     "type": "prop",
     "x": 725,
@@ -24479,7 +25538,7 @@
     ]
    },
    {
-    "id": 153,
+    "id": 180,
     "name": "bed_red",
     "type": "prop",
     "x": 720,
@@ -24494,7 +25553,7 @@
     ]
    },
    {
-    "id": 154,
+    "id": 181,
     "name": "desk",
     "type": "prop",
     "x": 712,
@@ -24509,7 +25568,7 @@
     ]
    },
    {
-    "id": 155,
+    "id": 182,
     "name": "wardrobe_side",
     "type": "prop",
     "x": 869,
@@ -24524,7 +25583,7 @@
     ]
    },
    {
-    "id": 156,
+    "id": 183,
     "name": "bed_green",
     "type": "prop",
     "x": 864,
@@ -24539,7 +25598,7 @@
     ]
    },
    {
-    "id": 157,
+    "id": 184,
     "name": "desk",
     "type": "prop",
     "x": 856,
@@ -24554,7 +25613,7 @@
     ]
    },
    {
-    "id": 158,
+    "id": 185,
     "name": "wardrobe_side",
     "type": "prop",
     "x": 981,
@@ -24569,7 +25628,7 @@
     ]
    },
    {
-    "id": 159,
+    "id": 186,
     "name": "bed_purple",
     "type": "prop",
     "x": 976,
@@ -24584,7 +25643,7 @@
     ]
    },
    {
-    "id": 160,
+    "id": 187,
     "name": "desk",
     "type": "prop",
     "x": 968,
@@ -24599,7 +25658,7 @@
     ]
    },
    {
-    "id": 161,
+    "id": 188,
     "name": "wardrobe_side",
     "type": "prop",
     "x": 1109,
@@ -24614,7 +25673,7 @@
     ]
    },
    {
-    "id": 162,
+    "id": 189,
     "name": "bed",
     "type": "prop",
     "x": 1104,
@@ -24629,7 +25688,7 @@
     ]
    },
    {
-    "id": 163,
+    "id": 190,
     "name": "desk",
     "type": "prop",
     "x": 1023,
@@ -24644,7 +25703,7 @@
     ]
    },
    {
-    "id": 164,
+    "id": 191,
     "name": "desk",
     "type": "prop",
     "x": 1096,
@@ -24659,7 +25718,7 @@
     ]
    },
    {
-    "id": 165,
+    "id": 192,
     "name": "wardrobe_side",
     "type": "prop",
     "x": 1669,
@@ -24674,7 +25733,7 @@
     ]
    },
    {
-    "id": 166,
+    "id": 193,
     "name": "bed_gray",
     "type": "prop",
     "x": 1664,
@@ -24689,7 +25748,7 @@
     ]
    },
    {
-    "id": 167,
+    "id": 194,
     "name": "desk",
     "type": "prop",
     "x": 1656,
@@ -24704,7 +25763,7 @@
     ]
    },
    {
-    "id": 168,
+    "id": 195,
     "name": "wardrobe_side",
     "type": "prop",
     "x": 1813,
@@ -24719,7 +25778,7 @@
     ]
    },
    {
-    "id": 169,
+    "id": 196,
     "name": "bed_red",
     "type": "prop",
     "x": 1808,
@@ -24734,7 +25793,7 @@
     ]
    },
    {
-    "id": 170,
+    "id": 197,
     "name": "desk",
     "type": "prop",
     "x": 1800,
@@ -24749,7 +25808,7 @@
     ]
    },
    {
-    "id": 171,
+    "id": 198,
     "name": "wardrobe_side",
     "type": "prop",
     "x": 1957,
@@ -24764,7 +25823,7 @@
     ]
    },
    {
-    "id": 172,
+    "id": 199,
     "name": "bed_green",
     "type": "prop",
     "x": 1952,
@@ -24779,7 +25838,7 @@
     ]
    },
    {
-    "id": 173,
+    "id": 200,
     "name": "desk",
     "type": "prop",
     "x": 1944,
@@ -24794,7 +25853,7 @@
     ]
    },
    {
-    "id": 174,
+    "id": 201,
     "name": "wardrobe_side",
     "type": "prop",
     "x": 2101,
@@ -24809,7 +25868,7 @@
     ]
    },
    {
-    "id": 175,
+    "id": 202,
     "name": "bed_purple",
     "type": "prop",
     "x": 2096,
@@ -24824,7 +25883,7 @@
     ]
    },
    {
-    "id": 176,
+    "id": 203,
     "name": "desk",
     "type": "prop",
     "x": 2088,
@@ -24839,7 +25898,7 @@
     ]
    },
    {
-    "id": 177,
+    "id": 204,
     "name": "wardrobe_side",
     "type": "prop",
     "x": 2421,
@@ -24854,7 +25913,7 @@
     ]
    },
    {
-    "id": 178,
+    "id": 205,
     "name": "bed",
     "type": "prop",
     "x": 2416,
@@ -24869,7 +25928,7 @@
     ]
    },
    {
-    "id": 179,
+    "id": 206,
     "name": "desk",
     "type": "prop",
     "x": 2408,
@@ -24884,7 +25943,7 @@
     ]
    },
    {
-    "id": 180,
+    "id": 207,
     "name": "TJ's apartment door",
     "type": "locked_door",
     "x": 1512,
@@ -24899,7 +25958,7 @@
     ]
    },
    {
-    "id": 181,
+    "id": 208,
     "name": "basement_stairs",
     "type": "stairs",
     "x": 1440,
