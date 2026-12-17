@@ -138,26 +138,54 @@ for (const [facing, view] of [['down','front'], ['up','back'], ['side','side']])
   const support = save(`combat_${view}_support_leg`,legs);
   // The kicking leg is the standing leg's width (5px fill) and its shoe is the standing shoe.
   const hip = side ? [31.5,37] : up ? [35.5,37] : [35.5,34];
-  const raisedPath = side ? [hip,[38.5,33.5],[39,41]] : up ? [hip,[36,32],[36.5,38]] : [hip,[37,41],[37.5,45]];
-  const kickPath = side ? [hip,[46,34]] : up ? [hip,[42,36],[50,32]] : [hip,[39,52]];
+  const raisedPath = side ? [hip,[38.5,33.5],[39,41]] : up ? [hip,[37,34],[36.5,40]] : [hip,[37,41],[37.5,45]];
+  // From behind, the torso hides the thigh as the boot travels up past the hip.
+  const kickPath = side ? [hip,[46,34]] : up ? [hip,[38,33],[40,28]] : [hip,[39,52]];
   const leg = (name, points) => arm(name, points, { flat: !side, cuff: false });
   const raisedName = leg(`combat_${view}_raised_leg`, raisedPath), kickName = leg(`combat_${view}_kick_leg`, kickPath);
   const shoe = (name, rows, x, y) => { const g = blank(); stamp(g, rows, x, y); return save(name, g); };
   const SIDE_SHOE = ['kDnnnnnk', 'knnnnnnk', '.kkkkkk.'];
   const TOE_SHOE = ['.kkkkkk..', 'kDDnnnnk.', 'knnnnnnnk', 'knnnnnnnk', '.kkkkkkk.'];
   const FRONT_SHOE = ['.kkkkk.', 'kDnnnnk', 'knnnnnk', 'knnnnnk', '.kkkkk.'];
+  const UP_SHOE = ['..kkkk.', '.kDnnnk', '.kDnnnk', 'knnnnk.', 'knnnnk.', '.kkkk..'];
   const raisedShoe = side ? shoe(`combat_${view}_raised_shoe`, SIDE_SHOE, 36, 42)
-    : shoe(`combat_${view}_raised_shoe`, FRONT_SHOE, up ? 33 : 34, up ? 38 : 45);
+    : shoe(`combat_${view}_raised_shoe`, FRONT_SHOE, 34, up ? 39 : 45);
   const hitShoe = side ? shoe(`hit_${view}_kick`, TOE_SHOE, 44, 31)
-    : up ? shoe(`hit_${view}_kick`, FRONT_SHOE, 48, 28) : shoe(`hit_${view}_kick`, FRONT_SHOE, 36, 52);
-  // The side kick leans the upper body back to balance the extended leg.
-  const kickPose = (legLayer, foot, offset = [0,0]) => {
-    const upper = up ? [guardOther, guard, guardFist, `${view}_torso`, head] : [`${view}_torso`, guardOther, head, guard, guardFist];
-    const body = offset[0] || offset[1] ? { from: { layers: upper }, offset } : { layers: upper };
-    return up ? [`${view}_shadow`, support, legLayer, foot, body] : [`${view}_shadow`, support, body, legLayer, foot];
-  };
-  const kick=ATTACKS.kick.frames;
-  json.animations[`kick_${facing}`]={loop:false,frames:[entry(kickPose(raisedName,raisedShoe),kick[0]),entry(kickPose(kickName,hitShoe,side?[-1,0]:[0,0]),kick[1],true),entry(kickPose(raisedName,raisedShoe),kick[2]),entry(pose(guard,guardFist),kick[3])]};
+    : up ? shoe(`hit_${view}_kick`, UP_SHOE, 38, 24) : shoe(`hit_${view}_kick`, FRONT_SHOE, 36, 52);
+  const flip = from => ({ from, flip: 'h' });
+  const backGuard = [guardOther, guard, guardFist];
+  const kick = ATTACKS.kick.frames;
+  if (up) {
+    // Shift onto the planted leg and bring the kicking-side elbow in to clear the boot silhouette.
+    const strikeArms = [guardOther, { from: guard, offset: [-4, -2] }, { from: guardFist, offset: [-4, -2] }];
+    const lower = from => ({ from, offset: [-1, 3] });
+    const backKick = alternate => {
+      const limb = from => alternate ? flip(from) : from;
+      const upper = (arms, [x, y]) => {
+        const from = { layers: [...arms.map(limb), base[2], head] };
+        return x || y ? { from, offset: [alternate ? -x : x, y] } : from;
+      };
+      const kickPose = (legLayer, foot, body) => [base[0], limb(support), limb(legLayer), limb(foot), body];
+      return { loop:false, frames: [
+        entry(kickPose(raisedName, raisedShoe, upper(backGuard, [-1, 0])), kick[0]),
+        entry(kickPose(kickName, hitShoe, upper(strikeArms, [-3, 1])), kick[1], true),
+        entry(kickPose(lower(raisedName), lower(raisedShoe), upper(backGuard, [0, 0])), kick[2]),
+        entry([base[0], base[1], upper(backGuard, [0, 0])], kick[3]),
+      ] };
+    };
+    json.animations.kick_up = backKick(false);
+    json.animations.kick_alt_up = backKick(true);
+  } else {
+    const kickPose = (legLayer, foot, offset) => {
+      const [shadow, , body] = pose(guard, guardFist, offset);
+      return [shadow, support, body, legLayer, foot];
+    };
+    const windup = kickPose(raisedName, raisedShoe);
+    json.animations[`kick_${facing}`] = { loop:false, frames: [
+      entry(windup, kick[0]), entry(kickPose(kickName, hitShoe, side ? [-1,0] : [0,0]), kick[1], true),
+      entry(windup, kick[2]), entry(pose(guard,guardFist), kick[3]),
+    ] };
+  }
 
   const strikeHead=save(`hit_${view}_headbutt`,read(head));
   const neck=blank();

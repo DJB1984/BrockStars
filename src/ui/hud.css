@@ -260,6 +260,10 @@
   .hud-keys { gap: 14px; }
   .hud-keys .mk { --size: 40px; }
 }
+@media (max-width: 380px) {
+  .hud-keys { gap: 6px; }
+  .hud-keys .mk { --size: 36px; }
+}
 
 /* a hit from someone you can't see: a red arrow on the screen's edge, pointing at them */
 .hit-arrow {

@@ -680,11 +680,21 @@
             "combat_back_support_leg",
             "combat_back_raised_leg",
             "combat_back_raised_shoe",
-            "combat_back_other_arm",
-            "combat_back_guard_arm",
-            "combat_back_guard_fist",
-            "back_torso",
-            "back_head"
+            {
+              "from": {
+                "layers": [
+                  "combat_back_other_arm",
+                  "combat_back_guard_arm",
+                  "combat_back_guard_fist",
+                  "back_torso",
+                  "back_head"
+                ]
+              },
+              "offset": [
+                -1,
+                0
+              ]
+            }
           ],
           "duration": 110
         },
@@ -694,11 +704,33 @@
             "combat_back_support_leg",
             "combat_back_kick_leg",
             "hit_back_kick",
-            "combat_back_other_arm",
-            "combat_back_guard_arm",
-            "combat_back_guard_fist",
-            "back_torso",
-            "back_head"
+            {
+              "from": {
+                "layers": [
+                  "combat_back_other_arm",
+                  {
+                    "from": "combat_back_guard_arm",
+                    "offset": [
+                      -6,
+                      -2
+                    ]
+                  },
+                  {
+                    "from": "combat_back_guard_fist",
+                    "offset": [
+                      -6,
+                      -2
+                    ]
+                  },
+                  "back_torso",
+                  "back_head"
+                ]
+              },
+              "offset": [
+                -3,
+                1
+              ]
+            }
           ],
           "duration": 120,
           "active": true
@@ -707,13 +739,29 @@
           "layers": [
             "back_shadow",
             "combat_back_support_leg",
-            "combat_back_raised_leg",
-            "combat_back_raised_shoe",
-            "combat_back_other_arm",
-            "combat_back_guard_arm",
-            "combat_back_guard_fist",
-            "back_torso",
-            "back_head"
+            {
+              "from": "combat_back_raised_leg",
+              "offset": [
+                -1,
+                3
+              ]
+            },
+            {
+              "from": "combat_back_raised_shoe",
+              "offset": [
+                -1,
+                3
+              ]
+            },
+            {
+              "layers": [
+                "combat_back_other_arm",
+                "combat_back_guard_arm",
+                "combat_back_guard_fist",
+                "back_torso",
+                "back_head"
+              ]
+            }
           ],
           "duration": 80
         },
@@ -721,11 +769,15 @@
           "layers": [
             "back_shadow",
             "back_legs_stand",
-            "combat_back_other_arm",
-            "combat_back_guard_arm",
-            "combat_back_guard_fist",
-            "back_torso",
-            "back_head"
+            {
+              "layers": [
+                "combat_back_other_arm",
+                "combat_back_guard_arm",
+                "combat_back_guard_fist",
+                "back_torso",
+                "back_head"
+              ]
+            }
           ],
           "duration": 150
         }
@@ -2182,19 +2234,29 @@
               "flip": "h"
             },
             {
-              "from": "combat_back_other_arm",
-              "flip": "h"
-            },
-            {
-              "from": "combat_back_guard_arm",
-              "flip": "h"
-            },
-            {
-              "from": "combat_back_guard_fist",
-              "flip": "h"
-            },
-            "back_torso",
-            "back_head"
+              "from": {
+                "layers": [
+                  {
+                    "from": "combat_back_other_arm",
+                    "flip": "h"
+                  },
+                  {
+                    "from": "combat_back_guard_arm",
+                    "flip": "h"
+                  },
+                  {
+                    "from": "combat_back_guard_fist",
+                    "flip": "h"
+                  },
+                  "back_torso",
+                  "back_head"
+                ]
+              },
+              "offset": [
+                1,
+                0
+              ]
+            }
           ],
           "duration": 110
         },
@@ -2214,19 +2276,41 @@
               "flip": "h"
             },
             {
-              "from": "combat_back_other_arm",
-              "flip": "h"
-            },
-            {
-              "from": "combat_back_guard_arm",
-              "flip": "h"
-            },
-            {
-              "from": "combat_back_guard_fist",
-              "flip": "h"
-            },
-            "back_torso",
-            "back_head"
+              "from": {
+                "layers": [
+                  {
+                    "from": "combat_back_other_arm",
+                    "flip": "h"
+                  },
+                  {
+                    "from": {
+                      "from": "combat_back_guard_arm",
+                      "offset": [
+                        -6,
+                        -2
+                      ]
+                    },
+                    "flip": "h"
+                  },
+                  {
+                    "from": {
+                      "from": "combat_back_guard_fist",
+                      "offset": [
+                        -6,
+                        -2
+                      ]
+                    },
+                    "flip": "h"
+                  },
+                  "back_torso",
+                  "back_head"
+                ]
+              },
+              "offset": [
+                3,
+                1
+              ]
+            }
           ],
           "duration": 120,
           "active": true
@@ -2239,27 +2323,43 @@
               "flip": "h"
             },
             {
-              "from": "combat_back_raised_leg",
+              "from": {
+                "from": "combat_back_raised_leg",
+                "offset": [
+                  -1,
+                  3
+                ]
+              },
               "flip": "h"
             },
             {
-              "from": "combat_back_raised_shoe",
+              "from": {
+                "from": "combat_back_raised_shoe",
+                "offset": [
+                  -1,
+                  3
+                ]
+              },
               "flip": "h"
             },
             {
-              "from": "combat_back_other_arm",
-              "flip": "h"
-            },
-            {
-              "from": "combat_back_guard_arm",
-              "flip": "h"
-            },
-            {
-              "from": "combat_back_guard_fist",
-              "flip": "h"
-            },
-            "back_torso",
-            "back_head"
+              "layers": [
+                {
+                  "from": "combat_back_other_arm",
+                  "flip": "h"
+                },
+                {
+                  "from": "combat_back_guard_arm",
+                  "flip": "h"
+                },
+                {
+                  "from": "combat_back_guard_fist",
+                  "flip": "h"
+                },
+                "back_torso",
+                "back_head"
+              ]
+            }
           ],
           "duration": 80
         },
@@ -2268,19 +2368,23 @@
             "back_shadow",
             "back_legs_stand",
             {
-              "from": "combat_back_other_arm",
-              "flip": "h"
-            },
-            {
-              "from": "combat_back_guard_arm",
-              "flip": "h"
-            },
-            {
-              "from": "combat_back_guard_fist",
-              "flip": "h"
-            },
-            "back_torso",
-            "back_head"
+              "layers": [
+                {
+                  "from": "combat_back_other_arm",
+                  "flip": "h"
+                },
+                {
+                  "from": "combat_back_guard_arm",
+                  "flip": "h"
+                },
+                {
+                  "from": "combat_back_guard_fist",
+                  "flip": "h"
+                },
+                "back_torso",
+                "back_head"
+              ]
+            }
           ],
           "duration": 150
         }

@@ -38,17 +38,24 @@ const rearKickUpperBody = [
 ];
 const rearKickPoses = [
   { legs: ['back_kick_support', 'back_kick_chamber'], lean: [-1, 0] },
-  { legs: ['back_kick_support', 'back_kick_extend', 'hit_back_kick'], lean: [-3, -1], tuckGuard: true },
+  { legs: ['back_kick_support', 'back_kick_extend', 'hit_back_kick'], lean: [-3, 0], tuckGuard: true },
   { legs: ['back_kick_support', 'back_kick_lower'], lean: [-1, 0] },
   { legs: ['back_legs_stand'], lean: [0, 0] },
 ];
-spec.animations.kick_up.frames.forEach((frame, index) => {
-  const { legs, lean, tuckGuard } = rearKickPoses[index];
-  const upperBody = tuckGuard ? rearKickUpperBody.map(layer =>
-    layer.startsWith('combat_back_guard_') ? { from: layer, offset: [-3, -2] } : layer
-  ) : rearKickUpperBody;
-  frame.layers = ['back_shadow', ...legs, { from: { layers: upperBody }, offset: lean }];
-});
+for (const [name, alternate] of [['kick_up', false], ['kick_alt_up', true]]) {
+  const flip = from => alternate ? { from, flip: 'h' } : from;
+  spec.animations[name].frames.forEach((frame, index) => {
+    const { legs, lean: [x, y], tuckGuard } = rearKickPoses[index];
+    const upperBody = rearKickUpperBody.map(layer => {
+      const arm = layer.startsWith('combat_back_');
+      const from = arm ? flip(layer) : layer;
+      return tuckGuard && layer.startsWith('combat_back_guard_')
+        ? { from, offset: [alternate ? 4 : -4, -2] } : from;
+    });
+    const lowerBody = index === rearKickPoses.length - 1 ? legs : legs.map(flip);
+    frame.layers = ['back_shadow', ...lowerBody, { from: { layers: upperBody }, offset: [alternate ? -x : x, y] }];
+  });
+}
 
 const grid = () => Array.from({ length: size }, () => Array(size).fill('.'));
 const layers = {};
@@ -227,14 +234,14 @@ const rearKickArt = {
     '...kssSk..', '...ktttk..', '...kDnnk..', '...kwwwk..',
     '....kkk...',
   ]],
-  back_kick_extend: [32, 24, [
-    '........kkkk..', '........kttk..', '.......ksssSk.', '.......ksssSk.',
-    '......ksssSk..', '.....ksssSSk..', '.....ksssSk...', '....kNPPQk....',
-    '...kNPPPQk....', '..kNPPPQk.....', '.kNPPPQk......', 'kNPPPQk.......',
-    'kPPQQk........', '.kkkk.........',
+  back_kick_extend: [33, 25, [
+    '.....kkkk...', '....kttttk..', '....ksssSk..', '....ksssSk..',
+    '...ksssSk...', '...ksssSk...', '..kNPPQk....', '..kNPPQk....',
+    '.kNPPPQk....', '.kNPPPQk....', 'kNPPPQk.....', 'kPPQQk......',
+    '.kkkk.......',
   ]],
-  hit_back_kick: [40, 20, [
-    '..kkkk..', '.knnnDk.', '.knnDDk.', 'knnnnDk.', 'kwWWWk..', '.kkkk...',
+  hit_back_kick: [38, 23, [
+    '..kkkk.', '.knnDnk', '.knnDnk', 'knnnDk.', 'kwWWWk.', '.kkkk..',
   ]],
   back_kick_lower: [32, 31, [
     'kkkkkkk...', 'kNNPPQk...', 'kNNPPQkk..', 'kPNPPPQk..',

@@ -603,7 +603,7 @@ function Menu({ view, onView, onClose, superName, superLocked, superKey, superIc
   const first = useRef<HTMLButtonElement>(null);
   const fullscreen = useFullscreen();
   const [layout, keys] = useLayout();
-  useEffect(() => { first.current?.focus(); }, [view]);
+  useEffect(() => { first.current?.focus({ preventScroll: true }); }, [view]);
 
   return (
     <>
@@ -611,7 +611,7 @@ function Menu({ view, onView, onClose, superName, superLocked, superKey, superIc
       <section className={`hud-dialog px-panel is-${view}`} role="dialog" aria-modal="true" aria-labelledby="hud-dialog-title">
         <div className="hud-dialog-head">
           <h2 id="hud-dialog-title" className="hud-title">{view === 'main' ? 'Menu' : 'Controls'}</h2>
-          <button type="button" className="btn btn-pine hud-close" onClick={onClose} aria-label="Close menu">
+          <button ref={view === 'controls' ? first : null} type="button" className="btn btn-pine hud-close" onClick={onClose} aria-label="Close menu">
             <span className="btn-face"><Icon name="close" size={3} /></span>
           </button>
         </div>
@@ -693,7 +693,7 @@ function Menu({ view, onView, onClose, superName, superLocked, superKey, superIc
                 <p className="controls-note">Move: put your left thumb anywhere on the left half and drag. Fight: right thumb on the moves, with Punch in the corner. A tap swings at the nearest fighter.</p>
               </section>
             </div>
-            <button ref={first} type="button" className="btn btn-pine hud-back" onClick={() => onView('main')}>
+            <button type="button" className="btn btn-pine hud-back" onClick={() => onView('main')}>
               <span className="btn-face"><Icon name="back" size={2} /> Back</span>
             </button>
           </>

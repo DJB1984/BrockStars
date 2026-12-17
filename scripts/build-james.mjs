@@ -12,6 +12,14 @@ spec.name = 'james';
 const ownGroups = JSON.parse(fs.readFileSync(path.join(root, 'sprite.json'), 'utf8')).groups;
 if (ownGroups) spec.groups = ownGroups;
 spec.class = 'tall_topdown';
+// The wider hoodie sleeve needs a deeper tuck to leave the sneaker visible from behind.
+for (const name of ['kick_up', 'kick_alt_up']) {
+  const upper = spec.animations[name].frames[1].layers.at(-1).from.layers;
+  for (const guard of upper.slice(1, 3)) {
+    const shifted = guard.flip === 'h' ? guard.from : guard;
+    shifted.offset[0] = -6;
+  }
+}
 spec.palette = {
   k:'#17151c', z:'#18142555', s:'#edb38a', S:'#c98c67', a:'#f8c9a1',
   b:'#50372b', B:'#30221f', e:'#261f21',
