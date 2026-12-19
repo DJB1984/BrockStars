@@ -1,6 +1,7 @@
 import { playFacing } from '../export/pixelforge.js';
 import { releaseTouch } from './combat/touch.js';
 import { state } from './game.js';
+import { net } from './net/session.js';
 import { hud } from './ui/bridge.ts';
 
 const REACH = 20;
@@ -46,6 +47,10 @@ export class StairTravel {
 
   get active() { return this.travel !== null || this.selection !== null; }
 
+  cooldownRemaining() {
+    return net.cooldownsEnabled ? Math.max(0, this.readyAt - performance.now()) : 0;
+  }
+
   nearby() {
     const player = this.scene.level.player;
     return player?.active && this.stairs.find(stair => Math.hypot(stair.x - player.x, stair.y - player.y) <= REACH);
@@ -69,7 +74,7 @@ export class StairTravel {
     }
     const stair = this.nearby();
     if (!stair) return false;
-    if (!this.canTravel() || performance.now() < this.readyAt) return true;
+    if (!this.canTravel() || this.cooldownRemaining()) return true;
 
     const routes = this.routes(stair);
     if (routes.length === 0) return true;
@@ -105,7 +110,7 @@ export class StairTravel {
 
   choose(direction) {
     const route = this.selection?.find(option => option.direction === direction);
-    if (!route || !this.canTravel()) return;
+    if (!route || !this.canTravel() || this.cooldownRemaining()) return;
     this.closeSelection();
     this.depart(route);
   }
@@ -146,13 +151,13 @@ export class StairTravel {
       return;
     }
     if (this.selection) {
-      if (!this.canTravel() || !this.nearby()) this.closeSelection();
+      if (!this.canTravel() || !this.nearby() || this.cooldownRemaining()) this.closeSelection();
       return;
     }
     const stair = this.nearby();
     this.prompt.setVisible(!!stair && this.canTravel());
     if (!this.prompt.visible) return;
-    const seconds = Math.ceil((this.readyAt - performance.now()) / 1000);
+    const seconds = Math.ceil(this.cooldownRemaining() / 1000);
     const direction = stair.props?.direction === 'up' ? 'upstairs' : 'downstairs';
     const action = stair.props?.down ? '[E] Choose floor' : `[E] Go ${direction}`;
     this.prompt.setPosition(stair.x, stair.y - 52)

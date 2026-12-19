@@ -12,6 +12,22 @@ async function open(query) {
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(base + '/' + query);
   await page.waitForFunction(() => !!window.pixelforgePlay?.player?.combat);
+  if (new URLSearchParams(query).get('character') === 'tj') {
+    await page.evaluate(async () => {
+      const moduleUrl = path => performance.getEntriesByType('resource')
+        .find(entry => new URL(entry.name).pathname === path)?.name ?? path;
+      const { tjUnlock, TJ_FLOORS } = await import(moduleUrl('/src/tjUnlock.js'));
+      const { levelShowers } = await import(moduleUrl('/src/showers.js'));
+      for (const level of TJ_FLOORS) tjUnlock.visitFloor(level);
+      tjUnlock.recordDamage(50);
+      const { showers } = levelShowers('brock3');
+      for (const shower of showers.filter(s => s.room === showers[0].room)) tjUnlock.recordShower('brock3', shower.id);
+      if (!tjUnlock.finishMeeting()) throw new Error('TJ fixture could not complete the unlock');
+      const { scene } = pixelforgePlay;
+      scene.scene.restart(scene.levelName ? { level: scene.levelName, character: 'tj' } : {});
+    });
+    await page.waitForFunction(() => pixelforgePlay.player.texture.key === 'tj');
+  }
   return page;
 }
 

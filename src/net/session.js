@@ -3,6 +3,7 @@ import { call, beacon, pack, unpack, SignalError } from './signal.js';
 import { isCharacter } from '../characters.js';
 import { RoomCombat } from './combat.js';
 import { DEV_BUILD } from '../devBuild.js';
+import { tjUnlock } from '../tjUnlock.js';
 
 // One multiplayer game, kept across level restarts (doors, character switches). The host's browser is the
 // hub: every joiner opens a WebRTC data channel to it, sends where it is ~15 times a second, and gets back
@@ -185,8 +186,7 @@ class NetSession extends Phaser.Events.EventEmitter {
     const n = ++this.sent;
     if (this.local) players[this.id] = { ...this.local, n };
     const combat = this.arena.tick(players, now, [this.id,...this.peers.keys()]);
-    this.combatState = combat;
-    this.emit('combat', combat);
+    this.acceptCombat(combat);
     // `t` is the host's clock at this snapshot: clients send it back with an attack (combat.js lag compensation).
     const text = JSON.stringify({ type: 'snap', n, t: now, players, combat });
     for (const { channel } of this.peers.values()) {
@@ -242,10 +242,7 @@ class NetSession extends Phaser.Events.EventEmitter {
     this.snapTime = msg.t;
     delete msg.players[this.id];
     this.players = msg.players;
-    if (msg.combat) {
-      this.combatState = msg.combat;
-      this.emit('combat', msg.combat);
-    }
+    if (msg.combat) this.acceptCombat(msg.combat);
     this.roster();
   }
 
@@ -257,6 +254,17 @@ class NetSession extends Phaser.Events.EventEmitter {
   }
 
   // ---- both ----------------------------------------------------------------------------------------
+
+  acceptCombat(combat) {
+    this.combatState = combat;
+    for (const hit of combat.hits ?? []) {
+      if (hit.source === this.id && hit.target !== this.id) tjUnlock.recordDamage(hit.damage);
+    }
+    for (const { player, level, shower } of combat.showerActivations ?? []) {
+      if (player === this.id) tjUnlock.recordShower(level, shower);
+    }
+    this.emit('combat', combat);
+  }
 
   roomPlayers() {
     const players = Object.fromEntries(Object.entries(this.players).filter(([,p]) => performance.now()-p.heard <= QUIET_MS));

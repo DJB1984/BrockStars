@@ -38,6 +38,7 @@ export class RoomCombat {
     this.events = [];
     this.kos = [];
     this.conductPulses = [];
+    this.showerActivations = [];
     this.walls = walls;
     this.cooldownsEnabled = cooldownsEnabled;
     this.showers = new ShowerWorld();
@@ -82,7 +83,9 @@ export class RoomCombat {
     if (command.action === 'mash') { this.mash(f, now); return; }
     if (command.action === 'interact') {
       if (r.health.value > 0 && !r.heldBy && now >= r.stunUntil && now >= (f.interactReady ?? 0)) {
-        if (this.showers.toggle(f.level, f.position)) f.interactReady = now + 250;
+        if (this.showers.toggle(f.level, f.position, shower => {
+          this.showerActivations.push({ player: id, level: f.level, shower });
+        })) f.interactReady = now + 250;
       }
       return;
     }
@@ -360,6 +363,7 @@ export class RoomCombat {
     const leader = leaderOf([...this.fighters].map(([id, f]) => [id, f.score]));
     const conductPulses = this.conductPulses.splice(0).map(({ release, ...pulse }) => ({ ...pulse, elapsed: now - release }));
     return { fighters, hits: this.events.splice(0), kos: this.kos.splice(0), conductPulses, leader, showers: this.showers.levels,
+      showerActivations: this.showerActivations.splice(0),
       anandThrows: this.anandThrows.snapshot(now), cooldownsEnabled: this.cooldownsEnabled() };
   }
 }

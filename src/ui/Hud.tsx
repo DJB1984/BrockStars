@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { BLOCK, DODGE } from '../combat/rules.js';
 import { KO } from '../combat/match.js';
-import { hud, touch, actions, releaseTouch, type Basic, type DevCooldowns, type HudState, type HitArrow, type KillLine, type KnockedOut, type NetBadge, type ScoreRow, type TouchButton } from './bridge';
+import { hud, touch, actions, releaseTouch, type Basic, type DevCooldowns, type HudState, type HitArrow, type KillLine, type KnockedOut, type NetBadge, type ScoreRow, type TjDialog, type TouchButton } from './bridge';
 import { CROWN, FLAME, badgePixels } from './badges.js';
 import { installFrames } from './pixel';
 import { Icon, type IconName } from './Icon';
@@ -45,6 +45,7 @@ export function Hud() {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
       e.preventDefault();
+      if (hud.get().tjDialog) { actions.closeTjDialog(); return; }
       setMenu((m) => (m ? null : 'main'));
     };
     addEventListener('keydown', onKey);
@@ -114,7 +115,8 @@ export function Hud() {
             </div>
           )}
 
-          {menu && (
+          {s.tjDialog && <TjConversation dialog={s.tjDialog} />}
+          {menu && !s.tjDialog && (
             <Menu
               view={menu}
               onView={setMenu}
@@ -131,6 +133,39 @@ export function Hud() {
         </>
       )}
     </div>
+  );
+}
+
+function TjConversation({ dialog }: { dialog: TjDialog }) {
+  const primary = useRef<HTMLButtonElement>(null);
+  useEffect(() => primary.current?.focus(), []);
+  return (
+    <>
+      <div className="hud-scrim" />
+      <section className="hud-dialog px-panel tj-dialog" role="dialog" aria-modal="true" aria-labelledby="tj-dialog-title">
+        <h2 className="hud-title" id="tj-dialog-title">{dialog.kind === 'hint' ? 'TJ’s apartment' : 'TJ'}</h2>
+        {dialog.kind === 'hint' ? (
+          <ul className="tj-tasks" aria-label="Apartment requirements">
+            {dialog.tasks.map(task => (
+              <li key={task.label} className={task.done ? 'is-complete' : undefined}>
+                <span>{task.label}</span>
+                <strong>{task.done ? '✓ ' : ''}{task.value}</strong>
+              </li>
+            ))}
+          </ul>
+        ) : <p className="tj-dialog-text">{dialog.text}</p>}
+        <div className="tj-dialog-actions">
+          {dialog.kind === 'meeting' && (
+            <button type="button" className="btn btn-pine" onClick={actions.closeTjDialog}>
+              <span className="btn-face">Leave</span>
+            </button>
+          )}
+          <button type="button" ref={primary} className="btn btn-amber" onClick={actions.continueTjDialog}>
+            <span className="btn-face">{dialog.kind === 'hint' ? 'Close' : dialog.last ? 'Finish' : 'Continue'}</span>
+          </button>
+        </div>
+      </section>
+    </>
   );
 }
 

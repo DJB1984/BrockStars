@@ -503,12 +503,28 @@ kbd, .key {
 }
 .roster-slot.is-on { border-image-source: var(--frame-panel-amber); }
 .roster-slot:not(.is-on):hover { border-image-source: var(--frame-panel-pine); }
+.roster-lock {
+  position: absolute;
+  inset: auto 3px 3px auto;
+  display: grid;
+  place-items: center;
+  padding: 3px;
+  background: var(--ink);
+  color: var(--amber);
+}
 
 .card { grid-area: card; container-type: inline-size; align-self: start; padding: 18px 18px 20px; }
 .card-body { display: grid; gap: 14px; animation: card-in 220ms steps(4) both; }
 @keyframes card-in { from { transform: translateX(16px); opacity: 0; } }
 .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .card-name { font: 400 48px/0.85 var(--display); text-transform: uppercase; color: var(--white); text-shadow: var(--outline-2), 0 4px 0 var(--ink); }
+.card .card-unlock {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--amber);
+}
+.card-unlock svg { flex: none; }
 .stats { display: grid; gap: 10px; }
 .stat { display: grid; grid-template-columns: 74px 1fr; align-items: center; gap: 10px; }
 .stat dt { font-size: 14px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--mist); }

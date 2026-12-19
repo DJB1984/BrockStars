@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { FIGHTER_IDS } from '../fighters.js';
+import { isTjLocked } from '../tjUnlock.js';
 import { installFrames } from './pixel';
 import { net, remember, remembered, type Session } from './session';
 import { FindGame } from './FindGame';
@@ -21,7 +22,7 @@ export function Lobby({ level, initialCharacter, initialSession, onDone }: Props
   const [session, setSession] = useState<Session | null>(initialSession ?? null);
   const fromGame = useRef(!!initialSession);
   const savedChar = initialCharacter ?? remembered('brockstars.char', FIGHTER_IDS[0]);
-  const [character, setCharacter] = useState(FIGHTER_IDS.includes(savedChar) ? savedChar : FIGHTER_IDS[0]);
+  const [character, setCharacter] = useState(FIGHTER_IDS.includes(savedChar) && !isTjLocked(savedChar) ? savedChar : FIGHTER_IDS[0]);
   const [askFullscreen, setAskFullscreen] = useState(false);
 
   useEffect(() => { if (root.current) installFrames(root.current); }, []);
@@ -53,6 +54,7 @@ export function Lobby({ level, initialCharacter, initialSession, onDone }: Props
   };
 
   const fight = (id: string) => {
+    if (isTjLocked(id)) return;
     remember('brockstars.char', id);
     setCharacter(id);
     onDone({ character: id });

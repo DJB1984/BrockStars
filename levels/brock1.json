@@ -1842,6 +1842,15 @@
     "state": "locked"
    },
    {
+    "name": "TJ",
+    "type": "tj_meeting",
+    "sprite": "tj",
+    "at": [
+     1568,
+     220
+    ]
+   },
+   {
     "name": "basement_stairs",
     "type": "stairs",
     "at": [

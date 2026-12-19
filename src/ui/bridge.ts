@@ -35,6 +35,9 @@ export type KillLine = { id: number; at: number; kind: 'ko' | 'streak'; by: stri
 // The session so far, one row a player, best first; `leader` holds the crown.
 export type ScoreRow = { id: string; name: string; kos: number; falls: number; streak: number; me: boolean; leader: boolean };
 export type DevCooldowns = { enabled: boolean; canChange: boolean };
+export type TjDialog =
+  | { kind: 'hint'; tasks: { label: string; value: string; done: boolean }[] }
+  | { kind: 'meeting'; text: string; last: boolean };
 
 export type HudState = {
   visible: boolean;            // only while a level is being played (not over the lobby or practice)
@@ -48,6 +51,7 @@ export type HudState = {
   hitArrow: HitArrow | null;
   net: NetBadge;
   toast: { id: number; text: string } | null;
+  tjDialog: TjDialog | null;
   ko: KnockedOut | null;
   feed: KillLine[];            // the latest few lines, oldest first; each shows for KO.feed ms
   scores: ScoreRow[];          // online only
@@ -66,6 +70,7 @@ let state: HudState = {
   hitArrow: null,
   net: { active: false, world: false, room: null, count: 1 },
   toast: null,
+  tjDialog: null,
   ko: null,
   feed: [],
   scores: [],
@@ -102,4 +107,6 @@ export const actions = {
   changeFighter: () => {},
   leave: () => {},
   setDevCooldowns: (_enabled: boolean) => {},
+  continueTjDialog: () => {},
+  closeTjDialog: () => {},
 };

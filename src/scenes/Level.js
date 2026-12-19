@@ -24,6 +24,8 @@ import { hud, actions } from '../ui/bridge.ts';
 import { showLobby, mountHud } from '../ui/mount.tsx';
 import { currentSession } from '../ui/session.ts';
 import { DEV_BUILD } from '../devBuild.js';
+import { TjApartment } from '../tjApartment.js';
+import { isTjLocked, tjUnlock } from '../tjUnlock.js';
 
 // Object type (a level object's "type") → the class that gives it behaviour. Add yours here.
 const TYPES = { enemy: Walker };
@@ -73,7 +75,7 @@ export class Level extends Phaser.Scene {
     this.levelName = data.level;
     this.spawnName = data.spawn;
     const requested = data.character ?? this.character ?? new URLSearchParams(location.search).get('character');
-    this.character = FIGHTER_IDS.includes(requested) ? requested : FIGHTER_IDS[0];
+    this.character = FIGHTER_IDS.includes(requested) && !isTjLocked(requested) ? requested : FIGHTER_IDS[0];
     this.playerPosition = data.playerPosition;
     this.arrivingByStairs = data.arrivingByStairs;
   }
@@ -90,18 +92,24 @@ export class Level extends Phaser.Scene {
     }));
     const player = level.player;
     if (player && this.playerPosition) player.body.reset(...this.playerPosition);
-    this.rooms = new RoomShadows(this, level, player ? [player.x, player.y] : undefined);
+    this.rooms = new RoomShadows(this, level, player ? [player.x, player.y] : undefined, {
+      opaqueAt: level.objects.filter(object => object.type === 'tj_meeting'),
+    });
     this.showers = new ShowerEffects(this);
     this.stairs.create(this.arrivingByStairs);
+    this.tjApartment = new TjApartment(this);
+    if (player && this.character !== 'tj') tjUnlock.visitFloor(this.levelName);
     this.feel = pixelforgeFeel(this);
     this.hitFeel = new HitFeel(this, { me: () => this.level.player, crowd: () => this.fightersOnScreen() });
     this.hud = showHud(this);
     mountHud();
     this.superMove = superMove(this.character);
-    hud.set({ visible: true, character: this.character, shield: { phase: 'ready' }, conductEndsAt: 0,
+    hud.set({ visible: true, character: this.character, shield: { phase: 'ready' }, conductEndsAt: 0, tjDialog: null,
               super: { ...this.superMove, endsAt: 0 } });
     actions.changeFighter = () => this.openLobby({ session: currentSession() });
     actions.leave = () => { net.end('left'); this.openLobby({}); };
+    actions.continueTjDialog = () => this.tjApartment.continueDialog();
+    actions.closeTjDialog = () => this.tjApartment.closeDialog();
     if (DEV_BUILD) actions.setDevCooldowns = (enabled) => { net.setDevCooldowns(enabled); this.pushHud(); };
     this.events.once('shutdown', () => { hud.set({ visible: false }); releaseTouch(); });
     this.selfBar = player ? new HeadBar(this) : null;
@@ -128,7 +136,7 @@ export class Level extends Phaser.Scene {
       action();
     };
     on(this.input.keyboard, 'keydown-E', keyPress(() => {
-      if (!this.stairs.interact()) this.showers.interact();
+      if (!this.tjApartment.interact() && !this.stairs.interact()) this.showers.interact();
     }));
     on(this.input.keyboard, 'keydown-UP', keyPress(() => this.stairs.choose('up')));
     on(this.input.keyboard, 'keydown-DOWN', keyPress(() => this.stairs.choose('down')));
@@ -159,7 +167,7 @@ export class Level extends Phaser.Scene {
       const hittable = () => this.actors.filter((a) => a.hit && a.sprite.active).map((a) => a.sprite);
       if (FIGHTER_IDS.includes(this.character)) {
         this.combat = new TitusCombat(this, player, { health: playerHealth, targets: hittable, cooldownsEnabled: () => net.cooldownsEnabled,
-          acceptsInput: () => !this.stairs.active,
+          acceptsInput: () => !this.stairs.active && !this.tjApartment.dialog,
           onLaunch: (...args) => this.throwEffects.launch(...args),
           onConduct: (pulse) => this.marks.conductPulse(pulse),
           onHit: (target, move, result) => this.hitFeel.land(player, target, move, result),
@@ -320,6 +328,7 @@ export class Level extends Phaser.Scene {
     this.remotes.update(delta);
     this.showers.update(time, delta);
     this.stairs.update(time);
+    this.tjApartment.update();
     for (const a of this.actors) {
       if (!a.sprite.active) continue;
       const seen = this.rooms.canSee(a.sprite.x, a.sprite.y);
@@ -507,6 +516,7 @@ export class Level extends Phaser.Scene {
     const player = this.level.player;
     if (this.inLobby || this.stairs.active || !player) return;
     this.inLobby = true;
+    this.tjApartment.closeDialog();
     const room = net.room, at = [player.x, player.y];
     hud.set({ visible: false });
     releaseTouch();

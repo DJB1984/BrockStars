@@ -8,12 +8,13 @@ import { CHARACTERS, isCharacter } from '../characters.js';
 import { HealthPool, directionTo, ATTACKS, DODGE } from '../combat/rules.js';
 import { DEV_BUILD } from '../devBuild.js';
 import { net } from '../net/session.js';
+import { isTjLocked } from '../tjUnlock.js';
 
 export class CombatPractice extends Phaser.Scene {
   constructor() { super('combat-practice'); }
   create() {
     const requested = new URLSearchParams(location.search).get('character');
-    const character = isCharacter(requested) ? requested : 'titus';
+    const character = isCharacter(requested) && !isTjLocked(requested) ? requested : 'titus';
     this.characterLabel = CHARACTERS[character].name;
     this.physics.world.setBounds(24, 100, 592, 200);
     this.cameras.main.setBackgroundColor('#171c29');

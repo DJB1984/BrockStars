@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useState, type CSSProperties } from 'react';
 import { FIGHTERS } from '../fighters.js';
+import { isTjLocked } from '../tjUnlock.js';
 import { characterAttack, BLOCK } from '../combat/rules.js';
 import { net, type Session } from './session';
 import { Sprite, preloadSprite, spriteTop } from './Sprite';
 import { Icon, Platform } from './Icon';
 
 // Phase two: the fighter stands on the left (arrows or ← → to switch), their stats sit on a card on the
-// right, and FIGHT! drops you into the level. Anyone can pick any fighter, even one a friend is playing.
+// right, and FIGHT! drops you into the level. Unlocked fighters can be picked by several players at once.
 
 type Fighter = (typeof FIGHTERS)[number];
 
@@ -30,6 +31,7 @@ export function ChooseFighter({ session, initialId, onFight, onBack }: Props) {
   const [count, setCount] = useState(net.count);
   const { scale, rosterScale } = useStageScale();
   const f: Fighter = FIGHTERS[index];
+  const locked = isTjLocked(f.id);
 
   useEffect(() => { FIGHTERS.forEach((x) => preloadSprite(x.id)); }, []);
 
@@ -52,9 +54,9 @@ export function ChooseFighter({ session, initialId, onFight, onBack }: Props) {
   };
 
   const fight = useCallback(() => {
-    if (fighting) return;
+    if (fighting || locked) return;
     setFighting(true);
-  }, [fighting]);
+  }, [fighting, locked]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -122,11 +124,12 @@ export function ChooseFighter({ session, initialId, onFight, onBack }: Props) {
                 type="button"
                 className={`roster-slot${i === index ? ' is-on' : ''}`}
                 aria-pressed={i === index}
-                aria-label={x.name}
+                aria-label={isTjLocked(x.id) ? `${x.name} (locked)` : x.name}
                 onClick={() => pick(i)}
                 disabled={fighting}
               >
                 <RosterFace id={x.id} scale={rosterScale} />
+                {isTjLocked(x.id) && <span className="roster-lock" aria-hidden="true"><Icon name="lock" size={1} /></span>}
               </button>
             </li>
           ))}
@@ -138,6 +141,7 @@ export function ChooseFighter({ session, initialId, onFight, onBack }: Props) {
           <div className="card-head">
             <h2 className="card-name">{f.fullName}</h2>
           </div>
+          {locked && <p className="card-unlock"><Icon name="lock" size={2} /> Visit TJ’s apartment on Floor 1 to learn how to unlock him.</p>}
 
           <dl className="stats">
             <div className="stat">
@@ -179,8 +183,8 @@ export function ChooseFighter({ session, initialId, onFight, onBack }: Props) {
       </aside>
 
       <footer className="pick-go">
-        <button type="button" className="btn btn-ember btn-huge fight" onClick={fight} disabled={fighting}>
-          <span className="btn-face">Fight!</span>
+        <button type="button" className="btn btn-ember btn-huge fight" onClick={fight} disabled={fighting || locked}>
+          <span className="btn-face">{locked ? 'Locked' : 'Fight!'}</span>
         </button>
       </footer>
 

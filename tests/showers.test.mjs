@@ -49,6 +49,19 @@ test('host resolves 5 damage each second through block; exit and off stop burns'
   assert.deepEqual(arena.showers.state('other').on, []);
 });
 
+test('the host credits only the player who actually turns a shower on', () => {
+  const arena = new RoomCombat();
+  const players = { a: { ...shower, level: 'brock3' }, b: { ...shower, level: 'brock3' } };
+  arena.tick(players, 0);
+  arena.command('a', { action: 'interact', n: 1 }, 0);
+  assert.deepEqual(arena.tick(players, 1).showerActivations, [{ player: 'a', level: 'brock3', shower: shower.id }]);
+  assert.deepEqual(arena.tick(players, 2).showerActivations, []);
+  arena.command('b', { action: 'interact', n: 1 }, 3);
+  assert.deepEqual(arena.tick(players, 4).showerActivations, []);
+  arena.command('b', { action: 'interact', n: 2 }, 253);
+  assert.deepEqual(arena.tick(players, 254).showerActivations, [{ player: 'b', level: 'brock3', shower: shower.id }]);
+});
+
 test('dead, stunned, held and distant players cannot toggle; duplicate commands do not retoggle', () => {
   const a = new RoomCombat(), p = {a:{...shower,level:'brock3',char:'titus'}};
   a.tick(p, 0);

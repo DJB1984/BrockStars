@@ -75,6 +75,13 @@
 }
 .hud-conduct-seconds { font-variant-numeric: tabular-nums; }
 
+.tj-dialog .tj-dialog-text { line-height: 1.55; }
+.tj-dialog .tj-tasks { display: grid; gap: 8px; }
+.tj-tasks li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.tj-tasks strong { color: var(--amber); white-space: nowrap; }
+.tj-tasks .is-complete strong { color: #9be08a; }
+.tj-dialog-actions { display: flex; gap: 12px; justify-content: flex-end; }
+
 /* ---- the match: kill feed, KO screen, scores ------------------------------------------------------ */
 .hud-side { display: grid; justify-items: end; gap: 8px; }
 

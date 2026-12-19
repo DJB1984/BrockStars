@@ -2,6 +2,7 @@ import { SHOWER, levelShowers, nearestShower, soloShowers } from './showers.js';
 import { net } from './net/session.js';
 import { damage, state as health } from './game.js';
 import { damageMultiplier } from './combat/rules.js';
+import { tjUnlock } from './tjUnlock.js';
 
 export class ShowerEffects {
   constructor(scene) {
@@ -26,7 +27,7 @@ export class ShowerEffects {
     const p = this.scene.level.player;
     if (!p?.active || this.scene.inLobby || this.scene.stairs.active || health.health <= 0 || p.combat?.snapshot().held || p.combat?.snapshot().stunRemaining) return;
     if (net.active) net.combatCommand('interact');
-    else soloShowers.toggle(this.scene.levelName, p);
+    else soloShowers.toggle(this.scene.levelName, p, id => tjUnlock.recordShower(this.scene.levelName, id));
   }
   update(time, delta) {
     const scene = this.scene, p = scene.level.player;

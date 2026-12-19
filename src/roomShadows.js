@@ -19,7 +19,7 @@ const SHADOW_DEPTH = -4000;        // over the tile layers (-5000 + i), under ev
 const UNDER_SHADOW = -4500;        // a dark room's furniture, still sorted by its feet among itself
 
 export class RoomShadows {
-  constructor(scene, level, [x, y] = [-1, -1]) {
+  constructor(scene, level, [x, y] = [-1, -1], { opaqueAt = [] } = {}) {
     this.scene = scene;
     const { map } = level, layers = Object.values(level.layers).filter((l) => l.depth < SHADOW_DEPTH);
     this.map = map;
@@ -52,6 +52,7 @@ export class RoomShadows {
       for (let y = H - 2; y >= 0; y--) if (kind[y * W + x] === WALL) room[y * W + x] = room[(y + 1) * W + x];
     }
     this.room = room;
+    this.opaqueRooms = new Set(opaqueAt.map(({ x, y }) => this.roomAt(x, y - 1)).filter(r => r !== null));
 
     this.shadows = [];
     for (let r = 0; r < rooms; r++) this.shadows.push(scene.add.graphics().setDepth(SHADOW_DEPTH).fillStyle(COLOR));
@@ -98,14 +99,16 @@ export class RoomShadows {
     this.viewer = viewer;
     this.shadows.forEach((shadow, r) => {
       const dark = r !== viewer, furniture = this.furniture[r];
-      const target = dark ? ALPHA : 0;
+      const opaque = this.opaqueRooms.has(r);
+      const target = dark ? (opaque ? 1 : ALPHA) : 0;
       if (shadow.alpha === target && !first) return;
       this.scene.tweens.killTweensOf(shadow);
       // going dark: under the shadow at once, then it fades in over them. Lighting up: they stay under it
       // while it fades out, so they brighten with the floor, then sort among the characters again.
       if (dark) for (const p of furniture) p.setDepth(UNDER_SHADOW + p.y / 1000);
       const lit = () => { if (!dark) for (const p of furniture) p.setDepth(p.y); };
-      if (first) { shadow.setAlpha(target); lit(); }
+      // Private rooms switch immediately so the contents cannot show through a fade from the hall.
+      if (first || opaque) { shadow.setAlpha(target); lit(); }
       else this.scene.tweens.add({ targets: shadow, alpha: target, duration: FADE_MS, onComplete: lit });
     });
   }

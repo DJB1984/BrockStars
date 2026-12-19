@@ -10,7 +10,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 4,
- "nextobjectid": 209,
+ "nextobjectid": 210,
  "layers": [
   {
    "type": "tilelayer",
@@ -21949,6 +21949,26 @@
     },
     {
      "id": 208,
+     "name": "TJ",
+     "type": "tj_meeting",
+     "class": "tj_meeting",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "sprite",
+       "type": "string",
+       "value": "tj"
+      }
+     ],
+     "x": 1568,
+     "y": 220,
+     "width": 0,
+     "height": 0,
+     "point": true
+    },
+    {
+     "id": 209,
      "name": "basement_stairs",
      "type": "stairs",
      "class": "stairs",
@@ -25959,6 +25979,14 @@
    },
    {
     "id": 208,
+    "name": "TJ",
+    "type": "tj_meeting",
+    "x": 1568,
+    "y": 220,
+    "sprite": "tj"
+   },
+   {
+    "id": 209,
     "name": "basement_stairs",
     "type": "stairs",
     "x": 1440,

@@ -60,11 +60,14 @@ export function underShower(s, p) {
 export class ShowerWorld {
   constructor(definitions = levelShowers) { this.definitions = definitions; this.levels = Object.create(null); }
   state(name) { return this.levels[name] ??= { on: [], fog: this.definitions(name).rooms.map(() => 0) }; }
-  toggle(name, position) {
+  toggle(name, position, onTurnOn) {
     const s = nearestShower(this.definitions(name), position);
     if (!s) return false;
     const state = this.state(name), i = state.on.indexOf(s.id);
-    if (i < 0) state.on.push(s.id); else state.on.splice(i, 1);
+    if (i < 0) {
+      state.on.push(s.id);
+      onTurnOn?.(s.id);
+    } else state.on.splice(i, 1);
     return true;
   }
   update(delta) {
