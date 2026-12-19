@@ -15,6 +15,12 @@ const useLayout = (): [keyof typeof LAYOUTS, Layout] => {
   return [id, LAYOUTS[id]];
 };
 
+// Left-to-right positions on a QWERTY keyboard, including the stagger between I and J/K.
+const DESKTOP_ATTACK_ORDER = {
+  arrows: ['headbutt', 'kick', 'punch', 'block'],
+  wasd: ['punch', 'block', 'kick', 'headbutt'],
+} as const;
+
 // The HUD over a level: the menu button (Esc) top left (Resume, Controls, Full screen on and off, Change
 // fighter, Leave game), who's online top right, and at the bottom every move as a keycap (Punch, Kick,
 // Headbutt, Block, the Super) that stays pushed down until the move is back. A move pressed too early
@@ -36,7 +42,7 @@ export function Hud() {
   const [menu, setMenu] = useState<null | 'main' | 'controls'>(null);
   const [board, setBoard] = useState(false);   // Tab held
   const touchMode = useTouchScreen();
-  const [, keys] = useLayout();
+  const [layout, keys] = useLayout();
 
   useEffect(() => { if (root.current) installFrames(root.current); }, []);
 
@@ -70,6 +76,12 @@ export function Hud() {
   const dodge: Timer = { phase: 'cooldown', endsAt: s.dodge.endsAt, duration: s.dodge.duration };
   const dud = (move: string) => (s.dud?.move === move ? s.dud.id : 0);
   const superDud = s.dud && !['punch', 'kick', 'headbutt', 'block'].includes(s.dud.move) ? s.dud.id : 0;
+  const desktopAttacks = {
+    punch: { label: 'Punch', tone: 'ember', timer: moves.punch },
+    kick: { label: 'Kick', tone: 'ember', timer: moves.kick, count: true },
+    headbutt: { label: 'Headbutt', tone: 'brick', timer: moves.headbutt, count: true },
+    block: { label: 'Block', tone: 'cream', timer: shield },
+  } as const;
 
   return (
     <div ref={root} className={`hud${touchMode ? ' is-touch' : ''}`} hidden={!s.visible}>
@@ -106,12 +118,11 @@ export function Hud() {
             <TouchControls shield={shield} special={special} moves={moves} dodge={dodge} dud={dud} superDud={superDud} superName={s.super.name} superIcon={superIcon(s)} />
           ) : (
             <div className="hud-keys">
-              <MoveKey icon="punch" tone="ember" label="Punch" keyLabel={keyLabel(keys.punch)} timer={moves.punch} dud={dud('punch')} />
-              <MoveKey icon="kick" tone="ember" label="Kick" keyLabel={keyLabel(keys.kick)} timer={moves.kick} dud={dud('kick')} count />
-              <MoveKey icon="headbutt" tone="brick" label="Headbutt" keyLabel={keyLabel(keys.headbutt)} timer={moves.headbutt} dud={dud('headbutt')} count />
-              <MoveKey icon="block" tone="cream" label="Block" keyLabel={keyLabel(keys.block)} timer={shield} dud={dud('block')} />
-              <MoveKey icon={superIcon(s)} tone="amber" label={s.super.name} keyLabel={s.super.locked ? undefined : keyLabel(keys.super)} timer={special} dud={superDud} count />
               {DODGE.enabled && <MoveKey icon="dodge" tone="pine" label="Dodge" keyLabel={keyLabel(keys.dodge)} timer={dodge} />}
+              {DESKTOP_ATTACK_ORDER[layout].map((move) => (
+                <MoveKey key={move} icon={move} keyLabel={keyLabel(keys[move])} dud={dud(move)} {...desktopAttacks[move]} />
+              ))}
+              <MoveKey icon={superIcon(s)} tone="amber" label={s.super.name} keyLabel={s.super.locked ? undefined : keyLabel(keys.super)} timer={special} dud={superDud} count />
             </div>
           )}
 

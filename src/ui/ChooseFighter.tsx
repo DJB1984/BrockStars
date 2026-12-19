@@ -196,7 +196,7 @@ export function ChooseFighter({ session, initialId, onFight, onBack }: Props) {
 // The fighter on the stage, at a whole-number scale so the pixels stay square: big on a desktop, smaller on
 // a phone, and on a phone held sideways whatever fits the screen's height, so nothing has to scroll.
 const NARROW = '(max-width: 860px)';
-const COMPACT_ROSTER = '(max-width: 640px)';
+const COMPACT_ROSTER = '(max-width: 640px), (860px < width <= 940px)';
 const SIDEWAYS = '(orientation: landscape) and (max-height: 500px)';   // lobby.css's sideways-phone layout
 const stageScale = () => {
   if (matchMedia(SIDEWAYS).matches) {
