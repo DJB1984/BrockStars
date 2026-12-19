@@ -1,5 +1,5 @@
 import { spawnPixelforgeFx } from '../../export/pixelforge.js';
-import { ATTACKS, DIRECTIONS } from './rules.js';
+import { ATTACKS, DIRECTIONS, PERSONAL_CONDUCT } from './rules.js';
 import { headroom } from '../objects/HeadBar.js';
 
 // What makes a crowded fight readable at a glance, drawn around every fighter:
@@ -17,10 +17,11 @@ import { headroom } from '../objects/HeadBar.js';
 //   this.marks.pop(sprite, 'PERFECT', color);   // or 'KO!' bigger: pop(sprite, 'KO!', color, 24)
 // Nothing is drawn for a sprite that's hidden (a dark room you aren't in).
 
-export const GLINT = ['headbutt', 'bellow', 'grapple', 'takedown', 'sprintSlam', 'randomThrow'];
+export const GLINT = ['headbutt', 'bellow', 'grapple', 'takedown', 'sprintSlam', 'randomThrow', 'personalConduct'];
 const WORD = { fontFamily: '"Jersey 10", monospace', fontSize: '16px', color: '#ffffff', stroke: '#12212a', strokeThickness: 3 };
 const FLOOR_DEPTH = -3900;   // over the tile layers (-5000 + i) and room shadows (-4000), under every fighter
 const MINE = 0xfeae34, OTHER = 0xe43b44;
+const CONDUCT = 0xa860ed, LAVENDER = 0xe8bbff, PULSE_DURATION = 480;
 
 // The pixels of an ellipse's outline, one per step around it.
 function ellipse(rx, ry) {
@@ -38,6 +39,8 @@ export class FightMarks {
     this.scene = scene;
     this.fighters = fighters;
     this.floor = scene.add.graphics().setDepth(FLOOR_DEPTH);
+    this.halos = scene.add.graphics().setDepth(1e5 - 1);
+    this.conductPulses = [];
     this.telegraphs = [];
     this.mashes = new Map();    // sprite -> its "MASH!"
     scene.events.on('postupdate', this.draw, this);
@@ -46,6 +49,10 @@ export class FightMarks {
       for (const t of this.mashes.values()) t.destroy();
       this.mashes.clear();
     });
+  }
+
+  conductPulse({ x, y, elapsed = 0 }) {
+    this.conductPulses.push({ x, y, start: this.scene.time.now - elapsed });
   }
 
   // Telegraph this fighter's heavy moves as they start.
@@ -94,11 +101,27 @@ export class FightMarks {
 
   draw() {
     const now = this.scene.time.now, g = this.floor.clear();
+    const halos = this.halos.clear();
+    this.conductPulses = this.conductPulses.filter(({ start }) => now - start < PULSE_DURATION);
+    for (const { x, y, start } of this.conductPulses) {
+      if (this.scene.rooms && !this.scene.rooms.canSee(x, y)) continue;
+      const age = (now - start) / PULSE_DURATION, radius = PERSONAL_CONDUCT.radius;
+      g.fillStyle(CONDUCT, 0.23 * (1 - age)).fillCircle(x, y, radius);
+      g.lineStyle(1, CONDUCT, 0.85 * (1 - age)).strokeCircle(x, y, radius);
+      g.lineStyle(2, LAVENDER, 0.9 * (1 - age)).strokeCircle(x, y, radius * (0.35 + 0.65 * Math.min(1, age * 2)));
+    }
     const fighters = this.fighters().filter((f) => f.sprite?.active);
     for (const f of fighters) {
       const { sprite } = f;
       const color = f.mine ? MINE : OTHER, x = Math.round(sprite.x), y = Math.round(sprite.y) - 1;
       if (sprite.visible && f.alive !== false) {
+        if (f.attackLocked) {
+          const top = Math.round(sprite.y - headroom(this.scene, sprite.texture.key) + 3);
+          const pulse = 0.7 + 0.3 * Math.sin(now / 240);
+          halos.fillStyle(CONDUCT, 0.26 * pulse).fillEllipse(x, top, 24, 10)
+            .lineStyle(2, CONDUCT, 0.85).strokeEllipse(x, top, 23, 7)
+            .lineStyle(1, LAVENDER, pulse).strokeEllipse(x, top, 20, 5);
+        }
         g.fillStyle(color, f.mine ? 0.95 : 0.8);
         for (const [dx, dy] of RING) g.fillRect(x + dx, y + dy, 1, 1);
         if (f.superReady) {

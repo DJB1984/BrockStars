@@ -58,6 +58,23 @@
 .hud-online b { font: 400 26px/0.8 var(--display); color: var(--amber); }
 .hud-online .hud-code { margin-right: 4px; letter-spacing: 0.14em; color: var(--white); }
 
+.hud-conduct {
+  position: absolute;
+  top: calc(var(--gt) + 52px);
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 9px;
+  border: 2px solid #a860ed;
+  background: #2b193d;
+  color: #f3d7ff;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.hud-conduct-seconds { font-variant-numeric: tabular-nums; }
+
 /* ---- the match: kill feed, KO screen, scores ------------------------------------------------------ */
 .hud-side { display: grid; justify-items: end; gap: 8px; }
 

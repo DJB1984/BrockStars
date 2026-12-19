@@ -36,6 +36,35 @@ test('an interrupted headphone tap stops before the buff or its cooldown starts'
   assert.equal(clayton.cooldownRemaining('enraged', ENRAGED.windup), 0);
 });
 
+test('Personal Conduct drops queued combat inputs and requires a fresh press when it expires', () => {
+  const health = new HealthPool();
+  const fighter = new CombatRules(health, 'mason', () => false);
+  fighter.update(0, { punch: true }, 'right');
+  fighter.update(1, { kick: true }, 'right');
+  assert.equal(fighter.buffered.name, 'kick');
+  fighter.lockAttacks(2, 30002);
+  assert.equal(fighter.attack, null);
+  assert.equal(fighter.buffered, null);
+
+  const afterDoor = new CombatRules(health, 'mason', () => false);
+  const held = { left: true, headbutt: true, block: true, grapple: true };
+  afterDoor.update(30001, held, 'left');
+  assert.equal(afterDoor.attackLockRemaining(30001), 1);
+  assert.equal(afterDoor.block, null);
+  assert.equal(afterDoor.attack, null);
+  assert.equal(afterDoor.buffered, null);
+  afterDoor.update(30002, held, 'left');
+  assert.equal(afterDoor.attackLockRemaining(30002), 0);
+  assert.equal(afterDoor.attack, null);
+  assert.equal(afterDoor.block, null);
+  afterDoor.update(30003, {}, 'left');
+  afterDoor.update(30004, { grapple: true }, 'left');
+  assert.equal(afterDoor.attack.name, 'grapple');
+  afterDoor.lockAttacks(30005, 60005);
+  health.reset();
+  assert.equal(afterDoor.attackLockRemaining(30006), 0);
+});
+
 test('attacks require a fresh press after the animation ends and respect their own cooldown', () => {
   const c=new CombatRules();
   c.update(0,{punch:true},'right');
@@ -126,7 +155,7 @@ test('every balance profile supplies health, damage, speed, and basic cooldowns'
     }
     r.update(20000,{block:true},'right');assert.equal(r.block.until,23000);
   }
-  assert.deepEqual(Object.keys(CHARACTERS),['titus','mason','james','clayton','bigred','anand']);
+  assert.deepEqual(Object.keys(CHARACTERS),['titus','mason','james','clayton','bigred','anand','tj']);
 });
 
 test('character switches preserve health percentage, knockout, regen delay, and cooldowns',()=>{

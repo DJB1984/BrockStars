@@ -1,0 +1,2358 @@
+{
+  "name": "tj",
+  "class": "topdown",
+  "palette": {
+    "k": "#201926",
+    "z": "#18142555",
+    "L": "#ffcf9e",
+    "s": "#d99163",
+    "S": "#a85b43",
+    "h": "#51342d",
+    "H": "#75482f",
+    "G": "#657b45",
+    "g": "#465b37",
+    "d": "#293c2c",
+    "J": "#6281aa",
+    "j": "#415a7c",
+    "D": "#2d3b58",
+    "C": "#fff0da",
+    "U": "#ac9d8d",
+    "N": "#ffe29c"
+  },
+  "roles": {
+    "hit_*": "hit",
+    "fx_*": "none",
+    "shadow": "none"
+  },
+  "hurt_pad": -1,
+  "groups": {
+    "Movement": [
+      "idle_*",
+      "walk_*"
+    ],
+    "Punch": [
+      "punch_down",
+      "punch_up",
+      "punch_side",
+      "punch_alt_*"
+    ],
+    "Kick": [
+      "kick_down",
+      "kick_up",
+      "kick_side",
+      "kick_alt_*"
+    ],
+    "Headbutt": [
+      "headbutt_*"
+    ],
+    "Block": [
+      "block_*"
+    ],
+    "Reactions": [
+      "hurt_*",
+      "knockdown_*",
+      "grappled_*",
+      "stunned_*"
+    ],
+    "Personal Conduct": [
+      "personalConduct_*"
+    ],
+    "Song and Dance": [
+      "song_and_dance_down"
+    ]
+  },
+  "animations": {
+    "idle_down": {
+      "loop": true,
+      "frames": [
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "front_body", "at": [18, 18] },
+            { "part": "front_head", "at": [25, 4] }
+          ],
+          "duration": 560
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "front_body", "at": [18, 18] },
+            { "part": "front_head", "at": [25, 3] }
+          ],
+          "duration": 440
+        }
+      ]
+    },
+    "idle_up": {
+      "loop": true,
+      "frames": [
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "back_body", "at": [18, 18] },
+            { "part": "back_head", "at": [25, 4] }
+          ],
+          "duration": 560
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "back_body", "at": [18, 18] },
+            { "part": "back_head", "at": [25, 3] }
+          ],
+          "duration": 440
+        }
+      ]
+    },
+    "idle_side": {
+      "loop": true,
+      "frames": [
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "side_legs_stand", "at": [27, 33] },
+            { "part": "side_torso", "at": [26, 18] },
+            { "part": "side_head", "at": [25, 4] },
+            { "part": "side_walk_arm_mid", "at": [28, 20] }
+          ],
+          "duration": 560
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "side_legs_stand", "at": [27, 33] },
+            { "part": "side_torso", "at": [26, 18] },
+            { "part": "side_head", "at": [25, 3] },
+            { "part": "side_walk_arm_mid", "at": [28, 20] }
+          ],
+          "duration": 440
+        }
+      ]
+    },
+    "walk_down": {
+      "fps": 9,
+      "loop": true,
+      "frames": [
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "front_walk_legs_a", "at": [25, 30] },
+            {
+              "layers": [
+                { "part": "front_torso", "at": [23, 18] },
+                { "part": "front_walk_arms_a", "at": [18, 20] },
+                { "part": "front_head", "at": [25, 4] }
+              ]
+            }
+          ]
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "front_walk_legs_pass_a", "at": [25, 30] },
+            {
+              "from": {
+                "layers": [
+                  { "part": "front_torso", "at": [23, 18] },
+                  { "part": "front_walk_arms_mid", "at": [19, 20] },
+                  { "part": "front_head", "at": [25, 4] }
+                ]
+              },
+              "offset": [0, -1]
+            }
+          ]
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "front_walk_legs_b", "at": [25, 30] },
+            {
+              "layers": [
+                { "part": "front_torso", "at": [23, 18] },
+                { "part": "front_walk_arms_b", "at": [19, 20] },
+                { "part": "front_head", "at": [25, 4] }
+              ]
+            }
+          ]
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "front_walk_legs_pass_b", "at": [25, 30] },
+            {
+              "from": {
+                "layers": [
+                  { "part": "front_torso", "at": [23, 18] },
+                  { "part": "front_walk_arms_mid", "at": [19, 20] },
+                  { "part": "front_head", "at": [25, 4] }
+                ]
+              },
+              "offset": [0, -1]
+            }
+          ]
+        }
+      ]
+    },
+    "walk_up": {
+      "fps": 9,
+      "loop": true,
+      "frames": [
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "back_walk_legs_a", "at": [25, 30] },
+            {
+              "layers": [
+                { "part": "back_walk_arms_a", "at": [19, 20] },
+                { "part": "back_torso", "at": [23, 18] },
+                { "part": "back_head", "at": [25, 4] }
+              ]
+            }
+          ]
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "back_walk_legs_pass_a", "at": [25, 30] },
+            {
+              "from": {
+                "layers": [
+                  { "part": "back_walk_arms_mid", "at": [19, 20] },
+                  { "part": "back_torso", "at": [23, 18] },
+                  { "part": "back_head", "at": [25, 4] }
+                ]
+              },
+              "offset": [0, -1]
+            }
+          ]
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "back_walk_legs_b", "at": [25, 30] },
+            {
+              "layers": [
+                { "part": "back_walk_arms_b", "at": [18, 20] },
+                { "part": "back_torso", "at": [23, 18] },
+                { "part": "back_head", "at": [25, 4] }
+              ]
+            }
+          ]
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "back_walk_legs_pass_b", "at": [25, 30] },
+            {
+              "from": {
+                "layers": [
+                  { "part": "back_walk_arms_mid", "at": [19, 20] },
+                  { "part": "back_torso", "at": [23, 18] },
+                  { "part": "back_head", "at": [25, 4] }
+                ]
+              },
+              "offset": [0, -1]
+            }
+          ]
+        }
+      ]
+    },
+    "walk_side": {
+      "fps": 9,
+      "loop": true,
+      "frames": [
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "side_walk_legs_a", "at": [24, 31] },
+            {
+              "layers": [
+                { "part": "side_walk_farm_fwd", "at": [28, 20] },
+                { "part": "side_torso", "at": [26, 18] },
+                { "part": "side_head", "at": [25, 4] },
+                { "part": "side_walk_arm_back", "at": [26, 20] }
+              ]
+            }
+          ]
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "side_walk_legs_pass_a", "at": [26, 30] },
+            {
+              "layers": [
+                { "part": "side_torso", "at": [27, 17] },
+                { "part": "side_head", "at": [26, 3] },
+                { "part": "side_walk_arm_mid", "at": [28, 20] }
+              ]
+            }
+          ]
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "side_walk_legs_b", "at": [24, 31] },
+            {
+              "layers": [
+                { "part": "side_walk_farm_back", "at": [26, 20] },
+                { "part": "side_torso", "at": [26, 18] },
+                { "part": "side_head", "at": [25, 4] },
+                { "part": "side_walk_arm_fwd", "at": [28, 20] }
+              ]
+            }
+          ]
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "side_walk_legs_pass_b", "at": [26, 30] },
+            {
+              "layers": [
+                { "part": "side_torso", "at": [27, 17] },
+                { "part": "side_head", "at": [26, 3] },
+                { "part": "side_walk_arm_mid", "at": [29, 19] }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "punch_down": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "front_legs_stand", "at": [26, 33] },
+            {
+              "from": {
+                "layers": [
+                  { "part": "front_torso", "at": [23, 18] },
+                  { "part": "combat_front_other_arm", "at": [20, 20] },
+                  { "part": "front_head", "at": [25, 4] },
+                  { "part": "combat_front_chamber_arm", "at": [39, 19] },
+                  { "part": "combat_front_chamber_fist", "at": [39, 20] }
+                ]
+              },
+              "offset": [0, -1]
+            }
+          ],
+          "duration": 70
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "front_legs_stand", "at": [26, 33] },
+            {
+              "from": {
+                "layers": [
+                  { "part": "front_torso", "at": [23, 18] },
+                  { "part": "combat_front_other_arm", "at": [20, 20] },
+                  { "part": "front_head", "at": [25, 4] },
+                  { "part": "fx_front_punch_streak", "at": [43, 24] },
+                  { "part": "combat_front_punch_arm", "at": [36, 19] },
+                  { "part": "hit_front_punch", "at": [34, 35] }
+                ]
+              },
+              "offset": [0, 1]
+            }
+          ],
+          "duration": 40,
+          "active": true
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "front_legs_stand", "at": [26, 33] },
+            {
+              "from": {
+                "layers": [
+                  { "part": "front_torso", "at": [23, 18] },
+                  { "part": "combat_front_other_arm", "at": [20, 20] },
+                  { "part": "front_head", "at": [25, 4] },
+                  { "part": "combat_front_punch_arm", "at": [36, 19] },
+                  { "part": "hit_front_punch", "at": [34, 35] }
+                ]
+              },
+              "offset": [0, 1]
+            }
+          ],
+          "duration": 50,
+          "active": true
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "front_legs_stand", "at": [26, 33] },
+            {
+              "layers": [
+                { "part": "front_torso", "at": [23, 18] },
+                { "part": "combat_front_other_arm", "at": [20, 20] },
+                { "part": "front_head", "at": [25, 4] },
+                { "part": "combat_front_return_arm", "at": [37, 20] },
+                { "part": "combat_front_return_fist", "at": [37, 29] }
+              ]
+            }
+          ],
+          "duration": 60
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "front_legs_stand", "at": [26, 33] },
+            {
+              "layers": [
+                { "part": "front_torso", "at": [23, 18] },
+                { "part": "combat_front_other_arm", "at": [20, 20] },
+                { "part": "front_head", "at": [25, 4] },
+                { "part": "combat_front_guard_arm", "at": [36, 20] },
+                { "part": "combat_front_guard_fist", "at": [35, 21] }
+              ]
+            }
+          ],
+          "duration": 100
+        }
+      ]
+    },
+    "punch_up": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "back_legs_stand", "at": [26, 33] },
+            {
+              "from": {
+                "layers": [
+                  { "part": "combat_back_other_arm", "at": [20, 20] },
+                  { "part": "combat_back_chamber_arm", "at": [39, 19] },
+                  { "part": "combat_back_chamber_fist", "at": [39, 20] },
+                  { "part": "back_torso", "at": [23, 18] },
+                  { "part": "back_head", "at": [25, 4] }
+                ]
+              },
+              "offset": [0, 1]
+            }
+          ],
+          "duration": 70
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "back_legs_stand", "at": [26, 33] },
+            {
+              "from": {
+                "layers": [
+                  { "part": "combat_back_other_arm", "at": [20, 20] },
+                  { "part": "fx_back_punch_streak", "at": [44, 14] },
+                  { "part": "combat_back_punch_arm", "at": [38, 11] },
+                  { "part": "hit_back_punch", "at": [38, 8] },
+                  { "part": "back_torso", "at": [23, 18] },
+                  { "part": "back_head", "at": [25, 4] }
+                ]
+              },
+              "offset": [0, -1]
+            }
+          ],
+          "duration": 40,
+          "active": true
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "back_legs_stand", "at": [26, 33] },
+            {
+              "from": {
+                "layers": [
+                  { "part": "combat_back_other_arm", "at": [20, 20] },
+                  { "part": "combat_back_punch_arm", "at": [38, 11] },
+                  { "part": "hit_back_punch", "at": [38, 8] },
+                  { "part": "back_torso", "at": [23, 18] },
+                  { "part": "back_head", "at": [25, 4] }
+                ]
+              },
+              "offset": [0, -1]
+            }
+          ],
+          "duration": 50,
+          "active": true
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "back_legs_stand", "at": [26, 33] },
+            {
+              "layers": [
+                { "part": "combat_back_other_arm", "at": [20, 20] },
+                { "part": "combat_back_return_arm", "at": [38, 16] },
+                { "part": "combat_back_return_fist", "at": [38, 15] },
+                { "part": "back_torso", "at": [23, 18] },
+                { "part": "back_head", "at": [25, 4] }
+              ]
+            }
+          ],
+          "duration": 60
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "back_legs_stand", "at": [26, 33] },
+            {
+              "layers": [
+                { "part": "combat_back_other_arm", "at": [20, 20] },
+                { "part": "combat_back_guard_arm", "at": [36, 20] },
+                { "part": "combat_back_guard_fist", "at": [35, 21] },
+                { "part": "back_torso", "at": [23, 18] },
+                { "part": "back_head", "at": [25, 4] }
+              ]
+            }
+          ],
+          "duration": 100
+        }
+      ]
+    },
+    "punch_side": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "side_legs_stand", "at": [27, 33] },
+            {
+              "from": {
+                "layers": [
+                  { "part": "side_torso", "at": [26, 18] },
+                  { "part": "side_head", "at": [25, 4] },
+                  { "part": "combat_side_chamber_arm", "at": [28, 19] },
+                  { "part": "combat_side_chamber_fist", "at": [33, 17] }
+                ]
+              },
+              "offset": [-1, 0]
+            }
+          ],
+          "duration": 70
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "side_legs_stand", "at": [27, 33] },
+            {
+              "from": {
+                "layers": [
+                  { "part": "side_torso", "at": [26, 18] },
+                  { "part": "side_head", "at": [25, 4] },
+                  { "part": "fx_side_punch_streak", "at": [34, 19] },
+                  { "part": "combat_side_punch_arm", "at": [29, 20] },
+                  { "part": "hit_side_punch", "at": [42, 21] }
+                ]
+              },
+              "offset": [1, 0]
+            }
+          ],
+          "duration": 40,
+          "active": true
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "side_legs_stand", "at": [27, 33] },
+            {
+              "from": {
+                "layers": [
+                  { "part": "side_torso", "at": [26, 18] },
+                  { "part": "side_head", "at": [25, 4] },
+                  { "part": "combat_side_punch_arm", "at": [29, 20] },
+                  { "part": "hit_side_punch", "at": [42, 21] }
+                ]
+              },
+              "offset": [1, 0]
+            }
+          ],
+          "duration": 50,
+          "active": true
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "side_legs_stand", "at": [27, 33] },
+            {
+              "layers": [
+                { "part": "side_torso", "at": [26, 18] },
+                { "part": "side_head", "at": [25, 4] },
+                { "part": "combat_side_return_arm", "at": [28, 19] },
+                { "part": "combat_side_return_fist", "at": [38, 21] }
+              ]
+            }
+          ],
+          "duration": 60
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "side_legs_stand", "at": [27, 33] },
+            {
+              "layers": [
+                { "part": "side_torso", "at": [26, 18] },
+                { "part": "side_head", "at": [25, 4] },
+                { "part": "combat_side_guard_arm", "at": [28, 18] },
+                { "part": "combat_side_guard_fist", "at": [36, 16] }
+              ]
+            }
+          ],
+          "duration": 100
+        }
+      ]
+    },
+    "punch_alt_down": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "front_legs_stand", "at": [26, 33] },
+            {
+              "from": {
+                "layers": [
+                  { "part": "front_torso", "at": [23, 18] },
+                  { "part": "combat_front_alt_other_arm", "at": [35, 20] },
+                  { "part": "front_head", "at": [25, 4] },
+                  { "part": "combat_front_alt_chamber_arm", "at": [18, 19] },
+                  { "part": "combat_front_alt_chamber_fist", "at": [19, 20] }
+                ]
+              },
+              "offset": [0, -1]
+            }
+          ],
+          "duration": 70
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "front_legs_stand", "at": [26, 33] },
+            {
+              "from": {
+                "layers": [
+                  { "part": "front_torso", "at": [23, 18] },
+                  { "part": "combat_front_alt_other_arm", "at": [35, 20] },
+                  { "part": "front_head", "at": [25, 4] },
+                  { "part": "fx_front_alt_punch_streak", "at": [17, 24] },
+                  { "part": "combat_front_alt_punch_arm", "at": [20, 19] },
+                  { "part": "hit_front_alt_punch", "at": [24, 35] }
+                ]
+              },
+              "offset": [0, 1]
+            }
+          ],
+          "duration": 40,
+          "active": true
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "front_legs_stand", "at": [26, 33] },
+            {
+              "from": {
+                "layers": [
+                  { "part": "front_torso", "at": [23, 18] },
+                  { "part": "combat_front_alt_other_arm", "at": [35, 20] },
+                  { "part": "front_head", "at": [25, 4] },
+                  { "part": "combat_front_alt_punch_arm", "at": [20, 19] },
+                  { "part": "hit_front_alt_punch", "at": [24, 35] }
+                ]
+              },
+              "offset": [0, 1]
+            }
+          ],
+          "duration": 50,
+          "active": true
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "front_legs_stand", "at": [26, 33] },
+            {
+              "layers": [
+                { "part": "front_torso", "at": [23, 18] },
+                { "part": "combat_front_alt_other_arm", "at": [35, 20] },
+                { "part": "front_head", "at": [25, 4] },
+                { "part": "combat_front_alt_return_arm", "at": [20, 20] },
+                { "part": "combat_front_alt_return_fist", "at": [21, 29] }
+              ]
+            }
+          ],
+          "duration": 60
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "front_legs_stand", "at": [26, 33] },
+            {
+              "layers": [
+                { "part": "front_torso", "at": [23, 18] },
+                { "part": "combat_front_alt_other_arm", "at": [35, 20] },
+                { "part": "front_head", "at": [25, 4] },
+                { "part": "combat_front_alt_guard_arm", "at": [20, 20] },
+                { "part": "combat_front_alt_guard_fist", "at": [23, 21] }
+              ]
+            }
+          ],
+          "duration": 100
+        }
+      ]
+    },
+    "punch_alt_up": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "back_legs_stand", "at": [26, 33] },
+            {
+              "from": {
+                "layers": [
+                  { "part": "combat_back_alt_other_arm", "at": [35, 20] },
+                  { "part": "combat_back_alt_chamber_arm", "at": [18, 19] },
+                  { "part": "combat_back_alt_chamber_fist", "at": [19, 20] },
+                  { "part": "back_torso", "at": [23, 18] },
+                  { "part": "back_head", "at": [25, 4] }
+                ]
+              },
+              "offset": [0, 1]
+            }
+          ],
+          "duration": 70
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "back_legs_stand", "at": [26, 33] },
+            {
+              "from": {
+                "layers": [
+                  { "part": "combat_back_alt_other_arm", "at": [35, 20] },
+                  { "part": "fx_back_alt_punch_streak", "at": [18, 14] },
+                  { "part": "combat_back_alt_punch_arm", "at": [20, 11] },
+                  { "part": "hit_back_alt_punch", "at": [20, 8] },
+                  { "part": "back_torso", "at": [23, 18] },
+                  { "part": "back_head", "at": [25, 4] }
+                ]
+              },
+              "offset": [0, -1]
+            }
+          ],
+          "duration": 40,
+          "active": true
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "back_legs_stand", "at": [26, 33] },
+            {
+              "from": {
+                "layers": [
+                  { "part": "combat_back_alt_other_arm", "at": [35, 20] },
+                  { "part": "combat_back_alt_punch_arm", "at": [20, 11] },
+                  { "part": "hit_back_alt_punch", "at": [20, 8] },
+                  { "part": "back_torso", "at": [23, 18] },
+                  { "part": "back_head", "at": [25, 4] }
+                ]
+              },
+              "offset": [0, -1]
+            }
+          ],
+          "duration": 50,
+          "active": true
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "back_legs_stand", "at": [26, 33] },
+            {
+              "layers": [
+                { "part": "combat_back_alt_other_arm", "at": [35, 20] },
+                { "part": "combat_back_alt_return_arm", "at": [20, 16] },
+                { "part": "combat_back_alt_return_fist", "at": [20, 15] },
+                { "part": "back_torso", "at": [23, 18] },
+                { "part": "back_head", "at": [25, 4] }
+              ]
+            }
+          ],
+          "duration": 60
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "back_legs_stand", "at": [26, 33] },
+            {
+              "layers": [
+                { "part": "combat_back_alt_other_arm", "at": [35, 20] },
+                { "part": "combat_back_alt_guard_arm", "at": [20, 20] },
+                { "part": "combat_back_alt_guard_fist", "at": [23, 21] },
+                { "part": "back_torso", "at": [23, 18] },
+                { "part": "back_head", "at": [25, 4] }
+              ]
+            }
+          ],
+          "duration": 100
+        }
+      ]
+    },
+    "punch_alt_side": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "side_legs_stand", "at": [27, 33] },
+            {
+              "from": {
+                "layers": [
+                  {
+                    "from": { "part": "combat_side_chamber_arm", "at": [28, 19] },
+                    "offset": [-1, -4]
+                  },
+                  {
+                    "from": { "part": "combat_side_chamber_fist", "at": [33, 17] },
+                    "offset": [-1, -4]
+                  },
+                  { "part": "side_torso", "at": [26, 18] },
+                  { "part": "side_head", "at": [25, 4] },
+                  { "part": "combat_side_guard_arm", "at": [28, 18] },
+                  { "part": "combat_side_guard_fist", "at": [36, 16] }
+                ]
+              },
+              "offset": [-1, 0]
+            }
+          ],
+          "duration": 70
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "side_legs_stand", "at": [27, 33] },
+            {
+              "from": {
+                "layers": [
+                  {
+                    "from": { "part": "fx_side_punch_streak", "at": [34, 19] },
+                    "offset": [-1, -4]
+                  },
+                  {
+                    "from": { "part": "combat_side_punch_arm", "at": [29, 20] },
+                    "offset": [-1, -4]
+                  },
+                  {
+                    "from": { "part": "hit_side_punch", "at": [42, 21] },
+                    "offset": [-1, -4]
+                  },
+                  { "part": "side_torso", "at": [26, 18] },
+                  { "part": "side_head", "at": [25, 4] },
+                  { "part": "combat_side_guard_arm", "at": [28, 18] },
+                  { "part": "combat_side_guard_fist", "at": [36, 16] }
+                ]
+              },
+              "offset": [1, 0]
+            }
+          ],
+          "duration": 40,
+          "active": true
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "side_legs_stand", "at": [27, 33] },
+            {
+              "from": {
+                "layers": [
+                  {
+                    "from": { "part": "combat_side_punch_arm", "at": [29, 20] },
+                    "offset": [-1, -4]
+                  },
+                  {
+                    "from": { "part": "hit_side_punch", "at": [42, 21] },
+                    "offset": [-1, -4]
+                  },
+                  { "part": "side_torso", "at": [26, 18] },
+                  { "part": "side_head", "at": [25, 4] },
+                  { "part": "combat_side_guard_arm", "at": [28, 18] },
+                  { "part": "combat_side_guard_fist", "at": [36, 16] }
+                ]
+              },
+              "offset": [1, 0]
+            }
+          ],
+          "duration": 50,
+          "active": true
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "side_legs_stand", "at": [27, 33] },
+            {
+              "layers": [
+                {
+                  "from": { "part": "combat_side_return_arm", "at": [28, 19] },
+                  "offset": [-1, -4]
+                },
+                {
+                  "from": { "part": "combat_side_return_fist", "at": [38, 21] },
+                  "offset": [-1, -4]
+                },
+                { "part": "side_torso", "at": [26, 18] },
+                { "part": "side_head", "at": [25, 4] },
+                { "part": "combat_side_guard_arm", "at": [28, 18] },
+                { "part": "combat_side_guard_fist", "at": [36, 16] }
+              ]
+            }
+          ],
+          "duration": 60
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "side_legs_stand", "at": [27, 33] },
+            {
+              "layers": [
+                {
+                  "from": { "part": "combat_side_guard_arm", "at": [28, 18] },
+                  "offset": [-1, -4]
+                },
+                {
+                  "from": { "part": "combat_side_guard_fist", "at": [36, 16] },
+                  "offset": [-1, -4]
+                },
+                { "part": "side_torso", "at": [26, 18] },
+                { "part": "side_head", "at": [25, 4] },
+                { "part": "combat_side_guard_arm", "at": [28, 18] },
+                { "part": "combat_side_guard_fist", "at": [36, 16] }
+              ]
+            }
+          ],
+          "duration": 100
+        }
+      ]
+    },
+    "kick_down": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "combat_front_support_leg", "at": [26, 33] },
+            {
+              "layers": [
+                { "part": "front_torso", "at": [23, 18] },
+                { "part": "combat_front_other_arm", "at": [20, 20] },
+                { "part": "front_head", "at": [25, 4] },
+                { "part": "combat_front_guard_arm", "at": [36, 20] },
+                { "part": "combat_front_guard_fist", "at": [35, 21] }
+              ]
+            },
+            { "part": "combat_front_raised_leg", "at": [32, 33] },
+            { "part": "combat_front_raised_shoe", "at": [34, 45] }
+          ],
+          "duration": 110
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "combat_front_support_leg", "at": [26, 33] },
+            {
+              "layers": [
+                { "part": "front_torso", "at": [23, 18] },
+                { "part": "combat_front_other_arm", "at": [20, 20] },
+                { "part": "front_head", "at": [25, 4] },
+                { "part": "combat_front_guard_arm", "at": [36, 20] },
+                { "part": "combat_front_guard_fist", "at": [35, 21] }
+              ]
+            },
+            { "part": "combat_front_kick_leg", "at": [32, 33] },
+            { "part": "hit_front_kick", "at": [35, 52] }
+          ],
+          "duration": 120,
+          "active": true
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "combat_front_support_leg", "at": [26, 33] },
+            {
+              "layers": [
+                { "part": "front_torso", "at": [23, 18] },
+                { "part": "combat_front_other_arm", "at": [20, 20] },
+                { "part": "front_head", "at": [25, 4] },
+                { "part": "combat_front_guard_arm", "at": [36, 20] },
+                { "part": "combat_front_guard_fist", "at": [35, 21] }
+              ]
+            },
+            { "part": "combat_front_raised_leg", "at": [32, 33] },
+            { "part": "combat_front_raised_shoe", "at": [34, 45] }
+          ],
+          "duration": 80
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "front_legs_stand", "at": [26, 33] },
+            {
+              "layers": [
+                { "part": "front_torso", "at": [23, 18] },
+                { "part": "combat_front_other_arm", "at": [20, 20] },
+                { "part": "front_head", "at": [25, 4] },
+                { "part": "combat_front_guard_arm", "at": [36, 20] },
+                { "part": "combat_front_guard_fist", "at": [35, 21] }
+              ]
+            }
+          ],
+          "duration": 150
+        }
+      ]
+    },
+    "kick_up": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "combat_back_support_leg", "at": [26, 33] },
+            { "part": "combat_back_raised_leg", "at": [32, 29] },
+            { "part": "combat_back_raised_shoe", "at": [33, 38] },
+            {
+              "layers": [
+                { "part": "combat_back_other_arm", "at": [20, 20] },
+                { "part": "combat_back_guard_arm", "at": [36, 20] },
+                { "part": "combat_back_guard_fist", "at": [35, 21] },
+                { "part": "back_torso", "at": [23, 18] },
+                { "part": "back_head", "at": [25, 4] }
+              ]
+            }
+          ],
+          "duration": 110
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "combat_back_support_leg", "at": [26, 33] },
+            { "part": "combat_back_kick_leg", "at": [34, 29] },
+            { "part": "hit_back_kick", "at": [45, 28] },
+            {
+              "layers": [
+                { "part": "combat_back_other_arm", "at": [20, 20] },
+                { "part": "combat_back_guard_arm", "at": [36, 20] },
+                { "part": "combat_back_guard_fist", "at": [35, 21] },
+                { "part": "back_torso", "at": [23, 18] },
+                { "part": "back_head", "at": [25, 4] }
+              ]
+            }
+          ],
+          "duration": 120,
+          "active": true
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "combat_back_support_leg", "at": [26, 33] },
+            { "part": "combat_back_raised_leg", "at": [32, 29] },
+            { "part": "combat_back_raised_shoe", "at": [33, 38] },
+            {
+              "layers": [
+                { "part": "combat_back_other_arm", "at": [20, 20] },
+                { "part": "combat_back_guard_arm", "at": [36, 20] },
+                { "part": "combat_back_guard_fist", "at": [35, 21] },
+                { "part": "back_torso", "at": [23, 18] },
+                { "part": "back_head", "at": [25, 4] }
+              ]
+            }
+          ],
+          "duration": 80
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "back_legs_stand", "at": [26, 33] },
+            {
+              "layers": [
+                { "part": "combat_back_other_arm", "at": [20, 20] },
+                { "part": "combat_back_guard_arm", "at": [36, 20] },
+                { "part": "combat_back_guard_fist", "at": [35, 21] },
+                { "part": "back_torso", "at": [23, 18] },
+                { "part": "back_head", "at": [25, 4] }
+              ]
+            }
+          ],
+          "duration": 150
+        }
+      ]
+    },
+    "kick_side": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "combat_side_support_leg", "at": [28, 33] },
+            {
+              "layers": [
+                { "part": "side_torso", "at": [26, 18] },
+                { "part": "side_head", "at": [25, 4] },
+                { "part": "combat_side_guard_arm", "at": [28, 18] },
+                { "part": "combat_side_guard_fist", "at": [36, 16] }
+              ]
+            },
+            { "part": "combat_side_raised_leg", "at": [29, 30] },
+            { "part": "combat_side_raised_shoe", "at": [35, 42] }
+          ],
+          "duration": 110
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "combat_side_support_leg", "at": [28, 33] },
+            {
+              "from": {
+                "layers": [
+                  { "part": "side_torso", "at": [26, 18] },
+                  { "part": "side_head", "at": [25, 4] },
+                  { "part": "combat_side_guard_arm", "at": [28, 18] },
+                  { "part": "combat_side_guard_fist", "at": [36, 16] }
+                ]
+              },
+              "offset": [-1, 0]
+            },
+            { "part": "combat_side_kick_leg", "at": [29, 31] },
+            { "part": "hit_side_kick", "at": [42, 31] }
+          ],
+          "duration": 120,
+          "active": true
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "combat_side_support_leg", "at": [28, 33] },
+            {
+              "layers": [
+                { "part": "side_torso", "at": [26, 18] },
+                { "part": "side_head", "at": [25, 4] },
+                { "part": "combat_side_guard_arm", "at": [28, 18] },
+                { "part": "combat_side_guard_fist", "at": [36, 16] }
+              ]
+            },
+            { "part": "combat_side_raised_leg", "at": [29, 30] },
+            { "part": "combat_side_raised_shoe", "at": [35, 42] }
+          ],
+          "duration": 80
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "side_legs_stand", "at": [27, 33] },
+            {
+              "layers": [
+                { "part": "side_torso", "at": [26, 18] },
+                { "part": "side_head", "at": [25, 4] },
+                { "part": "combat_side_guard_arm", "at": [28, 18] },
+                { "part": "combat_side_guard_fist", "at": [36, 16] }
+              ]
+            }
+          ],
+          "duration": 150
+        }
+      ]
+    },
+    "kick_alt_down": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            {
+              "from": { "part": "combat_front_support_leg", "at": [26, 33] },
+              "flip": "h"
+            },
+            {
+              "layers": [
+                { "part": "front_torso", "at": [23, 18] },
+                {
+                  "from": { "part": "combat_front_other_arm", "at": [20, 20] },
+                  "flip": "h"
+                },
+                { "part": "front_head", "at": [25, 4] },
+                {
+                  "from": { "part": "combat_front_guard_arm", "at": [36, 20] },
+                  "flip": "h"
+                },
+                {
+                  "from": { "part": "combat_front_guard_fist", "at": [35, 21] },
+                  "flip": "h"
+                }
+              ]
+            },
+            {
+              "from": { "part": "combat_front_raised_leg", "at": [32, 33] },
+              "flip": "h"
+            },
+            {
+              "from": { "part": "combat_front_raised_shoe", "at": [34, 45] },
+              "flip": "h"
+            }
+          ],
+          "duration": 110
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            {
+              "from": { "part": "combat_front_support_leg", "at": [26, 33] },
+              "flip": "h"
+            },
+            {
+              "layers": [
+                { "part": "front_torso", "at": [23, 18] },
+                {
+                  "from": { "part": "combat_front_other_arm", "at": [20, 20] },
+                  "flip": "h"
+                },
+                { "part": "front_head", "at": [25, 4] },
+                {
+                  "from": { "part": "combat_front_guard_arm", "at": [36, 20] },
+                  "flip": "h"
+                },
+                {
+                  "from": { "part": "combat_front_guard_fist", "at": [35, 21] },
+                  "flip": "h"
+                }
+              ]
+            },
+            {
+              "from": { "part": "combat_front_kick_leg", "at": [32, 33] },
+              "flip": "h"
+            },
+            {
+              "from": { "part": "hit_front_kick", "at": [35, 52] },
+              "flip": "h"
+            }
+          ],
+          "duration": 120,
+          "active": true
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            {
+              "from": { "part": "combat_front_support_leg", "at": [26, 33] },
+              "flip": "h"
+            },
+            {
+              "layers": [
+                { "part": "front_torso", "at": [23, 18] },
+                {
+                  "from": { "part": "combat_front_other_arm", "at": [20, 20] },
+                  "flip": "h"
+                },
+                { "part": "front_head", "at": [25, 4] },
+                {
+                  "from": { "part": "combat_front_guard_arm", "at": [36, 20] },
+                  "flip": "h"
+                },
+                {
+                  "from": { "part": "combat_front_guard_fist", "at": [35, 21] },
+                  "flip": "h"
+                }
+              ]
+            },
+            {
+              "from": { "part": "combat_front_raised_leg", "at": [32, 33] },
+              "flip": "h"
+            },
+            {
+              "from": { "part": "combat_front_raised_shoe", "at": [34, 45] },
+              "flip": "h"
+            }
+          ],
+          "duration": 80
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "front_legs_stand", "at": [26, 33] },
+            {
+              "layers": [
+                { "part": "front_torso", "at": [23, 18] },
+                {
+                  "from": { "part": "combat_front_other_arm", "at": [20, 20] },
+                  "flip": "h"
+                },
+                { "part": "front_head", "at": [25, 4] },
+                {
+                  "from": { "part": "combat_front_guard_arm", "at": [36, 20] },
+                  "flip": "h"
+                },
+                {
+                  "from": { "part": "combat_front_guard_fist", "at": [35, 21] },
+                  "flip": "h"
+                }
+              ]
+            }
+          ],
+          "duration": 150
+        }
+      ]
+    },
+    "kick_alt_up": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            {
+              "from": { "part": "combat_back_support_leg", "at": [26, 33] },
+              "flip": "h"
+            },
+            {
+              "from": { "part": "combat_back_raised_leg", "at": [32, 29] },
+              "flip": "h"
+            },
+            {
+              "from": { "part": "combat_back_raised_shoe", "at": [33, 38] },
+              "flip": "h"
+            },
+            {
+              "layers": [
+                {
+                  "from": { "part": "combat_back_other_arm", "at": [20, 20] },
+                  "flip": "h"
+                },
+                {
+                  "from": { "part": "combat_back_guard_arm", "at": [36, 20] },
+                  "flip": "h"
+                },
+                {
+                  "from": { "part": "combat_back_guard_fist", "at": [35, 21] },
+                  "flip": "h"
+                },
+                { "part": "back_torso", "at": [23, 18] },
+                { "part": "back_head", "at": [25, 4] }
+              ]
+            }
+          ],
+          "duration": 110
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            {
+              "from": { "part": "combat_back_support_leg", "at": [26, 33] },
+              "flip": "h"
+            },
+            {
+              "from": { "part": "combat_back_kick_leg", "at": [34, 29] },
+              "flip": "h"
+            },
+            {
+              "from": { "part": "hit_back_kick", "at": [45, 28] },
+              "flip": "h"
+            },
+            {
+              "layers": [
+                {
+                  "from": { "part": "combat_back_other_arm", "at": [20, 20] },
+                  "flip": "h"
+                },
+                {
+                  "from": { "part": "combat_back_guard_arm", "at": [36, 20] },
+                  "flip": "h"
+                },
+                {
+                  "from": { "part": "combat_back_guard_fist", "at": [35, 21] },
+                  "flip": "h"
+                },
+                { "part": "back_torso", "at": [23, 18] },
+                { "part": "back_head", "at": [25, 4] }
+              ]
+            }
+          ],
+          "duration": 120,
+          "active": true
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            {
+              "from": { "part": "combat_back_support_leg", "at": [26, 33] },
+              "flip": "h"
+            },
+            {
+              "from": { "part": "combat_back_raised_leg", "at": [32, 29] },
+              "flip": "h"
+            },
+            {
+              "from": { "part": "combat_back_raised_shoe", "at": [33, 38] },
+              "flip": "h"
+            },
+            {
+              "layers": [
+                {
+                  "from": { "part": "combat_back_other_arm", "at": [20, 20] },
+                  "flip": "h"
+                },
+                {
+                  "from": { "part": "combat_back_guard_arm", "at": [36, 20] },
+                  "flip": "h"
+                },
+                {
+                  "from": { "part": "combat_back_guard_fist", "at": [35, 21] },
+                  "flip": "h"
+                },
+                { "part": "back_torso", "at": [23, 18] },
+                { "part": "back_head", "at": [25, 4] }
+              ]
+            }
+          ],
+          "duration": 80
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "back_legs_stand", "at": [26, 33] },
+            {
+              "layers": [
+                {
+                  "from": { "part": "combat_back_other_arm", "at": [20, 20] },
+                  "flip": "h"
+                },
+                {
+                  "from": { "part": "combat_back_guard_arm", "at": [36, 20] },
+                  "flip": "h"
+                },
+                {
+                  "from": { "part": "combat_back_guard_fist", "at": [35, 21] },
+                  "flip": "h"
+                },
+                { "part": "back_torso", "at": [23, 18] },
+                { "part": "back_head", "at": [25, 4] }
+              ]
+            }
+          ],
+          "duration": 150
+        }
+      ]
+    },
+    "kick_alt_side": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            {
+              "from": { "part": "combat_side_raised_leg", "at": [29, 30] },
+              "offset": [-2, -4]
+            },
+            {
+              "from": { "part": "combat_side_raised_shoe", "at": [35, 42] },
+              "offset": [-2, -4]
+            },
+            { "part": "combat_side_support_leg", "at": [28, 33] },
+            {
+              "layers": [
+                { "part": "side_torso", "at": [26, 18] },
+                { "part": "side_head", "at": [25, 4] },
+                { "part": "combat_side_guard_arm", "at": [28, 18] },
+                { "part": "combat_side_guard_fist", "at": [36, 16] }
+              ]
+            }
+          ],
+          "duration": 110
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            {
+              "from": { "part": "combat_side_kick_leg", "at": [29, 31] },
+              "offset": [-2, -4]
+            },
+            {
+              "from": { "part": "hit_side_kick", "at": [42, 31] },
+              "offset": [-2, -4]
+            },
+            { "part": "combat_side_support_leg", "at": [28, 33] },
+            {
+              "from": {
+                "layers": [
+                  { "part": "side_torso", "at": [26, 18] },
+                  { "part": "side_head", "at": [25, 4] },
+                  { "part": "combat_side_guard_arm", "at": [28, 18] },
+                  { "part": "combat_side_guard_fist", "at": [36, 16] }
+                ]
+              },
+              "offset": [-1, 0]
+            }
+          ],
+          "duration": 120,
+          "active": true
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            {
+              "from": { "part": "combat_side_raised_leg", "at": [29, 30] },
+              "offset": [-2, -4]
+            },
+            {
+              "from": { "part": "combat_side_raised_shoe", "at": [35, 42] },
+              "offset": [-2, -4]
+            },
+            { "part": "combat_side_support_leg", "at": [28, 33] },
+            {
+              "layers": [
+                { "part": "side_torso", "at": [26, 18] },
+                { "part": "side_head", "at": [25, 4] },
+                { "part": "combat_side_guard_arm", "at": [28, 18] },
+                { "part": "combat_side_guard_fist", "at": [36, 16] }
+              ]
+            }
+          ],
+          "duration": 80
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "side_legs_stand", "at": [27, 33] },
+            {
+              "layers": [
+                { "part": "side_torso", "at": [26, 18] },
+                { "part": "side_head", "at": [25, 4] },
+                { "part": "combat_side_guard_arm", "at": [28, 18] },
+                { "part": "combat_side_guard_fist", "at": [36, 16] }
+              ]
+            }
+          ],
+          "duration": 150
+        }
+      ]
+    },
+    "headbutt_down": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "front_legs_stand", "at": [26, 33] },
+            { "part": "front_torso", "at": [23, 18] },
+            { "part": "combat_front_other_arm", "at": [20, 20] },
+            {
+              "from": { "part": "front_head", "at": [25, 4] },
+              "offset": [0, -2]
+            },
+            { "part": "combat_front_guard_arm", "at": [36, 20] },
+            { "part": "combat_front_guard_fist", "at": [35, 21] }
+          ],
+          "duration": 150
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "front_legs_stand", "at": [26, 33] },
+            { "part": "front_torso", "at": [23, 18] },
+            { "part": "combat_front_other_arm", "at": [20, 20] },
+            {
+              "from": { "part": "hit_front_headbutt", "at": [25, 4] },
+              "offset": [0, 9]
+            },
+            { "part": "combat_front_guard_arm", "at": [36, 20] },
+            { "part": "combat_front_guard_fist", "at": [35, 21] }
+          ],
+          "duration": 110,
+          "active": true
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "front_legs_stand", "at": [26, 33] },
+            { "part": "front_torso", "at": [23, 18] },
+            { "part": "combat_front_other_arm", "at": [20, 20] },
+            {
+              "from": { "part": "front_head", "at": [25, 4] },
+              "offset": [0, 5]
+            },
+            { "part": "combat_front_guard_arm", "at": [36, 20] },
+            { "part": "combat_front_guard_fist", "at": [35, 21] }
+          ],
+          "duration": 90
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "front_legs_stand", "at": [26, 33] },
+            { "part": "front_torso", "at": [23, 18] },
+            { "part": "combat_front_other_arm", "at": [20, 20] },
+            {
+              "from": { "part": "front_head", "at": [25, 4] },
+              "offset": [0, 0]
+            },
+            { "part": "combat_front_guard_arm", "at": [36, 20] },
+            { "part": "combat_front_guard_fist", "at": [35, 21] }
+          ],
+          "duration": 200
+        }
+      ]
+    },
+    "headbutt_up": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "back_legs_stand", "at": [26, 33] },
+            { "part": "combat_back_neck", "at": [29, 15] },
+            { "part": "combat_back_other_arm", "at": [20, 20] },
+            { "part": "combat_back_guard_arm", "at": [36, 20] },
+            { "part": "combat_back_guard_fist", "at": [35, 21] },
+            { "part": "back_torso", "at": [23, 18] },
+            {
+              "from": { "part": "back_head", "at": [25, 4] },
+              "offset": [0, 2]
+            }
+          ],
+          "duration": 150
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "back_legs_stand", "at": [26, 33] },
+            { "part": "combat_back_neck", "at": [29, 15] },
+            { "part": "combat_back_other_arm", "at": [20, 20] },
+            { "part": "combat_back_guard_arm", "at": [36, 20] },
+            { "part": "combat_back_guard_fist", "at": [35, 21] },
+            { "part": "back_torso", "at": [23, 18] },
+            {
+              "from": { "part": "hit_back_headbutt", "at": [25, 4] },
+              "offset": [0, -2]
+            }
+          ],
+          "duration": 110,
+          "active": true
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "back_legs_stand", "at": [26, 33] },
+            { "part": "combat_back_neck", "at": [29, 15] },
+            { "part": "combat_back_other_arm", "at": [20, 20] },
+            { "part": "combat_back_guard_arm", "at": [36, 20] },
+            { "part": "combat_back_guard_fist", "at": [35, 21] },
+            { "part": "back_torso", "at": [23, 18] },
+            {
+              "from": { "part": "back_head", "at": [25, 4] },
+              "offset": [0, -1]
+            }
+          ],
+          "duration": 90
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "back_legs_stand", "at": [26, 33] },
+            { "part": "combat_back_neck", "at": [29, 15] },
+            { "part": "combat_back_other_arm", "at": [20, 20] },
+            { "part": "combat_back_guard_arm", "at": [36, 20] },
+            { "part": "combat_back_guard_fist", "at": [35, 21] },
+            { "part": "back_torso", "at": [23, 18] },
+            {
+              "from": { "part": "back_head", "at": [25, 4] },
+              "offset": [0, 0]
+            }
+          ],
+          "duration": 200
+        }
+      ]
+    },
+    "headbutt_side": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "side_legs_stand", "at": [27, 33] },
+            { "part": "side_torso", "at": [26, 18] },
+            {
+              "from": { "part": "side_head", "at": [25, 4] },
+              "offset": [-3, -1]
+            },
+            { "part": "combat_side_guard_arm", "at": [28, 18] },
+            { "part": "combat_side_guard_fist", "at": [36, 16] }
+          ],
+          "duration": 150
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "side_legs_stand", "at": [27, 33] },
+            { "part": "side_torso", "at": [26, 18] },
+            {
+              "from": { "part": "hit_side_headbutt", "at": [25, 4] },
+              "offset": [7, 3]
+            },
+            { "part": "combat_side_guard_arm", "at": [28, 18] },
+            { "part": "combat_side_guard_fist", "at": [36, 16] }
+          ],
+          "duration": 110,
+          "active": true
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "side_legs_stand", "at": [27, 33] },
+            { "part": "side_torso", "at": [26, 18] },
+            {
+              "from": { "part": "side_head", "at": [25, 4] },
+              "offset": [4, 2]
+            },
+            { "part": "combat_side_guard_arm", "at": [28, 18] },
+            { "part": "combat_side_guard_fist", "at": [36, 16] }
+          ],
+          "duration": 90
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "side_legs_stand", "at": [27, 33] },
+            { "part": "side_torso", "at": [26, 18] },
+            {
+              "from": { "part": "side_head", "at": [25, 4] },
+              "offset": [0, 0]
+            },
+            { "part": "combat_side_guard_arm", "at": [28, 18] },
+            { "part": "combat_side_guard_fist", "at": [36, 16] }
+          ],
+          "duration": 200
+        }
+      ]
+    },
+    "block_down": {
+      "loop": true,
+      "frames": [
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "front_legs_stand", "at": [26, 33] },
+            {
+              "layers": [
+                { "part": "front_torso", "at": [23, 18] },
+                { "part": "combat_front_other_arm", "at": [20, 20] },
+                { "part": "front_head", "at": [25, 4] },
+                { "part": "combat_front_guard_arm", "at": [36, 20] },
+                { "part": "combat_front_guard_fist", "at": [35, 21] }
+              ]
+            }
+          ],
+          "duration": 300
+        }
+      ]
+    },
+    "block_up": {
+      "loop": true,
+      "frames": [
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "back_legs_stand", "at": [26, 33] },
+            {
+              "layers": [
+                { "part": "combat_back_other_arm", "at": [20, 20] },
+                { "part": "combat_back_guard_arm", "at": [36, 20] },
+                { "part": "combat_back_guard_fist", "at": [35, 21] },
+                { "part": "back_torso", "at": [23, 18] },
+                { "part": "back_head", "at": [25, 4] }
+              ]
+            }
+          ],
+          "duration": 300
+        }
+      ]
+    },
+    "block_side": {
+      "loop": true,
+      "frames": [
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "side_legs_stand", "at": [27, 33] },
+            {
+              "layers": [
+                { "part": "side_torso", "at": [26, 18] },
+                { "part": "side_head", "at": [25, 4] },
+                { "part": "combat_side_guard_arm", "at": [28, 18] },
+                { "part": "combat_side_guard_fist", "at": [36, 16] }
+              ]
+            }
+          ],
+          "duration": 300
+        }
+      ]
+    },
+    "hurt_down": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "front_legs_stand", "at": [26, 33] },
+            {
+              "from": { "part": "front_torso", "at": [23, 18] },
+              "offset": [0, -1]
+            },
+            {
+              "from": { "part": "hurt_front_arm_l_snap", "at": [16, 20] },
+              "offset": [0, -1]
+            },
+            {
+              "from": { "part": "hurt_front_arm_r_snap", "at": [39, 20] },
+              "offset": [0, -1]
+            },
+            {
+              "from": { "part": "front_head", "at": [25, 4] },
+              "offset": [0, -3]
+            }
+          ],
+          "duration": 90
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "front_legs_stand", "at": [26, 33] },
+            {
+              "from": { "part": "front_torso", "at": [23, 18] },
+              "offset": [0, -1]
+            },
+            {
+              "from": { "part": "hurt_front_arm_l_recoil", "at": [18, 20] },
+              "offset": [0, -1]
+            },
+            {
+              "from": { "part": "hurt_front_arm_r_recoil", "at": [39, 20] },
+              "offset": [0, -1]
+            },
+            {
+              "from": { "part": "front_head", "at": [25, 4] },
+              "offset": [0, -2]
+            }
+          ],
+          "duration": 260
+        }
+      ]
+    },
+    "hurt_up": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "back_legs_stand", "at": [26, 33] },
+            {
+              "from": { "part": "back_torso", "at": [23, 18] },
+              "offset": [0, 1]
+            },
+            {
+              "from": { "part": "hurt_back_arm_l_snap", "at": [16, 20] },
+              "offset": [0, 1]
+            },
+            {
+              "from": { "part": "hurt_back_arm_r_snap", "at": [39, 20] },
+              "offset": [0, 1]
+            },
+            {
+              "from": { "part": "back_head", "at": [25, 4] },
+              "offset": [0, 3]
+            }
+          ],
+          "duration": 90
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "back_legs_stand", "at": [26, 33] },
+            {
+              "from": { "part": "back_torso", "at": [23, 18] },
+              "offset": [0, 1]
+            },
+            {
+              "from": { "part": "hurt_back_arm_l_recoil", "at": [18, 20] },
+              "offset": [0, 1]
+            },
+            {
+              "from": { "part": "hurt_back_arm_r_recoil", "at": [39, 20] },
+              "offset": [0, 1]
+            },
+            {
+              "from": { "part": "back_head", "at": [25, 4] },
+              "offset": [0, 2]
+            }
+          ],
+          "duration": 260
+        }
+      ]
+    },
+    "hurt_side": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "side_legs_stand", "at": [27, 33] },
+            {
+              "from": { "part": "side_torso", "at": [26, 18] },
+              "offset": [-1, 0]
+            },
+            {
+              "from": { "part": "hurt_side_arm_snap", "at": [24, 20] },
+              "offset": [-1, 0]
+            },
+            {
+              "from": { "part": "side_head", "at": [25, 4] },
+              "offset": [-3, 0]
+            }
+          ],
+          "duration": 90
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "side_legs_stand", "at": [27, 33] },
+            {
+              "from": { "part": "side_torso", "at": [26, 18] },
+              "offset": [-1, 0]
+            },
+            {
+              "from": { "part": "hurt_side_arm_recoil", "at": [27, 20] },
+              "offset": [-1, 0]
+            },
+            {
+              "from": { "part": "side_head", "at": [25, 4] },
+              "offset": [-2, 0]
+            }
+          ],
+          "duration": 260
+        }
+      ]
+    },
+    "knockdown_down": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "front_fall_lean", "at": [18, 9] }
+          ],
+          "duration": 80
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 46] },
+            { "part": "front_fall_collapse", "at": [11, 24] }
+          ],
+          "duration": 70
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 46] },
+            { "part": "front_grounded", "at": [9, 36] }
+          ],
+          "duration": 70
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 46] },
+            {
+              "from": { "part": "front_grounded", "at": [9, 36] },
+              "offset": [0, -1]
+            }
+          ],
+          "duration": 80
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 46] },
+            { "part": "front_grounded", "at": [9, 36] }
+          ],
+          "duration": 900
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "front_fall_rise", "at": [17, 17] }
+          ],
+          "duration": 150
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "front_body", "at": [18, 18] },
+            { "part": "front_head", "at": [25, 4] }
+          ],
+          "duration": 150
+        }
+      ]
+    },
+    "knockdown_up": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "back_fall_lean", "at": [18, 9] }
+          ],
+          "duration": 80
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 46] },
+            { "part": "back_fall_collapse", "at": [9, 30] }
+          ],
+          "duration": 70
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 46] },
+            { "part": "back_grounded", "at": [6, 37] }
+          ],
+          "duration": 70
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 46] },
+            {
+              "from": { "part": "back_grounded", "at": [6, 37] },
+              "offset": [0, -1]
+            }
+          ],
+          "duration": 80
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 46] },
+            { "part": "back_grounded", "at": [6, 37] }
+          ],
+          "duration": 900
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "back_fall_rise", "at": [16, 19] }
+          ],
+          "duration": 150
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "back_body", "at": [18, 18] },
+            { "part": "back_head", "at": [25, 4] }
+          ],
+          "duration": 150
+        }
+      ]
+    },
+    "knockdown_side": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "side_fall_lean", "at": [15, 9] }
+          ],
+          "duration": 80
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [16, 46] },
+            { "part": "side_fall_collapse", "at": [6, 26] }
+          ],
+          "duration": 70
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [16, 46] },
+            { "part": "side_grounded", "at": [3, 33] }
+          ],
+          "duration": 70
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [16, 46] },
+            {
+              "from": { "part": "side_grounded", "at": [3, 33] },
+              "offset": [0, -1]
+            }
+          ],
+          "duration": 80
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [16, 46] },
+            { "part": "side_grounded", "at": [3, 33] }
+          ],
+          "duration": 900
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "side_fall_rise", "at": [16, 17] }
+          ],
+          "duration": 150
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "side_legs_stand", "at": [27, 33] },
+            { "part": "side_torso", "at": [26, 18] },
+            { "part": "side_head", "at": [25, 4] },
+            { "part": "side_walk_arm_mid", "at": [28, 20] }
+          ],
+          "duration": 150
+        }
+      ]
+    },
+    "grappled_down": {
+      "loop": true,
+      "frames": [
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "front_legs_stand", "at": [26, 33] },
+            {
+              "from": { "part": "front_torso", "at": [23, 18] },
+              "offset": [0, 3]
+            },
+            {
+              "from": { "part": "front_arms", "at": [19, 20] },
+              "offset": [0, 3]
+            },
+            {
+              "from": { "part": "front_head", "at": [25, 4] },
+              "offset": [0, 10]
+            }
+          ],
+          "duration": 180
+        }
+      ]
+    },
+    "grappled_up": {
+      "loop": true,
+      "frames": [
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "back_legs_stand", "at": [26, 33] },
+            {
+              "from": { "part": "back_torso", "at": [23, 18] },
+              "offset": [0, 3]
+            },
+            {
+              "from": { "part": "back_arms", "at": [19, 20] },
+              "offset": [0, 3]
+            },
+            {
+              "from": { "part": "back_head", "at": [25, 4] },
+              "offset": [0, 10]
+            }
+          ],
+          "duration": 180
+        }
+      ]
+    },
+    "grappled_side": {
+      "loop": true,
+      "frames": [
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "side_legs_stand", "at": [27, 33] },
+            {
+              "from": { "part": "side_torso", "at": [26, 18] },
+              "offset": [2, 3]
+            },
+            {
+              "from": { "part": "side_arm", "at": [28, 20] },
+              "offset": [2, 3]
+            },
+            {
+              "from": { "part": "side_head", "at": [25, 4] },
+              "offset": [3, 10]
+            }
+          ],
+          "duration": 180
+        }
+      ]
+    },
+    "stunned_down": {
+      "loop": true,
+      "frames": [
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "front_legs_stand", "at": [26, 33] },
+            { "part": "front_torso", "at": [23, 18] },
+            { "part": "front_arms", "at": [19, 20] },
+            {
+              "from": { "part": "front_head", "at": [25, 4] },
+              "offset": [1, 1]
+            }
+          ],
+          "duration": 220
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "front_legs_stand", "at": [26, 33] },
+            { "part": "front_torso", "at": [23, 18] },
+            { "part": "front_arms", "at": [19, 20] },
+            {
+              "from": { "part": "front_head", "at": [25, 4] },
+              "offset": [-1, 2]
+            }
+          ],
+          "duration": 220
+        }
+      ]
+    },
+    "stunned_up": {
+      "loop": true,
+      "frames": [
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "back_legs_stand", "at": [26, 33] },
+            { "part": "back_torso", "at": [23, 18] },
+            { "part": "back_arms", "at": [19, 20] },
+            {
+              "from": { "part": "back_head", "at": [25, 4] },
+              "offset": [1, 1]
+            }
+          ],
+          "duration": 220
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "back_legs_stand", "at": [26, 33] },
+            { "part": "back_torso", "at": [23, 18] },
+            { "part": "back_arms", "at": [19, 20] },
+            {
+              "from": { "part": "back_head", "at": [25, 4] },
+              "offset": [-1, 2]
+            }
+          ],
+          "duration": 220
+        }
+      ]
+    },
+    "stunned_side": {
+      "loop": true,
+      "frames": [
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "side_legs_stand", "at": [27, 33] },
+            { "part": "side_torso", "at": [26, 18] },
+            { "part": "side_arm", "at": [28, 20] },
+            {
+              "from": { "part": "side_head", "at": [25, 4] },
+              "offset": [1, 1]
+            }
+          ],
+          "duration": 220
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "side_legs_stand", "at": [27, 33] },
+            { "part": "side_torso", "at": [26, 18] },
+            { "part": "side_arm", "at": [28, 20] },
+            {
+              "from": { "part": "side_head", "at": [25, 4] },
+              "offset": [-1, 2]
+            }
+          ],
+          "duration": 220
+        }
+      ]
+    },
+    "personalConduct_down": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "dance_pass_body", "at": [18, 15] },
+            { "part": "front_head", "at": [27, 6] }
+          ],
+          "duration": 260
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "dance_body", "at": [17, 15] },
+            { "part": "front_head", "at": [26, 5] }
+          ],
+          "duration": 120
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "dance_pass_body", "at": [16, 15] },
+            { "part": "front_head", "at": [25, 6] }
+          ],
+          "duration": 100
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "dance_pass_body", "at": [17, 15] },
+            { "part": "front_head", "at": [26, 5] }
+          ],
+          "duration": 120
+        }
+      ]
+    },
+    "song_and_dance_down": {
+      "loop": true,
+      "frames": [
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "dance_body", "at": [17, 15] },
+            { "part": "front_head", "at": [26, 5] },
+            { "part": "fx_note", "at": [12, 16] }
+          ],
+          "duration": 160
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "dance_pass_body", "at": [18, 15] },
+            { "part": "front_head", "at": [27, 6] },
+            { "part": "fx_note", "at": [12, 12] }
+          ],
+          "duration": 125
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "dance_body", "at": [16, 15] },
+            { "part": "front_head", "at": [25, 5] },
+            { "part": "fx_note", "at": [46, 16] }
+          ],
+          "duration": 160
+        },
+        {
+          "layers": [
+            { "part": "shadow", "at": [21, 49] },
+            { "part": "dance_pass_body", "at": [16, 15] },
+            { "part": "front_head", "at": [25, 6] },
+            { "part": "fx_note", "at": [47, 12] }
+          ],
+          "duration": 125
+        }
+      ]
+    }
+  }
+}

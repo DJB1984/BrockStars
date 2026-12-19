@@ -19,7 +19,7 @@ export type NetBadge = { active: boolean; world: boolean; room: string | null; c
 export type Basic = 'punch' | 'kick' | 'headbutt';
 
 // A move pressed while it was still cooling down (`id` counts up, so the same move twice wiggles twice).
-export type Dud = { move: Basic | 'block' | 'bellow' | 'grapple' | 'takedown' | 'enraged' | 'sprintSlam'; id: number };
+export type Dud = { move: Basic | 'block' | 'bellow' | 'grapple' | 'takedown' | 'enraged' | 'sprintSlam' | 'personalConduct'; id: number };
 
 // Hit by someone you can't see: `angle` (radians, screen axes) from you toward them, `from` where you are on
 // the screen (fractions of its width and height).
@@ -43,6 +43,7 @@ export type HudState = {
   super: Super;
   moves: Record<Basic, Timed>;
   dodge: Timed;                // the dodge's short cooldown (0 = ready)
+  conductEndsAt: number;
   dud: Dud | null;
   hitArrow: HitArrow | null;
   net: NetBadge;
@@ -60,6 +61,7 @@ let state: HudState = {
   super: { name: '', key: 'S', locked: true, endsAt: 0, duration: 1 },
   moves: { punch: { endsAt: 0, duration: 1 }, kick: { endsAt: 0, duration: 1 }, headbutt: { endsAt: 0, duration: 1 } },
   dodge: { endsAt: 0, duration: 1 },
+  conductEndsAt: 0,
   dud: null,
   hitArrow: null,
   net: { active: false, world: false, room: null, count: 1 },

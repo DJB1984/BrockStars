@@ -5,6 +5,7 @@ export const ENRAGED = Object.freeze({
   windup: 220, duration: 10000, cooldown: 25000,
   speed: 1.1, damage: 1.15, damageTaken: 0.9,
 });
+export const PERSONAL_CONDUCT = Object.freeze({ radius: 2 * 16, duration: 30000, cooldown: 45000 });
 
 // frames = [windup, active, return, recovery] ms; the build scripts bake them into both sprites'
 // animations; rebuild Grapple with scripts/build-mason-grapple.mjs and re-export after timing changes.
@@ -22,6 +23,9 @@ export const ATTACKS = Object.freeze({
   enraged: { key: 'S', character: 'clayton', self: true, damage: 0, speed: 0, cooldown: ENRAGED.cooldown, frames: [ENRAGED.windup, 100, 120, 60] },
   sprintSlam: { key: 'S', label: 'Sprint Slam', character: 'bigred', damage: 15, cooldown: 20000, frames: [100, 160, 110, 150], dash: 3 * 16, reach: 6, width: 3, maxTargets: 1, speed: 0, knockback: 0, stun: 2000 },
   randomThrow: { key: 'S', label: 'Random Throw', character: 'anand', projectile: true, cooldown: 20000, frames: [220, 75, 95, 120], speed: 0.45 },
+  personalConduct: { key: 'S', label: 'Personal Conduct', character: 'tj', damage: 0, radial: true,
+    reach: PERSONAL_CONDUCT.radius, disarm: PERSONAL_CONDUCT.duration, cooldown: PERSONAL_CONDUCT.cooldown,
+    frames: [260, 120, 100, 120], speed: 0 },
 });
 // A knockback's starting speed (px/s): sliding `knockback` px over `slide` ms, slowing evenly to a stop.
 export const pushSpeed = (knockback, slide) => slide > 0 ? 2 * knockback * 1000 / slide : 0;
@@ -56,6 +60,7 @@ export const DIRECTIONS = Object.freeze({ up: [0, -1], down: [0, 1], left: [-1, 
 export function attackAnim(char, name, facing, limb, exists) {
   const dir = facing === 'left' || facing === 'right' ? 'side' : facing;
   if (name === 'enraged') return char + '_enraged_activate_' + dir;
+  if (name === 'personalConduct') return char + '_personalConduct_down';
   const alt = `${char}_${name}_alt_${dir}`;
   const alternateLimb = facing === 'down' || facing === 'left' ? 'right' : 'left';
   return limb === alternateLimb && exists(alt) ? alt : `${char}_${name}_${dir}`;
@@ -165,6 +170,7 @@ export class HealthPool {
   }
   reset() {
     this.value = this.max; this.quiet = 0; this.stunUntil = 0; this.healingBlockedFor = 0;
+    this.attackLockedUntil = 0;
     this.enragedSince = this.enragedUntil = 0;
     for (const name of Object.keys(this.readyAt ?? {})) delete this.readyAt[name];
     this.onChange(this.value);
@@ -214,6 +220,16 @@ export class CombatRules {
     this.health.setMax(characterStats(character).health);
   }
   get stunUntil() { return this.health.stunUntil ?? 0; }
+  attackLockRemaining(now) {
+    return this.health.value > 0 ? Math.max(0, (this.health.attackLockedUntil ?? 0) - now) : 0;
+  }
+  lockAttacks(now, until) {
+    this.health.attackLockedUntil = Math.max(this.health.attackLockedUntil ?? 0, until);
+    this.finishAttack();
+    if (this.block) this.endBlock(now);
+    if (this.dodge) this.invulnerableUntil = now;
+    this.dodge = this.buffered = null;
+  }
   isEnraged(now) {
     return this.character === 'clayton' && this.health.value > 0
       && now >= this.health.enragedSince && now < this.health.enragedUntil;
@@ -249,6 +265,11 @@ export class CombatRules {
   // frame, also while the fighter can't act (frozen, staggered, held), so a press made a moment early still
   // counts. Returns what was freshly pressed this frame.
   watch(now, input) {
+    if (this.attackLockRemaining(now)) {
+      this.previous = { ...input };
+      this.buffered = null;
+      return [];
+    }
     const fresh = ['block', ...this.moves(), ...(DODGE.enabled ? ['dodge'] : [])].filter(name => input[name] && !this.previous[name]);
     if (fresh.length) this.buffered = { name: fresh[0], at: now, limb: input.limb };
     else if (this.buffered && now - this.buffered.at > BUFFER_MS) this.buffered = null;
@@ -274,6 +295,7 @@ export class CombatRules {
   }
   // Start a move if it's ready; false if it isn't (it stays buffered). A block only goes up while its key is held.
   start(name, now, input, facing, requestedLimb) {
+    if (this.attackLockRemaining(now)) return false;
     if (name === 'block') {
       if (!input.block || this.isCoolingDown('block', now)) return false;
       this.block = { facing, start: now, until: now + characterStats(this.character).blockDuration };

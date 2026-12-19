@@ -41,6 +41,16 @@ const ICONS = {
     '.......',
     '...x...',
   ],
+  personalConduct: [
+    '..xxxx..',
+    '.x....x.',
+    'x....x.x',
+    'x...x..x',
+    'x..x...x',
+    'x.x....x',
+    '.x....x.',
+    '..xxxx..',
+  ],
   person: [
     '.xxx.',
     '.xxx.',

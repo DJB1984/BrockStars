@@ -8,7 +8,7 @@ import { TitusCombat } from '../combat/TitusCombat.js';
 import { HitFeel } from '../combat/hitFeel.js';
 import { FightMarks } from '../combat/fightMarks.js';
 import { AnandThrowEffects } from '../combat/anandThrowEffects.js';
-import { ATTACKS, BLOCK, DODGE, ENRAGED, OPPOSITE, characterAttack, damageMultiplier, directionTo } from '../combat/rules.js';
+import { ATTACKS, BLOCK, DODGE, ENRAGED, OPPOSITE, attackTargets, characterAttack, damageMultiplier, directionTo } from '../combat/rules.js';
 import { KO, koAlpha, safeAlpha } from '../combat/match.js';
 import { dudClick } from '../sound.js';
 import { releaseTouch } from '../combat/touch.js';
@@ -98,7 +98,7 @@ export class Level extends Phaser.Scene {
     this.hud = showHud(this);
     mountHud();
     this.superMove = superMove(this.character);
-    hud.set({ visible: true, character: this.character, shield: { phase: 'ready' },
+    hud.set({ visible: true, character: this.character, shield: { phase: 'ready' }, conductEndsAt: 0,
               super: { ...this.superMove, endsAt: 0 } });
     actions.changeFighter = () => this.openLobby({ session: currentSession() });
     actions.leave = () => { net.end('left'); this.openLobby({}); };
@@ -149,6 +149,7 @@ export class Level extends Phaser.Scene {
         this.combat.networkStunPosition = null;
         this.combat.networkHeld = null;
         this.combat.networkGrapple = null;
+        playerHealth.attackLockedUntil = 0;
         if (!player?.grappledBy) this.combat.rules.heldBy = null;
       }
       if (reason !== 'left') this.toast(reason);
@@ -160,6 +161,7 @@ export class Level extends Phaser.Scene {
         this.combat = new TitusCombat(this, player, { health: playerHealth, targets: hittable, cooldownsEnabled: () => net.cooldownsEnabled,
           acceptsInput: () => !this.stairs.active,
           onLaunch: (...args) => this.throwEffects.launch(...args),
+          onConduct: (pulse) => this.marks.conductPulse(pulse),
           onHit: (target, move, result) => this.hitFeel.land(player, target, move, result),
           onWhiff: (sprite, move, facing) => this.hitFeel.whiff(sprite, move, facing),
           others: () => this.remotes.sprites(),
@@ -212,11 +214,16 @@ export class Level extends Phaser.Scene {
           if (r.attack?.name !== 'randomThrow' || self.randomThrowCooldown) {
             r.readyAt.randomThrow = now + (self.randomThrowCooldown ?? 0);
           }
+          if (r.attack?.name !== 'personalConduct' || self.personalConductCooldown) {
+            r.readyAt.personalConduct = now + (self.personalConductCooldown ?? 0);
+          }
           // Back from a KO (or a new host that never saw it: up, with health, and no KO).
           if (self.life !== life || (this.koed && !self.ko && self.health > 0)) {
             life = self.life;
             this.respawn();
           }
+          if (self.attackLock) this.combat.lockAttacks(now + self.attackLock);
+          playerHealth.attackLockedUntil = self.attackLock ? now + self.attackLock : 0;
           const enraged = self.enraged ?? 0;
           playerHealth.enragedSince = enraged ? now + enraged - ENRAGED.duration : 0;
           playerHealth.enragedUntil = enraged ? now + enraged : 0;
@@ -250,9 +257,18 @@ export class Level extends Phaser.Scene {
     });
     // Every hit the host resolved in this level, felt here. This player's own hits were applied just above,
     // so their hurt pose is already playing when the freeze holds it.
-    on(net, 'combat', ({ hits, kos, fighters, leader, anandThrows }) => {
+    on(net, 'combat', ({ hits, kos, fighters, leader, anandThrows, conductPulses }) => {
       if (this.inLobby) return;
       this.throwEffects.accept(anandThrows);
+      for (const pulse of conductPulses ?? []) {
+        if (pulse.level !== this.levelName) continue;
+        this.marks.conductPulse(pulse);
+        const targets = this.actors.filter(a => a.hp > 0 && a.sprite.active).map(a => a.sprite);
+        const spec = ATTACKS.personalConduct;
+        for (const target of attackTargets(pulse, targets, 'down', spec, [], this.combat?.walls)) {
+          target.actor.lockAttacks(this.time.now + spec.disarm - pulse.elapsed);
+        }
+      }
       for (const k of kos ?? []) this.feedKo(k);
       this.pushScores(fighters, leader);
       for (const hit of hits) {
@@ -425,13 +441,15 @@ export class Level extends Phaser.Scene {
     const p = this.level.player, out = [];
     if (p?.active && this.combat) {
       const r = this.combat.rules, special = this.superMove.move, alive = r.health.value > 0;
-      out.push({ sprite: p, mine: true, alive,
-        superReady: alive && !!special && !r.isCoolingDown(special, this.time.now)
+      const attackLocked = !!r.attackLockRemaining(this.time.now);
+      out.push({ sprite: p, mine: true, alive, attackLocked,
+        superReady: alive && !attackLocked && !!special && !r.isCoolingDown(special, this.time.now)
           && !(special === 'enraged' && (r.attack?.name === special || r.isEnraged(this.time.now))),
         mash: !!r.heldBy || this.time.now < r.stunUntil });
     }
-    for (const s of this.remotes.sprites()) out.push({ sprite: s, mine: false, alive: s.alive, superReady: s.superReady, mash: s.mash });
-    for (const a of this.actors) if (a.hp !== undefined && a.sprite.active) out.push({ sprite: a.sprite, mine: false, alive: a.hp > 0 });
+    for (const s of this.remotes.sprites()) out.push({ sprite: s, mine: false, alive: s.alive, superReady: s.superReady, mash: s.mash, attackLocked: s.attackLocked });
+    for (const a of this.actors) if (a.hp !== undefined && a.sprite.active) out.push({ sprite: a.sprite, mine: false, alive: a.hp > 0,
+      attackLocked: this.time.now < (a.attackLockedUntil ?? 0) });
     return out;
   }
 
@@ -464,13 +482,15 @@ export class Level extends Phaser.Scene {
     const dodge = { endsAt: snap.cooldowns.dodge ? now + snap.cooldowns.dodge : 0, duration: DODGE.cooldown };
     const devCooldowns = DEV_BUILD ? { enabled: net.cooldownsEnabled, canChange: net.role !== 'client' } : null;
     const shown = hud.get();
+    const conductEndsAt = snap.attackLockRemaining ? now + snap.attackLockRemaining : 0;
     const moved = (a, b) => a.phase !== b.phase || Math.abs((a.endsAt ?? 0) - (b.endsAt ?? 0)) > 120;
     const cooling = (t) => ({ phase: 'cooldown', ...t });
     const superPhase = (t) => t.activeUntil ? { phase: 'holding', endsAt: t.activeUntil } : cooling(t);
     if (devCooldowns?.enabled !== shown.devCooldowns?.enabled || devCooldowns?.canChange !== shown.devCooldowns?.canChange
+        || !!conductEndsAt !== !!shown.conductEndsAt || Math.abs(conductEndsAt - shown.conductEndsAt) > 120
         || moved(shown.shield, shield) || moved(superPhase(shown.super), superPhase(special)) || moved(cooling(shown.dodge), cooling(dodge))
         || Object.keys(moves).some((name) => moved(cooling(shown.moves[name]), cooling(moves[name])))) {
-      hud.set({ shield, super: special, moves, dodge, devCooldowns });
+      hud.set({ shield, super: special, moves, dodge, devCooldowns, conductEndsAt });
     }
   }
 
@@ -540,7 +560,7 @@ export class Level extends Phaser.Scene {
   // Touched by an enemy: lose a heart, get knocked away, blink for a second.
   hurt(enemy) {
     const p = this.level.player;
-    if (this.time.now < (this.invulnerableUntil ?? 0) || state.health <= 0) return;
+    if (this.time.now < (enemy.actor?.attackLockedUntil ?? 0) || this.time.now < (this.invulnerableUntil ?? 0) || state.health <= 0) return;
     this.invulnerableUntil = this.time.now + 1000;
     if (net.active) { net.combatCommand('hazard'); return; }
     if (p.combat) {

@@ -28,7 +28,7 @@ export class CombatPractice extends Phaser.Scene {
     const stats = CHARACTERS[character];
     this.special = Object.entries(ATTACKS).find(([, spec]) => spec.character === character);
     const spec = this.special?.[1];
-    const specialText = spec ? `  S ${spec.label ?? this.special[0]}${spec.projectile ? '' : ` ${spec.damage}`}` : '';
+    const specialText = spec ? `  S ${spec.label ?? this.special[0]}${spec.projectile || spec.disarm ? '' : ` ${spec.damage}`}` : '';
     text(24,38,`C Punch ${stats.punch}  X Kick ${stats.kick}  Z Headbutt ${stats.headbutt}  Hold V Block${specialText}${DODGE.enabled ? '  Shift Dodge' : ''}`,10);
     this.status=text(24,58,'',11);
     if (DEV_BUILD) {
@@ -43,7 +43,7 @@ export class CombatPractice extends Phaser.Scene {
     text(24,340,'Arrows Move   P Sparring on/off   R Reset   B Hitboxes',10,'#aabbd1');
     this.feel=pixelforgeFeel(this);
     this.player=addPixelforgePlayer(this,280,220,character,{speed:CHARACTERS[character].speed});
-    this.partner=addPixelforgePlayer(this,345,220,'titus',{speed:CHARACTERS.titus.speed});
+    this.partner=addPixelforgePlayer(this,character === 'tj' ? 308 : 345,220,'titus',{speed:CHARACTERS.titus.speed});
     this.partner.controller.override={};
     this.health=new HealthPool();
     this.partnerHealth=new HealthPool();
@@ -55,7 +55,8 @@ export class CombatPractice extends Phaser.Scene {
     const landed=(attacker)=>(target,attack,result)=>{report(target,attack,result);this.hitFeel.land(attacker,target,attack,result);};
     const onWhiff=(sprite,move,facing)=>this.hitFeel.whiff(sprite,move,facing);
     const combatOptions = { onWhiff, cooldownsEnabled: () => net.cooldownsEnabled,
-      onLaunch: (...args) => this.throwEffects.launch(...args) };
+      onLaunch: (...args) => this.throwEffects.launch(...args),
+      onConduct: (pulse) => this.marks.conductPulse(pulse) };
     this.combat=new TitusCombat(this,this.player,{...combatOptions,health:this.health,targets:()=>[this.partner],onHit:landed(this.player)});
     this.partnerCombat=new TitusCombat(this,this.partner,{...combatOptions,health:this.partnerHealth,targets:()=>[this.player],onHit:landed(this.partner)});
     this.throwEffects = new AnandThrowEffects(this, {
@@ -69,10 +70,11 @@ export class CombatPractice extends Phaser.Scene {
     // Rings, "MASH!" and wind-up telegraphs for both fighters, as in a level.
     const superReady = ({ rules }) => {
       const move = Object.keys(ATTACKS).find(name => ATTACKS[name].character === rules.character);
-      return !!move && rules.health.value > 0 && !rules.isCoolingDown(move, this.time.now)
+      return !!move && rules.health.value > 0 && !rules.attackLockRemaining(this.time.now) && !rules.isCoolingDown(move, this.time.now)
         && !(move === 'enraged' && rules.isEnraged(this.time.now));
     };
-    const marked=(c,mine)=>({sprite:c.sprite,mine,alive:c.rules.health.value>0,superReady:superReady(c),mash:!!c.rules.heldBy||this.time.now<c.rules.stunUntil});
+    const marked=(c,mine)=>({sprite:c.sprite,mine,alive:c.rules.health.value>0,superReady:superReady(c),
+      attackLocked:!!c.rules.attackLockRemaining(this.time.now),mash:!!c.rules.heldBy||this.time.now<c.rules.stunUntil});
     this.marks=new FightMarks(this,()=>[marked(this.combat,true),marked(this.partnerCombat,false)]);
     this.marks.follow(this.combat);this.marks.follow(this.partnerCombat);
     this.player.controller.facing='right';
@@ -111,7 +113,10 @@ export class CombatPractice extends Phaser.Scene {
     const special = this.special ? ` | S ${left ? `${(left/1000).toFixed(1)}s` : 'Ready'}` : '';
     const attack = ATTACKS[c.attack]?.label ?? c.attack;
     this.status.setText(`${block} | Sparring ${this.sparring?'ON':'OFF'} | ${c.stunRemaining ? `Stunned ${(c.stunRemaining/1000).toFixed(1)}s / healing blocked` : c.held ? 'In headlock' : c.knockdownRemaining ? 'Knocked down' : attack??'Ready'}${special}`);
-    [this.health,this.partnerHealth].forEach((health,i)=>this.labels[i].setText(`${i?'Partner':this.characterLabel} ${Math.round(health.value*10)/10}/${health.max}`));
+    [this.combat,this.partnerCombat].forEach(({rules},i)=>{
+      const {health}=rules, locked=rules.attackLockRemaining(time);
+      this.labels[i].setText(`${i?'Partner':this.characterLabel} ${Math.round(health.value*10)/10}/${health.max}${locked ? ` | PC ${Math.ceil(locked/1000)}s` : ''}`);
+    });
     if (!this.health.value || !this.partnerHealth.value) this.message.setText('0 HP reached. Press R to reset this practice session.');
     this.debug.clear();
     if (this.showBoxes) {

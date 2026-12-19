@@ -28,7 +28,7 @@ const MASH_KEYS = ['left', 'right', 'up', 'down', 'block', 'dodge', ...Object.ke
 // layout picked in the menu (controls.js). Set `online` while the host judges this fighter.
 // knockOut(facing) lays the fighter down after a KO (the knockdown pose held lying, no input) until revive().
 export class TitusCombat {
-  constructor(scene, sprite, { health, cooldownsEnabled, acceptsInput = () => true, targets = () => [], onHit = () => {}, onWhiff = () => {}, others = () => [], onPredict = () => {}, onLaunch = () => {} } = {}) {
+  constructor(scene, sprite, { health, cooldownsEnabled, acceptsInput = () => true, targets = () => [], onHit = () => {}, onWhiff = () => {}, others = () => [], onPredict = () => {}, onLaunch = () => {}, onConduct = () => {} } = {}) {
     this.scene = scene;
     this.sprite = sprite;
     this.rules = new CombatRules(health, sprite.texture.key, cooldownsEnabled);
@@ -38,6 +38,7 @@ export class TitusCombat {
     this.others = others;
     this.onPredict = onPredict;
     this.onLaunch = onLaunch;
+    this.onConduct = onConduct;
     this.life = 0;
     this.swing = null;   // the current attack: {live} once its active frames start, {landed} once it touches someone
     this.push = null;    // a knockback slide in progress
@@ -234,6 +235,12 @@ export class TitusCombat {
     this.sprite.body.setVelocity(0, 0);
     this.sprite.anims.setProgress(0.6);
   }
+  lockAttacks(until) {
+    this.rules.lockAttacks(this.scene.time.now, until);
+    this.cancelGrapple();
+    this.controller.busy = null;
+    this.swing = null;
+  }
   checkHits() {
     this.updateGrapple();
     const heldFacing = this.grapple?.hold.attack.facing ?? this.networkGrapple?.facing;
@@ -245,6 +252,22 @@ export class TitusCombat {
     if (!attack || !this.sprite.active || this.rules.health.value <= 0) { this.swing = null; return; }
     const spec = this.rules.attackSpec(attack.name, now);
     if (spec.self) return;
+    if (spec.disarm) {
+      const release = attack.start + spec.frames[0];
+      if (!this.online && !attack.released && now >= release) {
+        attack.released = true;
+        const origin = { x: this.sprite.x, y: this.sprite.y };
+        const targets = this.targets().filter(target => target.active && target !== this.sprite && !target.safe
+          && (target.combat?.rules.health.value ?? target.actor?.hp ?? 0) > 0);
+        for (const target of attackTargets(origin, targets, attack.facing, spec, [], this.walls)) {
+          const until = release + spec.disarm;
+          if (target.combat) target.combat.lockAttacks(until);
+          else target.actor.lockAttacks(until);
+        }
+        this.onConduct({ ...origin, elapsed: now - release });
+      }
+      return;
+    }
     if (spec.projectile) {
       const release = attack.start + spec.frames[0];
       if (!this.online && !attack.released && now >= release) {
@@ -352,7 +375,12 @@ export class TitusCombat {
   }
   drawReach(graphics) {
     const attack = this.rules.attack;
-    if (!attack || !pixelforgeBoxes(this.sprite, 'hit').length) return;
+    if (!attack) return;
+    if (ATTACKS[attack.name].disarm) {
+      graphics.lineStyle(1, 0xbe84ff).strokeCircle(this.sprite.x, this.sprite.y, ATTACKS[attack.name].reach);
+      return;
+    }
+    if (!pixelforgeBoxes(this.sprite, 'hit').length) return;
     // Draw the zone a body centre actually hits in: the spec's rect credited BODY on every side,
     // swept over the lunge so far.
     if (ATTACKS[attack.name].radial) { graphics.lineStyle(1,0xffcc77).strokeCircle(this.sprite.x,this.sprite.y,ATTACKS[attack.name].reach); return; }
@@ -458,6 +486,7 @@ export class TitusCombat {
       blockFacing: this.rules.block?.facing ?? null, blockRemaining: Math.max(0, (this.rules.block?.until ?? 0) - now),
       blockCooldown: this.rules.cooldownRemaining('block', now), staggerRemaining: Math.max(0, this.rules.staggerUntil - now),
       stunRemaining: Math.max(0, this.rules.stunUntil-now), healingBlockedFor: this.rules.health.healingBlockedFor ?? 0,
+      attackLockRemaining: this.rules.attackLockRemaining(now),
       knockdownRemaining: Math.max(0, this.rules.knockedDownUntil - now),
       enragedRemaining: this.rules.enragedRemaining(now),
       dodging: !!this.rules.dodge, buffered: this.rules.buffered?.name ?? null,

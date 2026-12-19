@@ -21,6 +21,7 @@
     "test:grapple:multiplayer": "node tests/grapple-network-browser.mjs",
     "test:bellow": "node tests/bellow-browser.mjs",
     "test:bellow:multiplayer": "node tests/bellow-network-browser.mjs",
+    "test:pc": "node tests/personal-conduct-browser.mjs",
     "test:hitfeel": "node tests/hit-feel-browser.mjs",
     "test:hitfeel:multiplayer": "node tests/hit-feel-network-browser.mjs",
     "test:readable": "node tests/fight-readable-browser.mjs",

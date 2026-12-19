@@ -29,6 +29,10 @@ export class Walker {
     return Object.values(this.level.layers).some((l) => l.getTileAtWorldXY(x, y)?.collides);
   }
 
+  lockAttacks(until) {
+    this.attackLockedUntil = Math.max(this.attackLockedUntil ?? 0, until);
+  }
+
   update(time) {
     const s = this.sprite, b = s.body;
     if (time < (this.stunUntil ?? 0)) { b.setVelocity(0, 0); return; }

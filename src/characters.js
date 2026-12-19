@@ -17,6 +17,6 @@ export const CHARACTER_STATS = Object.freeze({
 });
 export const characterStats = (id) => CHARACTER_STATS[id] ?? CHARACTER_STATS.titus;
 export const CHARACTERS = Object.freeze(Object.fromEntries(
-  ['titus', 'mason', 'james', 'clayton', 'bigred', 'anand'].map(id => [id, CHARACTER_STATS[id]]),
+  ['titus', 'mason', 'james', 'clayton', 'bigred', 'anand', 'tj'].map(id => [id, CHARACTER_STATS[id]]),
 ));
 export const isCharacter = (id) => Object.hasOwn(CHARACTERS, id);

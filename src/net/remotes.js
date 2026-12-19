@@ -91,7 +91,7 @@ export class RemotePlayers {
         // Its active frames are over and it touched nobody since it started: a whiff.
         const [windup, active] = ATTACKS[combat.attack.name].frames;
         const spec = ATTACKS[combat.attack.name];
-        if (!spec.self && !spec.projectile && !r.whiffed && combat.attack.elapsed >= windup + active && !((r.landedAt ?? -Infinity) >= r.swingStart)) {
+        if (!spec.self && !spec.projectile && !spec.disarm && !r.whiffed && combat.attack.elapsed >= windup + active && !((r.landedAt ?? -Infinity) >= r.swingStart)) {
           r.whiffed = true;
           scene.hitFeel?.whiff(sprite, combat.attack.name, combat.attack.facing);
         }
@@ -99,16 +99,21 @@ export class RemotePlayers {
       else if (combat?.block) anim = `${p.char}_block_${dir}`;
       else if (hurt && scene.anims.exists(`${p.char}_hurt_${dir}`)) anim = `${p.char}_hurt_${dir}`;
       else if (combat && (!combat.health || combat.stagger)) anim = `${p.char}_idle_down`;
+      else if (combat?.attackLock && !['idle', 'walk'].some(move => anim?.startsWith(`${p.char}_${move}_`))) {
+        const direction = /_(up|down|side)$/.exec(anim ?? '')?.[1] ?? 'down';
+        anim = `${p.char}_idle_${direction}`;
+      }
       r.attack = combat?.attack ?? null;
       // What fightMarks.js draws around them: the second ring when their Super is ready, "MASH!" when held or stunned.
       const special = Object.keys(ATTACKS).find(name => ATTACKS[name].character === p.char);
       sprite.alive = (combat?.health ?? 1) > 0;
+      sprite.attackLocked = !!combat?.attackLock;
       sprite.mash = !!(combat?.held || combat?.stun);   // fightMarks.js: "MASH!" over them
       // A new dodge (each carries its own start): the same afterimages as yours.
       if (p.dodge && p.dodge !== r.dodge) dodgeTrail(scene, sprite, DODGE.duration);
       r.dodge = p.dodge;
       const enraged = p.char === 'clayton' && !!combat?.enraged;
-      sprite.superReady = !!combat && sprite.alive && !!special && (!this.net.cooldownsEnabled || !combat[`${special}Cooldown`])
+      sprite.superReady = !!combat && sprite.alive && !sprite.attackLocked && !!special && (!this.net.cooldownsEnabled || !combat[`${special}Cooldown`])
         && !(special === 'enraged' && (enraged || combat.attack?.name === special));
       const frozen = sprite.hitFreeze;   // a hit's freeze (hitFeel.js) holds the sprite's spot and pose
       if (anim && scene.anims.exists(anim)) {

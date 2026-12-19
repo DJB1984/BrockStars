@@ -37,6 +37,7 @@ export class RoomCombat {
     this.last = null;
     this.events = [];
     this.kos = [];
+    this.conductPulses = [];
     this.walls = walls;
     this.cooldownsEnabled = cooldownsEnabled;
     this.showers = new ShowerWorld();
@@ -91,9 +92,10 @@ export class RoomCombat {
       }
       return;
     }
-    if (!DIRECTIONS[command.facing] || ![...Object.keys(ATTACKS), 'block', 'dodge'].includes(command.action)) return;
-    if (command.action === 'block') f.blockHeld = true;
+    if (!DIRECTIONS[command.facing] || ![...r.moves(), 'block', 'dodge'].includes(command.action)) return;
     this.expire(f, now);
+    if (r.attackLockRemaining(now)) return;
+    if (command.action === 'block') f.blockHeld = true;
     // How far back the attacker saw everyone else: judged against that moment, within MAX_REWIND.
     const rewind = Number.isFinite(command.seen) ? Math.min(MAX_REWIND, Math.max(0, now - command.seen)) : 0;
     f.want = { facing: command.facing, rewind };
@@ -123,11 +125,35 @@ export class RoomCombat {
   }
 
   expire(f, now) {
+    this.releaseConduct(f, now);
     this.releaseThrow(f, now);
     if (f.action && now >= f.action.start + ATTACKS[f.action.name].frames.reduce((a,b) => a+b, 0)) {
       f.rules.finishAttack(); f.action = null;
     }
     if (f.rules.block && now >= f.rules.block.until) f.rules.endBlock(now);
+  }
+
+  releaseConduct(f, now) {
+    const action = f.action;
+    if (action?.name !== 'personalConduct' || action.released || !f.present || f.rules.health.value <= 0) return;
+    const spec = ATTACKS.personalConduct, release = action.start + spec.frames[0];
+    if (now < release) return;
+    action.released = true;
+    const { x, y } = positionAt(f.history, release, f.position);
+    const origin = { x, y };
+    this.conductPulses.push({ ...origin, level: f.level, release });
+    const candidates = [...this.fighters.values()].filter(other => other !== f && other.present
+      && other.level === f.level && other.rules.health.value > 0 && release >= other.safeUntil)
+      .map(other => {
+        const { x, y } = positionAt(other.history, release, other.position);
+        return { fighter: other, x, y };
+      });
+    for (const { fighter } of attackTargets(origin, candidates, action.facing, spec, [], this.walls(f.level))) {
+      fighter.rules.lockAttacks(now, release + spec.disarm);
+      fighter.action = null;
+      fighter.blockHeld = false;
+      fighter.hold?.hold.cancel(now);
+    }
   }
 
   releaseThrow(f, now) {
@@ -241,6 +267,7 @@ export class RoomCombat {
     }
     this.showers.update(delta);
     this.updateGrapples(now);
+    for (const f of this.fighters.values()) this.releaseConduct(f, now);
     for (const f of this.fighters.values()) f.rules.advanceEnraged(now);
     // A press that came in while the fighter was still busy here fires as soon as it's free.
     for (const f of this.fighters.values()) {
@@ -261,7 +288,7 @@ export class RoomCombat {
     for (const [id, f] of this.fighters) {
       const a = f.action;
       this.releaseThrow(f, now);
-      if (a && !ATTACKS[a.name].self && !ATTACKS[a.name].projectile && f.present && f.rules.health.value > 0) {
+      if (a && !ATTACKS[a.name].self && !ATTACKS[a.name].projectile && !ATTACKS[a.name].disarm && f.present && f.rules.health.value > 0) {
         const frames = ATTACKS[a.name].frames, begin = a.start + frames[0], end = begin + frames[1];
         const contact = Math.max(begin, a.checked);
         const spec = f.rules.attackSpec(a.name, contact);
@@ -302,12 +329,14 @@ export class RoomCombat {
       attack: f.action ? { name: f.action.name, facing: f.action.facing, elapsed: now - f.action.start, limb: f.action.limb } : null,
       block: f.rules.block?.facing ?? null,
       stun: Math.max(0, f.rules.stunUntil-now),
+      attackLock: f.rules.attackLockRemaining(now),
       stunPosition: now < f.rules.stunUntil ? { x:f.position.x, y:f.position.y } : null,
       stunFacing: f.rules.health.stunFacing ?? null,
       healingBlockedFor: f.rules.health.healingBlockedFor ?? 0,
       bellowCooldown: Math.max(0, (f.rules.readyAt.bellow ?? 0)-now),
       sprintSlamCooldown: f.rules.cooldownRemaining('sprintSlam', now, true),
       randomThrowCooldown: f.rules.cooldownRemaining('randomThrow', now, true),
+      personalConductCooldown: f.rules.cooldownRemaining('personalConduct', now, true),
       stagger: Math.max(0, f.rules.staggerUntil-now),
       knockdown: Math.max(0, f.rules.knockedDownUntil-now),
       knockdownFacing: f.rules.knockdownFacing ?? null,
@@ -323,7 +352,8 @@ export class RoomCombat {
       score: { kos: f.score.kos, falls: f.score.falls, streak: f.score.streak },
     }]));
     const leader = leaderOf([...this.fighters].map(([id, f]) => [id, f.score]));
-    return { fighters, hits: this.events.splice(0), kos: this.kos.splice(0), leader, showers: this.showers.levels,
+    const conductPulses = this.conductPulses.splice(0).map(({ release, ...pulse }) => ({ ...pulse, elapsed: now - release }));
+    return { fighters, hits: this.events.splice(0), kos: this.kos.splice(0), conductPulses, leader, showers: this.showers.levels,
       anandThrows: this.anandThrows.snapshot(now), cooldownsEnabled: this.cooldownsEnabled() };
   }
 }

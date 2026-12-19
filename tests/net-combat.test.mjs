@@ -7,6 +7,78 @@ const positions = () => ({a:{x:100,y:100,level:'brock3'}, b:{x:120,y:100,level:'
 function setup() { const room=new RoomCombat(), p=positions(); room.tick(p,0); return {room,p}; }
 const cmd=(room,id,action,facing,n,time)=>room.command(id,{action,facing,n},time);
 
+test('Personal Conduct pulses once, interrupts nearby combat, and allows movement through its full lockout', () => {
+  const p = {
+    a: {x:100, y:100, level:'brock3', char:'tj'},
+    edge: {x:132, y:100, level:'brock3', char:'mason'},
+    diagonal: {x:80, y:80, level:'brock3', char:'james'},
+    outside: {x:123, y:123, level:'brock3', char:'titus'},
+    otherFloor: {x:100, y:101, level:'brock2', char:'clayton'},
+  };
+  const room = new RoomCombat({ cooldownsEnabled: () => false });
+  room.tick(p, 0);
+  cmd(room, 'a', 'personalConduct', 'right', 1, 0);
+  cmd(room, 'edge', 'block', 'left', 1, 100);
+  cmd(room, 'diagonal', 'bellow', 'down', 1, 180);
+  assert.deepEqual(room.tick(p, 259).conductPulses, []);
+  const impact = room.tick(p, 260);
+  assert.deepEqual(impact.conductPulses, [{x:100, y:100, level:'brock3', elapsed:0}]);
+  assert.deepEqual(impact.hits, []);
+  assert.equal(impact.fighters.edge.attackLock, 30000);
+  assert.equal(impact.fighters.edge.block, null);
+  assert.equal(impact.fighters.edge.health, 90);
+  assert.equal(impact.fighters.diagonal.attackLock, 30000);
+  assert.equal(impact.fighters.diagonal.attack, null);
+  assert.equal(impact.fighters.diagonal.stun, 0);
+  assert.equal(impact.fighters.a.attackLock, 0);
+  assert.equal(impact.fighters.a.personalConductCooldown, 44740);
+  assert.equal(impact.fighters.outside.attackLock, 0);
+  assert.equal(impact.fighters.otherFloor.attackLock, 0);
+
+  p.edge.x = 180;
+  p.outside.x = 104;
+  p.outside.y = 104;
+  const next = room.tick(p, 320);
+  assert.deepEqual(next.conductPulses, []);
+  assert.equal(next.fighters.outside.attackLock, 0);
+  assert.equal(next.fighters.edge.attackLock, 29940);
+  assert.equal(room.fighters.get('edge').position.x, 180);
+
+  for (const [i, move] of ['punch', 'kick', 'headbutt', 'grapple', 'block'].entries()) {
+    cmd(room, 'edge', move, 'left', i + 2, 400 + i);
+  }
+  p.edge.level = 'brock2';
+  const remaining = room.tick(p, 30259).fighters.edge;
+  assert.equal(remaining.attackLock, 1);
+  assert.equal(remaining.attack, null);
+  assert.equal(remaining.block, null);
+  assert.equal(room.tick(p, 30260).fighters.edge.attackLock, 0);
+  cmd(room, 'edge', 'kick', 'right', 7, 30261);
+  assert.equal(room.tick(p, 30261).fighters.edge.attack?.name, 'kick');
+});
+
+test('Personal Conduct respects walls and fizzles when TJ is interrupted before the pulse', () => {
+  const cells = new Uint8Array(16 * 16);
+  cells[6 * 16 + 7] = 1;
+  const wall = { width: 16, height: 16, tileWidth: 16, tileHeight: 16, cells };
+  const p = positions();
+  p.a.char = 'tj';
+  p.b.x = 132;
+  const blocked = new RoomCombat({ walls: () => wall });
+  blocked.tick(p, 0);
+  cmd(blocked, 'a', 'personalConduct', 'up', 1, 0);
+  assert.equal(blocked.tick(p, 260).fighters.b.attackLock, 0);
+
+  const interrupted = new RoomCombat({ walls: () => null });
+  interrupted.tick(p, 0);
+  cmd(interrupted, 'a', 'personalConduct', 'up', 1, 0);
+  cmd(interrupted, 'b', 'punch', 'left', 1, 10);
+  assert.equal(interrupted.tick(p, 80).fighters.a.attack, null);
+  const missed = interrupted.tick(p, 260);
+  assert.deepEqual(missed.conductPulses, []);
+  assert.equal(missed.fighters.b.attackLock, 0);
+});
+
 test('Sprint Slam charges through a bounded lane, hits the first fighter once, and stuns for two seconds', () => {
   const p = positions(), room = new RoomCombat();
   p.a.char = 'bigred';

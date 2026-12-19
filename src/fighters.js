@@ -30,6 +30,10 @@ export const FIGHTERS = [
     id: 'anand', name: 'Anand', fullName: 'Anand Nedungadi', trait: 'Normal',
     special: { name: 'Random Throw', text: 'Lobs pizza, soda, or a laptop', ready: true },
   },
+  {
+    id: 'tj', name: 'TJ', fullName: 'TJ', trait: 'Fast',
+    special: { name: 'Personal Conduct', text: 'A purple pulse disables nearby opponents’ attacks and blocks for 30 seconds. 2-tile radius, 45-second cooldown.', ready: true },
+  },
 ].map(f => ({ ...f, ...CHARACTER_STATS[f.id] }));
 
 export const FIGHTER_IDS = FIGHTERS.map((f) => f.id);

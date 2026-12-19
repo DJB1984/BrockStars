@@ -8,6 +8,18 @@ import { TitusCombat } from '../src/combat/TitusCombat.js';
 
 const at = (x, y, name = `${x},${y}`) => ({ x, y, name });
 const names = (list) => list.map(t => t.name);
+
+test('TJ’s Personal Conduct cast matches the combat clock in every facing', () => {
+  const atlas = JSON.parse(readFileSync(new URL('../export/tj.json', import.meta.url)));
+  const tags = new Map(atlas.meta.frameTags.map(tag => [tag.name, tag]));
+  for (const facing of Object.keys(DIRECTIONS)) {
+    const key = attackAnim('tj', 'personalConduct', facing, undefined, name => tags.has(name));
+    const { from, to } = tags.get(key);
+    const frames = Object.values(atlas.frames).slice(from, to + 1);
+    assert.deepEqual(frames.map(frame => frame.duration), ATTACKS.personalConduct.frames);
+    assert.ok(frames.every(frame => frame.pixelforge.hit.length === 0));
+  }
+});
 // Rotate a right-facing offset [forward, across] into another facing.
 const toward = (facing, forward, across = 0) => {
   const [fx, fy] = DIRECTIONS[facing];

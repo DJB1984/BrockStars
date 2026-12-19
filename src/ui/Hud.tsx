@@ -87,6 +87,12 @@ export function Hud() {
           </header>
 
           <KoScreen ko={s.ko} />
+          {s.conductEndsAt > 0 && !s.ko && (
+            <div className="hud-conduct" role="status">
+              <Icon name="personalConduct" size={2} /> Personal Conduct
+              <span aria-hidden="true"><Seconds endsAt={s.conductEndsAt} className="hud-conduct-seconds" />s</span>
+            </div>
+          )}
           <Toast toast={s.toast} />
           <HitArrows arrow={s.hitArrow} />
           {board && !menu && s.net.active && (
@@ -128,7 +134,7 @@ export function Hud() {
   );
 }
 
-const SUPER_ICONS: Record<string, IconName> = { mason: 'grapple', james: 'bellow', clayton: 'enraged', anand: 'randomThrow' };
+const SUPER_ICONS: Record<string, IconName> = { mason: 'grapple', james: 'bellow', clayton: 'enraged', anand: 'randomThrow', tj: 'personalConduct' };
 const superIcon = (s: HudState): IconName => SUPER_ICONS[s.character] ?? 'takedown';
 
 function shieldTimer(s: HudState): Timer {
