@@ -17,7 +17,7 @@ import { headroom } from '../objects/HeadBar.js';
 //   this.marks.pop(sprite, 'PERFECT', color);   // or 'KO!' bigger: pop(sprite, 'KO!', color, 24)
 // Nothing is drawn for a sprite that's hidden (a dark room you aren't in).
 
-export const GLINT = ['headbutt', 'bellow', 'grapple', 'takedown', 'sprintSlam', 'randomThrow', 'personalConduct'];
+export const GLINT = ['headbutt', 'bellow', 'grapple', 'takedown', 'sprintSlam', 'randomThrow', 'personalConduct', 'guzzle'];
 const WORD = { fontFamily: '"Jersey 10", monospace', fontSize: '16px', color: '#ffffff', stroke: '#12212a', strokeThickness: 3 };
 const FLOOR_DEPTH = -3900;   // over the tile layers (-5000 + i) and room shadows (-4000), under every fighter
 const MINE = 0xfeae34, OTHER = 0xe43b44;
@@ -124,7 +124,10 @@ export class FightMarks {
         }
         g.fillStyle(color, f.mine ? 0.95 : 0.8);
         for (const [dx, dy] of RING) g.fillRect(x + dx, y + dy, 1, 1);
-        if (f.superReady) {
+        if (f.guzzling) {
+          g.fillStyle(0xd4e7f6, 0.9);
+          for (const [dx, dy] of SUPER_RING) g.fillRect(x + dx, y + dy, 1, 1);
+        } else if (f.superReady) {
           g.fillStyle(color, 0.35 + 0.55 * (0.5 + 0.5 * Math.sin(now / 140)));
           for (const [dx, dy] of SUPER_RING) g.fillRect(x + dx, y + dy, 1, 1);
         }

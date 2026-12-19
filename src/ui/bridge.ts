@@ -11,7 +11,7 @@ export type Timed = { endsAt: number; duration: number };
 export type Shield = { phase: 'ready' } | ({ phase: 'holding' | 'cooldown' } & Timed);
 
 // The fighter's special. `locked` until it's built (Mason's Grapple); ready when endsAt has passed.
-export type Super = { name: string; key: string; locked: boolean; activeUntil?: number } & Timed;
+export type Super = { name: string; key: string; locked: boolean; activeUntil?: number; activeDuration?: number } & Timed;
 
 export type NetBadge = { active: boolean; world: boolean; room: string | null; count: number };
 
@@ -19,7 +19,7 @@ export type NetBadge = { active: boolean; world: boolean; room: string | null; c
 export type Basic = 'punch' | 'kick' | 'headbutt';
 
 // A move pressed while it was still cooling down (`id` counts up, so the same move twice wiggles twice).
-export type Dud = { move: Basic | 'block' | 'bellow' | 'grapple' | 'takedown' | 'enraged' | 'sprintSlam' | 'personalConduct'; id: number };
+export type Dud = { move: Basic | 'block' | 'bellow' | 'grapple' | 'takedown' | 'enraged' | 'sprintSlam' | 'personalConduct' | 'guzzle'; id: number };
 
 // Hit by someone you can't see: `angle` (radians, screen axes) from you toward them, `from` where you are on
 // the screen (fractions of its width and height).

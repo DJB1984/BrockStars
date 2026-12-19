@@ -11,7 +11,7 @@ import { Icon, Platform } from './Icon';
 type Fighter = (typeof FIGHTERS)[number];
 
 // UI-only: each fighter's color behind them on the stage, taken from their sprite
-const ACCENT: Record<string, string> = { mason: '#f0a040', titus: '#e8d0a8', clayton: '#a8b7df', bigred: '#ef8536', anand: '#d3a47e', tj: '#ad7be7' };
+const ACCENT: Record<string, string> = { mason: '#f0a040', titus: '#e8d0a8', clayton: '#a8b7df', bigred: '#ef8536', anand: '#d3a47e', tj: '#ad7be7', ben: '#819bc8' };
 const MAX_SPEED = 200;
 const MAX_DAMAGE = 15;
 

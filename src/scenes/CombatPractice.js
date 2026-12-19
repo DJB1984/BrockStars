@@ -28,7 +28,7 @@ export class CombatPractice extends Phaser.Scene {
     const stats = CHARACTERS[character];
     this.special = Object.entries(ATTACKS).find(([, spec]) => spec.character === character);
     const spec = this.special?.[1];
-    const specialText = spec ? `  S ${spec.label ?? this.special[0]}${spec.projectile || spec.disarm ? '' : ` ${spec.damage}`}` : '';
+    const specialText = spec ? `  S ${spec.label ?? this.special[0]}${spec.damage ? ` ${spec.damage}` : ''}` : '';
     text(24,38,`C Punch ${stats.punch}  X Kick ${stats.kick}  Z Headbutt ${stats.headbutt}  Hold V Block${specialText}${DODGE.enabled ? '  Shift Dodge' : ''}`,10);
     this.status=text(24,58,'',11);
     if (DEV_BUILD) {
@@ -71,9 +71,11 @@ export class CombatPractice extends Phaser.Scene {
     const superReady = ({ rules }) => {
       const move = Object.keys(ATTACKS).find(name => ATTACKS[name].character === rules.character);
       return !!move && rules.health.value > 0 && !rules.attackLockRemaining(this.time.now) && !rules.isCoolingDown(move, this.time.now)
-        && !(move === 'enraged' && rules.isEnraged(this.time.now));
+        && !(move === 'enraged' && rules.isEnraged(this.time.now))
+        && !(move === 'guzzle' && (rules.attack?.name === move || rules.guzzleRemaining(this.time.now)));
     };
     const marked=(c,mine)=>({sprite:c.sprite,mine,alive:c.rules.health.value>0,superReady:superReady(c),
+      guzzling:c.rules.guzzleRemaining(this.time.now)>0,
       attackLocked:!!c.rules.attackLockRemaining(this.time.now),mash:!!c.rules.heldBy||this.time.now<c.rules.stunUntil});
     this.marks=new FightMarks(this,()=>[marked(this.combat,true),marked(this.partnerCombat,false)]);
     this.marks.follow(this.combat);this.marks.follow(this.partnerCombat);
@@ -110,7 +112,8 @@ export class CombatPractice extends Phaser.Scene {
     const c=this.combat.snapshot();
     const block=c.blocking?`Blocking ${c.blockFacing} ${(c.blockRemaining/1000).toFixed(1)}s`:c.blockCooldown?`Block ready in ${(c.blockCooldown/1000).toFixed(1)}s`:'Block ready';
     const left = this.special ? c.cooldowns[this.special[0]] : 0;
-    const special = this.special ? ` | S ${left ? `${(left/1000).toFixed(1)}s` : 'Ready'}` : '';
+    const special = c.guzzleRemaining ? ` | Guzzle active ${(c.guzzleRemaining/1000).toFixed(1)}s`
+      : this.special ? ` | S ${left ? `${(left/1000).toFixed(1)}s` : 'Ready'}` : '';
     const attack = ATTACKS[c.attack]?.label ?? c.attack;
     this.status.setText(`${block} | Sparring ${this.sparring?'ON':'OFF'} | ${c.stunRemaining ? `Stunned ${(c.stunRemaining/1000).toFixed(1)}s / healing blocked` : c.held ? 'In headlock' : c.knockdownRemaining ? 'Knocked down' : attack??'Ready'}${special}`);
     [this.combat,this.partnerCombat].forEach(({rules},i)=>{

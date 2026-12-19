@@ -8,7 +8,7 @@ import { TitusCombat } from '../combat/TitusCombat.js';
 import { HitFeel } from '../combat/hitFeel.js';
 import { FightMarks } from '../combat/fightMarks.js';
 import { AnandThrowEffects } from '../combat/anandThrowEffects.js';
-import { ATTACKS, BLOCK, DODGE, ENRAGED, OPPOSITE, attackTargets, characterAttack, damageMultiplier, directionTo } from '../combat/rules.js';
+import { ATTACKS, BLOCK, DODGE, ENRAGED, GUZZLE, OPPOSITE, attackTargets, characterAttack, damageMultiplier, directionTo } from '../combat/rules.js';
 import { KO, koAlpha, safeAlpha } from '../combat/match.js';
 import { dudClick } from '../sound.js';
 import { releaseTouch } from '../combat/touch.js';
@@ -228,6 +228,10 @@ export class Level extends Phaser.Scene {
           playerHealth.enragedSince = enraged ? now + enraged - ENRAGED.duration : 0;
           playerHealth.enragedUntil = enraged ? now + enraged : 0;
           r.readyAt.enraged = now + (enraged ? enraged + ENRAGED.cooldown : self.enragedCooldown ?? 0);
+          const guzzle = self.guzzle ?? 0;
+          playerHealth.guzzleSince = guzzle ? now + guzzle - GUZZLE.duration : 0;
+          playerHealth.guzzleUntil = guzzle ? now + guzzle : 0;
+          r.readyAt.guzzle = now + (guzzle ? guzzle + GUZZLE.cooldown : self.guzzleCooldown ?? 0);
           if (!this.koed) this.safeUntil = Math.min(this.safeUntil, now + (self.safe ?? 0));   // only ever shortened (by your swing)
           if (playerHealth.value !== self.health) {
             playerHealth.value = self.health;
@@ -367,7 +371,7 @@ export class Level extends Phaser.Scene {
     const blocked = !spec.unblockable && !!state.block && directionTo(player.x - other.x, player.y - other.y) !== OPPOSITE[state.block];
     // The last of their health: the KO is felt now too.
     const ko = this.combat.rules.attackSpec(move, this.time.now).damage
-      * damageMultiplier(blocked, other.texture.key === 'clayton' && !!state.enraged) >= state.health;
+      * damageMultiplier(blocked, other.texture.key === 'clayton' && !!state.enraged, other.texture.key === 'ben' && !!state.guzzle) >= state.health;
     this.hitFeel.land(player, other, move, { damage: 1, blocked, knockdown: blocked ? 0 : spec.knockdown ?? 0, ...(ko ? { ko } : {}) });
     this.predicted.set(other.netId, { move, at: this.time.now, ko });
   }
@@ -442,12 +446,14 @@ export class Level extends Phaser.Scene {
     if (p?.active && this.combat) {
       const r = this.combat.rules, special = this.superMove.move, alive = r.health.value > 0;
       const attackLocked = !!r.attackLockRemaining(this.time.now);
-      out.push({ sprite: p, mine: true, alive, attackLocked,
+      const guzzling = r.guzzleRemaining(this.time.now) > 0;
+      out.push({ sprite: p, mine: true, alive, attackLocked, guzzling,
         superReady: alive && !attackLocked && !!special && !r.isCoolingDown(special, this.time.now)
-          && !(special === 'enraged' && (r.attack?.name === special || r.isEnraged(this.time.now))),
+          && !(special === 'enraged' && (r.attack?.name === special || r.isEnraged(this.time.now)))
+          && !(special === 'guzzle' && (r.attack?.name === special || guzzling)),
         mash: !!r.heldBy || this.time.now < r.stunUntil });
     }
-    for (const s of this.remotes.sprites()) out.push({ sprite: s, mine: false, alive: s.alive, superReady: s.superReady, mash: s.mash, attackLocked: s.attackLocked });
+    for (const s of this.remotes.sprites()) out.push({ sprite: s, mine: false, alive: s.alive, superReady: s.superReady, mash: s.mash, attackLocked: s.attackLocked, guzzling: s.guzzling });
     for (const a of this.actors) if (a.hp !== undefined && a.sprite.active) out.push({ sprite: a.sprite, mine: false, alive: a.hp > 0,
       attackLocked: this.time.now < (a.attackLockedUntil ?? 0) });
     return out;
@@ -475,7 +481,7 @@ export class Level extends Phaser.Scene {
       : snap.blockCooldown ? { phase: 'cooldown', endsAt: now + snap.blockCooldown, duration: BLOCK.cooldown }
       : { phase: 'ready' };
     const left = this.superMove.move ? snap.cooldowns[this.superMove.move] : 0;
-    const active = this.superMove.move === 'enraged' ? snap.enragedRemaining : 0;
+    const active = this.superMove.move === 'enraged' ? snap.enragedRemaining : snap.guzzleRemaining;
     const special = { ...this.superMove, endsAt: left ? now + left : 0, activeUntil: active ? now + active : 0 };
     const moves = Object.fromEntries(['punch', 'kick', 'headbutt'].map((name) => [name,
       { endsAt: snap.cooldowns[name] ? now + snap.cooldowns[name] : 0, duration: characterAttack(this.character, name).cooldown }]));
@@ -578,7 +584,8 @@ function superMove(character) {
   const built = Object.entries(ATTACKS).find(([, spec]) => spec.character === character);
   if (built) {
     const [move, spec] = built;
-    return { move, name: spec.label ?? move[0].toUpperCase() + move.slice(1), key: spec.key, locked: false, duration: spec.cooldown };
+    const activeDuration = move === 'enraged' ? ENRAGED.duration : move === 'guzzle' ? GUZZLE.duration : undefined;
+    return { move, name: spec.label ?? move[0].toUpperCase() + move.slice(1), key: spec.key, locked: false, duration: spec.cooldown, activeDuration };
   }
   return { move: null, name: fighter(character).special.name || 'Special', key: '', locked: true, duration: 1 };
 }

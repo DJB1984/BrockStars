@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
-import { BLOCK, DODGE, ENRAGED } from '../combat/rules.js';
+import { BLOCK, DODGE } from '../combat/rules.js';
 import { KO } from '../combat/match.js';
 import { hud, touch, actions, releaseTouch, type Basic, type DevCooldowns, type HudState, type HitArrow, type KillLine, type KnockedOut, type NetBadge, type ScoreRow, type TouchButton } from './bridge';
 import { CROWN, FLAME, badgePixels } from './badges.js';
@@ -134,7 +134,7 @@ export function Hud() {
   );
 }
 
-const SUPER_ICONS: Record<string, IconName> = { mason: 'grapple', james: 'bellow', clayton: 'enraged', anand: 'randomThrow', tj: 'personalConduct' };
+const SUPER_ICONS: Record<string, IconName> = { mason: 'grapple', james: 'bellow', clayton: 'enraged', anand: 'randomThrow', tj: 'personalConduct', ben: 'guzzle' };
 const superIcon = (s: HudState): IconName => SUPER_ICONS[s.character] ?? 'takedown';
 
 function shieldTimer(s: HudState): Timer {
@@ -147,7 +147,7 @@ function moveTimer(s: HudState, move: Basic): Timer {
 
 function superTimer(s: HudState): Timer {
   if (s.super.locked) return { phase: 'locked', endsAt: 0, duration: 1 };
-  if (s.super.activeUntil) return { phase: 'holding', endsAt: s.super.activeUntil, duration: ENRAGED.duration };
+  if (s.super.activeUntil) return { phase: 'holding', endsAt: s.super.activeUntil, duration: s.super.activeDuration ?? 1 };
   return { phase: 'cooldown', endsAt: s.super.endsAt, duration: s.super.duration };
 }
 

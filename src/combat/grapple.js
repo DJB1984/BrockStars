@@ -4,7 +4,7 @@ import { ATTACKS, DIRECTIONS, MASH } from './rules.js';
 // press brings the end MASH.grapple ms closer, but the hold lasts at least MASH.grappleFloor from when it took,
 // and the choke still lands when it ends. However it ends, the captive can't be grabbed again for MASH.regrab.
 export class GrappleHold {
-  constructor(source, target, attack, now) {
+  constructor(source, target, attack, now, contact = now) {
     this.source = source;
     this.target = target;
     this.attack = attack;
@@ -13,7 +13,8 @@ export class GrappleHold {
     this.mashed = 0;
     this.active = true;
     target.heldBy = this;
-    target.attack = null;
+    if (target.interruptAttack) target.interruptAttack(contact);
+    else target.attack = null;
     if (target.block) target.endBlock(now);
   }
   cancel(now) {

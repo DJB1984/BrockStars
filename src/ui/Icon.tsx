@@ -51,6 +51,18 @@ const ICONS = {
     '.x....x.',
     '..xxxx..',
   ],
+  guzzle: [
+    '..xxxxx..',
+    '.xoxooox.',
+    'xxxxxxxxx',
+    'xo......x',
+    'xoo.oo..x',
+    'x..oo...x',
+    'x.oo..o.x',
+    'x......ox',
+    'xxxxxxxxx',
+    '.xxxxxxx.',
+  ],
   person: [
     '.xxx.',
     '.xxx.',

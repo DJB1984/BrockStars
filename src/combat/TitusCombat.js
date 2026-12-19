@@ -71,7 +71,10 @@ export class TitusCombat {
     };
     const update = c.update.bind(c);
     c.update = (time) => {
-      if (!this.online) this.rules.advanceEnraged(time);
+      if (!this.online) {
+        this.rules.advanceEnraged(time);
+        this.rules.advanceGuzzle(time);
+      }
       if (!acceptsInput()) return;
       c.opts.speed = baseSpeed * (this.rules.isEnraged(time) ? ENRAGED.speed : 1);
       // A hit's freeze (hitFeel.js) holds the fighter still: no movement, the pose paused. A press still buffers.
@@ -197,9 +200,14 @@ export class TitusCombat {
       }
     };
     const complete = (animation) => {
-      if (this.rules.attack && animation.key === c.busy) { this.rules.finishAttack(); c.busy = null; }
-      // Pixel Forge's own completion listener clears busy first.
-      else if (this.rules.attack && animation.key.startsWith(`${sprite.texture.key}_${this.rules.attack.name}_`)) this.rules.finishAttack();
+      const attack = this.rules.attack;
+      if (!attack) return;
+      // Pixel Forge's own completion listener may clear busy first.
+      const busy = animation.key === c.busy;
+      if (!busy && !animation.key.startsWith(`${sprite.texture.key}_${attack.name}_`)) return;
+      if (!this.online) this.rules.advanceGuzzle(scene.time.now);
+      this.rules.finishAttack();
+      if (busy) c.busy = null;
     };
     const hit = () => this.checkHits();
     sprite.on('animationcomplete', complete);
@@ -235,8 +243,8 @@ export class TitusCombat {
     this.sprite.body.setVelocity(0, 0);
     this.sprite.anims.setProgress(0.6);
   }
-  lockAttacks(until) {
-    this.rules.lockAttacks(this.scene.time.now, until);
+  lockAttacks(until, contact = this.scene.time.now) {
+    this.rules.lockAttacks(this.scene.time.now, until, contact);
     this.cancelGrapple();
     this.controller.busy = null;
     this.swing = null;
@@ -261,7 +269,7 @@ export class TitusCombat {
           && (target.combat?.rules.health.value ?? target.actor?.hp ?? 0) > 0);
         for (const target of attackTargets(origin, targets, attack.facing, spec, [], this.walls)) {
           const until = release + spec.disarm;
-          if (target.combat) target.combat.lockAttacks(until);
+          if (target.combat) target.combat.lockAttacks(until, release);
           else target.actor.lockAttacks(until);
         }
         this.onConduct({ ...origin, elapsed: now - release });
@@ -414,9 +422,10 @@ export class TitusCombat {
     this.sprite.body.setVelocity(0, 0);
     playFacing(this.sprite, 'idle', this.controller.facing = 'down');
   }
-  receive(from, spec, facing) {
+  receive(from, spec, facing, fromPlayer = !!from.combat && from !== this.sprite) {
     const origin = attackOrigin(from, this.sprite, facing, spec);
-    const result = this.rules.receive(spec, directionTo(origin.x - this.sprite.x, origin.y - this.sprite.y), this.scene.time.now);
+    const now = this.scene.time.now;
+    const result = this.rules.receive(spec, directionTo(origin.x - this.sprite.x, origin.y - this.sprite.y), now, now, fromPlayer);
     // A perfect block staggers whoever swung.
     if (result.perfect && !spec.projectile) {
       if (from.combat) from.combat.applyHit(this.sprite, from.combat.rules.parried(this.scene.time.now));
@@ -489,6 +498,7 @@ export class TitusCombat {
       attackLockRemaining: this.rules.attackLockRemaining(now),
       knockdownRemaining: Math.max(0, this.rules.knockedDownUntil - now),
       enragedRemaining: this.rules.enragedRemaining(now),
+      guzzleRemaining: this.rules.guzzleRemaining(now),
       dodging: !!this.rules.dodge, buffered: this.rules.buffered?.name ?? null,
       cooldowns: Object.fromEntries([...Object.keys(ATTACKS), 'dodge'].map(name => [name, this.rules.cooldownRemaining(name, now)])) };
   }

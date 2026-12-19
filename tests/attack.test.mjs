@@ -20,6 +20,19 @@ test('TJ’s Personal Conduct cast matches the combat clock in every facing', ()
     assert.ok(frames.every(frame => frame.pixelforge.hit.length === 0));
   }
 });
+
+test('Big Ben’s drink animation covers the complete cast in every facing with no hitboxes', () => {
+  const atlas = JSON.parse(readFileSync(new URL('../export/ben.json', import.meta.url)));
+  const tags = new Map(atlas.meta.frameTags.map(tag => [tag.name, tag]));
+  for (const facing of Object.keys(DIRECTIONS)) {
+    const key = attackAnim('ben', 'guzzle', facing, undefined, name => tags.has(name));
+    const { from, to } = tags.get(key);
+    const frames = Object.values(atlas.frames).slice(from, to + 1);
+    const [pull, raise, sip, swallow, lower, settle] = frames.map(frame => frame.duration);
+    assert.deepEqual([pull + raise + sip, swallow, lower, settle], ATTACKS.guzzle.frames);
+    assert.ok(frames.every(frame => frame.pixelforge.hit.length === 0));
+  }
+});
 // Rotate a right-facing offset [forward, across] into another facing.
 const toward = (facing, forward, across = 0) => {
   const [fx, fy] = DIRECTIONS[facing];

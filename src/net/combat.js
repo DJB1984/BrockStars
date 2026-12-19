@@ -65,6 +65,7 @@ export class RoomCombat {
       f.rules.setCharacter(position.char ?? 'titus');
       f.present = true;
       if (f.level !== position.level) {
+        f.rules.advanceGuzzle(now);
         f.rules.attack = null; f.action = null; f.rules.block = null;
         f.level = position.level;
       }
@@ -128,6 +129,7 @@ export class RoomCombat {
     this.releaseConduct(f, now);
     this.releaseThrow(f, now);
     if (f.action && now >= f.action.start + ATTACKS[f.action.name].frames.reduce((a,b) => a+b, 0)) {
+      f.rules.advanceGuzzle(now);
       f.rules.finishAttack(); f.action = null;
     }
     if (f.rules.block && now >= f.rules.block.until) f.rules.endBlock(now);
@@ -149,7 +151,7 @@ export class RoomCombat {
         return { fighter: other, x, y };
       });
     for (const { fighter } of attackTargets(origin, candidates, action.facing, spec, [], this.walls(f.level))) {
-      fighter.rules.lockAttacks(now, release + spec.disarm);
+      fighter.rules.lockAttacks(now, release + spec.disarm, release);
       fighter.action = null;
       fighter.blockHeld = false;
       fighter.hold?.hold.cancel(now);
@@ -182,7 +184,8 @@ export class RoomCombat {
     const f = this.fighters.get(targetId);
     if (now < f.safeUntil) return;   // just back from a KO
     const p = f.position;
-    const result = f.rules.receive(spec, from ? directionTo(from.x-p.x, from.y-p.y) : null, now, contact);
+    const fromPlayer = sourceId != null && sourceId !== targetId;
+    const result = f.rules.receive(spec, from ? directionTo(from.x-p.x, from.y-p.y) : null, now, contact, fromPlayer);
     // A perfect block: no damage, and the attacker is staggered (both told, so both screens feel it).
     const attacker = sourceId && this.fighters.get(sourceId);
     if (result.perfect) {
@@ -311,7 +314,7 @@ export class RoomCombat {
             a.struck.add(target);
             const victim = this.fighters.get(target);
             if (spec.hold && !victim.rules.blocks(directionTo(p.x-other.x, p.y-other.y), now)) {
-              const hold = new GrappleHold(f.rules, victim.rules, f.rules.attack, now);
+              const hold = new GrappleHold(f.rules, victim.rules, f.rules.attack, now, contact);
               victim.action = null;
               victim.heldSource = id;
               f.hold = { hold, targetId: target, anchor: { x:p.x, y:p.y }, level: f.level, character: victim.rules.character };
@@ -324,6 +327,7 @@ export class RoomCombat {
     this.updateGrapples(now);
     for (const f of this.fighters.values()) this.expire(f, now);
     this.advanceThrows(now);
+    for (const f of this.fighters.values()) f.rules.advanceGuzzle(now);
     const fighters = Object.fromEntries([...this.fighters].map(([id,f]) => [id, {
       health: f.rules.health.value, maxHealth: f.rules.health.max, life: f.life,
       attack: f.action ? { name: f.action.name, facing: f.action.facing, elapsed: now - f.action.start, limb: f.action.limb } : null,
@@ -337,6 +341,8 @@ export class RoomCombat {
       sprintSlamCooldown: f.rules.cooldownRemaining('sprintSlam', now, true),
       randomThrowCooldown: f.rules.cooldownRemaining('randomThrow', now, true),
       personalConductCooldown: f.rules.cooldownRemaining('personalConduct', now, true),
+      guzzle: f.rules.guzzleRemaining(now),
+      guzzleCooldown: f.rules.cooldownRemaining('guzzle', now, true),
       stagger: Math.max(0, f.rules.staggerUntil-now),
       knockdown: Math.max(0, f.rules.knockedDownUntil-now),
       knockdownFacing: f.rules.knockdownFacing ?? null,

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CombatRules, HealthPool, ATTACKS, ENRAGED, directionTo } from '../src/combat/rules.js';
+import { CombatRules, HealthPool, ATTACKS, ENRAGED, GUZZLE, directionTo } from '../src/combat/rules.js';
 
 test('Enraged starts at the tap, lasts ten seconds through a scene change, then cools for 25 seconds', () => {
   const health = new HealthPool();
@@ -34,6 +34,43 @@ test('an interrupted headphone tap stops before the buff or its cooldown starts'
   clayton.advanceEnraged(ENRAGED.windup);
   assert.equal(clayton.enragedRemaining(ENRAGED.windup), 0);
   assert.equal(clayton.cooldownRemaining('enraged', ENRAGED.windup), 0);
+});
+
+test('Guzzle mitigates player damage from the sip through ten seconds, without stacking with block', () => {
+  const health = new HealthPool();
+  const ben = new CombatRules(health, 'ben');
+  const hit = { damage: 20 };
+  const starts = GUZZLE.windup;
+  const ends = starts + GUZZLE.duration;
+  ben.update(0, { guzzle: true }, 'right');
+  assert.equal(ben.receive(hit, 'left', starts - 1, starts - 1, true).damage, 20);
+  assert.equal(ben.receive(hit, 'left', starts, starts, true).damage, 10);
+  assert.equal(ben.guzzleRemaining(starts), 10000);
+
+  const throughDoor = new CombatRules(health, 'ben');
+  const guard = starts + 1000;
+  throughDoor.update(guard, { block: true }, 'right');
+  assert.equal(throughDoor.receive(hit, 'right', guard + 100, guard + 100, true).perfect, true);
+  assert.equal(throughDoor.receive(hit, 'right', guard + 200, guard + 200, true).damage, 5);
+  assert.equal(throughDoor.receive(hit, 'left', guard + 220, guard + 220, true).damage, 10);
+  assert.equal(throughDoor.receive(hit, null, guard + 240).damage, 20);
+  assert.equal(throughDoor.receive(hit, 'up', ends, ends, true).damage, 20);
+  assert.equal(throughDoor.cooldownRemaining('guzzle', ends), 30000);
+  assert.equal(throughDoor.cooldownRemaining('guzzle', ends + GUZZLE.cooldown), 0);
+  health.reset();
+  assert.equal(throughDoor.guzzleRemaining(starts), 0);
+  assert.equal(throughDoor.cooldownRemaining('guzzle', ends), 0);
+});
+
+test('Guzzle cannot refresh during its active window, even with cooldowns disabled', () => {
+  const ben = new CombatRules(undefined, 'ben', () => false);
+  ben.update(0, { guzzle: true }, 'right');
+  ben.advanceGuzzle(GUZZLE.windup);
+  ben.finishAttack();
+  ben.update(1000, {}, 'right');
+  ben.update(1100, { guzzle: true }, 'right');
+  assert.equal(ben.attack, null);
+  assert.equal(ben.guzzleRemaining(1100), 9500);
 });
 
 test('Personal Conduct drops queued combat inputs and requires a fresh press when it expires', () => {
@@ -139,7 +176,7 @@ test('every balance profile supplies health, damage, speed, and basic cooldowns'
   const { CHARACTER_STATS, CHARACTERS } = await import('../src/characters.js');
   const expected = {
     mason: [90,3,7,9,1.1], titus: [125,4,9,10,1], james: [200,5,8,15,0.9],
-    ben: [185,6,7,12,0.8], clayton: [115,5,7,9,1.15], anand: [130,3,6,9,1],
+    ben: [185,6,7,12,0.7], clayton: [115,5,7,9,1.15], anand: [130,3,6,9,1],
     tj: [100,2,4,7,1.15], bigred: [150,5,8,14,0.95],
   };
   for (const [id, [hp,p,k,h,speed]] of Object.entries(expected)) {
@@ -155,7 +192,7 @@ test('every balance profile supplies health, damage, speed, and basic cooldowns'
     }
     r.update(20000,{block:true},'right');assert.equal(r.block.until,23000);
   }
-  assert.deepEqual(Object.keys(CHARACTERS),['titus','mason','james','clayton','bigred','anand','tj']);
+  assert.deepEqual(Object.keys(CHARACTERS),['titus','mason','james','clayton','bigred','anand','tj','ben']);
 });
 
 test('character switches preserve health percentage, knockout, regen delay, and cooldowns',()=>{

@@ -2,10 +2,54 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RoomCombat } from '../src/net/combat.js';
 import { KO } from '../src/combat/match.js';
+import { ATTACKS, GUZZLE } from '../src/combat/rules.js';
 
 const positions = () => ({a:{x:100,y:100,level:'brock3'}, b:{x:120,y:100,level:'brock3'}});
 function setup() { const room=new RoomCombat(), p=positions(); room.tick(p,0); return {room,p}; }
 const cmd=(room,id,action,facing,n,time)=>room.command(id,{action,facing,n},time);
+
+test('the host applies Guzzle to player hits only and expires it through a door', () => {
+  const room = new RoomCombat();
+  const p = positions();
+  p.a.char = 'ben';
+  room.tick(p, 0);
+  cmd(room, 'b', 'guzzle', 'left', 1, 0);
+  cmd(room, 'a', 'guzzle', 'right', 1, 0);
+  const starts = GUZZLE.windup;
+  assert.equal(room.tick(p, starts - 1).fighters.a.guzzle, 0);
+  const active = room.tick(p, starts);
+  assert.equal(active.fighters.a.guzzle, 10000);
+  assert.equal(active.fighters.b.attack, null);
+  assert.deepEqual(active.hits, []);
+
+  cmd(room, 'b', 'punch', 'left', 2, 1000);
+  const hit = room.tick(p, 1070);
+  assert.equal(hit.fighters.a.health, 183);
+  assert.equal(hit.hits[0].damage, 2);
+  assert.equal(hit.hits[0].stagger, ATTACKS.punch.stagger);
+  cmd(room, 'a', 'hazard', 'right', 2, 1200);
+  assert.equal(room.tick(p, 1200).fighters.a.health, 179);
+  p.a.level = 'brock2';
+  assert.equal(room.tick(p, 1300).fighters.a.guzzle, 9300);
+  const expired = room.tick(p, starts + GUZZLE.duration).fighters.a;
+  assert.equal(expired.guzzle, 0);
+  assert.equal(expired.guzzleCooldown, 30000);
+});
+
+test('a player hit just before the sip interrupts Guzzle across a host tick', () => {
+  const room = new RoomCombat();
+  const p = positions();
+  p.a.char = 'ben';
+  const starts = GUZZLE.windup;
+  room.tick(p, 0);
+  cmd(room, 'a', 'guzzle', 'right', 1, 0);
+  cmd(room, 'b', 'punch', 'left', 1, starts - ATTACKS.punch.frames[0] - 1);
+  const state = room.tick(p, starts + 20);
+  assert.equal(state.hits[0].damage, 4);
+  assert.equal(state.fighters.a.attack, null);
+  assert.equal(state.fighters.a.guzzle, 0);
+  assert.equal(state.fighters.a.guzzleCooldown, 0);
+});
 
 test('Personal Conduct pulses once, interrupts nearby combat, and allows movement through its full lockout', () => {
   const p = {

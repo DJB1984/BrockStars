@@ -5,6 +5,7 @@ export const ENRAGED = Object.freeze({
   windup: 220, duration: 10000, cooldown: 25000,
   speed: 1.1, damage: 1.15, damageTaken: 0.9,
 });
+export const GUZZLE = Object.freeze({ windup: 600, duration: 10000, cooldown: 30000, damageTaken: 0.5 });
 export const PERSONAL_CONDUCT = Object.freeze({ radius: 2 * 16, duration: 30000, cooldown: 45000 });
 
 // frames = [windup, active, return, recovery] ms; the build scripts bake them into both sprites'
@@ -26,6 +27,8 @@ export const ATTACKS = Object.freeze({
   personalConduct: { key: 'S', label: 'Personal Conduct', character: 'tj', damage: 0, radial: true,
     reach: PERSONAL_CONDUCT.radius, disarm: PERSONAL_CONDUCT.duration, cooldown: PERSONAL_CONDUCT.cooldown,
     frames: [260, 120, 100, 120], speed: 0 },
+  guzzle: { key: 'S', label: 'Guzzle', character: 'ben', self: true, damage: 0, speed: 0,
+    cooldown: GUZZLE.cooldown, frames: [GUZZLE.windup, 110, 100, 100] },
 });
 // A knockback's starting speed (px/s): sliding `knockback` px over `slide` ms, slowing evenly to a stop.
 export const pushSpeed = (knockback, slide) => slide > 0 ? 2 * knockback * 1000 / slide : 0;
@@ -172,6 +175,7 @@ export class HealthPool {
     this.value = this.max; this.quiet = 0; this.stunUntil = 0; this.healingBlockedFor = 0;
     this.attackLockedUntil = 0;
     this.enragedSince = this.enragedUntil = 0;
+    this.guzzleSince = this.guzzleUntil = 0;
     for (const name of Object.keys(this.readyAt ?? {})) delete this.readyAt[name];
     this.onChange(this.value);
   }
@@ -223,9 +227,9 @@ export class CombatRules {
   attackLockRemaining(now) {
     return this.health.value > 0 ? Math.max(0, (this.health.attackLockedUntil ?? 0) - now) : 0;
   }
-  lockAttacks(now, until) {
+  lockAttacks(now, until, contact = now) {
     this.health.attackLockedUntil = Math.max(this.health.attackLockedUntil ?? 0, until);
-    this.finishAttack();
+    this.interruptAttack(contact);
     if (this.block) this.endBlock(now);
     if (this.dodge) this.invulnerableUntil = now;
     this.dodge = this.buffered = null;
@@ -237,10 +241,15 @@ export class CombatRules {
   enragedRemaining(now) {
     return this.isEnraged(now) ? this.health.enragedUntil - now : 0;
   }
+  guzzleRemaining(now) {
+    return this.character === 'ben' && this.health.value > 0
+      && now >= this.health.guzzleSince && now < this.health.guzzleUntil ? this.health.guzzleUntil - now : 0;
+  }
   cooldownDeadline(name) { return name === 'block' ? this.blockReadyAt : this.readyAt[name] ?? 0; }
   isCoolingDown(name, now) { return this.cooldownsEnabled() && now < this.cooldownDeadline(name); }
   cooldownRemaining(name, now, enabled = this.cooldownsEnabled()) {
-    if (!enabled || (name === 'enraged' && now < this.health.enragedUntil)) return 0;
+    if (!enabled || (name === 'enraged' && now < this.health.enragedUntil)
+      || (name === 'guzzle' && now < this.health.guzzleUntil)) return 0;
     return Math.max(0, this.cooldownDeadline(name) - now);
   }
   // The tap completes at the end of the windup. A hit that interrupts before
@@ -254,6 +263,16 @@ export class CombatRules {
     this.health.enragedSince = starts;
     this.health.enragedUntil = starts + ENRAGED.duration;
     this.readyAt.enraged = this.health.enragedUntil + ENRAGED.cooldown;
+  }
+  advanceGuzzle(now) {
+    const attack = this.attack;
+    if (attack?.name !== 'guzzle' || attack.guzzled || this.health.value <= 0) return;
+    const starts = attack.start + GUZZLE.windup;
+    if (now < starts) return;
+    attack.guzzled = true;
+    this.health.guzzleSince = starts;
+    this.health.guzzleUntil = starts + GUZZLE.duration;
+    this.readyAt.guzzle = this.health.guzzleUntil + GUZZLE.cooldown;
   }
   attackSpec(name, now) {
     const spec = characterAttack(this.character, name);
@@ -308,18 +327,28 @@ export class CombatRules {
       this.invulnerableUntil = now + DODGE.invulnerable;
       this.readyAt.dodge = now + DODGE.cooldown;
     } else {
-      if (this.isCoolingDown(name, now)) return false;
+      if (this.isCoolingDown(name, now) || (name === 'guzzle' && this.guzzleRemaining(now))) return false;
       this.attack = { name, facing, start: now };
       if (name === 'punch' || name === 'kick') {
         const limb = requestedLimb === 'left' || requestedLimb === 'right' ? requestedLimb : this.nextLimb[name];
         this.attack.limb = limb;
         this.nextLimb[name] = limb === 'right' ? 'left' : 'right';
       }
-      if (name !== 'enraged') this.readyAt[name] = now + this.attackSpec(name).cooldown;
+      if (name !== 'enraged' && name !== 'guzzle') this.readyAt[name] = now + this.attackSpec(name).cooldown;
     }
     return true;
   }
   finishAttack() { this.attack = null; }
+  interruptAttack(contact) {
+    this.advanceGuzzle(contact);
+    // A host tick can resolve an interruption just before the sip after advancing the cast clock.
+    const sip = this.health.guzzleSince;
+    if (sip && contact < sip && contact >= sip - GUZZLE.windup) {
+      this.health.guzzleSince = this.health.guzzleUntil = 0;
+      delete this.readyAt.guzzle;
+    }
+    this.finishAttack();
+  }
   endBlock(now) { this.block = null; this.blockReadyAt = now + BLOCK.cooldown; }
   // Every side but the one behind the block. A hit from no side (a hazard) isn't blocked.
   blocks(incomingSide, now) { return !!this.block && now < this.block.until && !!incomingSide && incomingSide !== OPPOSITE[this.block.facing]; }
@@ -338,14 +367,16 @@ export class CombatRules {
     return true;
   }
   // `contact`: when the swing actually reached them, if earlier than now (the host only judges hits on its tick).
-  receive(spec, incomingSide, now, contact = now) {
+  receive(spec, incomingSide, now, contact = now, fromPlayer = false) {
+    this.advanceGuzzle(contact);
     // Mid-dodge: untouched.
     if (Math.min(now, contact) < (this.invulnerableUntil ?? 0) && spec.damage) return { damage: 0, dodged: true, blocked: false, stagger: 0, stun: 0, knockdown: 0, knockback: 0, slide: 0 };
     const blocked = !spec.unblockable && this.blocks(incomingSide, now);
     if (blocked && contact - this.block.start < BLOCK.perfect) {
       return { damage: 0, blocked: true, perfect: true, stagger: 0, stun: 0, knockdown: 0, knockdownFacing: null, knockback: 0, slide: 0 };
     }
-    const damage = this.health.take(spec.damage * damageMultiplier(blocked, this.isEnraged(contact)));
+    const protectedByGuzzle = fromPlayer && this.guzzleRemaining(contact) > 0;
+    const damage = this.health.take(spec.damage * damageMultiplier(blocked, this.isEnraged(contact), protectedByGuzzle));
     const stun = blocked ? 0 : (spec.stun ?? 0);
     if (damage && stun) {
       if (now >= this.stunUntil) this.health.stunSince = now;
@@ -356,7 +387,7 @@ export class CombatRules {
     const stagger = blocked ? 0 : Math.max(spec.stagger ?? 0, stun);
     const knockdown = blocked ? 0 : (spec.knockdown ?? 0);
     if (damage && stagger) {
-      this.attack = null;
+      this.interruptAttack(contact);
       this.dodge = null;
       if (this.block) this.endBlock(now);
       this.staggerUntil = Math.max(this.staggerUntil, now + stagger);
@@ -370,6 +401,7 @@ export class CombatRules {
   }
 }
 
-export function damageMultiplier(blocked, enraged) {
-  return (blocked ? 1 - BLOCK.reduction : 1) * (enraged ? ENRAGED.damageTaken : 1);
+export function damageMultiplier(blocked, enraged, guzzling = false) {
+  const guard = blocked ? 1 - BLOCK.reduction : guzzling ? GUZZLE.damageTaken : 1;
+  return guard * (enraged ? ENRAGED.damageTaken : 1);
 }

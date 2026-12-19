@@ -66,7 +66,7 @@ export class AnandThrowEffects {
   applyHit({ target, source, kind, from, spec }) {
     const sprite = target.id;
     const origin = from ?? sprite;
-    const result = sprite.combat?.receive(origin, spec) ?? sprite.actor?.hit(origin, spec);
+    const result = sprite.combat?.receive(origin, spec, undefined, !!source?.combat && source !== sprite) ?? sprite.actor?.hit(origin, spec);
     this.onHit(source, sprite, kind, result, from);
     return result && { ...result, ko: (sprite.combat?.rules.health.value ?? sprite.actor?.hp) <= 0 };
   }

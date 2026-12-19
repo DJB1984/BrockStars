@@ -169,6 +169,13 @@ export function whoosh(scene, move, level = 1, elapsed = 0) {
   const spec = ATTACKS[move], o = out(scene, level);
   if (!spec || !o) return;
   const [windup, active] = spec.frames, p = pitch();
+  if (move === 'guzzle') {
+    // A short tab crack followed by the can's fizz.
+    if (elapsed >= 180) return;
+    if (elapsed < 40) hiss(o, o.t, { filter: 'highpass', freq: 3700 * p, peak: 0.22 * level, decay: 0.022 });
+    hiss(o, o.t, { freq: 2700 * p, to: 1500 * p, q: 0.75, peak: 0.11 * level, decay: (180 - elapsed) / 1000 });
+    return;
+  }
   const rise = Math.max(0.02, (windup - elapsed) / 1000), fall = Math.max(0.04, active / 1000 + 0.03);
   if (elapsed >= windup + active) return;
   if (spec.radial) {

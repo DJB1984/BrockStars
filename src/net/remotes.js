@@ -113,8 +113,10 @@ export class RemotePlayers {
       if (p.dodge && p.dodge !== r.dodge) dodgeTrail(scene, sprite, DODGE.duration);
       r.dodge = p.dodge;
       const enraged = p.char === 'clayton' && !!combat?.enraged;
+      sprite.guzzling = p.char === 'ben' && !!combat?.guzzle;
       sprite.superReady = !!combat && sprite.alive && !sprite.attackLocked && !!special && (!this.net.cooldownsEnabled || !combat[`${special}Cooldown`])
-        && !(special === 'enraged' && (enraged || combat.attack?.name === special));
+        && !(special === 'enraged' && (enraged || combat.attack?.name === special))
+        && !(special === 'guzzle' && (sprite.guzzling || combat.attack?.name === special));
       const frozen = sprite.hitFreeze;   // a hit's freeze (hitFeel.js) holds the sprite's spot and pose
       if (anim && scene.anims.exists(anim)) {
         if (frozen) {
