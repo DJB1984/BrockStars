@@ -29,38 +29,41 @@ const loadSheet = (id: string) => {
 // Where the character stands in its frame: the feet (origin) and the body box.
 export const spriteFrame = (id: string) => loadSheet(id).then((s) => s.meta.pixelforge);
 
-// The first row with solid pixels in a frame of `anim` (the top of the head): where to start a headshot.
-const tops = new Map<string, Promise<number>>();
-export const spriteTop = (id: string, anim = 'idle_down') => {
-  const key = `${id}_${anim}`;
-  let p = tops.get(key);
+// Frame the head and torso of the first idle pose, ending at the waist.
+const portraits = new Map<string, Promise<string>>();
+export function spritePortrait(id: string) {
+  let p = portraits.get(id);
   if (!p) {
-    p = Promise.all([loadSheet(id), new Promise<HTMLImageElement>((done, fail) => {
-      const img = new Image();
-      img.onload = () => done(img);
-      img.onerror = () => fail(new Error(`${id}.png`));
-      img.src = `${import.meta.env.BASE_URL}${id}.png`;
-    })]).then(([sheet, img]) => {
-      const tag = sheet.meta.frameTags.find((t) => t.name === key);
+    const img = new Image();
+    img.src = `${import.meta.env.BASE_URL}${id}.png`;
+    p = Promise.all([loadSheet(id), img.decode()]).then(([sheet]) => {
+      const tag = sheet.meta.frameTags.find((t) => t.name === `${id}_idle_down`);
       const { x, y, w, h } = sheet.frames[String(tag?.from ?? 0)].frame;
-      const ctx = Object.assign(document.createElement('canvas'), { width: w, height: h }).getContext('2d')!;
+      const canvas = Object.assign(document.createElement('canvas'), { width: w, height: h });
+      const ctx = canvas.getContext('2d')!;
       ctx.drawImage(img, x, y, w, h, 0, 0, w, h);
-      const alpha = ctx.getImageData(0, 0, w, h).data;
+      const pixels = ctx.getImageData(0, 0, w, h);
+      let left = w, top = h, right = 0, bottom = 0;
       for (let row = 0; row < h; row++) {
-        for (let col = 0; col < w; col++) if (alpha[(row * w + col) * 4 + 3] > 128) return row;
+        for (let col = 0; col < w; col++) {
+          if (!pixels.data[(row * w + col) * 4 + 3]) continue;
+          left = Math.min(left, col);
+          top = Math.min(top, row);
+          right = Math.max(right, col + 1);
+          bottom = Math.max(bottom, row + 1);
+        }
       }
-      return 0;
+      if (right > left && bottom > top) {
+        canvas.width = right - left;
+        canvas.height = Math.ceil((bottom - top) * 0.62);
+        ctx.putImageData(pixels, -left, -top);
+      }
+      return canvas.toDataURL();
     });
-    tops.set(key, p);
+    portraits.set(id, p);
   }
   return p;
-};
-
-export const preloadSprite = (id: string) => {
-  loadSheet(id).catch(() => {});
-  const img = new Image();
-  img.src = `${import.meta.env.BASE_URL}${id}.png`;
-};
+}
 
 type Props = {
   id: string;

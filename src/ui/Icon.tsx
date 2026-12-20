@@ -1,5 +1,3 @@
-import type { JSX } from 'react';
-
 // Pixel icons drawn on the same grid as the frames: x is the ink (currentColor).
 
 const ICONS = {
@@ -232,26 +230,6 @@ export function Icon({ name, size, flip, rotate, className }: Props) {
       {rows.flatMap((row, y) => [...row].map((c, x) => (c === 'x' || c === 'o'
         ? <rect key={`${x}-${y}`} x={x} y={y} width={1} height={1} fill="currentColor" opacity={c === 'o' ? 0.5 : undefined} />
         : null)))}
-    </svg>
-  );
-}
-
-// A rasterised ellipse: the floor a fighter stands on. Cells inside the ellipse are filled; the top rim is lit.
-export function Platform({ w, h, size, top, fill, rim }: { w: number; h: number; size: number; top: string; fill: string; rim: string }) {
-  const cells: JSX.Element[] = [];
-  const a = w / 2, b = h / 2;
-  const inside = (x: number, y: number) => ((x + 0.5 - a) / a) ** 2 + ((y + 0.5 - b) / b) ** 2 <= 1;
-  for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) {
-      if (!inside(x, y)) continue;
-      const edge = !inside(x, y - 1) || !inside(x - 1, y) || !inside(x + 1, y) || !inside(x, y + 1);
-      const color = edge ? (y < b ? top : rim) : fill;
-      cells.push(<rect key={`${x}-${y}`} x={x} y={y} width={1} height={1} fill={color} />);
-    }
-  }
-  return (
-    <svg width={w * size} height={h * size} viewBox={`0 0 ${w} ${h}`} shapeRendering="crispEdges" aria-hidden="true">
-      {cells}
     </svg>
   );
 }
