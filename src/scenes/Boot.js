@@ -9,7 +9,8 @@ import { registerLevelWalls } from '../combat/walls.js';
 const QUICK_ROOM = 'LOCAL';
 
 // Loads everything `pixelforge export` wrote (export/index.json lists it) with a progress bar, makes every
-// animation, then starts the requested level, a level called "start", or Brock's third floor by default.
+// animation, then starts the fighter at their marked spawn. Without one, use the "start" level or Brock's
+// third floor. An explicit ?level=NAME starts in that level for playtests.
 // Before the level, the lobby (src/ui) puts the player in the shared game (net.stay, WORLD_ROOM). It's skipped:
 //   on the local test server (`npm run local`, or ?quick): straight into the level, joining room LOCAL in
 //     the background, so every open tab plays together;
@@ -53,7 +54,7 @@ export class Boot extends Phaser.Scene {
     } else if (!asked && !params.has('solo')) {
       ({ character } = await showLobby({ level: first, character }));
     }
-    this.scene.start('level', { level: first, character });
+    this.scene.start('level', { level: first, character, useFighterSpawn: !asked });
   }
 }
 

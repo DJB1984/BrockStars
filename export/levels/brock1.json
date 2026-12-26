@@ -10,7 +10,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 4,
- "nextobjectid": 210,
+ "nextobjectid": 212,
  "layers": [
   {
    "type": "tilelayer",
@@ -21991,6 +21991,34 @@
      "width": 0,
      "height": 0,
      "point": true
+    },
+    {
+     "id": 210,
+     "name": "spawn_bigred",
+     "type": "spawn",
+     "class": "spawn",
+     "visible": true,
+     "rotation": 0,
+     "properties": [],
+     "x": 1928,
+     "y": 380,
+     "width": 0,
+     "height": 0,
+     "point": true
+    },
+    {
+     "id": 211,
+     "name": "spawn_tj",
+     "type": "spawn",
+     "class": "spawn",
+     "visible": true,
+     "rotation": 0,
+     "properties": [],
+     "x": 1704,
+     "y": 148,
+     "width": 0,
+     "height": 0,
+     "point": true
     }
    ]
   }
@@ -25995,6 +26023,20 @@
     "props": {
      "direction": "down"
     }
+   },
+   {
+    "id": 210,
+    "name": "spawn_bigred",
+    "type": "spawn",
+    "x": 1928,
+    "y": 380
+   },
+   {
+    "id": 211,
+    "name": "spawn_tj",
+    "type": "spawn",
+    "x": 1704,
+    "y": 148
    }
   ],
   "size": [

@@ -1861,6 +1861,22 @@
     "props": {
      "direction": "down"
     }
+   },
+   {
+    "name": "spawn_bigred",
+    "type": "spawn",
+    "at": [
+     1928,
+     380
+    ]
+   },
+   {
+    "name": "spawn_tj",
+    "type": "spawn",
+    "at": [
+     1704,
+     148
+    ]
    }
   ]
  },

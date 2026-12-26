@@ -10,7 +10,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 4,
- "nextobjectid": 247,
+ "nextobjectid": 253,
  "layers": [
   {
    "type": "tilelayer",
@@ -23306,6 +23306,90 @@
      "width": 0,
      "height": 0,
      "point": true
+    },
+    {
+     "id": 247,
+     "name": "spawn_titus",
+     "type": "spawn",
+     "class": "spawn",
+     "visible": true,
+     "rotation": 0,
+     "properties": [],
+     "x": 1898,
+     "y": 65,
+     "width": 0,
+     "height": 0,
+     "point": true
+    },
+    {
+     "id": 248,
+     "name": "spawn_clayton",
+     "type": "spawn",
+     "class": "spawn",
+     "visible": true,
+     "rotation": 0,
+     "properties": [],
+     "x": 1846,
+     "y": 199,
+     "width": 0,
+     "height": 0,
+     "point": true
+    },
+    {
+     "id": 249,
+     "name": "spawn_james",
+     "type": "spawn",
+     "class": "spawn",
+     "visible": true,
+     "rotation": 0,
+     "properties": [],
+     "x": 1224,
+     "y": 120,
+     "width": 0,
+     "height": 0,
+     "point": true
+    },
+    {
+     "id": 250,
+     "name": "spawn_mason",
+     "type": "spawn",
+     "class": "spawn",
+     "visible": true,
+     "rotation": 0,
+     "properties": [],
+     "x": 584,
+     "y": 784,
+     "width": 0,
+     "height": 0,
+     "point": true
+    },
+    {
+     "id": 251,
+     "name": "spawn_anand",
+     "type": "spawn",
+     "class": "spawn",
+     "visible": true,
+     "rotation": 0,
+     "properties": [],
+     "x": 1224,
+     "y": 784,
+     "width": 0,
+     "height": 0,
+     "point": true
+    },
+    {
+     "id": 252,
+     "name": "spawn_ben",
+     "type": "spawn",
+     "class": "spawn",
+     "visible": true,
+     "rotation": 0,
+     "properties": [],
+     "x": 1864,
+     "y": 784,
+     "width": 0,
+     "height": 0,
+     "point": true
     }
    ]
   }
@@ -23316,13 +23400,13 @@
    "name": "dorm",
    "image": "../dorm.png",
    "imagewidth": 135,
-   "imageheight": 101,
+   "imageheight": 118,
    "tilewidth": 16,
    "tileheight": 16,
    "margin": 0,
    "spacing": 1,
    "columns": 8,
-   "tilecount": 48,
+   "tilecount": 49,
    "tiles": [
     {
      "id": 0,
@@ -24194,6 +24278,21 @@
       },
       {
        "name": "hall",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 48,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "bathroom_carpet"
+      },
+      {
+       "name": "showerRoom",
        "type": "bool",
        "value": true
       }
@@ -27918,6 +28017,48 @@
     "props": {
      "direction": "down"
     }
+   },
+   {
+    "id": 247,
+    "name": "spawn_titus",
+    "type": "spawn",
+    "x": 1898,
+    "y": 65
+   },
+   {
+    "id": 248,
+    "name": "spawn_clayton",
+    "type": "spawn",
+    "x": 1846,
+    "y": 199
+   },
+   {
+    "id": 249,
+    "name": "spawn_james",
+    "type": "spawn",
+    "x": 1224,
+    "y": 120
+   },
+   {
+    "id": 250,
+    "name": "spawn_mason",
+    "type": "spawn",
+    "x": 584,
+    "y": 784
+   },
+   {
+    "id": 251,
+    "name": "spawn_anand",
+    "type": "spawn",
+    "x": 1224,
+    "y": 784
+   },
+   {
+    "id": 252,
+    "name": "spawn_ben",
+    "type": "spawn",
+    "x": 1864,
+    "y": 784
    }
   ],
   "size": [

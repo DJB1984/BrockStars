@@ -2187,6 +2187,36 @@
     "at": [2232, 726],
     "to": "brock2",
     "props": {"direction": "down"}
+   },
+   {
+    "name": "spawn_titus",
+    "type": "spawn",
+    "at": [1898, 65]
+   },
+   {
+    "name": "spawn_clayton",
+    "type": "spawn",
+    "at": [1846, 199]
+   },
+   {
+    "name": "spawn_james",
+    "type": "spawn",
+    "at": [1224, 120]
+   },
+   {
+    "name": "spawn_mason",
+    "type": "spawn",
+    "at": [584, 784]
+   },
+   {
+    "name": "spawn_anand",
+    "type": "spawn",
+    "at": [1224, 784]
+   },
+   {
+    "name": "spawn_ben",
+    "type": "spawn",
+    "at": [1864, 784]
    }
   ]
  },

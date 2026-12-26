@@ -1,5 +1,5 @@
 {
-  "next": 104,
+  "next": 119,
   "critiques": [
     {
       "id": 1,
@@ -1757,6 +1757,132 @@
       "created": "2026-12-16T20:20:14+00:00",
       "updated": "2026-12-16T20:21:06+00:00",
       "note": "I removed the marked couch to the right of the north entrance."
+    },
+    {
+      "id": 112,
+      "status": "fixed",
+      "text": "OK this is the room where Titus and clayton are going to spawn. Titus will spawn in the top right and clayton in the bottom left",
+      "target": {
+        "asset": "brock3",
+        "level": true,
+        "region": [
+          1796,
+          7,
+          139,
+          214
+        ]
+      },
+      "created": "2026-12-24T20:09:28+00:00",
+      "updated": "2026-12-24T20:11:00+00:00",
+      "note": "Titus starts in the upper-right and Clayton starts in the lower-left of this room, and both return to their own spots after a KO."
+    },
+    {
+      "id": 113,
+      "status": "fixed",
+      "text": "This is where James will spawn. He can spawn in the middle of the room",
+      "target": {
+        "asset": "brock3",
+        "level": true,
+        "region": [
+          1164,
+          24,
+          125,
+          201
+        ]
+      },
+      "created": "2026-12-24T20:13:54+00:00",
+      "updated": "2026-12-24T20:15:31+00:00",
+      "note": "James starts between the beds in the center of the marked room and returns there after a KO."
+    },
+    {
+      "id": 114,
+      "status": "fixed",
+      "text": "This is where Mason will spawn for the game",
+      "target": {
+        "asset": "brock3",
+        "level": true,
+        "region": [
+          522,
+          678,
+          136,
+          213
+        ]
+      },
+      "created": "2026-12-24T20:14:30+00:00",
+      "updated": "2026-12-24T20:15:37+00:00",
+      "note": "Mason starts in the center of the marked room and returns there after a KO."
+    },
+    {
+      "id": 115,
+      "status": "fixed",
+      "text": "This is where Anand will spawn",
+      "target": {
+        "asset": "brock3",
+        "level": true,
+        "region": [
+          1162,
+          674,
+          130,
+          212
+        ]
+      },
+      "created": "2026-12-24T20:16:25+00:00",
+      "updated": "2026-12-24T20:20:39+00:00",
+      "note": "Anand starts in the center of the marked room and returns there after a KO."
+    },
+    {
+      "id": 116,
+      "status": "fixed",
+      "text": "This is where Ben spawns",
+      "target": {
+        "asset": "brock3",
+        "level": true,
+        "region": [
+          1801,
+          666,
+          127,
+          221
+        ]
+      },
+      "created": "2026-12-24T20:16:53+00:00",
+      "updated": "2026-12-24T20:20:46+00:00",
+      "note": "Big Ben starts in the center of the marked room and returns there after a KO."
+    },
+    {
+      "id": 117,
+      "status": "fixed",
+      "text": "This is where big red will spawn",
+      "target": {
+        "asset": "brock1",
+        "level": true,
+        "region": [
+          1866,
+          272,
+          137,
+          217
+        ]
+      },
+      "created": "2026-12-24T20:18:10+00:00",
+      "updated": "2026-12-24T20:29:03+00:00",
+      "note": "Big Red starts in the center of the marked first-floor room and returns there after a KO on any floor."
+    },
+    {
+      "id": 118,
+      "status": "fixed",
+      "text": "Obviously this is where TJ will spawn once he is unlocked",
+      "target": {
+        "asset": "brock1",
+        "level": true,
+        "region": [
+          1524,
+          42,
+          331,
+          205
+        ]
+      },
+      "created": "2026-12-24T20:19:59+00:00",
+      "updated": "2026-12-24T20:29:09+00:00",
+      "note": "After unlocking TJ, selecting him starts him in his apartment, and a KO returns him to the same spot."
     }
   ]
 }

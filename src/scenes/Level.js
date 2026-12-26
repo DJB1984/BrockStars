@@ -1,7 +1,7 @@
 import { ShowerEffects } from '../showerEffects.js';
 import { StairTravel } from '../stairs.js';
 import Phaser from 'phaser';
-import { pixelforgeLevel, enablePixelforgeHits, drawPixelforgeBoxes, installPixelforgePlay, pixelforgeFeel, pixelforgeDialog,
+import { PIXELFORGE_INDEX, pixelforgeLevel, enablePixelforgeHits, drawPixelforgeBoxes, installPixelforgePlay, pixelforgeFeel, pixelforgeDialog,
          spawnPixelforgeFx } from '../../export/pixelforge.js';
 import { state, bus, damage, addCoins, addItem, reset, playerHealth } from '../game.js';
 import { TitusCombat } from '../combat/TitusCombat.js';
@@ -59,8 +59,8 @@ const NAMES = new Map();
 // while it's still cooling down wiggles its keycap and clicks (combat-dud).
 // Health is a bar over every fighter's head (objects/HeadBar.js), drawn here in the world.
 // A KO (combat/match.js) lands harder (hitFeel.js), and the fighter goes down in the knockdown pose and fades
-// out while the screen dims and says who did it; KO.respawn later they're back at the level's spawn, in this
-// same scene (camera, HUD and rooms as they were), blinking and untouchable for KO.safe or until they swing.
+// out while the screen dims and says who did it. KO.respawn later they're back at their fighter's spawn,
+// blinking and untouchable for KO.safe or until they swing.
 // Online the host credits each KO: a kill feed under the online count, and the session's scores in the menu
 // and on a held Tab (the HUD), with a crown and KO streaks on the name tags (net/remotes.js).
 // Rooms (roomShadows.js) are dark from the hall, with whoever's inside hidden; from a room you see out.
@@ -72,19 +72,37 @@ export class Level extends Phaser.Scene {
   }
 
   init(data) {
-    this.levelName = data.level;
-    this.spawnName = data.spawn;
-    const requested = data.character ?? this.character ?? new URLSearchParams(location.search).get('character');
+    const previous = this.character;
+    const requested = data.character ?? previous ?? new URLSearchParams(location.search).get('character');
     this.character = FIGHTER_IDS.includes(requested) && !isTjLocked(requested) ? requested : FIGHTER_IDS[0];
-    this.playerPosition = data.playerPosition;
+    if (data.useFighterSpawn) this.homeSpawn = this.findFighterSpawn();
+    else if (data.useFighterSpawn === false || this.character !== previous) this.homeSpawn = null;
+    const entry = data.useFighterSpawn ? this.homeSpawn : null;
+    this.levelName = entry?.level ?? data.level;
+    this.spawnName = entry?.name ?? data.spawn;
+    this.playerPosition = entry ? null : data.playerPosition;
     this.arrivingByStairs = data.arrivingByStairs;
+    this.respawnSafeUntil = data.respawnSafeUntil;
+  }
+
+  findFighterSpawn() {
+    // PixelForge level objects named spawn_<fighter id> designate a fighter's home floor and position.
+    const name = `spawn_${this.character}`;
+    for (const level of this.cache.json.get(PIXELFORGE_INDEX)?.levels ?? []) {
+      const objects = this.cache.tilemap.get(level)?.data.pixelforge?.objects ?? [];
+      if (objects.some(object => object.type === 'spawn' && object.name === name)) return { level, name };
+    }
+    return null;
   }
 
   create() {
     this.combat = null;
     this.inLobby = false;
     this.koed = null;        // { at }: down after a KO, until respawn()
-    this.safeUntil = 0;      // back from a KO: blinking, untouchable
+    this.safeUntil = this.invulnerableUntil = this.respawnSafeUntil === undefined ? 0
+      : this.time.now + Math.max(0, this.respawnSafeUntil - performance.now());
+    this.blinking = false;
+    if (this.respawnSafeUntil !== undefined) this.cameras.main.fadeIn(220, 18, 33, 42);
     // the world is drawn at 2x (characters ~48px tall), so walk twice pixelforge's default 70 px/s
     const level = (this.level = pixelforgeLevel(this, this.levelName, {
       spawn: this.spawnName, player: this.character,
@@ -228,7 +246,7 @@ export class Level extends Phaser.Scene {
           // Back from a KO (or a new host that never saw it: up, with health, and no KO).
           if (self.life !== life || (this.koed && !self.ko && self.health > 0)) {
             life = self.life;
-            this.respawn();
+            this.respawn(self.safe ?? 0);
           }
           if (self.attackLock) this.combat.lockAttacks(now + self.attackLock);
           playerHealth.attackLockedUntil = self.attackLock ? now + self.attackLock : 0;
@@ -397,21 +415,25 @@ export class Level extends Phaser.Scene {
     if (!net.active) this.time.delayedCall(KO.respawn, () => this.respawn());
   }
 
-  // Back on your feet at the level's spawn, with full health, in this same scene: the camera, the HUD and the
-  // rooms carry on. You blink, untouchable, for KO.safe.
-  respawn() {
+  // A KO sends the fighter home. A different floor needs a new scene, with the remaining spawn protection.
+  respawn(safe = KO.safe) {
     const p = this.level.player;
     this.koed = null;
     hud.set({ ko: null });
     if (!p?.active) return;
     reset();
-    const spawns = this.level.spawns, at = spawns[this.spawnName] ?? spawns.player ?? Object.values(spawns)[0];
+    if (this.homeSpawn && this.homeSpawn.level !== this.levelName) {
+      this.scene.restart({ level: this.homeSpawn.level, spawn: this.homeSpawn.name, respawnSafeUntil: performance.now() + safe });
+      return;
+    }
+    const spawns = this.level.spawns, name = this.homeSpawn?.name ?? this.spawnName;
+    const at = spawns[name] ?? spawns.player ?? Object.values(spawns)[0];
     if (at) p.body.reset(at.x, at.y);
     p.setAlpha(1);
     this.selfBar?.setVisible(true);
     this.combat?.revive();
     this.predicted.clear();
-    this.safeUntil = this.invulnerableUntil = this.time.now + KO.safe;
+    this.safeUntil = this.invulnerableUntil = this.time.now + safe;
     this.cameras.main.fadeIn(220, 18, 33, 42);
   }
 
@@ -510,8 +532,7 @@ export class Level extends Phaser.Scene {
   }
 
   // The menu's Change fighter (with the game you're in) and Leave game (without one): the lobby opens over
-  // the paused level. Back from the fighter pick resumes as you were; a new fighter in the same game takes
-  // your place where you stood; a different game starts the level over.
+  // the paused level. Back resumes play. A confirmed fighter starts at their marked spawn when available.
   async openLobby({ session }) {
     const player = this.level.player;
     if (this.inLobby || this.stairs.active || !player) return;
@@ -533,11 +554,10 @@ export class Level extends Phaser.Scene {
       return;
     }
     const sameGame = !!session && net.room === room;
-    if (sameGame) this.scene.restart({ level: this.levelName, spawn: this.spawnName, character, playerPosition: at });
-    else {
-      reset();
-      this.scene.restart({ level: this.levelName, spawn: this.spawnName, character });
-    }
+    const spawn = this.spawnName === this.homeSpawn?.name ? undefined : this.spawnName;
+    if (!sameGame) reset();
+    this.scene.restart({ level: this.levelName, spawn, character, useFighterSpawn: true,
+      playerPosition: sameGame ? at : undefined });
   }
 
   trigger(obj) {
