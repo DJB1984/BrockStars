@@ -38,7 +38,7 @@ export function freezeTime(move, crowd = 2, blocked = false) {
 // The hit that KOs (result.ko) lands harder whatever the move: KO.freeze for both, the heavy spark, a bigger
 // shake, and "KO!" popping over the body.
 // Every hit is heard on the frame its freeze starts (sound.js): the move's own hit sound, a clank when it's
-// blocked, the ring's bell on a KO, and the victim's cry. Full volume for a fight you're in; anyone else's fades with distance and is muted
+// blocked, the ring's bell on a KO, and a cry from a Super's victim. Full volume for a fight you're in; anyone else's fades with distance and is muted
 // in a room you can't see into.
 export class HitFeel {
   constructor(scene, { me = () => null, crowd = () => 2 } = {}) {

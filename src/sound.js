@@ -29,7 +29,7 @@ const cuts = (name, ids) => ids.map((n) => `${name}_${n}`);
 // file from a pack) or tools/cut-sounds.mjs (part of one).
 export const CUES = Object.freeze({
   // the fight
-  punch: { files: all('impactPunch_medium'), gain: 0.42 },
+  punch: { files: cuts('punch', [1, 2, 3, 4, 5]), gain: 0.5 },
   kick: { files: all('impactPunch_heavy'), gain: 0.55, rate: 0.9 },
   knock: { files: all('impactWood_heavy'), gain: 0.5 },
   thud: { files: all('impactSoft_heavy'), gain: 0.36 },
@@ -215,11 +215,13 @@ export function whoosh(scene, move, level = 1, elapsed = 0) {
 // Everyone has a voice of their own: the same recordings, higher or lower by up to 12% depending on who it is.
 const voice = (who) => 0.88 + ([...who].reduce((sum, c) => (sum * 31 + c.charCodeAt(0)) % 97, 7) / 96) * 0.24;
 
-// A cry from the one hit. Punches come thick and fast, so only some of them get one.
+// A cry from the one hit by a Super or a throw. A punch, kick or headbutt is only the hit itself, even a KO.
+const WORDLESS = ['punch', 'kick', 'headbutt'];
 export function cryOut(scene, who, move, level = 1, ko = false) {
+  if (WORDLESS.includes(move)) return;
   const p = voice(who) * (1 + (pitch() - 1) / 2);
   if (ko) play(scene, 'koCry', { level, p, delay: 0.05 });
-  else if (move !== 'punch' || Math.random() < 0.35) play(scene, 'hurt', { level, p, delay: 0.04 });
+  else play(scene, 'hurt', { level, p, delay: 0.04 });
 }
 
 // The body hitting the floor, as the knockdown pose lands (a KO's starts after a longer freeze).

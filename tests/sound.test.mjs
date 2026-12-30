@@ -134,13 +134,13 @@ test('a swish peaks as the strike starts, also for a late swing, and is skipped 
   for (const move of Object.keys(ATTACKS)) assert.ok(heard(move).length, `${move} is heard`);
 });
 
-test('voices: a KO always cries out, a punch only sometimes, and each fighter in their own pitch', () => {
-  const a = fakeAudio(), rates = (who) => { a.made.samples.length = 0; for (let i = 0; i < 60; i++) cryOut(a, who, 'kick'); return a.made.samples.reduce((n, s) => n + s.rate, 0) / 60; };
+test('voices: only Supers and throws get a cry, each fighter in their own pitch', () => {
+  const a = fakeAudio(), rates = (who) => { a.made.samples.length = 0; for (let i = 0; i < 60; i++) cryOut(a, who, 'takedown'); return a.made.samples.reduce((n, s) => n + s.rate, 0) / 60; };
   assert.ok(Math.abs(rates('titus') - rates('mason')) > 0.02);
   a.made.samples.length = 0;
-  for (let i = 0; i < 200; i++) cryOut(a, 'titus', 'punch');
-  assert.ok(a.made.samples.length > 30 && a.made.samples.length < 120);
-  a.made.samples.length = 0; cryOut(a, 'titus', 'punch', 1, true);
+  for (const move of ['punch', 'kick', 'headbutt']) { cryOut(a, 'titus', move); cryOut(a, 'titus', move, 1, true); }
+  assert.equal(a.made.samples.length, 0);
+  cryOut(a, 'titus', 'takedown', 1, true);
   assert.equal(cueOf(a.made.samples[0].file), 'koCry');
 });
 
@@ -177,7 +177,7 @@ test('HitFeel: a hit is heard as the freeze starts, a block clanks, a KO rings t
   assert.equal(a.made.samples.length, 0, 'a fight across the map is out of earshot');
   feel.land(far1, me, 'kick', { damage: 9, ko: true });
   assert.ok(a.made.samples.some((s) => cueOf(s.file) === 'bell'), 'the KO rings the bell');
-  assert.ok(a.made.samples.some((s) => cueOf(s.file) === 'koCry') && a.made.samples.some((s) => cueOf(s.file) === 'thud' && s.at > 0.5), 'a cry, then the fall');
+  assert.ok(!a.made.samples.some((s) => cueOf(s.file) === 'koCry') && a.made.samples.some((s) => cueOf(s.file) === 'thud' && s.at > 0.5), 'no cry from a kick, but the fall');
   a.made.samples.length = 0;
   feel.swing(me, 'punch');
   assert.equal(a.made.samples.length, 1, 'your own swing whooshes');
