@@ -4,7 +4,7 @@
 //   and his screen dims with "KO'd by Mason"; the kill feed says "Mason KO'd Titus". Titus is back at the spawn
 //   in the same scene, blinking, and a punch in his safe time does nothing. Mason leads: a crown on his name tag.
 //   With a streak of 3, Mason's name tag shows it, small; Titus ending it earns 2 KOs and "Streak ended!".
-//   The scores show on a held Tab and behind the online count, not in the menu.
+//   The scores show on a held Tab and behind the leaderboard button, not in the menu.
 // Screenshots go to previews/match-*.png.
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE ?? 'playwright');
 import assert from 'node:assert/strict';
@@ -159,7 +159,7 @@ try {
   assert.equal(endedSnap.leader, ids.host);   // Mason's 3 still lead
   console.log('Streak: shown small on the name tag; ending it is worth 2 KOs and "Streak ended!"');
 
-  // The scores: on a held Tab, and on a click on the online count. The menu has none.
+  // The scores: on a held Tab, and on a click on its button. The menu has none.
   await wait(KO.respawn);
   await guest.keyboard.down('Tab');
   await wait(150);
@@ -169,7 +169,7 @@ try {
   await wait(100);
   assert.deepEqual(board, [['Mason', '3', '1'], ['Titus', '2', '1']]);
   assert.equal(await guest.evaluate(() => !!document.querySelector('.hud-board')), false, 'Tab let go hides the scores');
-  await guest.click('.hud-online');
+  await guest.click('.hud-scores');
   await wait(300);
   const opened = await guest.evaluate(() => document.querySelectorAll('.hud-dialog .board tbody tr').length);
   await guest.screenshot({ path: 'previews/match-leaderboard-guest.png' });
@@ -182,7 +182,7 @@ try {
   assert.deepEqual(await guest.evaluate(() => [!!document.querySelector('.pause'), !!document.querySelector('.board')]), [true, false], 'the menu has no scores');
   await guest.screenshot({ path: 'previews/match-menu-guest.png' });
   await guest.keyboard.press('Escape');
-  console.log('Scores: on a held Tab and behind the online count, not in the menu');
+  console.log('Scores: on a held Tab and behind the leaderboard button, not in the menu');
 
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({ passed: true }, null, 2));

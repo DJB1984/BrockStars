@@ -43,13 +43,41 @@
   align-items: flex-start;
   gap: 12px;
 }
-.hud-menu, .hud-online { pointer-events: auto; }
+.hud-menu, .hud-scores { pointer-events: auto; }
 .hud-menu .btn-face { gap: 10px; padding: 3px 12px 5px; font-size: 24px; }
 .hud-menu svg { filter: drop-shadow(0 2px 0 var(--ink)); }
-.hud-online .btn-face { gap: 9px; min-height: 28px; padding: 2px 10px 4px; font: 400 15px/1 var(--ui); letter-spacing: 0; text-transform: none; white-space: nowrap; }
-.hud-online svg { width: 21px; height: 15px; filter: none; }
-.hud-online b { font: 400 26px/0.8 var(--display); color: var(--amber); }
-.hud-online .hud-code { margin-right: 4px; letter-spacing: 0.14em; color: var(--white); }
+/* a small board with its name in neon; the leaderboard it opens says who's online */
+.hud-scores { display: grid; justify-items: center; margin: 0; padding: 9px 14px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.hud-scores .on-small { display: none; }
+.hud-scores:hover { filter: brightness(1.12); }
+.hud-scores:active { transform: translateY(var(--px)); }
+.hud-count { flex: none; text-align: center; font: 400 24px/20px var(--display); letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; color: #2ce8f5; }
+.hud-count b { font-weight: 400; color: #ffffff; }
+.hud-count .hud-code { margin-right: 8px; letter-spacing: 0.14em; color: #f6757a; }
+
+/* The basement's scoreboard: a dark slatted panel in a blue neon tube (the colors are the art's, palettes/game.json) */
+.neon-board {
+  border: 0;
+  border-radius: 0;
+  background: repeating-linear-gradient(180deg, #181425 0 4px, #262b44 4px 12px);
+  /* outside in: ink, then the tube's navy, cyan, navy */
+  box-shadow: inset 0 0 0 2px #181425, inset 0 0 0 4px #124e89, inset 0 0 0 5px #2ce8f5, inset 0 0 0 7px #124e89, 0 var(--px) 0 rgb(12 23 28 / 0.55);
+}
+.hud-scores.neon-board {
+  background: repeating-linear-gradient(180deg, #181425 0 2px, #262b44 2px 6px);
+  box-shadow: inset 0 0 0 1px #181425, inset 0 0 0 2px #124e89, inset 0 0 0 3px #2ce8f5, inset 0 0 0 4px #124e89, 0 var(--px) 0 rgb(12 23 28 / 0.55);
+}
+.neon-sign { display: block; max-width: 100%; }
+.neon-head { flex: none; position: relative; display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 44px; }
+.neon-title { min-width: 0; }
+.neon-title .neon-sign { width: min(100%, 315px); height: auto; }
+/* three cyan lamps either side of the name */
+.neon-head::before, .neon-head::after { content: ''; flex: none; width: 52px; height: 6px; background: repeating-linear-gradient(90deg, #2ce8f5 0 12px, transparent 12px 20px); }
+.is-scores .neon-head { padding-right: 44px; }
+.neon-close { position: absolute; right: 0; top: 0; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 2px solid #0099db; background: #181425; cursor: pointer; }
+.hud .neon-close { color: #2ce8f5; }
+.neon-close:hover { background: #124e89; }
+
 
 .hud-conduct {
   position: absolute;
@@ -78,7 +106,7 @@
 /* ---- the match: kill feed, KO screen, scores ------------------------------------------------------ */
 .hud-side { display: grid; justify-items: end; gap: 8px; }
 
-/* Under the online count, newest on top: ink strips with outlined names, each fading out at the end of its life. */
+/* Under the leaderboard button, newest on top: ink strips with outlined names, each fading out at the end of its life. */
 .kill-feed { display: grid; justify-items: end; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .kf-line {
   padding: 1px 8px 3px;
@@ -114,7 +142,7 @@
 .ko-secs { color: var(--white); }
 @keyframes ko-in { from { opacity: 0; } }
 
-/* The leaderboard: over the level while Tab is held, or opened from the online count. */
+/* The leaderboard: over the level while Tab is held, or opened from its button. */
 .hud-board {
   position: absolute;
   top: calc(var(--gt) + 62px);
@@ -130,35 +158,44 @@
 }
 /* the list scrolls, its column names and your row stay */
 .board-scroll {
-  --row: clamp(27px, 7.6vh, 40px);
-  --names: 26px;
+  --row: clamp(28px, 7.6vh, 40px);
+  --names: 28px;
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: var(--sage) var(--ink);
+  scrollbar-color: #0099db #181425;
 }
 .board-scroll.is-crowd { --row: 32px; }
 .hud .board-scroll:focus-visible { outline-offset: 0; }
-.board { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 17px; counter-reset: place; }
-.board thead th { position: sticky; top: 0; z-index: 2; height: var(--names); padding: 0 10px 4px; background: var(--pine); font: 400 18px/1 var(--display); color: var(--mist); text-transform: uppercase; text-align: right; }
+.board { width: 100%; border-collapse: separate; border-spacing: 0; font: 400 24px/1 var(--display); counter-reset: place; }
+.board thead th { position: sticky; top: 0; z-index: 2; height: var(--names); padding: 0 10px 2px; background: #181425; font: 400 22px/1 var(--display); letter-spacing: 0.06em; color: #2ce8f5; text-transform: uppercase; text-align: center; }
 .board thead th:first-child { text-align: left; }
-.board tbody tr { counter-increment: place; }
-.board tbody th, .board td { height: var(--row); padding: 0 10px; border-top: var(--px) solid var(--pine); background: var(--pine-deep); }
-.board tbody th { max-width: 0; width: 100%; font-weight: 400; text-align: left; }
+.board thead th:last-child { color: #f6757a; }
+.board tbody tr { counter-increment: place; --slat: #3a4466; --tab: #ff0044; }
+.board tbody tr:nth-child(even) { --slat: #262b44; --tab: #0099db; }
+.board tbody th, .board td { height: var(--row); padding: 0 10px; border-top: 2px solid #181425; background: var(--slat); }
+.board tbody th { max-width: 0; width: 100%; padding-left: 14px; font-weight: 400; text-align: left; color: #ffffff; box-shadow: inset 3px 0 0 var(--slat), inset 9px 0 0 var(--tab); }
 .board-who { display: flex; align-items: center; gap: 10px; }
-.board td { text-align: right; font: 400 28px/0.9 var(--display); }
-.board tr.is-me > * { position: sticky; top: var(--names); bottom: 0; z-index: 1; background: var(--amber); color: var(--ink); }
+.board td { padding: 0 6px 0 0; }
+.board tr.is-me > * { position: sticky; top: var(--names); bottom: 0; z-index: 1; }
+.board tbody tr.is-me { --slat: #124e89; --tab: #2ce8f5; }
+.board tbody tr.is-me th { color: #fee761; }
+/* the score's dark window, and its LEDs: cyan for KOs, pink for deaths */
+.led { position: relative; display: grid; place-items: center; width: 96px; height: calc(var(--row) - 6px); background: #181425; color: #2ce8f5; }
+.board td:last-child .led { color: #f6757a; }
+.led svg { height: 21px; }
+.is-crowd .led svg { height: 14px; }
+.led-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 /* their place, or the crown for the leader */
-.board-crown { flex: none; display: grid; place-items: center; width: 21px; font: 400 24px/0.9 var(--display); color: var(--mist); }
+.board-crown { flex: none; display: grid; place-items: center; width: 21px; color: #c0cbdc; }
 .board-crown:empty::before { content: counter(place); }
 .board tr.is-me .board-crown { color: inherit; }
 .board-crown svg { width: 21px; height: 15px; }
 .board-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.board-streak { flex: none; display: inline-flex; align-items: center; gap: 4px; font: 400 20px/1 var(--display); color: var(--cream); }
-.board tr.is-me .board-streak { color: inherit; }
+.board-streak { flex: none; display: inline-flex; align-items: center; gap: 4px; font: 400 20px/1 var(--display); color: #feae34; }
 .board-streak svg { width: 15px; height: 15px; }
-.hud .board-empty { padding: 20px 0; text-align: center; }
+.hud .board-empty { padding: 20px 0; text-align: center; background: #181425; }
 
 .hud-toast {
   position: absolute;
@@ -616,7 +653,11 @@
 @media (max-width: 640px) {
   .controls { grid-template-columns: 1fr; gap: 18px; }
   .hud-title { font-size: 44px; }
-  .is-scores .hud-title { font-size: min(11vw, 44px); }
+  .hud-scores { padding: 13px 12px; }
+  .hud-scores .on-wide { display: none; }
+  .hud-scores .on-small { display: block; }
+  .neon-head::before, .neon-head::after { display: none; }
+  .led { width: 60px; }
   .hud-menu .btn-face { font-size: 22px; padding: 2px 10px 4px; }
 }
 
@@ -640,11 +681,12 @@
   .hud-title { font-size: clamp(34px, 11vh, 44px); }
   .hud-close .btn-face { padding: 5px 7px 6px; }
   .hud-dialog { gap: 6px; max-height: calc(100% - 12px); padding: 4px 12px 8px; }
-  .board { font-size: 16px; }
-  .board td { font-size: 24px; }
-  .board-scroll { --names: 20px; }
+  .neon-title .neon-sign { width: 210px; }
+  .board { font-size: 20px; }
+  .board-scroll { --names: 22px; }
   .board-scroll.is-crowd { --row: 30px; }
-  .board thead th { padding-bottom: 3px; font-size: 16px; }
+  .board thead th { font-size: 18px; }
+  .led svg { height: 14px; }
 
   .pause { --row: clamp(44px, 13vh, 52px); --gap: 8px; --side: 20px; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr); }
   .pause-head { padding-top: max(8px, env(safe-area-inset-top)); padding-bottom: 2px; }

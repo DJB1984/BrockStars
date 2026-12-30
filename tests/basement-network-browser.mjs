@@ -145,14 +145,16 @@ try {
   for (const page of pages) assert.deepEqual(await page.evaluate(() => brockNet.combatState.ring), [await host.evaluate(() => brockNet.id)]);
   console.log('Loser respawned outside, no automatic rematch');
   for (const page of pages) {
-    const labels = await page.evaluate(() => pixelforgePlay.scene.children.list
-      .filter(o => o.name === 'scoreboard-player' && o.text).map(o => o.text));
-    assert.deepEqual(labels,['WestWing','RingsideFan','BlueJay']);
+    await page.click('.hud-scores');
+    assert.deepEqual(await page.locator('.is-scores .board-name').allTextContents(),['WestWing','RingsideFan','BlueJay']);
+    if (page === spectator) await page.screenshot({path:'previews/basement-scoreboard.png'});
+    await page.keyboard.press('Escape');
   }
-  await spectator.evaluate(() => pixelforgePlay.player.body.reset(205,326));
+  // The wall where the scoreboard hung is open floor now.
+  await spectator.evaluate(() => pixelforgePlay.player.body.reset(205,150));
   await spectator.waitForTimeout(450);
-  assert.ok(await spectator.evaluate(() => pixelforgePlay.scene.cameras.main.worldView.top < 42));
-  await spectator.screenshot({path:'previews/basement-scoreboard.png'});
+  assert.deepEqual(await spectator.evaluate(() => [pixelforgePlay.player.x, pixelforgePlay.player.y]),[205,150]);
+  await spectator.screenshot({path:'previews/basement-old-board-wall.png'});
   console.log('Player names and rankings synchronized on three clients');
   await place(host,650);
   await host.waitForFunction(() => pixelforgePlay.player.x > 792);

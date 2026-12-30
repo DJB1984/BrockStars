@@ -211,7 +211,7 @@ worth a bonus KO. The hit carries `ko`, every snapshot carries each fighter's `k
 hit a 250 ms freeze, the heavy spark and a big "KO!"; the body lies in its knockdown pose and fades out. The
 victim's screen dims with "KO'd by Mason". After `KO.respawn` (2 s) they're back at the level's spawn in the
 same scene, blinking and untouchable for `KO.safe` (1.5 s), which their own swing ends early. The HUD shows a
-kill feed under the online count, and the leaderboard when you tap that count or hold Tab; name tags carry a small
+kill feed under the leaderboard button (top right), and the leaderboard, with the online count, when you tap it or hold Tab; name tags carry a small
 crown for the leader and, small and dim beside the name, a streak of 3 or more. The tally lives on the host:
 when the hub's tab closes, the new hub starts everyone at zero.
 

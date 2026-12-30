@@ -1,7 +1,6 @@
 import { ShowerEffects } from '../showerEffects.js';
 import { RingsideBenches } from '../combat/RingsideBenches.js';
 import { DuelView } from '../combat/DuelView.js';
-import { addScoreboard } from '../combat/scoreboard.js';
 import { BASEMENT, CENTER, onMat, ringLimit } from '../combat/basementRing.js';
 import { StairTravel } from '../stairs.js';
 import Phaser from 'phaser';
@@ -65,7 +64,7 @@ const NAMES = new Map();
 // A KO (combat/match.js) lands harder (hitFeel.js), and the fighter goes down in the knockdown pose and fades
 // out while the screen dims and says who did it. KO.respawn later they're back at their fighter's spawn,
 // blinking and untouchable for KO.safe or until they swing.
-// Online the host credits each KO: a kill feed under the online count, and the session's scores behind it
+// Online the host credits each KO: a kill feed under the leaderboard button, and the session's scores behind it
 // and on a held Tab (the HUD), with a crown and KO streaks on the name tags (net/remotes.js).
 // Rooms (roomShadows.js) are dark from the hall, with whoever's inside hidden; from a room you see out.
 // Dev only: B toggles the hit/hurt boxes, and window.pixelforgePlay drives the game for `pixelforge play`.
@@ -104,7 +103,6 @@ export class Level extends Phaser.Scene {
     this.combat = null;
     this.duel = null;
     this.benches = null;
-    this.wallScores = null;
     this.scoresKey = null;
     this.inLobby = false;
     this.koed = null;        // { at }: down after a KO, until respawn()
@@ -127,8 +125,6 @@ export class Level extends Phaser.Scene {
     if (this.levelName === BASEMENT) {
       this.duel = new DuelView(this, net);
       this.benches = new RingsideBenches(this, net);
-      this.wallScores = addScoreboard(this);
-      this.pushScores(net.combatState.fighters, net.combatState.leader);
       this.ringBanner = this.add.text(CENTER, 151, '', {
         fontFamily: 'monospace', fontSize: '10px', color: '#ffffff', backgroundColor: '#181425',
         padding: { x: 6, y: 2 },
@@ -503,7 +499,7 @@ export class Level extends Phaser.Scene {
       kos: f.score.kos, falls: f.score.falls, streak: f.score.streak, me: id === net.id, leader: id === leader }))
       .sort((a, b) => b.kos - a.kos || a.falls - b.falls || a.name.localeCompare(b.name));
     const key = JSON.stringify(rows);
-    if (key !== this.scoresKey) { this.scoresKey = key; this.wallScores?.(rows); hud.set({ scores: rows }); }
+    if (key !== this.scoresKey) { this.scoresKey = key; hud.set({ scores: rows }); }
   }
 
   // Hit by someone you can't see (off the screen, or in a dark room): an arrow at the screen's edge points

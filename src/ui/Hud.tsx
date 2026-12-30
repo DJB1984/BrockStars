@@ -3,6 +3,7 @@ import { BLOCK, DODGE } from '../combat/rules.js';
 import { KO } from '../combat/match.js';
 import { hud, touch, actions, releaseTouch, type Basic, type DevCooldowns, type HudState, type HitArrow, type KillLine, type KnockedOut, type NetBadge, type ScoreRow, type TjDialog, type TouchButton } from './bridge';
 import { CROWN, FLAME, badgePixels } from './badges.js';
+import { neonSign, ledDigits } from './neon.js';
 import { installFrames } from './pixel';
 import { PauseStage } from './PauseStage';
 import { fighter } from '../fighters.js';
@@ -24,11 +25,11 @@ const DESKTOP_ATTACK_ORDER = {
 } as const;
 
 // The HUD over a level: the menu button (Esc) top left (a full-screen menu: Resume, Change fighter, Controls,
-// Full screen on and off, Volume, Leave game), who's online top right, and at the bottom every move as a keycap (Punch, Kick,
+// Full screen on and off, Volume, Leave game), the leaderboard's button top right, and at the bottom every move as a keycap (Punch, Kick,
 // Headbutt, Block, the Super) that stays pushed down until the move is back. A move pressed too early
 // wiggles its cap. A hit from someone you can't see flashes an arrow at the screen's edge, pointing at them.
-// Online, a kill feed runs under the online count. The leaderboard is its own screen: tap the online count, or
-// hold Tab. KO'd, the screen dims and says who did it until you're back.
+// Online, a kill feed runs under the leaderboard button. The leaderboard, with who's online, is its own screen in the basement's neon: tap
+// that button, or hold Tab. KO'd, the screen dims and says who did it until you're back.
 // On touch screens the bottom becomes the controls: a Brawl Stars movement circle on the left, the five
 // moves on the right, filling the same way as they come back.
 
@@ -98,7 +99,7 @@ export function Hud() {
             </button>
             {s.net.active && (
               <div className="hud-side">
-                <Online net={s.net} onOpen={() => setMenu('scores')} />
+                <BoardButton onOpen={() => setMenu('scores')} />
                 <KillFeed feed={s.feed} />
               </div>
             )}
@@ -114,8 +115,9 @@ export function Hud() {
           <Toast toast={s.toast} />
           <HitArrows arrow={s.hitArrow} />
           {board && !menu && s.net.active && (
-            <section className="hud-board px-panel" aria-label="Leaderboard">
-              <h2 className="hud-title">Leaderboard</h2>
+            <section className="hud-board neon-board" aria-label="Leaderboard">
+              <div className="neon-head"><NeonTitle /></div>
+              <Online net={s.net} />
               <Scoreboard rows={s.scores} />
             </section>
           )}
@@ -133,7 +135,7 @@ export function Hud() {
           )}
 
           {s.tjDialog && <TjConversation dialog={s.tjDialog} />}
-          {menu === 'scores' && s.net.active && !s.tjDialog && <Leaderboard rows={s.scores} onClose={() => setMenu(null)} />}
+          {menu === 'scores' && s.net.active && !s.tjDialog && <ScoreScreen rows={s.scores} net={s.net} onClose={() => setMenu(null)} />}
           {menu && menu !== 'scores' && !s.tjDialog && (
             <Menu
               character={s.character}
@@ -484,19 +486,37 @@ function Disc({ d, band }: { d: number; band?: boolean }) {
 
 // ---- top bar ---------------------------------------------------------------------------------------
 
-// Who's online, and the way into the leaderboard.
-function Online({ net, onOpen }: { net: NetBadge; onOpen: () => void }) {
+// The way into the leaderboard: a small board with its name in neon.
+function BoardButton({ onOpen }: { onOpen: () => void }) {
   return (
-    <button type="button" className="btn btn-pine btn-small hud-online" onClick={onOpen} aria-haspopup="dialog" title="Leaderboard">
-      <span className="btn-face">
-        <Badge rows={CROWN} label="Leaderboard" />
-        <span role="status" aria-live="polite">
-          {net.world || !net.room ? <><b>{net.count}</b> online</> : <><b className="hud-code">{net.room}</b> <b>{net.count}</b> here</>}
-        </span>
-      </span>
+    <button type="button" className="hud-scores neon-board" onClick={onOpen} aria-haspopup="dialog" aria-label="Leaderboard">
+      <span className="on-wide"><Neon /></span>
+      <span className="on-small"><Neon dot={2} colors={SMALL_TUBE} /></span>
     </button>
   );
 }
+
+// How many are in the game with you, on the leaderboard; in a private room, its code too.
+function Online({ net }: { net: NetBadge }) {
+  return (
+    <p className="hud-count" role="status" aria-live="polite">
+      {net.world || !net.room ? <><b>{net.count}</b> online</> : <>Room <b className="hud-code">{net.room}</b> <b>{net.count}</b> here</>}
+    </p>
+  );
+}
+
+// "LEADERBOARD" in the pink neon tubes of the basement's signs.
+const SMALL_TUBE = ['#68386c', '#ff0044', '#ffffff'];   // small letters: a tighter glow, or they fill in
+function Neon({ dot, colors }: { dot?: number; colors?: string[] }) {
+  const sign = neonSign('LEADERBOARD', dot, colors);
+  return (
+    <svg className="neon-sign" viewBox={`0 0 ${sign.width} ${sign.height}`} width={sign.width} height={sign.height} shapeRendering="crispEdges" role="img" aria-label="Leaderboard">
+      {sign.layers.map((l) => <path key={l.fill} fill={l.fill} d={l.d} />)}
+    </svg>
+  );
+}
+
+const NeonTitle = ({ id }: { id?: string }) => <h2 id={id} className="neon-title"><Neon /></h2>;
 
 // Each hit from someone off screen (or in a dark room): a red pixel arrow on the screen's edge, where the
 // line from you toward them leaves the screen, pointing out at them. It blinks and fades in under a second.
@@ -582,27 +602,28 @@ function KillFeed({ feed }: { feed: KillLine[] }) {
   );
 }
 
-// The leaderboard on its own: the online count opens it. A tap outside it, the X or Esc closes it.
-function Leaderboard({ rows, onClose }: { rows: ScoreRow[]; onClose: () => void }) {
+// The leaderboard on its own: its button opens it. A tap outside it, the X or Esc closes it.
+function ScoreScreen({ rows, net, onClose }: { rows: ScoreRow[]; net: NetBadge; onClose: () => void }) {
   const close = useRef<HTMLButtonElement>(null);
   useEffect(() => { close.current?.focus({ preventScroll: true }); }, []);
   return (
     <>
       <div className="hud-scrim" onPointerDown={onClose} aria-hidden="true" />
-      <section className="hud-dialog px-panel is-scores" role="dialog" aria-modal="true" aria-labelledby="scores-title" onKeyDown={dialogKeys}>
-        <div className="hud-dialog-head">
-          <h2 id="scores-title" className="hud-title">Leaderboard</h2>
-          <button ref={close} type="button" className="btn btn-pine hud-close" onClick={onClose} aria-label="Close leaderboard">
-            <span className="btn-face"><Icon name="close" size={3} /></span>
+      <section className="hud-dialog neon-board is-scores" role="dialog" aria-modal="true" aria-labelledby="scores-title" onKeyDown={dialogKeys}>
+        <div className="neon-head">
+          <NeonTitle id="scores-title" />
+          <button ref={close} type="button" className="neon-close" onClick={onClose} aria-label="Close leaderboard">
+            <Icon name="close" size={2} />
           </button>
         </div>
+        <Online net={net} />
         <Scoreboard rows={rows} />
       </section>
     </>
   );
 }
 
-// The session's scores, best first: each player's place, KOs and falls, the leader's crown, and a streak (dim, small)
+// The session's scores, best first: each player's place, KOs and deaths (LEDs), the leader's crown, and a streak (dim, small)
 // once someone has KO.streak KOs without falling. It's built for a crowd: past CROWD players the rows tighten,
 // the list scrolls under its column names, and your own row stays pinned in view.
 const CROWD = 8;
@@ -611,7 +632,7 @@ function Scoreboard({ rows }: { rows: ScoreRow[] }) {
   return (
     <div className={`board-scroll${rows.length > CROWD ? ' is-crowd' : ''}`} tabIndex={rows.length > CROWD ? 0 : undefined}>
     <table className="board">
-      <thead><tr><th scope="col">{rows.length > CROWD ? `${rows.length} players` : 'Player'}</th><th scope="col">KOs</th><th scope="col">Falls</th></tr></thead>
+      <thead><tr><th scope="col">{rows.length > CROWD ? `${rows.length} players` : 'Player'}</th><th scope="col">KOs</th><th scope="col">Deaths</th></tr></thead>
       <tbody>
         {rows.map((r) => (
           <tr key={r.id} className={[r.me && 'is-me', r.leader && 'is-leader'].filter(Boolean).join(' ') || undefined}>
@@ -620,13 +641,24 @@ function Scoreboard({ rows }: { rows: ScoreRow[] }) {
               <span className="board-name">{r.name}</span>
               {r.streak >= KO.streak && <span className="board-streak" title={`${r.streak} KO streak`}><Badge rows={FLAME} />{r.streak}</span>}
             </span></th>
-            <td>{r.kos}</td>
-            <td>{r.falls}</td>
+            <td><Led value={r.kos} /></td>
+            <td><Led value={r.falls} /></td>
           </tr>
         ))}
       </tbody>
     </table>
     </div>
+  );
+}
+
+// A number in LEDs on its dark window. The text itself is there for screen readers.
+function Led({ value }: { value: number }) {
+  const led = ledDigits(value);
+  return (
+    <span className="led">
+      <span className="led-text">{value}</span>
+      <svg viewBox={`0 0 ${led.width} ${led.height}`} shapeRendering="crispEdges" aria-hidden="true"><path fill="currentColor" d={led.d} /></svg>
+    </span>
   );
 }
 
