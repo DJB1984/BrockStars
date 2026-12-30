@@ -1,0 +1,34 @@
+{
+ "name": "brawl_neon",
+ "type": "prop",
+ "view": "topdown",
+ "size": [
+  384,
+  96
+ ],
+ "origin": [
+  0,
+  0
+ ],
+ "solid": false,
+ "ysort": false,
+ "palette": {
+  "K": "outline",
+  "N": "night",
+  "W": "white",
+  "B": "navy",
+  "U": "blue",
+  "C": "cyan",
+  "P": "plum",
+  "M": "magenta",
+  "H": "hot_pink",
+  "R": "salmon"
+ },
+ "animations": {
+  "idle": {
+   "frames": [
+    "idle"
+   ]
+  }
+ }
+}

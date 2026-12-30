@@ -58,11 +58,11 @@
   {
    "name": "ground",
    "rows": [
-    "                                                                                 CCCCCCCC                                                                ",
-    "                                   ABBBBBBBBABBBBBBBBABBBBBBBBABBBBBBBBABBBBBBBBBIkFFFFkIBBBBBABBBBBBBBBBBBBBBBBBBBBBBBBBBD                              ",
-    "                                   IFFFFFFFFIFFFFFFFFIFFFFFFFFIFFFFFFFFIFFFFFFFFFIkkkkkkIFFFFFIFFFFFFFFFFFFFFFFFFFFFFFFFFFI                              ",
-    "                                   IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIwwwwwwwwwIkkkkkkIwwwwwIwwwwwwwwwwwrrrrrrrrrrrrrrrrI                              ",
-    "                                   IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIwwwwwwwwwIkkkkkkIwwwwwIwwwwwwwwwwwrrrrrrrrrrrrrrrrI                              ",
+    "                                                                              CCCCCCC                                                                    ",
+    "                                   ABBBBBBBBABBBBBBBBABBBBBBBBABBBBBBBBABBBBBBIkFFFkIBBBBBBBBBABBBBBBBBBBBBBBBBBBBBBBBBBBBD                              ",
+    "                                   IFFFFFFFFIFFFFFFFFIFFFFFFFFIFFFFFFFFIFFFFFFIkkkkkIFFFFFFFFFIFFFFFFFFFFFFFFFFFFFFFFFFFFFI                              ",
+    "                                   IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIwwwwwwIkkkkkIwwwwwwwwwIwwwwwwwwwwwrrrrrrrrrrrrrrrrI                              ",
+    "                                   IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIwwwwwwIkkkkkIwwwwwwwwwIwwwwwwwwwwwrrrrrrrrrrrrrrrrI                              ",
     "                                   IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIwwwwwwwwwwwwwwwwwwwwwwIwwwwwwwwwwwrrrrrrrrrrrrrrrrI                              ",
     "                                   IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIwwwwwwwwwwwwwwwwwwwwwwIwwwwwwwwwwwrrrrrrrrrrrrrrrrI                              ",
     "                                   IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIwwwwwwwwwwwwwwwwwwwwwwIwwwwwwwwwwwrrrrrrrrrrrrrrrrI                              ",
@@ -74,8 +74,8 @@
     "                                   AFMrrrNFFAFMrrrNFFAFMrrrNFFAFMrrrNFFIwwwwwwwwwwwwwwwwwwwwwwcrrrrrrrrrrrrrrrrrrrssssssssI                              ",
     "                                  EccccccccccccccccccccccccccccccccccccwwwwwwwwwwwwwwwwwwwwwwwcrrrrrrrrrrrrrrrrrrrssssssssI                              ",
     "                                  EccccccccccccccccccccccccccccccccccccwwwwwwwwwwwwwwwwwwwwwwwcrrrrrrrrrrrrrrrrrrrssssssssI                              ",
-    "ABBBBBBBBABBBBBBBBABBBBBBBBABBBBBBBBDccccccccccccccccccccccccccccccccccACCCCCwwwwwwwwwACCCCCCCDCCCCCCCCCCCCCCCCCCCCCABBBBBBBBABBBBBBBBABBBBBBBBABBBBBBBBD",
-    "IFFFFFFFFIFFFFFFFFIFFFFFFFFIFFFFFFFFIcccABBBBBBBBBBBBBBBBBBBBBBBBBBBBBDcccccccccccccccIFFFFFFFABBBBBBBBBBBBBBBBBBBBBDFFFFFFFFIFFFFFFFFIFFFFFFFFIFFFFFFFFI",
+    "ABBBBBBBBABBBBBBBBABBBBBBBBABBBBBBBBDccccccccccccccccccccccccccccccccccwwwwwwwwwwwwwwwACCCCCCCDCCCCCCCCCCCCCCCCCCCCCABBBBBBBBABBBBBBBBABBBBBBBBABBBBBBBBD",
+    "IFFFFFFFFIFFFFFFFFIFFFFFFFFIFFFFFFFFIcccABBBBBBBBBBBBBBBBBBBBBBBBBBBBBDCCCCCCcccccccccIFFFFFFFABBBBBBBBBBBBBBBBBBBBBDFFFFFFFFIFFFFFFFFIFFFFFFFFIFFFFFFFFI",
     "IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIcccIFFFFFFFFFFFFFFFFFFFFFFFFFFFFFIcccccccccccccccIkkkkSSSIFFFFFFFFFFFFFFFFFFFFFIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrI",
     "IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIcccIbbbbbbbbbbbbbbbbbbbbbbbbbbbbbIcccccccccccccccIkkkkSSSIbbbbbbbbbbbbbbbbbbbbbIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrI",
     "IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIcccIbbbbbbbbbbbbbbbbbbbbbbbbbbbbbICCCCCDcccccccccIkkkkSSSIbbbbbbbbbbbbbbbbbbbbbIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrI",
@@ -103,14 +103,14 @@
     "IrrrrrrrrIkkkkSSSkkIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrIrrrrrrrIcccccccccccccccccIrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIkkkSSSkkIrrrrrrrrrrI",
     "IrrrrrrrrIkkkkSSSkkIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrIrrrrrrrIcccccccccccccccccIrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIkkkSSSkkIrrrrrrrrrrI",
     "IrrrrrrrrIkkkkSSSkkIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrIrrrrrrrIcccccccccccccccccIrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIkkkSSSkkIrrrrrrrrrrI",
-    "IrrrrrrrrIkkkkSSSkkIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrIrrrrrrrIccccccccccIccccccIrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIkkkSSSkkIrrrrrrrrrrI",
-    "IrrrrrrrrIkkkkSSSkkIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrIrrrrrrrIccccccccccIccccccIrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIkkkSSSkkIrrrrrrrrrrI",
-    "IrrrrrrrrIkkkkSSSkkIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrIrrrrrrrIccccccccccIccccccIrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIkkkSSSkkIrrrrrrrrrrI",
-    "IrrrrrrrrIkkkkSSSkkIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrIrrrrrrrIccccccccccIccccccIrrrrrrrHrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIkkkSSSkkIrrrrrrrrrrI",
-    "IrrrrrrrrIkkkkSSSkkIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrIrrrrrrrHccccccccccIccccccICCCCCCCErrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIkkkSSSkkIrrrrrrrrrrI",
-    "IrrrrrrrrIkkkkSSSkkIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrIrrrrrrrHCCCCCCCCCCIkkkkkkI       ACCCCCCCCACCCCCCCCACCCCCCCCACCCCCCCCIkkkkkkkkICCCCCCCCCCD",
-    "ACCCCCCCCIkkkkkkkkkICCCCCCCCACCCCCCCCACCCCCCCCACCCCCCCCACCCCCCGCCCCCCCD          IkkkkkkI                                           ACCCCCCCCD           ",
-    "         ACCCCCCCCCD                                                             CCCCCCCC                                                                ",
+    "IrrrrrrrrIkkkkSSSkkIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrIrrrrrrrIcccccccIcccccccccIrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIkkkSSSkkIrrrrrrrrrrI",
+    "IrrrrrrrrIkkkkSSSkkIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrIrrrrrrrIcccccccIcccccccccIrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIkkkSSSkkIrrrrrrrrrrI",
+    "IrrrrrrrrIkkkkSSSkkIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrIrrrrrrrIcccccccIcccccccccIrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIkkkSSSkkIrrrrrrrrrrI",
+    "IrrrrrrrrIkkkkSSSkkIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrIrrrrrrrIcccccccIcccccccccIrrrrrrrHrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIkkkSSSkkIrrrrrrrrrrI",
+    "IrrrrrrrrIkkkkSSSkkIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrIrrrrrrrHcccccccIcccccccccICCCCCCCErrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIkkkSSSkkIrrrrrrrrrrI",
+    "IrrrrrrrrIkkkkSSSkkIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrIrrrrrrrHCCCCCCCIkkkkkICCCI       ACCCCCCCCACCCCCCCCACCCCCCCCACCCCCCCCIkkkkkkkkICCCCCCCCCCD",
+    "ACCCCCCCCIkkkkkkkkkICCCCCCCCACCCCCCCCACCCCCCCCACCCCCCCCACCCCCCGCCCCCCCD       IkkkkkI                                               ACCCCCCCCD           ",
+    "         ACCCCCCCCCD                                                          CCCCCCC                                                                    ",
     "                                                                                                                                                         ",
     "                                                                                                                                                         "
    ]
@@ -119,8 +119,8 @@
    "name": "decor",
    "rows": [
     ".........................................................................................................................................................",
-    "......................................UVW......UVW......UVW......UVW......UVW............UVW......UVW.........UVW....UVW.................................",
-    "......................................XYZ......XYZ......XYZ......XYZ......XYZ......e..i..XYZ......XYZ.........XYZ....XYZ.................................",
+    "......................................UVW......UVW......UVW......UVW......UVW..........UVW........UVW.........UVW....UVW.................................",
+    "......................................XYZ......XYZ......XYZ......XYZ......XYZ..e...i...XYZ........XYZ.........XYZ....XYZ.................................",
     ".........................................................................................................................................................",
     ".........................................................................................................................................................",
     ".........................................................................................................................................................",
@@ -155,20 +155,20 @@
     ".........................................................................................................................................................",
     ".........................................................................................................................................................",
     "............a..d.......................................................................................................................a..d..............",
-    ".......................................................................wwwwwwwwwww........a..d...........................................................",
-    ".......................................................................wwwwwwwwwww.......................................................................",
-    ".......................................................................wwwwwwwwwww.......................................................................",
-    ".......................................................................wwwwwwwwwww.......................................................................",
-    ".......................................................................wwwwwwwwwww.......................................................................",
-    ".......................................................................wwwwwwwwwww.......................................................................",
-    ".......................................................................wwwwwwwwwww.......................................................................",
-    ".......................................................................wwwwwwwwwww.......................................................................",
-    ".......................................................................wwwwwwwwww........................................................................",
-    ".......................................................................wwwwwwwwww........................................................................",
-    ".......................................................................wwwwwwwwww........................................................................",
-    ".......................................................................wwwwwwwwww........................................................................",
-    ".......................................................................wwwwwwwwww........................................................................",
-    "...................................................................................e..i..................................................................",
+    ".......................................................................wwwwwww............a..d...........................................................",
+    ".......................................................................wwwwwww...........................................................................",
+    ".......................................................................wwwwwww...........................................................................",
+    ".......................................................................wwwwwww...........................................................................",
+    ".......................................................................wwwwwww...........................................................................",
+    ".......................................................................wwwwwww...........................................................................",
+    ".......................................................................wwwwwww...........................................................................",
+    ".......................................................................wwwwwww...........................................................................",
+    ".......................................................................wwwwwww...........................................................................",
+    ".......................................................................wwwwwww...........................................................................",
+    ".......................................................................wwwwwww...........................................................................",
+    ".......................................................................wwwwwww...........................................................................",
+    ".......................................................................wwwwwww...........................................................................",
+    "...............................................................................e...i.....................................................................",
     ".........................................................................................................................................................",
     ".........................................................................................................................................................",
     ".........................................................................................................................................................",
@@ -469,22 +469,22 @@
    {
     "prop": "couch",
     "at": [
-     1212,
+     1200,
      98
     ]
    },
    {
     "prop": "table",
     "at": [
-     1216,
+     1200,
      160
     ]
    },
    {
     "prop": "table",
     "at": [
-     1432,
-     196
+     1408,
+     160
     ]
    },
    {
@@ -555,7 +555,7 @@
     "name": "North entrance",
     "type": "landmark",
     "at": [
-     1360,
+     1304,
      38
     ],
     "prop": "brock1_doors",
@@ -1202,14 +1202,14 @@
    {
     "prop": "couch",
     "at": [
-     1208,
+     1192,
      672
     ]
    },
    {
     "prop": "table",
     "at": [
-     1208,
+     1192,
      746
     ]
    },
@@ -1225,7 +1225,7 @@
     "name": "South lounge",
     "type": "landmark",
     "at": [
-     1216,
+     1192,
      704
     ]
    },
@@ -1233,7 +1233,7 @@
     "name": "South entrance",
     "type": "landmark",
     "at": [
-     1360,
+     1304,
      838
     ],
     "prop": "brock1_doors",
@@ -1861,6 +1861,13 @@
     "props": {
      "direction": "down"
     }
+   },
+   {
+    "prop": "couch",
+    "at": [
+     1408,
+     98
+    ]
    },
    {
     "name": "spawn_bigred",

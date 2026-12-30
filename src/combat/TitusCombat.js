@@ -1,3 +1,4 @@
+import { duelSpec } from './basementRing.js';
 import { playFacing, pixelforgeBoxes } from '../../export/pixelforge.js';
 import { ATTACKS, BLOCK, BODY, DIRECTIONS, DODGE, ENRAGED, MASH, CombatRules, aimFacing, attackAnim, directionTo, attackOrigin, attackTargets, extendPath, pushSpeed } from './rules.js';
 import { GrappleHold, grapplePosition } from './grapple.js';
@@ -125,6 +126,8 @@ export class TitusCombat {
       update(time);
     };
     c.updateTopdown = (input) => {
+      const facing = scene.duel?.facing;
+      if (facing) input = { ...input, up: false, down: false };
       const now = scene.time.now, old = this.rules.attack;
       const wasBlocking = !!this.rules.block;
       // Face a newly pressed movement direction before starting an action.
@@ -132,6 +135,7 @@ export class TitusCombat {
         const dx = Number(input.right) - Number(input.left), dy = Number(input.down) - Number(input.up);
         if (dx || dy) c.facing = dx ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
       }
+      if (facing) c.facing = facing;
       const wasDodging = this.rules.dodge;
       this.rules.update(now, input, c.facing);
       if (this.rules.dud) sprite.emit('combat-dud', this.rules.dud);
@@ -147,7 +151,7 @@ export class TitusCombat {
         const spec = ATTACKS[this.rules.attack.name];
         const dx = Number(input.right) - Number(input.left), dy = Number(input.down) - Number(input.up);
         const held = [dx > 0 ? 'right' : dx < 0 ? 'left' : null, dy > 0 ? 'down' : dy < 0 ? 'up' : null].filter(Boolean);
-        const aim = aimFacing(sprite, this.opponents(), spec, held, this.walls);
+        const aim = scene.duel?.facing ?? aimFacing(sprite, this.opponents(), spec, held, this.walls);
         if (aim) { this.rules.attack.facing = aim; c.facing = aim; }
         this.struck.clear();
         this.path = [{ x: sprite.x, y: sprite.y }];
@@ -195,6 +199,10 @@ export class TitusCombat {
       } else {
         c.busy = null;
         move(input);
+        if (facing) {
+          c.facing = facing;
+          sprite.setFlipX(facing === 'left');
+        }
         // Keep diagonal movement at the same speed as cardinal movement.
         if (sprite.body.velocity.length() > c.opts.speed) sprite.body.velocity.normalize().scale(c.opts.speed);
       }
@@ -258,7 +266,8 @@ export class TitusCombat {
     updateBellowVisuals(this.scene, this.sprite, attack, Math.max(0, this.rules.stunUntil-now));
     updateEnragedTint(this.sprite, this.rules.isEnraged(now));
     if (!attack || !this.sprite.active || this.rules.health.value <= 0) { this.swing = null; return; }
-    const spec = this.rules.attackSpec(attack.name, now);
+    const base = this.rules.attackSpec(attack.name, now);
+    const spec = this.sprite.scene.duel?.facing ? duelSpec(base) : base;
     if (spec.self) return;
     if (spec.disarm) {
       const release = attack.start + spec.frames[0];

@@ -1,0 +1,33 @@
+{
+ "name": "brawl_floor",
+ "type": "prop",
+ "view": "topdown",
+ "size": [
+  1056,
+  624
+ ],
+ "origin": [
+  0,
+  0
+ ],
+ "solid": false,
+ "ysort": false,
+ "palette": {
+  "K": "outline",
+  "N": "night",
+  "D": "dark_slate",
+  "S": "slate",
+  "W": "white",
+  "B": "navy",
+  "C": "cyan",
+  "P": "plum",
+  "H": "hot_pink"
+ },
+ "animations": {
+  "idle": {
+   "frames": [
+    "idle"
+   ]
+  }
+ }
+}

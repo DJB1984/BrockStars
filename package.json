@@ -10,7 +10,7 @@
     "build": "vite build",
     "preview": "vite build && php -S 0.0.0.0:8002 -t dist",
     "package": "vite build && node tools/package-site.mjs",
-    "test": "node --test tests/controls.test.mjs tests/combat.test.mjs tests/net-combat.test.mjs tests/attack.test.mjs tests/bellow.test.mjs tests/walls.test.mjs tests/showers.test.mjs tests/hit-feel.test.mjs tests/fight-readable.test.mjs tests/match.test.mjs tests/sound.test.mjs tests/anand-throws.test.mjs tests/tj-unlock.test.mjs",
+    "test": "node --test tests/basement.test.mjs tests/controls.test.mjs tests/combat.test.mjs tests/net-combat.test.mjs tests/attack.test.mjs tests/bellow.test.mjs tests/walls.test.mjs tests/showers.test.mjs tests/hit-feel.test.mjs tests/fight-readable.test.mjs tests/match.test.mjs tests/sound.test.mjs tests/anand-throws.test.mjs tests/tj-unlock.test.mjs",
     "test:anand": "node tests/anand-throws-browser.mjs",
     "test:browser": "node tests/combat-browser.mjs",
     "test:takedown": "node tests/takedown-browser.mjs",
@@ -29,6 +29,8 @@
     "test:readable:multiplayer": "node tests/fight-readable-network-browser.mjs",
     "test:controls": "node tests/controls-browser.mjs",
     "test:controls:multiplayer": "node tests/controls-network-browser.mjs",
+    "test:duel-specials": "node tests/duel-specials-browser.mjs",
+    "test:basement": "node tests/basement-network-browser.mjs",
     "test:match": "node tests/match-network-browser.mjs"
   },
   "dependencies": {

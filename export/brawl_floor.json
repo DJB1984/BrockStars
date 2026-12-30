@@ -1,0 +1,100 @@
+{
+  "frames": {
+    "0": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1056,
+        "h": 624
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 1056,
+        "h": 624
+      },
+      "sourceSize": {
+        "w": 1056,
+        "h": 624
+      },
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "duration": 125,
+      "pixelforge": {
+        "hurt": [
+          [
+            0,
+            0,
+            1056,
+            624
+          ]
+        ],
+        "hit": []
+      }
+    }
+  },
+  "meta": {
+    "app": "pixelforge",
+    "version": "1.0",
+    "image": "brawl_floor.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 1056,
+      "h": 624
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "brawl_floor_idle",
+        "from": 0,
+        "to": 0,
+        "direction": "forward",
+        "color": "#000000ff"
+      }
+    ],
+    "layers": [],
+    "slices": [],
+    "pixelforge": {
+      "sprite": "brawl_floor",
+      "kind": "prop",
+      "view": "topdown",
+      "class": null,
+      "origin": [
+        0,
+        0
+      ],
+      "anchor": "feet",
+      "body": {
+        "x": 0,
+        "y": 0,
+        "w": 1056,
+        "h": 624
+      },
+      "animations": {
+        "brawl_floor_idle": {
+          "anim": "idle",
+          "loop": true,
+          "fps": 8.0,
+          "frames": 1
+        }
+      },
+      "prop": {
+        "layer": "world",
+        "scroll": 1.0,
+        "solid": false,
+        "footprint": [
+          0,
+          0,
+          1056,
+          624
+        ],
+        "ysort": true,
+        "tiles": null
+      }
+    }
+  }
+}

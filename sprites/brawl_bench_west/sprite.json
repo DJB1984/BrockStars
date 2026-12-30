@@ -1,0 +1,31 @@
+{
+ "name": "brawl_bench_west",
+ "type": "prop",
+ "view": "topdown",
+ "size": [
+  44,
+  90
+ ],
+ "origin": [
+  0,
+  0
+ ],
+ "solid": false,
+ "ysort": false,
+ "palette": {
+  "K": "outline",
+  "N": "night",
+  "S": "slate",
+  "L": "light_gray",
+  "H": "hot_pink",
+  "R": "salmon",
+  "X": "crimson"
+ },
+ "animations": {
+  "idle": {
+   "frames": [
+    "idle"
+   ]
+  }
+ }
+}

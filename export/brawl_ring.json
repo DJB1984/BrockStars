@@ -1,0 +1,100 @@
+{
+  "frames": {
+    "0": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 416,
+        "h": 304
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 416,
+        "h": 304
+      },
+      "sourceSize": {
+        "w": 416,
+        "h": 304
+      },
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "duration": 125,
+      "pixelforge": {
+        "hurt": [
+          [
+            5,
+            0,
+            407,
+            296
+          ]
+        ],
+        "hit": []
+      }
+    }
+  },
+  "meta": {
+    "app": "pixelforge",
+    "version": "1.0",
+    "image": "brawl_ring.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 416,
+      "h": 304
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "brawl_ring_idle",
+        "from": 0,
+        "to": 0,
+        "direction": "forward",
+        "color": "#000000ff"
+      }
+    ],
+    "layers": [],
+    "slices": [],
+    "pixelforge": {
+      "sprite": "brawl_ring",
+      "kind": "prop",
+      "view": "topdown",
+      "class": null,
+      "origin": [
+        0,
+        0
+      ],
+      "anchor": "feet",
+      "body": {
+        "x": 5,
+        "y": 0,
+        "w": 407,
+        "h": 296
+      },
+      "animations": {
+        "brawl_ring_idle": {
+          "anim": "idle",
+          "loop": true,
+          "fps": 8.0,
+          "frames": 1
+        }
+      },
+      "prop": {
+        "layer": "world",
+        "scroll": 1.0,
+        "solid": false,
+        "footprint": [
+          5,
+          0,
+          407,
+          296
+        ],
+        "ysort": true,
+        "tiles": null
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+ "name": "brawl_ring",
+ "type": "prop",
+ "view": "topdown",
+ "size": [
+  416,
+  304
+ ],
+ "origin": [
+  0,
+  0
+ ],
+ "solid": false,
+ "ysort": false,
+ "palette": {
+  "K": "outline",
+  "N": "night",
+  "S": "slate",
+  "G": "gray",
+  "L": "light_gray",
+  "W": "white",
+  "B": "navy",
+  "U": "blue",
+  "C": "cyan",
+  "H": "hot_pink",
+  "R": "salmon",
+  "X": "crimson"
+ },
+ "animations": {
+  "idle": {
+   "frames": [
+    "idle"
+   ]
+  }
+ }
+}

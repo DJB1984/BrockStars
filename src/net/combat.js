@@ -1,3 +1,4 @@
+import { BasementRing, duelSpec } from '../combat/basementRing.js';
 import { ShowerWorld, SHOWER } from '../showers.js';
 import { ATTACKS, CombatRules, DIRECTIONS, MASH, directionTo, attackOrigin, attackTargets, targetOrder, extendPath } from '../combat/rules.js';
 import { levelWalls } from '../combat/walls.js';
@@ -34,6 +35,7 @@ export function positionAt(history, t, current) {
 export class RoomCombat {
   constructor({ walls = levelWalls, cooldownsEnabled = () => true, random = Math.random } = {}) {
     this.fighters = new Map();
+    this.ring = new BasementRing();
     this.last = null;
     this.events = [];
     this.kos = [];
@@ -71,12 +73,17 @@ export class RoomCombat {
         f.level = position.level;
       }
     }
+    this.ring.sync(this.fighters, now);
   }
 
   command(id, command, now) {
     const f = this.fighters.get(id);
     if (!f?.present || !command || !Number.isSafeInteger(command.n) || command.n <= f.lastCommand) return;
     f.lastCommand = command.n;
+    if (this.ring.locked && this.ring.entrants.includes(id)) {
+      if (now < this.ring.starts) return;
+      command = { ...command, facing: this.ring.entrants[0] === id ? 'right' : 'left' };
+    }
     const r = f.rules;
     r.advanceEnraged(now);
     if (command.action === 'release') { f.blockHeld = false; if (r.block) r.endBlock(now); return; }
@@ -148,7 +155,7 @@ export class RoomCombat {
     const origin = { x, y };
     this.conductPulses.push({ ...origin, level: f.level, release });
     const candidates = [...this.fighters.values()].filter(other => other !== f && other.present
-      && other.level === f.level && other.rules.health.value > 0 && release >= other.safeUntil)
+      && this.ring.canHit(f.id, other.id) && other.level === f.level && other.rules.health.value > 0 && release >= other.safeUntil)
       .map(other => {
         const { x, y } = positionAt(other.history, release, other.position);
         return { fighter: other, x, y };
@@ -174,7 +181,7 @@ export class RoomCombat {
   advanceThrows(now) {
     this.anandThrows.update(now, {
       walls: this.walls,
-      targets: level => [...this.fighters.values()].filter(f => f.present && f.level === level
+      targets: (level, source) => [...this.fighters.values()].filter(f => f.present && this.ring.canHit(source, f.id) && f.level === level
         && f.rules.health.value > 0 && now >= f.safeUntil)
         .map(f => ({ id: f.id, life: f.life, x: f.position.x, y: f.position.y, invulnerable: now < (f.rules.invulnerableUntil ?? 0) })),
       hit: ({ target, source, kind, spec, from, at }) => this.damage(target.id, source, spec, from, now, kind, at),
@@ -235,7 +242,7 @@ export class RoomCombat {
       if (!f.hold) continue;
       const { hold, targetId, anchor, level, character } = f.hold;
       const victim = this.fighters.get(targetId);
-      if (!f.present || !victim?.present || f.level !== level || victim.level !== level || victim.rules !== hold.target || victim.rules.character !== character) hold.cancel(now);
+      if (!this.ring.canHit(id, targetId) || !f.present || !victim?.present || f.level !== level || victim.level !== level || victim.rules !== hold.target || victim.rules.character !== character) hold.cancel(now);
       const state = hold.update(now);
       if (state === 'holding') {
         Object.assign(f.position, anchor);
@@ -297,13 +304,14 @@ export class RoomCombat {
       if (a && !ATTACKS[a.name].self && !ATTACKS[a.name].projectile && !ATTACKS[a.name].disarm && f.present && f.rules.health.value > 0) {
         const frames = ATTACKS[a.name].frames, begin = a.start + frames[0], end = begin + frames[1];
         const contact = Math.max(begin, a.checked);
-        const spec = f.rules.attackSpec(a.name, contact);
+        const base = f.rules.attackSpec(a.name, contact);
+        const spec = this.ring.locked && this.ring.entrants.includes(id) ? duelSpec(base) : base;
         // Every snapshot from the wind-up on, so a lunge through someone between checks still lands.
         if (a.checked <= end) extendPath(a.path, f.position);
         // Intersect the whole tick interval so a 60ms punch cannot fall between 66ms snapshots.
         if (now >= begin && a.checked <= end) {
           const p = f.position;
-          const others = [...this.fighters].filter(([target, other]) => target!==id && other.present && !a.struck.has(target) && other.level===f.level && other.rules.health.value > 0 && now >= other.safeUntil && (!spec.hold || grabbable(other.rules, now)));
+          const others = [...this.fighters].filter(([target, other]) => target!==id && this.ring.canHit(id, target) && other.present && !a.struck.has(target) && other.level===f.level && other.rules.health.value > 0 && now >= other.safeUntil && (!spec.hold || grabbable(other.rules, now)));
           // Everyone where the attacker saw them (and a moment either side), or where they are now with no rewind.
           const found = new Map();
           for (const t of a.rewind ? [now - a.rewind, now - a.rewind - TOLERANCE, now - a.rewind + TOLERANCE] : [now]) {
@@ -362,7 +370,8 @@ export class RoomCombat {
     }]));
     const leader = leaderOf([...this.fighters].map(([id, f]) => [id, f.score]));
     const conductPulses = this.conductPulses.splice(0).map(({ release, ...pulse }) => ({ ...pulse, elapsed: now - release }));
-    return { fighters, hits: this.events.splice(0), kos: this.kos.splice(0), conductPulses, leader, showers: this.showers.levels,
+    if (this.kos.length) this.ring.sync(this.fighters, now);
+    return { fighters, ring: [...this.ring.entrants], duel: this.ring.snapshot(now), hits: this.events.splice(0), kos: this.kos.splice(0), conductPulses, leader, showers: this.showers.levels,
       showerActivations: this.showerActivations.splice(0),
       anandThrows: this.anandThrows.snapshot(now), cooldownsEnabled: this.cooldownsEnabled() };
   }

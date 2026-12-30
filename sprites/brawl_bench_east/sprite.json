@@ -1,0 +1,31 @@
+{
+ "name": "brawl_bench_east",
+ "type": "prop",
+ "view": "topdown",
+ "size": [
+  44,
+  90
+ ],
+ "origin": [
+  0,
+  0
+ ],
+ "solid": false,
+ "ysort": false,
+ "palette": {
+  "K": "outline",
+  "N": "night",
+  "S": "slate",
+  "L": "light_gray",
+  "B": "navy",
+  "U": "blue",
+  "C": "cyan"
+ },
+ "animations": {
+  "idle": {
+   "frames": [
+    "idle"
+   ]
+  }
+ }
+}

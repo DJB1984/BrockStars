@@ -1,0 +1,100 @@
+{
+  "frames": {
+    "0": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 44,
+        "h": 90
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 44,
+        "h": 90
+      },
+      "sourceSize": {
+        "w": 44,
+        "h": 90
+      },
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "duration": 125,
+      "pixelforge": {
+        "hurt": [
+          [
+            1,
+            0,
+            42,
+            89
+          ]
+        ],
+        "hit": []
+      }
+    }
+  },
+  "meta": {
+    "app": "pixelforge",
+    "version": "1.0",
+    "image": "brawl_bench_west.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 44,
+      "h": 90
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "brawl_bench_west_idle",
+        "from": 0,
+        "to": 0,
+        "direction": "forward",
+        "color": "#000000ff"
+      }
+    ],
+    "layers": [],
+    "slices": [],
+    "pixelforge": {
+      "sprite": "brawl_bench_west",
+      "kind": "prop",
+      "view": "topdown",
+      "class": null,
+      "origin": [
+        0,
+        0
+      ],
+      "anchor": "feet",
+      "body": {
+        "x": 1,
+        "y": 0,
+        "w": 42,
+        "h": 89
+      },
+      "animations": {
+        "brawl_bench_west_idle": {
+          "anim": "idle",
+          "loop": true,
+          "fps": 8.0,
+          "frames": 1
+        }
+      },
+      "prop": {
+        "layer": "world",
+        "scroll": 1.0,
+        "solid": false,
+        "footprint": [
+          1,
+          0,
+          42,
+          89
+        ],
+        "ysort": true,
+        "tiles": null
+      }
+    }
+  }
+}

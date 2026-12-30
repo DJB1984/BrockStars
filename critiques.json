@@ -1,5 +1,5 @@
 {
-  "next": 119,
+  "next": 121,
   "critiques": [
     {
       "id": 1,
@@ -1759,6 +1759,96 @@
       "note": "I removed the marked couch to the right of the north entrance."
     },
     {
+      "id": 107,
+      "status": "fixed",
+      "text": "Ok these door need to be centralized on the building right now are too far to the right. Please allign the center of the doors with the central axis of the building. This needs to be done to both the southern and northern doors",
+      "target": {
+        "asset": "brock1",
+        "level": true,
+        "region": [
+          1263,
+          693,
+          165,
+          170
+        ]
+      },
+      "created": "2026-12-24T19:09:37+00:00",
+      "updated": "2026-12-24T19:14:02+00:00",
+      "note": "Centered the north and south entrances on the building and moved the lounge furniture clear of both approaches."
+    },
+    {
+      "id": 108,
+      "status": "fixed",
+      "text": "That's not centered on the axis. Also there needs to be the same room with the couch to the left of the doors",
+      "target": {
+        "asset": "brock1",
+        "level": true,
+        "region": [
+          1162,
+          695,
+          139,
+          166
+        ]
+      },
+      "created": "2026-12-24T19:15:47+00:00",
+      "updated": "2026-12-24T19:17:41+00:00",
+      "note": "Aligned both entrances with the central hallway and mirrored the couches and tables on either side."
+    },
+    {
+      "id": 109,
+      "status": "fixed",
+      "text": "Can you remove the weird extra lounge here and restore the office?",
+      "target": {
+        "asset": "brock1",
+        "level": true,
+        "region": [
+          1350,
+          580,
+          192,
+          252
+        ]
+      },
+      "created": "2026-12-24T19:22:25+00:00",
+      "updated": "2026-12-24T19:24:03+00:00",
+      "note": "Restored the original southeast office and removed the extra seating to the right of the south doors."
+    },
+    {
+      "id": 110,
+      "status": "fixed",
+      "text": "This wall is unnecesary",
+      "target": {
+        "asset": "brock1",
+        "level": true,
+        "region": [
+          1328,
+          714,
+          59,
+          90
+        ]
+      },
+      "created": "2026-12-24T19:24:30+00:00",
+      "updated": "2026-12-24T19:25:13+00:00",
+      "note": "Removed the short wall on the right side of the south approach while keeping the exterior wall and office intact."
+    },
+    {
+      "id": 111,
+      "status": "fixed",
+      "text": "This walkway needs to be fixed, the wall needs to be aligned with the bathroom",
+      "target": {
+        "asset": "brock1",
+        "level": true,
+        "region": [
+          1118,
+          224,
+          138,
+          81
+        ]
+      },
+      "created": "2026-12-24T19:25:12+00:00",
+      "updated": "2026-12-24T19:26:05+00:00",
+      "note": "Moved the short wall down one tile to meet the bathroom corner and kept the walkway three tiles wide."
+    },
+    {
       "id": 112,
       "status": "fixed",
       "text": "OK this is the room where Titus and clayton are going to spawn. Titus will spawn in the top right and clayton in the bottom left",
@@ -1883,6 +1973,42 @@
       "created": "2026-12-24T20:19:59+00:00",
       "updated": "2026-12-24T20:29:09+00:00",
       "note": "After unlocking TJ, selecting him starts him in his apartment, and a KO returns him to the same spot."
+    },
+    {
+      "id": 119,
+      "status": "fixed",
+      "text": "Can we actually expand the whole basement to make it even bigger. I would like to put a big score board that displays all the characters KO's and Deaths with a similar Neon style to the BBB sign. I think we can put it on the top left",
+      "target": {
+        "asset": "brock_basement",
+        "level": true,
+        "region": [
+          23,
+          27,
+          691,
+          384
+        ]
+      },
+      "created": "2026-12-27T00:08:31+00:00",
+      "updated": "2026-12-27T00:14:07+00:00",
+      "note": "Expanded the basement and added a neon scoreboard in the upper left showing room-wide KOs and deaths for all eight fighters."
+    },
+    {
+      "id": 120,
+      "status": "fixed",
+      "text": "OK I would like for this to display the names of players not the name of the characters stats",
+      "target": {
+        "asset": "brock_basement",
+        "level": true,
+        "region": [
+          64,
+          27,
+          324,
+          258
+        ]
+      },
+      "created": "2026-12-27T00:18:15+00:00",
+      "updated": "2026-12-27T00:20:57+00:00",
+      "note": "The neon board now shows multiplayer names and each player's KO and death totals from the room scoreboard."
     }
   ]
 }

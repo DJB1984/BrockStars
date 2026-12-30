@@ -69,7 +69,7 @@ export class AnandThrows {
       const { source, level, kind, start, facing } = projectile;
       const distance = Math.min(ANAND_THROW.range, (now - start) * ANAND_THROW.speed / 1000);
       if (distance <= projectile.distance) continue;
-      const result = travel(projectile, distance, targets(level), walls(level));
+      const result = travel(projectile, distance, targets(level, source), walls(level));
       Object.assign(projectile, result.point, { distance: result.distance, landed: result.landed });
       if (!result.landed) continue;
       const { point, target } = result;
@@ -88,7 +88,7 @@ export class AnandThrows {
           if (!outcome.ko) this.burns.set(target.id, { source, level, life: target.life, next: at + ANAND_THROW.tickInterval, left: ANAND_THROW.burnTicks });
         }
       }
-      this.impacts.push({ id: projectile.id, level, kind, ...point, explosion });
+      this.impacts.push({ id: projectile.id, source, level, kind, ...point, explosion });
     }
     this.projectiles = this.projectiles.filter(projectile => !projectile.landed);
 
@@ -97,7 +97,7 @@ export class AnandThrows {
       const finish = Math.min(now, expires);
       const inside = new Set();
       const wall = walls(level);
-      for (const target of targets(level)) {
+      for (const target of targets(level, source)) {
         if (target.id === source || Math.hypot(target.x - puddle.x, target.y - puddle.y) > ANAND_THROW.puddleRadius
             || wallBetween(wall, puddle, target)) continue;
         inside.add(target.id);
@@ -122,7 +122,7 @@ export class AnandThrows {
     this.puddles = this.puddles.filter(puddle => now < puddle.expires);
 
     for (const [id, burn] of this.burns) {
-      const target = targets(burn.level).find(candidate => candidate.id === id && candidate.life === burn.life);
+      const target = targets(burn.level, burn.source).find(candidate => candidate.id === id && candidate.life === burn.life);
       if (!target) { this.burns.delete(id); continue; }
       while (burn.left && burn.next <= now) {
         const outcome = hit({ target, source: burn.source, kind: 'burn', from: null,
@@ -137,8 +137,8 @@ export class AnandThrows {
 
   snapshot(now) {
     return {
-      projectiles: this.projectiles.map(({ id, kind, level, x, y, facing, distance }) => ({ id, kind, level, x, y, facing, distance })),
-      puddles: this.puddles.map(({ id, level, x, y, expires }) => ({ id, level, x, y, left: expires - now })),
+      projectiles: this.projectiles.map(({ id, source, kind, level, x, y, facing, distance }) => ({ id, source, kind, level, x, y, facing, distance })),
+      puddles: this.puddles.map(({ id, source, level, x, y, expires }) => ({ id, source, level, x, y, left: expires - now })),
       burns: [...this.burns].map(([id, { level }]) => ({ id, level })),
       impacts: this.impacts.splice(0),
     };

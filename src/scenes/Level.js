@@ -1,4 +1,8 @@
 import { ShowerEffects } from '../showerEffects.js';
+import { RingsideBenches } from '../combat/RingsideBenches.js';
+import { DuelView } from '../combat/DuelView.js';
+import { addScoreboard } from '../combat/scoreboard.js';
+import { BASEMENT, CENTER, onMat, ringLimit } from '../combat/basementRing.js';
 import { StairTravel } from '../stairs.js';
 import Phaser from 'phaser';
 import { PIXELFORGE_INDEX, pixelforgeLevel, enablePixelforgeHits, drawPixelforgeBoxes, installPixelforgePlay, pixelforgeFeel, pixelforgeDialog,
@@ -97,6 +101,10 @@ export class Level extends Phaser.Scene {
 
   create() {
     this.combat = null;
+    this.duel = null;
+    this.benches = null;
+    this.wallScores = null;
+    this.scoresKey = null;
     this.inLobby = false;
     this.koed = null;        // { at }: down after a KO, until respawn()
     this.safeUntil = this.invulnerableUntil = this.respawnSafeUntil === undefined ? 0
@@ -115,6 +123,18 @@ export class Level extends Phaser.Scene {
     });
     this.showers = new ShowerEffects(this);
     this.stairs.create(this.arrivingByStairs);
+    if (this.levelName === BASEMENT) {
+      this.duel = new DuelView(this, net);
+      this.benches = new RingsideBenches(this, net);
+      this.wallScores = addScoreboard(this);
+      this.pushScores(net.combatState.fighters, net.combatState.leader);
+      this.ringBanner = this.add.text(CENTER, 151, '', {
+        fontFamily: 'monospace', fontSize: '10px', color: '#ffffff', backgroundColor: '#181425',
+        padding: { x: 6, y: 2 },
+      }).setOrigin(0.5).setDepth(1000);
+      this.events.on('postupdate', this.updateRing, this);
+      this.events.once('shutdown', () => this.events.off('postupdate', this.updateRing, this));
+    }
     this.tjApartment = new TjApartment(this);
     if (player && this.character !== 'tj') tjUnlock.visitFloor(this.levelName);
     this.feel = pixelforgeFeel(this);
@@ -154,7 +174,7 @@ export class Level extends Phaser.Scene {
       action();
     };
     on(this.input.keyboard, 'keydown-E', keyPress(() => {
-      if (!this.tjApartment.interact() && !this.stairs.interact()) this.showers.interact();
+      if (!this.benches?.interact() && !this.tjApartment.interact() && !this.stairs.interact()) this.showers.interact();
     }));
     on(this.input.keyboard, 'keydown-UP', keyPress(() => this.stairs.choose('up')));
     on(this.input.keyboard, 'keydown-DOWN', keyPress(() => this.stairs.choose('down')));
@@ -185,12 +205,12 @@ export class Level extends Phaser.Scene {
       const hittable = () => this.actors.filter((a) => a.hit && a.sprite.active).map((a) => a.sprite);
       if (FIGHTER_IDS.includes(this.character)) {
         this.combat = new TitusCombat(this, player, { health: playerHealth, targets: hittable, cooldownsEnabled: () => net.cooldownsEnabled,
-          acceptsInput: () => !this.stairs.active && !this.tjApartment.dialog,
+          acceptsInput: () => !this.benches?.seat && !this.duel?.frozen && !this.stairs.active && !this.tjApartment.dialog,
           onLaunch: (...args) => this.throwEffects.launch(...args),
           onConduct: (pulse) => this.marks.conductPulse(pulse),
           onHit: (target, move, result) => this.hitFeel.land(player, target, move, result),
           onWhiff: (sprite, move, facing) => this.hitFeel.whiff(sprite, move, facing),
-          others: () => this.remotes.sprites(),
+          others: () => this.remotes.sprites().filter(s => !this.duel || this.duel.canHit(s.netId)),
           onPredict: (other, move) => this.predictHit(other, move) });
         this.marks.follow(this.combat);
         on(player, 'pixelforge-attack', () => {
@@ -325,13 +345,30 @@ export class Level extends Phaser.Scene {
     }
   }
 
+  updateRing() {
+    const p = this.level.player;
+    if (!p?.active) return;
+    const entrants = net.active ? net.combatState.ring ?? [] : [];
+    const locked = entrants.length === 2;
+    this.benches.update();
+    this.duel.update();
+    if (locked && !this.koed && !entrants.includes(net.id)) {
+      const { x, y } = ringLimit(p, entrants.includes(net.id));
+      if (x !== p.x || y !== p.y) p.body.reset(x, y);
+    }
+    this.ringBanner.setText(!net.active ? 'OPEN RING  /  JOIN MULTIPLAYER TO DUEL'
+      : locked ? 'LIVE  /  LOCKED UNTIL KO'
+      : onMat(p) || entrants.length ? '1 / 2  •  WAITING FOR A CHALLENGER'
+      : 'ENTER THE RING  /  FIRST TWO FIGHT TO KO');
+  }
+
   update(time, delta) {
     if (!net.active) playerHealth.update(delta);
     this.pushHud();
     for (const a of this.actors) a.update?.(time);
     const p = this.level.player;
     if (net.active && p?.active) {
-      net.setLocal({ name: net.name, char: this.character, level: this.levelName, x: Math.round(p.x * 10) / 10,
+      net.setLocal({ seat: this.benches?.seat?.id, name: net.name, char: this.character, level: this.levelName, x: Math.round(p.x * 10) / 10,
                      y: Math.round(p.y * 10) / 10, anim: p.anims.currentAnim?.key ?? null, flip: p.flipX,
                      ...(this.combat?.rules.dodge ? { dodge: this.combat.rules.dodge.start } : {}) });
     }
@@ -459,7 +496,7 @@ export class Level extends Phaser.Scene {
       kos: f.score.kos, falls: f.score.falls, streak: f.score.streak, me: id === net.id, leader: id === leader }))
       .sort((a, b) => b.kos - a.kos || a.falls - b.falls || a.name.localeCompare(b.name));
     const key = JSON.stringify(rows);
-    if (key !== this.scoresKey) { this.scoresKey = key; hud.set({ scores: rows }); }
+    if (key !== this.scoresKey) { this.scoresKey = key; this.wallScores?.(rows); hud.set({ scores: rows }); }
   }
 
   // Hit by someone you can't see (off the screen, or in a dark room): an arrow at the screen's edge points
@@ -536,6 +573,7 @@ export class Level extends Phaser.Scene {
   async openLobby({ session }) {
     const player = this.level.player;
     if (this.inLobby || this.stairs.active || !player) return;
+    this.benches?.stand();
     this.inLobby = true;
     this.tjApartment.closeDialog();
     const room = net.room, at = [player.x, player.y];

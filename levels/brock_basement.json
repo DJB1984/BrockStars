@@ -21,29 +21,52 @@
   {
    "name": "ground",
    "rows": [
-    "                                        ",
-    "                                        ",
-    "                                        ",
-    "   ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBD   ",
-    "   IFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFI   ",
-    "   IkkkkkkkkkkkkkISSISSSIkkkkkkkkkkkI   ",
-    "   IkkkkkkkkkkkkkISSISSSIkkkkkkkkkkkI   ",
-    "   IkkkkkkkkkkkkkISSISSSIkkkkkkkkkkkI   ",
-    "   IkkkkkkkkkkkkkISSISSSIkkkkkkkkkkkI   ",
-    "   IkkkkkkkkkkkkkISSISSSIkkkkkkkkkkkI   ",
-    "   IkkkkkkkkkkkkkISSISSSIkkkkkkkkkkkI   ",
-    "   IkkkkkkkkkkkkkISSISSSIkkkkkkkkkkkI   ",
-    "   IkkkkkkkkkkkkkIkkQkkkIkkkkkkkkkkkI   ",
-    "   IkkkkkkkkkkkkkcccccccckkkkkkkkkkkI   ",
-    "   IkkkkkkkkkkkkkcccccccckkkkkkkkkkkI   ",
-    "   IkkkkkkkkkkkkkcccccccckkkkkkkkkkkI   ",
-    "   IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkI   ",
-    "   IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkI   ",
-    "   IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkI   ",
-    "   ICCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCI   ",
-    "                                        ",
-    "                                        ",
-    "                                        "
+    "                                                                        ",
+    "                                                                        ",
+    "  ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBD  ",
+    "  IFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFI  ",
+    "  IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkISSSSSIkkkkkkkkI  ",
+    "  IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkISSSSSIkkkkkkkkI  ",
+    "  IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkISSSSSIkkkkkkkkI  ",
+    "  IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkISSSSSIkkkkkkkkI  ",
+    "  IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkISSSSSIkkkkkkkkI  ",
+    "  IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkISSSSSIkkkkkkkkI  ",
+    "  IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkI  ",
+    "  IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkI  ",
+    "  IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkI  ",
+    "  IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkI  ",
+    "  IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkI  ",
+    "  IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkI  ",
+    "  IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkI  ",
+    "  IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkI  ",
+    "  IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkI  ",
+    "  IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkI  ",
+    "  IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkI  ",
+    "  IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkI  ",
+    "  IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkI  ",
+    "  IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkI  ",
+    "  IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkI  ",
+    "  IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkI  ",
+    "  IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkI  ",
+    "  IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkI  ",
+    "  IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkI  ",
+    "  IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkI  ",
+    "  IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkI  ",
+    "  IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkI  ",
+    "  IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkI  ",
+    "  IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkI  ",
+    "  IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkI  ",
+    "  IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkI  ",
+    "  IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkI  ",
+    "  IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkI  ",
+    "  IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkI  ",
+    "  IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkI  ",
+    "  IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkI  ",
+    "  IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkI  ",
+    "  IkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkI  ",
+    "  ICCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCI  ",
+    "                                                                        ",
+    "                                                                        "
    ]
   }
  ],
@@ -53,21 +76,77 @@
     "name": "player",
     "type": "spawn",
     "at": [
-     328,
-     256
+     840,
+     376
     ]
    },
    {
     "name": "basement_stairs",
     "type": "stairs",
     "at": [
-     328,
-     215
+     920,
+     168
     ],
     "to": "brock1",
     "props": {
      "direction": "up"
     }
+   },
+   {
+    "prop": "brawl_floor",
+    "at": [
+     48,
+     64
+    ]
+   },
+   {
+    "prop": "brawl_neon",
+    "at": [
+     384,
+     42
+    ]
+   },
+   {
+    "prop": "brawl_scoreboard",
+    "at": [
+     80,
+     42
+    ]
+   },
+   {
+    "prop": "brawl_ring",
+    "at": [
+     368,
+     248
+    ]
+   },
+   {
+    "prop": "brawl_bench_west",
+    "at": [
+     268,
+     284
+    ]
+   },
+   {
+    "prop": "brawl_bench_west",
+    "at": [
+     268,
+     434
+    ]
+   },
+   {
+    "prop": "brawl_bench_east",
+    "at": [
+     840,
+     284
+    ]
+   },
+   {
+    "prop": "brawl_bench_east",
+    "at": [
+     840,
+     434
+    ]
    }
   ]
  },
