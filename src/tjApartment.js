@@ -2,7 +2,7 @@ import { playFacing } from '../export/pixelforge.js';
 import { state } from './game.js';
 import { tjUnlock } from './tjUnlock.js';
 import { hud } from './ui/bridge.ts';
-import { doorOpen, uiSound } from './sound.js';
+import { play, uiSound } from './sound.js';
 
 const DOOR_REACH = 22, TALK_REACH = 24;
 const MEETING = [
@@ -55,7 +55,7 @@ export class TjApartment {
       else this.show({ kind: 'meeting', text: MEETING[0], last: false });
     } else if (tjUnlock.canEnter) {
       this.open = true;
-      doorOpen(this.scene);
+      play(this.scene, 'door');
       this.door.body.enable = false;
       this.door.setVisible(false);
       this.prompt.setVisible(false);

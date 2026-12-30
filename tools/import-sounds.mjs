@@ -6,9 +6,10 @@
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SOUND_FILES } from '../src/sound.js';
+import { SOUND_FILES as ALL } from '../src/sound.js';
 
 const OUT = fileURLToPath(new URL('../src/sounds/', import.meta.url));
+const SOUND_FILES = ALL.filter((name) => !existsSync(join(OUT, `${name}.mp3`)));   // those are cut-sounds.mjs's
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE ?? 'playwright');
 const found = new Map(process.argv.slice(2).flatMap((dir) => readdirSync(dir, { recursive: true })
   .filter((f) => f.endsWith('.ogg')).map((f) => [f.split(/[\\/]/).pop().slice(0, -4), join(dir, f)])));

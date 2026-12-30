@@ -107,13 +107,6 @@
     ]
    },
    {
-    "prop": "brawl_scoreboard",
-    "at": [
-     80,
-     42
-    ]
-   },
-   {
     "prop": "brawl_ring",
     "at": [
      368,

@@ -1,6 +1,7 @@
 import { ANAND_THROW, AnandThrows } from './anandThrows.js';
 import { DIRECTIONS } from './rules.js';
 import { levelWalls, wallBetween } from './walls.js';
+import { hearing, landThrow } from '../sound.js';
 
 const ATLAS = 'anand_objects';
 const EMPTY = { projectiles: [], puddles: [], burns: [], impacts: [] };
@@ -48,6 +49,7 @@ export class AnandThrowEffects {
   addImpacts(impacts) {
     for (const impact of impacts) {
       if (impact.level !== this.level || !this.visible(impact.x, impact.y)) continue;
+      landThrow(this.scene, impact, hearing(this.scene, impact));
       const image = this.scene.add.image(impact.x, impact.y - 9, ATLAS, impact.kind).setDepth(impact.y + 2);
       this.bursts.push({ ...impact, image, start: this.scene.time.now });
     }

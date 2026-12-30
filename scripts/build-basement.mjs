@@ -41,7 +41,6 @@ for(let x of [6,1037]){
  }
 }
 box(816,0,112,128,'.');
-box(32,0,288,202,'.');
 box(336,0,384,74,'.');
 save('brawl_floor',[48,64]);
 
@@ -66,32 +65,6 @@ for(let i=0;i<3;i++)for(let j=0;j<22;j++)for(let x of [24,334]){
 letters('BROCK BASEMENT',192,13,3,'BUC');
 letters('BRAWLERS',189,41,6,'PMHRW',1);
 save('brawl_neon',[CENTER-192,42]);
-// The art carries the labels in Pixel Forge. Phaser draws live player names and digits.
-Object.assign(font,{
- P:'1e11111e101010',D:'1e11111111111e',F:'1f10101e101010',G:'0f10101711110f',H:'1111111f111111',
- I:'1f04040404041f',J:'0702020212120c',U:'1111111111110e',Y:'11110a04040404',0:'0e11111111110e',
-});
-canvas(288,224);
-box(0,0,288,224,'K');
-for(let y=4;y<42;y+=6)box(4,y,280,4,'N');
-for(const y of [4,217]){box(6,y,276,3,'B');box(6,y+1,276,1,'C')}
-for(const x of [4,281]){box(x,6,3,212,'B');box(x+1,6,1,212,'C')}
-letters('SCOREBOARD',142,12,3,'PMHRW',1);
-for(const x of [20,231])for(let i=0;i<3;i++)box(x+i*13,20,8,4,'C');
-letters('PLAYER',68,41,2,'BC');
-letters('KOS',171,41,2,'BC');
-letters('DEATHS',237,41,2,'PR');
-for(let i=0;i<8;i++){
- const y=60+19*i;
- box(12,y,264,18,i%2?'N':'D');
- box(14,y+2,3,14,i%2?'U':'H');
- for(const x of [171,237]){
-  box(x-29,y+1,58,16,'K');
- }
-}
-save('brawl_scoreboard',[80,42],{solid:true,footprint:[0,0,288,224]});
-
-
 // Raised ring, colored turnbuckles, three tensioned ropes, canvas and apron.
 canvas(416,304);
 box(6,44,404,246,'N');box(10,35,396,250,'K');

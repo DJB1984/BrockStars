@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
-import { CUES, HEAR, PITCH, SOUND_FILES, audibility, soundKey, uiSound, music, SONGS, songLoop, hearing, hitSound, whoosh, clank, koSting, setSound, soundSettings, onSound, followSoundSettings } from '../src/sound.js';
+import { CUES, HEAR, PITCH, SOUND_FILES, audibility, soundKey, uiSound, music, SONGS, songLoop, cryOut, landThrow, showerWater, hearing, hitSound, whoosh, clank, koSting, setSound, soundSettings, onSound, followSoundSettings } from '../src/sound.js';
+import { ATTACKS } from '../src/combat/rules.js';
 import { HitFeel } from '../src/combat/hitFeel.js';
 import { Footsteps, surfaceAt } from '../src/footsteps.js';
 
@@ -56,18 +57,18 @@ test('hearing() measures from this player and asks the rooms', () => {
 
 const cueOf = (file) => Object.keys(CUES).find((name) => CUES[name].files.includes(file));
 
-test('every cue has its recordings in src/sounds, in both formats, and nothing unused ships', () => {
+test('every cue has its recordings in src/sounds, for every browser, and nothing unused ships', () => {
   const files = readdirSync(new URL('../src/sounds/', import.meta.url)).sort();
-  assert.deepEqual(files, SOUND_FILES.flatMap((f) => [`${f}.ogg`, `${f}.wav`]).sort());
+  assert.deepEqual(files, SOUND_FILES.flatMap((f) => (files.includes(`${f}.mp3`) ? [`${f}.mp3`] : [`${f}.ogg`, `${f}.wav`])).sort());
 });
 
 test('each move has its own hit sound, never the same take twice running, with the pitch varied', () => {
-  const sigs = ['punch', 'kick', 'headbutt', 'takedown', 'pizza', 'macbook'].map((move) => {
+  const sigs = ['punch', 'kick', 'headbutt', 'takedown'].map((move) => {
     const a = fakeAudio(); hitSound(a, move, 1);
     assert.ok(a.made.samples.length > 0, `${move} makes a sound`);
     return a.made.samples.map((s) => `${cueOf(s.file)}@${CUES[cueOf(s.file)].rate ?? 1}`).join('+');
   });
-  assert.equal(new Set(sigs).size, 6, sigs.join(', '));
+  assert.equal(new Set(sigs).size, 4, sigs.join(', '));
   const a = fakeAudio();
   for (let i = 0; i < 30; i++) hitSound(a, 'punch', 1);
   const { samples } = a.made;
@@ -122,15 +123,43 @@ test('the menus play through Phaser\'s manager, and the press that unlocks the a
   stop();
 });
 
-test('a whoosh starts with the wind-up, lines up with a late swing, and is skipped once the strike is over', () => {
-  const a = fakeAudio(); whoosh(a, 'kick', 1);
-  assert.equal(a.made.noises.length, 1);
-  const late = fakeAudio(); whoosh(late, 'kick', 1, 100);
-  assert.equal(late.made.noises.length, 1, 'still in its wind-up');
-  const over = fakeAudio(); whoosh(over, 'kick', 1, 10000);
-  assert.equal(over.made.noises.length, 0);
-  const bellow = fakeAudio(); whoosh(bellow, 'bellow', 1);
-  assert.equal(bellow.made.tones[0][0], 'sawtooth', 'the Bellow rumbles');
+test('a swish peaks as the strike starts, also for a late swing, and is skipped once the strike is over', () => {
+  const heard = (move, elapsed) => { const a = fakeAudio(); whoosh(a, move, 1, elapsed); return a.made.samples.map((s) => [cueOf(s.file), Math.round(s.at * 1000)]); };
+  const [windup] = ATTACKS.kick.frames;
+  assert.deepEqual(heard('kick'), [['swish', windup - 30]]);
+  assert.deepEqual(heard('kick', 50), [['swish', windup - 80]], 'an online swing, 50 ms late');
+  assert.deepEqual(heard('kick', 10000), []);
+  assert.deepEqual(heard('guzzle').map(([cue]) => cue), ['can', 'gulp', 'gulp']);
+  assert.deepEqual(heard('guzzle', 300).map(([cue]) => cue), ['gulp', 'gulp'], 'the can is already open');
+  for (const move of Object.keys(ATTACKS)) assert.ok(heard(move).length, `${move} is heard`);
+});
+
+test('voices: a KO always cries out, a punch only sometimes, and each fighter in their own pitch', () => {
+  const a = fakeAudio(), rates = (who) => { a.made.samples.length = 0; for (let i = 0; i < 60; i++) cryOut(a, who, 'kick'); return a.made.samples.reduce((n, s) => n + s.rate, 0) / 60; };
+  assert.ok(Math.abs(rates('titus') - rates('mason')) > 0.02);
+  a.made.samples.length = 0;
+  for (let i = 0; i < 200; i++) cryOut(a, 'titus', 'punch');
+  assert.ok(a.made.samples.length > 30 && a.made.samples.length < 120);
+  a.made.samples.length = 0; cryOut(a, 'titus', 'punch', 1, true);
+  assert.equal(cueOf(a.made.samples[0].file), 'koCry');
+});
+
+test('a throw is heard as it lands, and booms if it explodes', () => {
+  const heard = (impact) => { const a = fakeAudio(); landThrow(a, impact); return a.made.samples.map((s) => cueOf(s.file)); };
+  assert.deepEqual(heard({ kind: 'soda' }), ['splash']);
+  assert.deepEqual(heard({ kind: 'pizza' }), ['splat']);
+  assert.deepEqual(heard({ kind: 'macbook', explosion: true }), ['crash', 'boom']);
+});
+
+test('the showers run while one is in earshot, once, and stop', () => {
+  const a = fakeAudio(), made = [];
+  a.ctx.createGain = () => ({ gain: { value: 0, setTargetAtTime(v) { this.target = v; } }, connect: (n) => n });
+  a.ctx.createBufferSource = () => { const s = { connect: (n) => n, start() {}, stop() { this.stopped = true; } }; made.push(s); return s; };
+  a.sound.game.cache.audio.set(soundKey('shower'), { sampleRate: 8000, numberOfChannels: 0 });
+  showerWater(a, 0); assert.equal(made.length, 0);
+  showerWater(a, 1); showerWater(a, 0.5);
+  assert.equal(made.length, 1); assert.ok(made[0].loop && !made[0].stopped);
+  showerWater(a, 0); assert.ok(made[0].stopped);
 });
 
 test('HitFeel: a hit is heard as the freeze starts, a block clanks, a KO rings the bell, a far fight is quiet', () => {
@@ -148,9 +177,10 @@ test('HitFeel: a hit is heard as the freeze starts, a block clanks, a KO rings t
   assert.equal(a.made.samples.length, 0, 'a fight across the map is out of earshot');
   feel.land(far1, me, 'kick', { damage: 9, ko: true });
   assert.ok(a.made.samples.some((s) => cueOf(s.file) === 'bell'), 'the KO rings the bell');
-  a.made.noises.length = 0;
+  assert.ok(a.made.samples.some((s) => cueOf(s.file) === 'koCry') && a.made.samples.some((s) => cueOf(s.file) === 'thud' && s.at > 0.5), 'a cry, then the fall');
+  a.made.samples.length = 0;
   feel.swing(me, 'punch');
-  assert.equal(a.made.noises.length, 1, 'your own swing whooshes');
+  assert.equal(a.made.samples.length, 1, 'your own swing whooshes');
 });
 
 test('volume and mute: remembered, and applied to Phaser\'s sound manager', () => {

@@ -3,7 +3,7 @@ import { net } from './net/session.js';
 import { damage, state as health } from './game.js';
 import { damageMultiplier } from './combat/rules.js';
 import { tjUnlock } from './tjUnlock.js';
-import { hearing, showerTap } from './sound.js';
+import { hearing, play, showerWater } from './sound.js';
 
 export class ShowerEffects {
   constructor(scene) {
@@ -11,6 +11,9 @@ export class ShowerEffects {
     this.def = levelShowers(scene.levelName);
     this.burn = 0;
     this.water = scene.add.graphics().setDepth(9000);
+    const quiet = () => showerWater(scene, 0);   // leaving the level, or choosing a fighter over it
+    scene.events.on('pause', quiet);
+    scene.events.once('shutdown', () => { scene.events.off('pause', quiet); quiet(); });
     this.fog = this.def.rooms.map(rects => {
       const g = scene.add.graphics().setDepth(10000).fillStyle(0xe5eff0);
       for (const r of rects) g.fillRect(r.x, r.y, r.width, r.height);
@@ -47,7 +50,7 @@ export class ShowerEffects {
     for (const s of this.def.showers) {
       const on = state.on.includes(s.id);
       // a tap turned either way, by anyone in earshot (not the ones already running as you arrive)
-      if (this.wasOn && this.wasOn.includes(s.id) !== on) showerTap(scene, hearing(scene, s));
+      if (this.wasOn && this.wasOn.includes(s.id) !== on) play(scene, 'tap', { level: hearing(scene, s) });
       if (!state.on.includes(s.id) || !scene.rooms.canSee(s.x, s.y)) continue;
       const z = s.zone;
       this.water.fillStyle(0xffaa77, 0.16).fillRect(z.x, z.y, z.width, z.height);
@@ -59,6 +62,7 @@ export class ShowerEffects {
       }
     }
     this.wasOn = [...state.on];
+    showerWater(scene, Math.max(0, ...this.def.showers.filter(s => state.on.includes(s.id)).map(s => hearing(scene, s))));
     this.fog.forEach((g, r) => {
       const rect = this.def.rooms[r][0];
       g.setAlpha(scene.rooms.canSee(rect.x+8, rect.y+8) ? (state.fog[r] ?? 0)*0.78 : 0);

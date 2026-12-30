@@ -1,7 +1,6 @@
 import { ShowerEffects } from '../showerEffects.js';
 import { RingsideBenches } from '../combat/RingsideBenches.js';
 import { DuelView } from '../combat/DuelView.js';
-import { addScoreboard } from '../combat/scoreboard.js';
 import { BASEMENT, CENTER, onMat, ringLimit } from '../combat/basementRing.js';
 import { StairTravel } from '../stairs.js';
 import Phaser from 'phaser';
@@ -14,7 +13,7 @@ import { FightMarks } from '../combat/fightMarks.js';
 import { AnandThrowEffects } from '../combat/anandThrowEffects.js';
 import { ATTACKS, BLOCK, DODGE, ENRAGED, GUZZLE, SQUISHER, OPPOSITE, attackTargets, characterAttack, damageMultiplier, directionTo } from '../combat/rules.js';
 import { KO, koAlpha, safeAlpha } from '../combat/match.js';
-import { dudClick, music } from '../sound.js';
+import { dudClick, music, play } from '../sound.js';
 import { Footsteps } from '../footsteps.js';
 import { releaseTouch } from '../combat/touch.js';
 import { showHud } from './Hud.js';
@@ -67,7 +66,7 @@ const NAMES = new Map();
 // A KO (combat/match.js) lands harder (hitFeel.js), and the fighter goes down in the knockdown pose and fades
 // out while the screen dims and says who did it. KO.respawn later they're back at their fighter's spawn,
 // blinking and untouchable for KO.safe or until they swing.
-// Online the host credits each KO: a kill feed under the online count, and the session's scores behind it
+// Online the host credits each KO: a kill feed under the leaderboard button, and the session's scores behind it
 // and on a held Tab (the HUD), with a crown and KO streaks on the name tags (net/remotes.js).
 // Rooms (roomShadows.js) are dark from the hall, with whoever's inside hidden; from a room you see out.
 // Dev only: B toggles the hit/hurt boxes, and window.pixelforgePlay drives the game for `pixelforge play`.
@@ -106,7 +105,6 @@ export class Level extends Phaser.Scene {
     this.combat = null;
     this.duel = null;
     this.benches = null;
-    this.wallScores = null;
     this.scoresKey = null;
     this.inLobby = false;
     this.koed = null;        // { at }: down after a KO, until respawn()
@@ -128,9 +126,8 @@ export class Level extends Phaser.Scene {
     this.stairs.create(this.arrivingByStairs);
     if (this.levelName === BASEMENT) {
       this.duel = new DuelView(this, net);
+      this.duelOn = this.duelists = undefined;
       this.benches = new RingsideBenches(this, net);
-      this.wallScores = addScoreboard(this);
-      this.pushScores(net.combatState.fighters, net.combatState.leader);
       this.ringBanner = this.add.text(CENTER, 151, '', {
         fontFamily: 'monospace', fontSize: '10px', color: '#ffffff', backgroundColor: '#181425',
         padding: { x: 6, y: 2 },
@@ -148,6 +145,7 @@ export class Level extends Phaser.Scene {
     this.hud = showHud(this);
     mountHud();
     this.superMove = superMove(this.character);
+    this.superLeft = 0;
     hud.set({ visible: true, character: this.character, shield: { phase: 'ready' }, conductEndsAt: 0, tjDialog: null,
               super: { ...this.superMove, endsAt: 0 } });
     actions.changeFighter = () => this.openLobby({ session: currentSession() });
@@ -196,6 +194,8 @@ export class Level extends Phaser.Scene {
     const showRoom = () => hud.set({ net: { active: net.active, world: net.room === WORLD_ROOM, room: net.room, count: net.count } });
     showRoom();
     on(net, 'players', showRoom);
+    let count = net.count;
+    on(net, 'players', () => { if (net.active && net.count > count) play(this, 'join'); count = net.count; });
     on(net, 'ended', (reason) => {
       if (this.combat) {
         this.combat.networkStunPosition = null;
@@ -332,6 +332,7 @@ export class Level extends Phaser.Scene {
         }
       }
       for (const k of kos ?? []) this.feedKo(k);
+      if ((kos ?? []).some((k) => this.duelists?.includes(k.victim))) play(this, 'crowd');   // the ring has a winner
       this.pushScores(fighters, leader);
       for (const hit of hits) {
         const victim = hit.target === net.id ? player : this.remotes.sprite(hit.target);
@@ -362,6 +363,12 @@ export class Level extends Phaser.Scene {
     if (!p?.active) return;
     const entrants = net.active ? net.combatState.ring ?? [] : [];
     const locked = entrants.length === 2;
+    // The bell as a duel's countdown ends, unless it was on already when you came in.
+    const duel = net.active ? net.combatState.duel : null, fighting = !!duel && duel.elapsed >= 0;
+    if (fighting && this.duelOn === false) play(this, 'bell');
+    this.duelOn = fighting;
+    if (duel) { this.duelists = duel.ids; this.duelOver = 0; }
+    else if (this.duelists && this.time.now > (this.duelOver ||= this.time.now + 1000)) this.duelists = undefined;   // its KO has come by now
     this.benches.update();
     this.duel.update();
     if (locked && !this.koed && !entrants.includes(net.id)) {
@@ -481,6 +488,7 @@ export class Level extends Phaser.Scene {
     const spawns = this.level.spawns, name = this.homeSpawn?.name ?? this.spawnName;
     const at = spawns[name] ?? spawns.player ?? Object.values(spawns)[0];
     if (at) p.body.reset(at.x, at.y);
+    play(this, 'respawn');
     p.setAlpha(1);
     this.selfBar?.setVisible(true);
     this.combat?.revive();
@@ -511,7 +519,7 @@ export class Level extends Phaser.Scene {
       kos: f.score.kos, falls: f.score.falls, streak: f.score.streak, me: id === net.id, leader: id === leader }))
       .sort((a, b) => b.kos - a.kos || a.falls - b.falls || a.name.localeCompare(b.name));
     const key = JSON.stringify(rows);
-    if (key !== this.scoresKey) { this.scoresKey = key; this.wallScores?.(rows); hud.set({ scores: rows }); }
+    if (key !== this.scoresKey) { this.scoresKey = key; hud.set({ scores: rows }); }
   }
 
   // Hit by someone you can't see (off the screen, or in a dark room): an arrow at the screen's edge points
@@ -564,6 +572,8 @@ export class Level extends Phaser.Scene {
       : snap.blockCooldown ? { phase: 'cooldown', endsAt: now + snap.blockCooldown, duration: BLOCK.cooldown }
       : { phase: 'ready' };
     const left = this.superMove.move ? snap.cooldowns[this.superMove.move] : 0;
+    if (this.superLeft > 0 && !left && !this.koed) play(this, 'ready');
+    this.superLeft = left;
     const active = this.superMove.move === 'enraged' ? snap.enragedRemaining : snap.guzzleRemaining;
     const special = { ...this.superMove, endsAt: left ? now + left : 0, activeUntil: active ? now + active : 0 };
     const moves = Object.fromEntries(['punch', 'kick', 'headbutt'].map((name) => [name,

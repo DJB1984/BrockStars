@@ -10,7 +10,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 3,
- "nextobjectid": 11,
+ "nextobjectid": 10,
  "layers": [
   {
    "type": "tilelayer",
@@ -3435,26 +3435,6 @@
     },
     {
      "id": 5,
-     "name": "brawl_scoreboard",
-     "type": "prop",
-     "class": "prop",
-     "visible": true,
-     "rotation": 0,
-     "properties": [
-      {
-       "name": "prop",
-       "type": "string",
-       "value": "brawl_scoreboard"
-      }
-     ],
-     "x": 80,
-     "y": 42,
-     "width": 0,
-     "height": 0,
-     "point": true
-    },
-    {
-     "id": 6,
      "name": "brawl_ring",
      "type": "prop",
      "class": "prop",
@@ -3474,7 +3454,7 @@
      "point": true
     },
     {
-     "id": 7,
+     "id": 6,
      "name": "brawl_bench_west",
      "type": "prop",
      "class": "prop",
@@ -3494,7 +3474,7 @@
      "point": true
     },
     {
-     "id": 8,
+     "id": 7,
      "name": "brawl_bench_west",
      "type": "prop",
      "class": "prop",
@@ -3514,7 +3494,7 @@
      "point": true
     },
     {
-     "id": 9,
+     "id": 8,
      "name": "brawl_bench_east",
      "type": "prop",
      "class": "prop",
@@ -3534,7 +3514,7 @@
      "point": true
     },
     {
-     "id": 10,
+     "id": 9,
      "name": "brawl_bench_east",
      "type": "prop",
      "class": "prop",
@@ -4548,20 +4528,6 @@
    },
    {
     "id": 5,
-    "name": "brawl_scoreboard",
-    "type": "prop",
-    "x": 80,
-    "y": 42,
-    "prop": "brawl_scoreboard",
-    "footprint": [
-     80,
-     42,
-     288,
-     224
-    ]
-   },
-   {
-    "id": 6,
     "name": "brawl_ring",
     "type": "prop",
     "x": 368,
@@ -4569,7 +4535,7 @@
     "prop": "brawl_ring"
    },
    {
-    "id": 7,
+    "id": 6,
     "name": "brawl_bench_west",
     "type": "prop",
     "x": 268,
@@ -4577,7 +4543,7 @@
     "prop": "brawl_bench_west"
    },
    {
-    "id": 8,
+    "id": 7,
     "name": "brawl_bench_west",
     "type": "prop",
     "x": 268,
@@ -4585,7 +4551,7 @@
     "prop": "brawl_bench_west"
    },
    {
-    "id": 9,
+    "id": 8,
     "name": "brawl_bench_east",
     "type": "prop",
     "x": 840,
@@ -4593,7 +4559,7 @@
     "prop": "brawl_bench_east"
    },
    {
-    "id": 10,
+    "id": 9,
     "name": "brawl_bench_east",
     "type": "prop",
     "x": 840,

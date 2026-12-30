@@ -1,4 +1,4 @@
-import { footstep, hearing } from './sound.js';
+import { hearing, play } from './sound.js';
 
 // What each floor tile (sprites/dorm) sounds like underfoot. Anything else (the stairs, say) is hard floor.
 const SURFACES = { rug: 'carpet', hall: 'carpet', bathroom_carpet: 'carpet', wood: 'wood', concrete: 'concrete', bathroom_floor: 'concrete' };
@@ -33,6 +33,6 @@ export class Footsteps {
     this.last.set(sprite, { frame, at: lands ? now : was.at });
     if (!lands) return;
     const level = hearing(scene, sprite, mine) * (mine ? OWN : OTHERS);
-    if (level > 0) footstep(scene, surface ?? surfaceAt(scene.level?.layers, sprite.x, sprite.y), level);
+    if (level > 0) play(scene, surface ?? surfaceAt(scene.level?.layers, sprite.x, sprite.y), { level });
   }
 }
