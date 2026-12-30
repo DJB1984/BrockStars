@@ -32,6 +32,7 @@
     "test:controls:multiplayer": "node tests/controls-network-browser.mjs",
     "test:duel-specials": "node tests/duel-specials-browser.mjs",
     "test:basement": "node tests/basement-network-browser.mjs",
+    "test:version": "node tests/version-browser.mjs",
     "test:match": "node tests/match-network-browser.mjs"
   },
   "dependencies": {

@@ -1,4 +1,5 @@
 import { useEffect, useState, type CSSProperties } from 'react';
+import { ART } from '../art.js';
 
 // Plays a pixelforge export (export/<id>.png + .json, served from the site root) at a whole-number scale,
 // so the select screen shows the same frames the game does.
@@ -17,7 +18,7 @@ const sheets = new Map<string, Promise<Sheet>>();
 export const loadSheet = (id: string) => {
   let p = sheets.get(id);
   if (!p) {
-    p = fetch(`${import.meta.env.BASE_URL}${id}.json`).then((r) => {
+    p = fetch(`${ART}${id}.json`).then((r) => {
       if (!r.ok) throw new Error(`${id}.json: ${r.status}`);
       return r.json() as Promise<Sheet>;
     });
@@ -89,7 +90,7 @@ export function Sprite({ id, anim = 'idle_down', scale, loop = true, crop, onEnd
       aria-label={label}
       style={{
         ...box,
-        backgroundImage: `url(${import.meta.env.BASE_URL}${id}.png)`,
+        backgroundImage: `url(${ART}${id}.png)`,
         backgroundRepeat: 'no-repeat',
         backgroundSize: `${sheet.meta.size.w * scale}px ${sheet.meta.size.h * scale}px`,
         backgroundPosition: `${-(frame.x + cx) * scale}px ${-(frame.y + cy) * scale}px`,

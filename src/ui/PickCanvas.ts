@@ -1,3 +1,4 @@
+import { ART } from '../art.js';
 import { loadSheet, type Sheet } from './Sprite';
 import { Burst } from './burst';
 import { artUnit, lean, pickLayout, type PickBox, type PickLayout, type Slice } from './pickLayout';
@@ -79,7 +80,7 @@ export class PickCanvas {
 
   private async load(f: PickFighter, i: number) {
     const image = new Image();
-    image.src = `${import.meta.env.BASE_URL}${f.id}.png`;
+    image.src = `${ART}${f.id}.png`;
     const [sheet] = await Promise.all([loadSheet(f.id), image.decode()]);
     if (this.dead) return;
     let source: CanvasImageSource = image;

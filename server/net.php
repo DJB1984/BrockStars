@@ -2,6 +2,7 @@
 // BrockStars matchmaking. The players' browsers play each other directly over WebRTC; this script only
 // introduces them. It keeps the open rooms and passes the handshake (an offer and an answer) between a
 // joiner and the host. Plain PHP and files, so it runs on shared hosting. Every request is net.php?action=...
+//   GET  version                            → {build}: the build of the game this server has
 //   GET  rooms                              rooms hosted from the caller's network (same public address),
 //                                           not counting the shared game (WORLD_ROOM)
 //   GET  world                              → {players}: how many are in the shared game right now
@@ -10,6 +11,8 @@
 //   POST send  {room, peer, key, to, data}  queues one message for another peer in the room
 //   POST poll  {room, peer, key, players?}  → {messages}; the host's polls keep its room open
 //   POST leave {room, peer, key}            the host leaving closes the room
+// Every request but `leave` also carries &build=..., the id in the page's index.html. If it isn't the id of the
+// index.html next to this file, the page is from before a deploy and gets code "outdated" (and the new `build`).
 // A net.config.php next to this file can add ICE servers (a TURN relay, for networks that block direct
 // connections, like campus Wi-Fi). It returns either a list of fixed servers:
 //   <?php return [['urls' => 'turn:relay.example.com:3478', 'username' => 'u', 'credential' => 'p']];
@@ -121,7 +124,20 @@ function clean_name($name, $fallback = 'Player') {
 
 function token($bytes) { return bin2hex(random_bytes($bytes)); }
 function room_path($code) { global $DATA; return "$DATA/room-$code.json"; }
-function alive($room) { return $room && time() - $room['hostSeen'] < ROOM_TTL; }
+// The id the build stamped into index.html; null on the dev servers, which don't check versions.
+function current_build() {
+  static $build = false;
+  if ($build === false) {
+    $page = (string) @file_get_contents(__DIR__ . '/index.html');
+    $build = preg_match('/<meta name="brockstars-build" content="([0-9a-f]+)"/', $page, $m) ? $m[1] : null;
+  }
+  return $build;
+}
+
+// A room hosted by another build is as good as closed: its host is about to reload.
+function alive($room) {
+  return $room && time() - $room['hostSeen'] < ROOM_TTL && ($room['build'] ?? null) === current_build();
+}
 function max_players($code) { return $code === WORLD_ROOM ? WORLD_MAX : MAX_PLAYERS; }
 
 // Runs $fn on the room under an exclusive lock. $fn returns [the room to save (null deletes it), result],
@@ -171,6 +187,13 @@ $network = network_of($_SERVER['REMOTE_ADDR'] ?? '');
 $peer = (string) ($in['peer'] ?? '');
 $key = (string) ($in['key'] ?? '');
 
+if ($action !== 'leave' && current_build() !== null && ($_GET['build'] ?? '') !== current_build()) {
+  reply(['error' => 'BrockStars was updated. Refresh the page to play.', 'code' => 'outdated',
+         'build' => current_build()], 409);
+}
+
+if ($action === 'version') reply(['build' => current_build()]);
+
 if ($action === 'rooms') {
   sweep();
   $rooms = [];
@@ -217,7 +240,7 @@ switch ($action) {
     with_room($code, function ($room) use ($code, $in, $network, $hostKey) {
       if (alive($room)) throw new Refusal('taken', "Room $code is already open.");
       return [['code' => $code, 'host' => clean_name($in['name'] ?? ''), 'level' => (string) ($in['level'] ?? ''),
-               'network' => $network, 'hostKey' => $hostKey, 'hostSeen' => time(), 'players' => 1,
+               'network' => $network, 'hostKey' => $hostKey, 'build' => current_build(), 'hostSeen' => time(), 'players' => 1,
                'peers' => new stdClass(), 'inbox' => new stdClass()], null];
     });
     reply(['room' => $code, 'peer' => 'h', 'key' => $hostKey, 'ice' => ice()]);

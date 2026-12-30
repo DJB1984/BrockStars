@@ -50,10 +50,27 @@ The live site is https://brockstars.brookslanding.com, a subdomain whose documen
 `/home/brooksl2/public_html/website_1215fb1d` (HostGator picked that name).
 
 - Over SFTP (works without shell access; the deploy key is in `~/.claude/deploy-hostgator.defaults.json`):
-  `npm run build`, then upload `dist/*` into `public_html/website_1215fb1d/` (`sftp -P 2222 ... brooksl2@brookslanding.com`,
-  `put -r dist/* public_html/website_1215fb1d/`). Old hashed files in its `assets/` can be deleted now and then.
+  `npm run build`, then upload into `public_html/website_1215fb1d/` (`sftp -P 2222 ... brooksl2@brookslanding.com`)
+  **in this order**: `art-*` and `assets` (`put -r`), `.htaccess` (`put -r dist/*` skips it), `net.php`, and
+  `index.html` last. Uploading `index.html` is what releases the update, so everything it names must already be
+  there. Don't upload `dist/net-data/`. Old `art-*` folders and old files in `assets/` can be deleted now and then.
 - Or by hand: `npm run package`, then in cPanel's File Manager upload `brockstars-site.zip` into
   that folder and Extract it.
+
+## Everyone on the same version
+
+Players in one game must run the same build, or they see different art, maps and rules. Three things ensure it:
+
+- **New files get new addresses.** `npm run build` puts `export/` in `art-<hash>/`, as Vite does for the code in
+  `assets/`, so a browser can't mix new code with saved art. `.htaccess` makes it check `index.html` every time.
+- **The server only accepts the current build.** The build stamps an id into `index.html`, every `net.php` request
+  carries it, and `net.php` compares it with the `index.html` beside it. An old page can't host, join or keep a
+  room open; a room opened by an old build counts as closed.
+- **Old pages update themselves** (`src/net/version.js`). An open tab notices a deploy within 15 seconds (the host
+  within one), says so for 4 seconds and reloads to the home screen, even mid-fight. So deploy between fights.
+
+What a player's browser still saves is theirs alone: name, volume and keys.
+The dev servers have no build id and skip all of this. `npm run test:version` tests it against a real build.
 
 ## When players can't connect
 
@@ -108,7 +125,7 @@ a spark pops at the contact point, and only the two people in the fight feel the
 connects with nobody swishes instead.
 
 Combat commands and results use an ordered, reliable WebRTC channel. Movement still sends about
-15 snapshots a second. Both players need the updated game files; refresh older open tabs after deploying.
+15 snapshots a second. Older open tabs reload themselves after a deploy.
 Movement remains client-controlled.
 
 **Lag compensation.** Every screen draws the other players about 110 ms in the past (`DELAY_MS` in

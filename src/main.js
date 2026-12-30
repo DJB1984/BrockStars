@@ -5,6 +5,8 @@ import { Level } from './scenes/Level.js';
 import { CombatPractice } from './scenes/CombatPractice.js';
 import { followSoundSettings } from './sound.js';
 import { DEV_BUILD } from './devBuild.js';
+import { BUILD } from './net/version.js';
+import { call } from './net/signal.js';
 
 // The screen fills the browser window: the game's size is the window divided by "zoom" from pixelforge.json
 // (default 3), how many screen pixels each game pixel gets. Whole zooms keep the pixels square, so the size is
@@ -34,6 +36,14 @@ followSoundSettings(game.sound);
 
 // Follow the window. Cameras that filled the old size grow with it (Phaser's camera manager does that).
 window.addEventListener('resize', () => game.scale.resize(...fit()));
+
+// Notice a new deploy, whatever the player is doing: call() reloads the page when net.php says it's outdated.
+if (BUILD) {
+  const check = () => { call('version').catch(() => { /* offline: the next check will tell */ }); };
+  check();
+  setInterval(check, 15000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+}
 
 if (import.meta.env.DEV) window.pixelforgeGame = game;
 if (DEV_BUILD) document.title = 'BrockStars | Dev Build';

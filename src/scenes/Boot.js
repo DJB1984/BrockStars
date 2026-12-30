@@ -3,6 +3,7 @@ import Phaser from 'phaser';
 import { loadPixelforgeAll, createPixelforgeAll, PIXELFORGE_INDEX } from '../../export/pixelforge.js';
 import { showLobby } from '../ui/mount.tsx';
 import { net } from '../net/session.js';
+import { ART } from '../art.js';
 import { registerLevelWalls } from '../combat/walls.js';
 
 // The room every tab of the local test server (`npm run local`) shares.
@@ -24,7 +25,7 @@ export class Boot extends Phaser.Scene {
     this.add.rectangle(x, y, w, 6).setOrigin(0, 0.5).setStrokeStyle(1, 0x5a6988);
     const bar = this.add.rectangle(x + 1, y, 0, 4, 0xfeae34).setOrigin(0, 0.5);
     this.load.on('progress', (p) => { bar.width = Math.round((w - 2) * p); });
-    loadPixelforgeAll(this, '');
+    loadPixelforgeAll(this, ART);
   }
 
   async create() {
