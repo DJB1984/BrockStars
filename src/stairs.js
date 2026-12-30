@@ -144,6 +144,7 @@ export class StairTravel {
         hud.set({ visible: true });
         return;
       }
+      this.scene.footsteps.track(travel.cutscene.walker, true, 'concrete');
       if (travel.cutscene.frame(time - travel.start)) {
         const { x, y } = travel.destination;
         this.scene.scene.restart({ level: travel.to, playerPosition: [x, y], arrivingByStairs: true });
@@ -214,5 +215,5 @@ function makeCutscene(scene, player, direction, destination) {
     return elapsed >= WALK_TIME + 2 * FADE;
   };
   frame(0);
-  return { frame, destroy: () => { cover.destroy(); stage.destroy(); } };
+  return { walker, frame, destroy: () => { cover.destroy(); stage.destroy(); } };
 }

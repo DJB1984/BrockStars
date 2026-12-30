@@ -2,6 +2,7 @@ import { playFacing } from '../export/pixelforge.js';
 import { state } from './game.js';
 import { tjUnlock } from './tjUnlock.js';
 import { hud } from './ui/bridge.ts';
+import { doorOpen, uiSound } from './sound.js';
 
 const DOOR_REACH = 22, TALK_REACH = 24;
 const MEETING = [
@@ -54,6 +55,7 @@ export class TjApartment {
       else this.show({ kind: 'meeting', text: MEETING[0], last: false });
     } else if (tjUnlock.canEnter) {
       this.open = true;
+      doorOpen(this.scene);
       this.door.body.enable = false;
       this.door.setVisible(false);
       this.prompt.setVisible(false);
@@ -81,7 +83,10 @@ export class TjApartment {
       return;
     }
     this.closeDialog();
-    if (tjUnlock.finishMeeting()) hud.toast('TJ is now available in the fighter selector.');
+    if (tjUnlock.finishMeeting()) {
+      hud.toast('TJ is now available in the fighter selector.');
+      uiSound('unlock');
+    }
   }
 
   closeDialog() {
@@ -96,6 +101,7 @@ export class TjApartment {
     if (this.dialog && (scene.inLobby || state.health <= 0 || !this.target())) this.closeDialog();
     if (!this.dialog && hud.get().visible && !scene.koed && tjUnlock.takeInvitation()) {
       hud.toast('Private message from TJ. Meet me at my apartment on Floor 1.');
+      uiSound('message');
     }
     if (!this.prompt) return;
     const target = this.dialog ? null : this.target();

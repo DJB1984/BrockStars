@@ -1,19 +1,61 @@
-// The game's sounds, synthesized on the spot with the Web Audio context Phaser already unlocked (the first
-// tap or key press), so nothing has to be loaded. Each one is a few milliseconds of oscillators and noise,
-// played through Phaser's master mute and volume (scene.sound.destination), so the menu's Volume and Mute
-// reach every one of them.
-//   hitSound(scene, move, level)        the hit itself: a thwack (punch), a thud (kick), a crunch (headbutt);
-//                                       the Supers land with their own heavier version
+// The game's sounds. The hits, blocks, KOs, footsteps and menus are recordings by Kenney (kenney.nl, CC0) from his
+// Impact Sounds and Interface Sounds packs, kept in src/sounds and loaded in Boot (soundFiles.js). The swings are
+// air, which neither pack has, so they're synthesized here. Everything plays through the Web Audio context Phaser
+// unlocks (the first tap or key press) and its master mute and volume (scene.sound.destination), so the menu's
+// Volume and Mute reach every one of them.
+//   hitSound(scene, move, level)        the hit itself: a punch, a deeper kick, a hollow knock (headbutt), a
+//                                       splat (pizza), a crash (laptop); the Supers land heavier
 //   whoosh(scene, move, level, elapsed) the swing, from the start of the wind-up to the end of the strike
 //   clank(scene, level)                 a blocked hit: metal on metal
-//   koSting(scene, level)               a KO: a short falling sting over a boom
-//   parryTing(scene, level)             a bright two-note ting: a perfect block
-//   dudClick(scene)                     a soft, low click: a move pressed while it's still cooling down
-// `level` (0..1) is how loud the sound is where this player stands: audibility() below. Every sound varies
-// its pitch by up to PITCH each time, so thirty punches don't sound like one punch on a loop.
+//   koSting(scene, level)               a KO: the ring's bell over a boom
+//   parryTing(scene, level)             a bright ting: a perfect block
+//   dudClick(scene)                     a soft, low blip: a move pressed while it's still cooling down
+//   footstep(scene, surface, level)     a foot landing on 'carpet', 'wood' or 'concrete' (footsteps.js)
+//   uiSound(name)                       the menus: see uiClicks() below
+// `level` (0..1) is how loud the sound is where this player stands: audibility() below. Every sound takes a
+// different recording each time and varies its pitch by up to PITCH, so thirty punches don't sound like one
+// punch on a loop.
 import { ATTACKS } from './combat/rules.js';
 
 export const PITCH = 0.08;
+
+const takes = (name, ids) => ids.map((n) => `${name}_${String(n).padStart(3, '0')}`);
+const all = (name) => takes(name, [0, 1, 2, 3, 4]);
+
+// What plays for each cue: one of `files` (a different one each time) at `gain`, and at `rate` times its speed
+// (under 1: lower and longer). Add a sound here, then bring its file in with tools/import-sounds.mjs.
+export const CUES = Object.freeze({
+  // the fight
+  punch: { files: all('impactPunch_medium'), gain: 0.42 },
+  kick: { files: all('impactPunch_heavy'), gain: 0.55, rate: 0.9 },
+  knock: { files: all('impactWood_heavy'), gain: 0.5 },
+  thud: { files: all('impactSoft_heavy'), gain: 0.36 },
+  slam: { files: all('impactPunch_heavy'), gain: 0.5, rate: 0.7 },
+  splat: { files: all('impactSoft_medium'), gain: 0.6 },
+  crash: { files: all('impactPlate_medium'), gain: 0.42 },
+  block: { files: all('impactMetal_medium'), gain: 0.4 },
+  perfect: { files: all('impactMetal_light'), gain: 0.32 },
+  bell: { files: takes('impactBell_heavy', [0, 1]), gain: 0.36 },
+  dud: { files: ['error_008'], gain: 0.14 },
+  // the building
+  carpet: { files: takes('footstep_carpet', [0, 1, 3]), gain: 0.13 },
+  wood: { files: all('footstep_wood'), gain: 0.14 },
+  concrete: { files: all('footstep_concrete'), gain: 0.13 },
+  tap: { files: takes('switch', [2, 7]), gain: 0.3 },
+  door: { files: all('impactWood_medium'), gain: 0.35 },
+  // the menus
+  tick: { files: ['select_002'], gain: 0.16 },
+  click: { files: ['click_001'], gain: 0.35 },
+  back: { files: ['back_002'], gain: 0.22 },
+  open: { files: ['maximize_009'], gain: 0.12 },
+  toggle: { files: takes('toggle', [1, 2]), gain: 0.16 },
+  error: { files: ['error_004'], gain: 0.2 },
+  confirm: { files: ['confirmation_001'], gain: 0.2 },
+  message: { files: ['glass_001'], gain: 0.2 },
+  unlock: { files: ['confirmation_002'], gain: 0.22 },
+});
+export const SOUND_FILES = [...new Set(Object.values(CUES).flatMap((cue) => cue.files))].sort();
+export const soundKey = (file) => `sound/${file}`;   // in Phaser's audio cache
 
 // How far a fight is heard (world px from this player): full volume within `near`, fading to nothing at `far`.
 export const HEAR = Object.freeze({ near: 80, far: 420 });
@@ -63,8 +105,12 @@ export function setSound(patch) {
 }
 export function onSound(fn) { listeners.add(fn); return () => { listeners.delete(fn); }; }
 
+// The menus have no scene, so their sounds play through the manager itself.
+const ui = { sound: null };
+
 // Keeps Phaser's sound manager (game.sound: one for the whole game) on the menu's settings.
 export function followSoundSettings(manager) {
+  ui.sound = manager;
   const apply = () => { manager.volume = settings.volume; manager.mute = settings.muted; };
   apply();
   return onSound(apply);
@@ -73,9 +119,10 @@ export function followSoundSettings(manager) {
 // ---- the voices -------------------------------------------------------------------------------------------
 
 // The audio context, ready to play, and where to plug in; null when it's locked, muted or there's nothing to hear.
+// (Muted by the settings: Phaser's own `mute` still reads the old value for a moment after it changes.)
 function out(scene, level = 1) {
   const sound = scene.sound, ctx = sound?.context;
-  if (!ctx || ctx.state !== 'running' || sound.mute || level <= 0.01) return null;
+  if (!ctx || ctx.state !== 'running' || settings.muted || level <= 0.01) return null;
   return { ctx, t: ctx.currentTime, dest: sound.destination ?? ctx.destination };
 }
 
@@ -127,38 +174,47 @@ function hiss({ ctx, dest }, at, { filter = 'bandpass', freq, to = freq, q = 1, 
   src.stop(at + attack + decay + 0.02);
 }
 
-// Each move's hit, at pitch `p` (1 = as written) and loudness `v`.
+// Where a recording really starts: some have up to 23 ms of near-silence first, which would land a hit late.
+const STARTS = new WeakMap();
+function startOf(buffer) {
+  let start = STARTS.get(buffer);
+  if (start === undefined) {
+    const data = buffer.getChannelData(0);
+    let peak = 0, i = 0;
+    for (const v of data) peak = Math.max(peak, Math.abs(v));
+    while (i < data.length && Math.abs(data[i]) < peak * 0.1) i++;
+    start = Math.max(0, i / buffer.sampleRate - 0.001);
+    STARTS.set(buffer, start);
+  }
+  return start;
+}
+
+// Plays a cue `delay` s from now at loudness `level`, never the same recording twice in a row if it has others.
+const lastFile = {};
+function play(scene, name, { level = 1, delay = 0, p = pitch() } = {}) {
+  const o = out(scene, level);
+  if (!o) return;
+  const { files, gain, rate = 1 } = CUES[name];
+  const fresh = files.length > 1 ? files.filter((f) => f !== lastFile[name]) : files;
+  const file = lastFile[name] = fresh[Math.floor(Math.random() * fresh.length)];
+  const buffer = scene.sound.game?.cache.audio.get(soundKey(file));
+  if (!buffer) return;   // it didn't load
+  const src = o.ctx.createBufferSource(), volume = o.ctx.createGain();
+  src.buffer = buffer;
+  src.playbackRate.value = rate * p;
+  volume.gain.value = gain * level;
+  src.connect(volume).connect(o.dest);
+  src.start(o.t + delay, startOf(buffer));
+}
+
+// Each move's hit: the cues that play together.
 const HITS = {
-  // a thwack: a snap of mid noise over a short knuckle thump
-  punch(o, p, v) {
-    hiss(o, o.t, { freq: 1900 * p, to: 900 * p, q: 1.2, peak: 0.34 * v, decay: 0.07 / p });
-    tone(o, o.t, { from: 230 * p, to: 90 * p, glide: 0.06, peak: 0.32 * v, decay: 0.08 / p });
-  },
-  // a thud: a deep body blow, more boom than snap
-  kick(o, p, v) {
-    tone(o, o.t, { from: 150 * p, to: 45 * p, glide: 0.13, peak: 0.55 * v, decay: 0.16 / p });
-    hiss(o, o.t, { filter: 'lowpass', freq: 900 * p, to: 200 * p, peak: 0.3 * v, decay: 0.1 / p });
-  },
-  // a crunch: a skull-on-skull knock with a gritty crackle running through it
-  headbutt(o, p, v) {
-    tone(o, o.t, { from: 120 * p, to: 38 * p, glide: 0.16, peak: 0.55 * v, decay: 0.2 / p });
-    tone(o, o.t, { type: 'square', from: 300 * p, to: 70 * p, glide: 0.05, peak: 0.12 * v, decay: 0.06 / p });
-    for (const [at, freq] of [[0, 1400], [0.022, 2300], [0.041, 1100], [0.063, 1800], [0.085, 900]]) {
-      hiss(o, o.t + at / p, { freq: freq * p * (0.85 + Math.random() * 0.3), q: 4, peak: (0.42 - at * 2.4) * v, decay: 0.025 });
-    }
-  },
-  // the Supers: a heavy slam, the headbutt's boom with the kick's weight
-  heavy(o, p, v) {
-    tone(o, o.t, { from: 110 * p, to: 32 * p, glide: 0.22, peak: 0.6 * v, decay: 0.28 / p });
-    hiss(o, o.t, { filter: 'lowpass', freq: 1400 * p, to: 160 * p, peak: 0.36 * v, decay: 0.18 / p });
-  },
+  punch: ['punch'], kick: ['kick'], headbutt: ['knock', 'thud'], pizza: ['splat'], macbook: ['crash'],
+  bellow: ['slam', 'thud'], grapple: ['slam', 'thud'], squisher: ['slam', 'thud'], takedown: ['slam', 'thud'], sprintSlam: ['slam', 'thud'],
 };
-const HIT_VOICE = { punch: 'punch', kick: 'kick', headbutt: 'headbutt', bellow: 'heavy', grapple: 'heavy', squisher: 'heavy',
-  takedown: 'heavy', sprintSlam: 'heavy', pizza: 'punch', macbook: 'headbutt' };
 
 export function hitSound(scene, move, level = 1) {
-  const o = out(scene, level), voice = HITS[HIT_VOICE[move]];
-  if (o && voice) voice(o, pitch(), level);
+  for (const cue of HITS[move] ?? []) play(scene, cue, { level });
 }
 
 // The swing: air rising through the wind-up to its peak as the strike starts, and gone by the time the
@@ -187,65 +243,64 @@ export function whoosh(scene, move, level = 1, elapsed = 0) {
   hiss(o, o.t, { freq: low * p, to: low * 3.4 * p, q: 1.6, peak: 0.16 * level, attack: rise, decay: fall });
 }
 
-// A blocked hit: two clashing metallic partials and a tick.
-export function clank(scene, level = 1) {
-  const o = out(scene, level);
-  if (!o) return;
-  const p = pitch();
-  tone(o, o.t, { type: 'square', from: 620 * p, peak: 0.1 * level, decay: 0.16 });
-  tone(o, o.t, { type: 'triangle', from: 1473 * p, peak: 0.16 * level, decay: 0.22 });
-  tone(o, o.t, { type: 'triangle', from: 2290 * p, peak: 0.08 * level, decay: 0.12 });
-  hiss(o, o.t, { filter: 'highpass', freq: 3500, peak: 0.18 * level, decay: 0.03 });
-}
+export function clank(scene, level = 1) { play(scene, 'block', { level }); }
 
-// A KO: three falling notes over a low boom, under half a second.
 export function koSting(scene, level = 1) {
-  const o = out(scene, level);
-  if (!o) return;
-  const p = pitch();
-  tone(o, o.t, { from: 90 * p, to: 30 * p, glide: 0.35, peak: 0.45 * level, decay: 0.4 });
-  for (const [at, freq] of [[0.04, 659], [0.13, 523], [0.22, 392]]) {
-    tone(o, o.t + at, { type: 'square', from: freq * p, to: freq * p * 0.97, glide: 0.1, peak: 0.07 * level, decay: at === 0.22 ? 0.3 : 0.1 });
-  }
+  play(scene, 'bell', { level, p: 1 });   // always the same bell
+  play(scene, 'thud', { level: level * 0.6, p: 0.8 });
 }
 
-export function parryTing(scene, level = 1) {
-  const o = out(scene, level);
-  if (!o) return;
-  for (const [freq, at] of [[1320, 0], [1980, 0.05]]) tone(o, o.t + at, { type: 'triangle', from: freq, peak: 0.08 * level, decay: 0.18 });
+export function parryTing(scene, level = 1) { play(scene, 'perfect', { level }); }
+
+export function dudClick(scene) { play(scene, 'dud'); }
+
+export function footstep(scene, surface, level = 1) { play(scene, surface, { level }); }
+
+export function showerTap(scene, level = 1) { play(scene, 'tap', { level }); }
+
+export function doorOpen(scene) { play(scene, 'door'); }
+
+// ---- the menus ---------------------------------------------------------------------------------------------
+
+const lastUi = { name: null, at: 0 };
+export function uiSound(name) {
+  const ctx = ui.sound?.context, now = performance.now();
+  if (!ctx || (name === lastUi.name && now - lastUi.at < 30)) return;   // one press can highlight a fighter twice (key, then focus)
+  Object.assign(lastUi, { name, at: now });
+  // The visit's very first press is also what unlocks the audio: let it finish, then play.
+  if (ctx.state === 'suspended') ctx.resume().then(() => play(ui, name, { p: 1 }), () => {});
+  else play(ui, name, { p: 1 });
 }
 
-export function dudClick(scene) {
-  const o = out(scene);
-  if (o) tone(o, o.t, { type: 'square', from: 190, to: 95, glide: 0.05, peak: 0.05, attack: 0.001, decay: 0.06 });
+// Every button on the page clicks: `data-sound` on it names another cue, or "none" for one that makes its own
+// sound. Switches and choices toggle. The Volume slider ticks at the volume it's moved to. The touch controls
+// (.mk) are moves, not buttons: they're heard as swings. Listens on the document, after the button's own handler,
+// so unmuting is heard and muting isn't.
+export function uiClicks(doc = document) {
+  doc.addEventListener('click', (event) => {
+    const button = event.target.closest?.('button');
+    if (!button || button.classList.contains('mk')) return;
+    const cue = button.dataset.sound ?? (button.matches('[aria-pressed], [role=switch], [role=radio]') ? 'toggle' : 'click');
+    if (cue !== 'none') uiSound(cue);
+  });
+  doc.addEventListener('input', (event) => { if (event.target.type === 'range') uiSound('tick'); });
 }
 
 // ---- the fighter pick (src/ui/ChooseFighter.tsx) -----------------------------------------------------------
-// It has no scene of its own, so it passes `{ sound }`: Phaser's sound manager.
 
-// A dry tick: another fighter highlighted.
-export function pickTick(scene) {
-  const o = out(scene);
-  if (o) tone(o, o.t, { type: 'square', from: 520 * pitch(), to: 390, glide: 0.03, peak: 0.045, attack: 0.001, decay: 0.035 });
-}
+// Another fighter highlighted.
+export function pickTick() { uiSound('tick'); }
 
 // A slam with air rushing past it: a fighter takes over the screen.
-export function pickSlam(scene) {
-  const o = out(scene);
+export function pickSlam() {
+  const o = out(ui);
   if (!o) return;
-  const p = pitch();
-  hiss(o, o.t, { freq: 500 * p, to: 2600 * p, q: 1.1, peak: 0.16, attack: 0.07, decay: 0.09 });
-  tone(o, o.t + 0.07, { from: 170 * p, to: 48 * p, glide: 0.12, peak: 0.42, decay: 0.17 });
-  hiss(o, o.t + 0.07, { filter: 'lowpass', freq: 1500 * p, to: 260 * p, peak: 0.22, decay: 0.09 });
+  hiss(o, o.t, { freq: 500, to: 2600, q: 1.1, peak: 0.16, attack: 0.07, decay: 0.09 });
+  play(ui, 'slam', { delay: 0.07, level: 0.8 });
 }
 
-// Ready to fight: two rising brass-like notes, then the punch lands.
-export function pickReady(scene) {
-  const o = out(scene);
-  if (!o) return;
-  for (const [at, freq] of [[0, 392], [0.07, 587]]) {
-    tone(o, o.t + at, { type: 'square', from: freq, peak: 0.07, decay: at ? 0.22 : 0.06 });
-    tone(o, o.t + at, { type: 'triangle', from: freq / 2, peak: 0.12, decay: at ? 0.22 : 0.06 });
-  }
-  HITS.heavy({ ...o, t: o.t + 0.09 }, pitch(), 0.8);
+// Ready to fight: a rising chime, then the punch lands.
+export function pickReady() {
+  uiSound('confirm');
+  play(ui, 'slam', { delay: 0.09 });
 }

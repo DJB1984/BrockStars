@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProp
 import { FIGHTERS } from '../fighters.js';
 import { isTjLocked } from '../tjUnlock.js';
 import { characterAttack, BLOCK } from '../combat/rules.js';
-import { pickTick, pickSlam, pickReady } from '../sound.js';
+import { pickTick, pickSlam, pickReady, uiSound } from '../sound.js';
 import { net, type Session } from './session';
 import { PickCanvas } from './PickCanvas';
 import { pickLayout, sliceAt, sliceShape, type PickBox } from './pickLayout';
@@ -27,9 +27,9 @@ const STEP: Record<string, [number, number]> = {
   arrowleft: [-1, 0], a: [-1, 0], arrowright: [1, 0], d: [1, 0], arrowup: [0, -1], w: [0, -1], arrowdown: [0, 1], s: [0, 1],
 };
 
-type Props = { session: Session; sound?: unknown; initialId: string; onFight: (id: string) => void; onBack: () => void };
+type Props = { session: Session; initialId: string; onFight: (id: string) => void; onBack: () => void };
 
-export function ChooseFighter({ session, sound, initialId, onFight, onBack }: Props) {
+export function ChooseFighter({ session, initialId, onFight, onBack }: Props) {
   const [active, setActive] = useState(() => Math.max(0, FIGHTERS.findIndex((f) => f.id === initialId)));
   const [open, setOpen] = useState(false);
   const [fighting, setFighting] = useState(false);
@@ -49,7 +49,6 @@ export function ChooseFighter({ session, sound, initialId, onFight, onBack }: Pr
   const f = FIGHTERS[active];
   const locked = isTjLocked(f.id);
   const layout = box && pickLayout(box, FIGHTERS.length, active);
-  const audio = { sound };
 
   useEffect(() => {
     const update = () => setCount(net.count);
@@ -112,12 +111,12 @@ export function ChooseFighter({ session, sound, initialId, onFight, onBack }: Pr
 
   const highlight = (i: number) => {
     if (i < 0 || i === active || open) return;
-    pickTick(audio);
+    pickTick();
     setActive(i);
   };
   const pick = (i: number) => {
     if (i < 0 || fighting) return;
-    pickSlam(audio);
+    pickSlam();
     cursor.current = null;
     setActive(i);
     setOpen(true);
@@ -126,7 +125,11 @@ export function ChooseFighter({ session, sound, initialId, onFight, onBack }: Pr
     setOpen(false);
     requestAnimationFrame(() => wall.current?.querySelectorAll('button')[active]?.focus({ preventScroll: true }));
   };
-  const back = () => { if (!fighting) (open ? close : onBack)(); };
+  const back = () => {
+    if (fighting) return;
+    uiSound('back');
+    (open ? close : onBack)();
+  };
   const turn = (by: number) => pick((active + by + FIGHTERS.length) % FIGHTERS.length);
   // The arrows turn as the finger lands: phones can drop the click of a quick second tap. A click without a
   // pointer is the keyboard's.
@@ -137,7 +140,7 @@ export function ChooseFighter({ session, sound, initialId, onFight, onBack }: Pr
   const fight = () => {
     if (fighting || locked || !open) return;
     if (performance.now() - openedByTouch.current < TAP_THROUGH_MS) return;
-    pickReady(audio);
+    pickReady();
     setFighting(true);
   };
 
@@ -219,7 +222,7 @@ export function ChooseFighter({ session, sound, initialId, onFight, onBack }: Pr
           {FIGHTERS.map((fighter, i) => (
             <li key={fighter.id}>
               <button
-                type="button" className="pick-slice" style={sliceShape(layout, layout.slices[i])}
+                type="button" data-sound="none" className="pick-slice" style={sliceShape(layout, layout.slices[i])}
                 aria-current={i === active || undefined}
                 aria-label={isTjLocked(fighter.id) ? `${fighter.name} (locked)` : fighter.name}
                 onFocus={() => highlight(i)} onClick={() => pick(i)}
@@ -230,7 +233,7 @@ export function ChooseFighter({ session, sound, initialId, onFight, onBack }: Pr
       )}
 
       <header ref={head} className="pick-head">
-        <button type="button" className="btn btn-pine btn-small" onClick={back} disabled={fighting}>
+        <button type="button" data-sound="none" className="btn btn-pine btn-small" onClick={back} disabled={fighting}>
           <span className="btn-face"><Icon name="back" size={2} /> {open ? 'Fighters' : 'Back'}</span>
         </button>
         <h1 className="pick-title">Choose your fighter</h1>
@@ -246,14 +249,14 @@ export function ChooseFighter({ session, sound, initialId, onFight, onBack }: Pr
             onPointerUp={onStageUp} onPointerCancel={() => { touch.current = null; }}
           />
           <div ref={name} className="take-name" aria-hidden="true" />
-          <button type="button" className="btn btn-pine take-turn take-prev" {...turner(-1)} aria-label={`Previous fighter: ${at(-1)}`} disabled={fighting}>
+          <button type="button" data-sound="none" className="btn btn-pine take-turn take-prev" {...turner(-1)} aria-label={`Previous fighter: ${at(-1)}`} disabled={fighting}>
             <span className="btn-face"><Icon name="right" size={3} flip /></span>
           </button>
-          <button type="button" className="btn btn-pine take-turn take-next" {...turner(1)} aria-label={`Next fighter: ${at(1)}`} disabled={fighting}>
+          <button type="button" data-sound="none" className="btn btn-pine take-turn take-next" {...turner(1)} aria-label={`Next fighter: ${at(1)}`} disabled={fighting}>
             <span className="btn-face"><Icon name="right" size={3} /></span>
           </button>
           <FighterStats key={f.id} fighter={f} locked={locked} />
-          <button ref={fightButton} type="button" className="take-fight" onClick={fight} disabled={fighting || locked}>
+          <button ref={fightButton} type="button" data-sound="none" className="take-fight" onClick={fight} disabled={fighting || locked}>
             <span>{locked ? 'Locked' : 'Ready to fight!'}</span>
           </button>
         </section>

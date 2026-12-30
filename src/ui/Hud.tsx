@@ -9,7 +9,7 @@ import { fighter } from '../fighters.js';
 import { Icon, type IconName } from './Icon';
 import { canFullscreen, toggleFullscreen, useFullscreen } from './fullscreen';
 import { LAYOUTS, keyLabel, layoutId, onLayout, setLayout } from '../controls.js';
-import { onSound, setSound, soundSettings } from '../sound.js';
+import { onSound, setSound, soundSettings, uiSound } from '../sound.js';
 
 type Layout = (typeof LAYOUTS)[keyof typeof LAYOUTS];
 const useLayout = (): [keyof typeof LAYOUTS, Layout] => {
@@ -42,6 +42,8 @@ export function Hud() {
   const root = useRef<HTMLDivElement>(null);
   const s = useSyncExternalStore(hud.subscribe, hud.get);
   const [menu, setMenu] = useState<null | 'main' | 'controls' | 'scores'>(null);
+  const menuNow = useRef(menu);
+  menuNow.current = menu;
   const [board, setBoard] = useState(false);   // Tab held
   const touchMode = useTouchScreen();
   const [layout, keys] = useLayout();
@@ -53,7 +55,8 @@ export function Hud() {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
       e.preventDefault();
-      if (hud.get().tjDialog) { actions.closeTjDialog(); return; }
+      if (hud.get().tjDialog) { uiSound('back'); actions.closeTjDialog(); return; }
+      uiSound(menuNow.current ? 'back' : 'open');
       setMenu((m) => (m ? null : 'main'));
     };
     addEventListener('keydown', onKey);
@@ -93,7 +96,7 @@ export function Hud() {
       {s.visible && (
         <>
           <header className="hud-top">
-            <button type="button" className="btn btn-pine btn-small hud-menu" onClick={() => setMenu('main')} aria-haspopup="dialog">
+            <button type="button" data-sound="open" className="btn btn-pine btn-small hud-menu" onClick={() => setMenu('main')} aria-haspopup="dialog">
               <span className="btn-face"><Icon name="menu" size={3} /> Menu</span>
             </button>
             {s.net.active && (
@@ -174,7 +177,7 @@ function TjConversation({ dialog }: { dialog: TjDialog }) {
         ) : <p className="tj-dialog-text">{dialog.text}</p>}
         <div className="tj-dialog-actions">
           {dialog.kind === 'meeting' && (
-            <button type="button" className="btn btn-pine" onClick={actions.closeTjDialog}>
+            <button type="button" data-sound="back" className="btn btn-pine" onClick={actions.closeTjDialog}>
               <span className="btn-face">Leave</span>
             </button>
           )}
@@ -487,7 +490,7 @@ function Disc({ d, band }: { d: number; band?: boolean }) {
 // Who's online, and the way into the leaderboard.
 function Online({ net, onOpen }: { net: NetBadge; onOpen: () => void }) {
   return (
-    <button type="button" className="btn btn-pine btn-small hud-online" onClick={onOpen} aria-haspopup="dialog" title="Leaderboard">
+    <button type="button" data-sound="open" className="btn btn-pine btn-small hud-online" onClick={onOpen} aria-haspopup="dialog" title="Leaderboard">
       <span className="btn-face">
         <Badge rows={CROWN} label="Leaderboard" />
         <span role="status" aria-live="polite">
@@ -588,11 +591,11 @@ function Leaderboard({ rows, onClose }: { rows: ScoreRow[]; onClose: () => void 
   useEffect(() => { close.current?.focus({ preventScroll: true }); }, []);
   return (
     <>
-      <div className="hud-scrim" onPointerDown={onClose} aria-hidden="true" />
+      <div className="hud-scrim" onPointerDown={() => { uiSound('back'); onClose(); }} aria-hidden="true" />
       <section className="hud-dialog px-panel is-scores" role="dialog" aria-modal="true" aria-labelledby="scores-title" onKeyDown={dialogKeys}>
         <div className="hud-dialog-head">
           <h2 id="scores-title" className="hud-title">Leaderboard</h2>
-          <button ref={close} type="button" className="btn btn-pine hud-close" onClick={onClose} aria-label="Close leaderboard">
+          <button ref={close} type="button" data-sound="back" className="btn btn-pine hud-close" onClick={onClose} aria-label="Close leaderboard">
             <span className="btn-face"><Icon name="close" size={3} /></span>
           </button>
         </div>
@@ -717,19 +720,19 @@ function Menu({ character, view, onView, onClose, superName, superLocked, superI
       {main && <PauseStage id={character} />}
       <header className="pause-head">
         {!main && (
-          <button ref={first} type="button" className="btn btn-pine btn-small hud-back" onClick={() => onView('main')}>
+          <button ref={first} type="button" data-sound="back" className="btn btn-pine btn-small hud-back" onClick={() => onView('main')}>
             <span className="btn-face"><Icon name="back" size={2} /> Back</span>
           </button>
         )}
         <h2 id="pause-title" className="hud-title">{main ? 'Menu' : 'Controls'}</h2>
-        <button type="button" className="btn btn-pine hud-close" onClick={onClose} aria-label="Close menu">
+        <button type="button" data-sound="back" className="btn btn-pine hud-close" onClick={onClose} aria-label="Close menu">
           <span className="btn-face"><Icon name="close" size={3} /></span>
         </button>
       </header>
 
       {main ? (
         <nav className="pause-nav" aria-label="Menu">
-          <button ref={first} type="button" className="choice is-resume" onClick={onClose}><span>Resume</span></button>
+          <button ref={first} type="button" data-sound="back" className="choice is-resume" onClick={onClose}><span>Resume</span></button>
           <button type="button" className="choice" onClick={() => { onClose(); actions.changeFighter(); }}>Change fighter</button>
           <button type="button" className="choice" onClick={() => onView('controls')}>Controls</button>
           {canFullscreen() && (

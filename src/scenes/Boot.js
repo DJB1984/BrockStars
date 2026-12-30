@@ -6,6 +6,7 @@ import { registerSpriteSheet } from '../ui/Sprite.tsx';
 import { showLobby } from '../ui/mount.tsx';
 import { net } from '../net/session.js';
 import { ART } from '../art.js';
+import { queueSounds } from '../soundFiles.js';
 import { registerLevelWalls } from '../combat/walls.js';
 
 // The room every tab of the local test server (`npm run local`) shares.
@@ -31,6 +32,7 @@ export class Boot extends Phaser.Scene {
     // cached from an earlier release can't omit new fighters or their spawn markers.
     this.cache.json.add(PIXELFORGE_INDEX, index);
     queuePixelforgeIndex(this, index, ART);
+    queueSounds(this);
   }
 
   async create() {
@@ -62,7 +64,7 @@ export class Boot extends Phaser.Scene {
     if (import.meta.env.MODE === 'quick' || params.has('quick')) {
       autoJoin(first);
     } else if (!asked && !params.has('solo')) {
-      ({ character } = await showLobby({ level: first, character, sound: this.sound }));
+      ({ character } = await showLobby({ level: first, character }));
     }
     this.scene.start('level', { level: first, character, useFighterSpawn: true, restrictToLevel: levels.includes(asked) });
   }

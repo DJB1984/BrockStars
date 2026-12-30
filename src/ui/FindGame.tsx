@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { FIGHTER_IDS } from '../fighters.js';
 import { listRooms, net, remember, worldPlayers, WORLD_REFRESH_MS, WORLD_ROOM, type RoomInfo, type Session } from './session';
 import { HeadingToBrock } from './HeadingToBrock';
+import { uiSound } from '../sound.js';
 
 // Phase one: a name, then Play: everyone is in one shared game.
 // (Solo play skips the lobby: ?solo in the URL.)
@@ -29,6 +30,8 @@ export function FindGame({ level, initialName, onReady }: Props) {
   const [trip, setTrip] = useState<string | null>(null);   // the fighter walking, while heading to Brock
   const nameRef = useRef<HTMLInputElement>(null);
   const codeRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => { if (status.error) uiSound('error'); }, [status]);
 
   useEffect(() => { if (!initialName) nameRef.current?.focus(); }, [initialName]);
 

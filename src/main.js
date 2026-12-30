@@ -3,7 +3,7 @@ import project from '../pixelforge.json';
 import { Boot } from './scenes/Boot.js';
 import { Level } from './scenes/Level.js';
 import { CombatPractice } from './scenes/CombatPractice.js';
-import { followSoundSettings } from './sound.js';
+import { followSoundSettings, uiClicks } from './sound.js';
 import { DEV_BUILD } from './devBuild.js';
 import { BUILD } from './net/version.js';
 import { call } from './net/signal.js';
@@ -36,6 +36,7 @@ const game = new Phaser.Game({
 
 // The menu's Volume and Mute (sound.js), for every sound the game makes.
 followSoundSettings(game.sound);
+uiClicks();
 
 // Follow the window. Cameras that filled the old size grow with it (Phaser's camera manager does that).
 window.addEventListener('resize', () => game.scale.resize(...fit()));

@@ -3,6 +3,7 @@ import { net } from './net/session.js';
 import { damage, state as health } from './game.js';
 import { damageMultiplier } from './combat/rules.js';
 import { tjUnlock } from './tjUnlock.js';
+import { hearing, showerTap } from './sound.js';
 
 export class ShowerEffects {
   constructor(scene) {
@@ -44,6 +45,9 @@ export class ShowerEffects {
     const state = this.state();
     this.water.clear();
     for (const s of this.def.showers) {
+      const on = state.on.includes(s.id);
+      // a tap turned either way, by anyone in earshot (not the ones already running as you arrive)
+      if (this.wasOn && this.wasOn.includes(s.id) !== on) showerTap(scene, hearing(scene, s));
       if (!state.on.includes(s.id) || !scene.rooms.canSee(s.x, s.y)) continue;
       const z = s.zone;
       this.water.fillStyle(0xffaa77, 0.16).fillRect(z.x, z.y, z.width, z.height);
@@ -54,6 +58,7 @@ export class ShowerEffects {
         this.water.lineBetween(x, y, x-1, y+6);
       }
     }
+    this.wasOn = [...state.on];
     this.fog.forEach((g, r) => {
       const rect = this.def.rooms[r][0];
       g.setAlpha(scene.rooms.canSee(rect.x+8, rect.y+8) ? (state.fog[r] ?? 0)*0.78 : 0);

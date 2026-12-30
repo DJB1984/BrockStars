@@ -1,23 +1,39 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { HEAR, PITCH, audibility, hearing, hitSound, whoosh, clank, koSting, setSound, soundSettings, onSound, followSoundSettings } from '../src/sound.js';
+import { readdirSync } from 'node:fs';
+import { CUES, HEAR, PITCH, SOUND_FILES, audibility, soundKey, uiSound, hearing, hitSound, whoosh, clank, koSting, setSound, soundSettings, onSound, followSoundSettings } from '../src/sound.js';
 import { HitFeel } from '../src/combat/hitFeel.js';
+import { Footsteps, surfaceAt } from '../src/footsteps.js';
 
 // A Web Audio context that only records what was asked of it: every oscillator (type, first frequency), every
-// noise burst, and every gain's peak.
+// noise burst, every gain's peak, and every recording (its file, speed, loudness and where in it playback starts).
+const LEAD = 0.02;   // s of silence at the start of each fake recording
 function fakeAudio() {
-  const made = { tones: [], noises: [], peaks: [] };
+  const made = { tones: [], noises: [], peaks: [], samples: [] };
   const param = (log) => ({ value: 0, setValueAtTime(v) { log?.(v); }, exponentialRampToValueAtTime(v) { log?.(v, true); } });
   const node = (extra = {}) => ({ connect(n) { return n; }, start() {}, stop() {}, ...extra });
   const ctx = {
     state: 'running', currentTime: 0, sampleRate: 8000, destination: node(),
     createOscillator() { const o = node({ type: 'sine' }); o.frequency = param((v) => { if (!o.logged) { o.logged = true; made.tones.push([o.type, v]); } }); return o; },
-    createGain() { let peak = 0; const g = node(); g.gain = param((v, ramp) => { if (ramp && v > peak) { peak = v; made.peaks.push(v); } }); return g; },
+    createGain() { let peak = 0; const g = node({ isGain: true }); g.gain = param((v, ramp) => { if (ramp && v > peak) { peak = v; made.peaks.push(v); } }); return g; },
     createBiquadFilter() { return node({ type: '', Q: { value: 0 }, frequency: param() }); },
-    createBufferSource() { made.noises.push(1); return node(); },
+    createBufferSource() {
+      const src = node({ playbackRate: { value: 1 } });
+      let volume = null;
+      src.connect = (n) => { if (n.isGain) volume = n.gain; return n; };
+      src.start = (at, offset) => {
+        if (src.buffer.file) made.samples.push({ file: src.buffer.file, rate: src.playbackRate.value, gain: volume.value, at, offset });
+        else made.noises.push(1);
+      };
+      return src;
+    },
     createBuffer(_, n) { const data = new Float32Array(n); return { getChannelData: () => data }; },
   };
-  return { ctx, made, sound: { context: ctx, destination: node(), mute: false, volume: 1 } };
+  const recordings = new Map(SOUND_FILES.map((file) => {
+    const data = new Float32Array(800).fill(0.9, LEAD * 8000);
+    return [soundKey(file), { file, sampleRate: 8000, getChannelData: () => data }];
+  }));
+  return { ctx, made, sound: { context: ctx, destination: node(), mute: false, volume: 1, game: { cache: { audio: recordings } } } };
 }
 
 test('a fight you are in is always at full volume; others fade with distance and stop at walls', () => {
@@ -38,34 +54,72 @@ test('hearing() measures from this player and asks the rooms', () => {
   assert.equal(hearing({ ...scene, rooms: { canSee: () => false } }, { x: 10, y: 0 }), 0, 'a dark room');
 });
 
-test('each move has its own hit sound, with the pitch varied each time', () => {
-  const sigs = {}, random = Math.random;
-  Math.random = () => 0.5;   // pitch as written
-  for (const move of ['punch', 'kick', 'headbutt', 'takedown']) {
-    const a = fakeAudio(); hitSound(a, move, 1);
-    assert.ok(a.made.tones.length + a.made.noises.length > 0, `${move} makes a sound`);
-    sigs[move] = `${a.made.tones.length}/${a.made.noises.length}/${a.made.tones[0][1]}`;
-  }
-  Math.random = random;
-  assert.equal(new Set(Object.values(sigs)).size, 4, `four different voices (${JSON.stringify(sigs)})`);
-  const firsts = new Set();
-  for (let i = 0; i < 30; i++) {
-    const a = fakeAudio(); hitSound(a, 'punch', 1);
-    const f = a.made.tones[0][1];
-    assert.ok(f >= 230 * (1 - PITCH) - 1e-9 && f <= 230 * (1 + PITCH) + 1e-9, 'within ±8%');
-    firsts.add(f.toFixed(2));
-  }
-  assert.ok(firsts.size > 20, '30 punches don\'t sound like one on a loop');
+const cueOf = (file) => Object.keys(CUES).find((name) => CUES[name].files.includes(file));
+
+test('every cue has its recordings in src/sounds, in both formats, and nothing unused ships', () => {
+  const files = readdirSync(new URL('../src/sounds/', import.meta.url)).sort();
+  assert.deepEqual(files, SOUND_FILES.flatMap((f) => [`${f}.ogg`, `${f}.wav`]).sort());
 });
 
-test('quiet sounds are quieter, silent ones are skipped, and a locked or muted context plays nothing', () => {
-  const loud = fakeAudio(), soft = fakeAudio(), none = fakeAudio(), muted = fakeAudio(), locked = fakeAudio();
+test('each move has its own hit sound, never the same take twice running, with the pitch varied', () => {
+  const sigs = ['punch', 'kick', 'headbutt', 'takedown', 'pizza', 'macbook'].map((move) => {
+    const a = fakeAudio(); hitSound(a, move, 1);
+    assert.ok(a.made.samples.length > 0, `${move} makes a sound`);
+    return a.made.samples.map((s) => `${cueOf(s.file)}@${CUES[cueOf(s.file)].rate ?? 1}`).join('+');
+  });
+  assert.equal(new Set(sigs).size, 6, sigs.join(', '));
+  const a = fakeAudio();
+  for (let i = 0; i < 30; i++) hitSound(a, 'punch', 1);
+  const { samples } = a.made;
+  assert.ok(samples.every((s, i) => s.file !== samples[i - 1]?.file), 'a different take each time');
+  assert.ok(samples.every((s) => Math.abs(s.rate - 1) <= PITCH + 1e-9), 'within ±8%');
+  assert.ok(new Set(samples.map((s) => s.rate)).size > 20, '30 punches don\'t sound like one on a loop');
+});
+
+test('a hit lands on time: the silence a recording starts with is skipped', () => {
+  const a = fakeAudio(); hitSound(a, 'punch', 1);
+  assert.equal(a.made.samples[0].at, 0);
+  assert.ok(Math.abs(a.made.samples[0].offset - LEAD) <= 0.0011);
+});
+
+test('quiet sounds are quieter, silent ones are skipped, and a locked or muted context, or a recording that didn\'t load, plays nothing', () => {
+  const loud = fakeAudio(), soft = fakeAudio(), none = fakeAudio(), muted = fakeAudio(), locked = fakeAudio(), empty = fakeAudio();
   hitSound(loud, 'kick', 1); hitSound(soft, 'kick', 0.25); hitSound(none, 'kick', 0);
-  assert.ok(Math.max(...soft.made.peaks) < Math.max(...loud.made.peaks) * 0.3);
-  assert.equal(none.made.tones.length + none.made.noises.length, 0);
-  muted.sound.mute = true; hitSound(muted, 'punch'); clank(muted); koSting(muted); whoosh(muted, 'punch');
+  assert.ok(Math.abs(soft.made.samples[0].gain / loud.made.samples[0].gain - 0.25) < 1e-9);
+  setSound({ muted: true }); hitSound(muted, 'punch'); clank(muted); koSting(muted); whoosh(muted, 'punch'); setSound({ muted: false });
   locked.ctx.state = 'suspended'; hitSound(locked, 'punch');
-  assert.equal(muted.made.tones.length + muted.made.noises.length + locked.made.tones.length, 0);
+  empty.sound.game.cache.audio.clear(); hitSound(empty, 'punch');
+  for (const a of [none, muted, locked, empty]) assert.equal(a.made.samples.length + a.made.noises.length, 0);
+});
+
+test('feet land on every other walk frame, as the floor under them, and not while standing', () => {
+  const a = fakeAudio(), me = { ...sprite(0), anims: { isPlaying: true, currentAnim: { key: 'titus_walk_down' }, currentFrame: { index: 1 } } };
+  const tile = (name) => ({ getTileAtWorldXY: () => name && { properties: { name } } });
+  const scene = { sound: a.sound, time: { now: 0 }, level: { player: me, layers: { ground: tile('rug'), decor: tile(null) } } };
+  const steps = new Footsteps(scene);
+  for (let i = 0; i < 48; i++) {   // three walk cycles at 8 fps, seen at 32 fps
+    scene.time.now = i * 31.25; me.anims.currentFrame.index = 1 + Math.floor(i / 4) % 4;
+    steps.track(me, true);
+  }
+  assert.equal(a.made.samples.length, 6);
+  assert.ok(a.made.samples.every((s) => cueOf(s.file) === 'carpet'));
+  me.anims.currentAnim.key = 'titus_idle_down';
+  for (let i = 0; i < 8; i++) { scene.time.now += 200; me.anims.currentFrame.index = 1 + i % 2; steps.track(me, true); }
+  assert.equal(a.made.samples.length, 6, 'standing still is silent');
+  assert.equal(surfaceAt({ ground: tile('rug'), decor: tile('wood') }, 0, 0), 'wood', 'the top floor counts');
+  assert.equal(surfaceAt({ ground: tile('stairs') }, 0, 0), 'concrete');
+});
+
+test('the menus play through Phaser\'s manager, and the press that unlocks the audio is heard once it has', async () => {
+  const a = fakeAudio(), stop = followSoundSettings(a.sound);
+  uiSound('click'); uiSound('click');
+  assert.deepEqual(a.made.samples.map((s) => cueOf(s.file)), ['click'], 'the same press twice is heard once');
+  a.ctx.state = 'suspended';
+  a.ctx.resume = async () => { a.ctx.state = 'running'; };
+  uiSound('back');
+  await null; await null;
+  assert.equal(a.made.samples.length, 2);
+  stop();
 });
 
 test('a whoosh starts with the wind-up, lines up with a late swing, and is skipped once the strike is over', () => {
@@ -79,21 +133,21 @@ test('a whoosh starts with the wind-up, lines up with a late swing, and is skipp
   assert.equal(bellow.made.tones[0][0], 'sawtooth', 'the Bellow rumbles');
 });
 
-test('HitFeel: a hit is heard as the freeze starts, a block clanks, a KO stings, a far fight is quiet', () => {
+test('HitFeel: a hit is heard as the freeze starts, a block clanks, a KO rings the bell, a far fight is quiet', () => {
   const a = fakeAudio(), me = sprite(0), them = sprite(30), far1 = sprite(2000), far2 = sprite(2010);
   const scene = { sound: a.sound, level: { player: me }, time: { now: 0 }, events: { on() {}, once() {} },
     feel: { flash() {}, shake() {} }, cache: { json: { get: () => null } }, marks: { pop() {} } };
   const feel = new HitFeel(scene, { me: () => me });
   feel.land(me, them, 'punch', { damage: 4 });
-  assert.ok(a.made.tones.length > 0 && them.hitFreeze, 'heard, and frozen, in the same call');
-  a.made.tones.length = 0;
+  assert.ok(a.made.samples.length > 0 && them.hitFreeze, 'heard, and frozen, in the same call');
+  a.made.samples.length = 0;
   feel.land(them, me, 'punch', { damage: 1, blocked: true });
-  assert.ok(a.made.tones.some(([type, f]) => type === 'triangle' && f > 1300), 'a metallic clank');
-  a.made.tones.length = 0; a.made.noises.length = 0;
+  assert.deepEqual(a.made.samples.map((s) => cueOf(s.file)), ['block'], 'a metallic clank');
+  a.made.samples.length = 0;
   feel.land(far1, far2, 'headbutt', { damage: 10 });
-  assert.equal(a.made.tones.length + a.made.noises.length, 0, 'a fight across the map is out of earshot');
+  assert.equal(a.made.samples.length, 0, 'a fight across the map is out of earshot');
   feel.land(far1, me, 'kick', { damage: 9, ko: true });
-  assert.ok(a.made.tones.filter(([type]) => type === 'square').length >= 3, 'the KO sting\'s falling notes');
+  assert.ok(a.made.samples.some((s) => cueOf(s.file) === 'bell'), 'the KO rings the bell');
   a.made.noises.length = 0;
   feel.swing(me, 'punch');
   assert.equal(a.made.noises.length, 1, 'your own swing whooshes');

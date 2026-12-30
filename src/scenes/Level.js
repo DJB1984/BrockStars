@@ -15,6 +15,7 @@ import { AnandThrowEffects } from '../combat/anandThrowEffects.js';
 import { ATTACKS, BLOCK, DODGE, ENRAGED, GUZZLE, SQUISHER, OPPOSITE, attackTargets, characterAttack, damageMultiplier, directionTo } from '../combat/rules.js';
 import { KO, koAlpha, safeAlpha } from '../combat/match.js';
 import { dudClick } from '../sound.js';
+import { Footsteps } from '../footsteps.js';
 import { releaseTouch } from '../combat/touch.js';
 import { showHud } from './Hud.js';
 import { Walker } from '../objects/Walker.js';
@@ -50,7 +51,8 @@ const NAMES = new Map();
 // two other players the host resolved): the two fighters freeze, the victim shakes, flashes and flinches, a
 // spark pops at the contact point, and the camera shakes only for someone in the fight. A miss swishes.
 // Every swing whooshes from its wind-up and every hit is heard (sound.js): loud for your own fight, fading
-// with distance for others', silent from a room you can't see into. The menu's Volume and Mute apply.
+// with distance for others', silent from a room you can't see into. Feet are heard too (footsteps.js), softly,
+// as the floor they're on. The menu's Volume and Mute apply.
 // Online, your own swing that visibly reaches someone is felt at once (predictHit); the host's answer, judged
 // against what your screen showed (lag compensation, net/combat.js), only brings the damage.
 // this.marks (combat/fightMarks.js) keeps the fight readable: rings at everyone's feet, a second one while a
@@ -140,6 +142,7 @@ export class Level extends Phaser.Scene {
     if (player && this.character !== 'tj') tjUnlock.visitFloor(this.levelName);
     this.feel = pixelforgeFeel(this);
     this.hitFeel = new HitFeel(this, { me: () => this.level.player, crowd: () => this.fightersOnScreen() });
+    this.footsteps = new Footsteps(this);
     this.hud = showHud(this);
     mountHud();
     this.superMove = superMove(this.character);
@@ -388,6 +391,9 @@ export class Level extends Phaser.Scene {
     } else if (p?.active && time < this.safeUntil) { p.setAlpha(safeAlpha(time)); this.blinking = true; }
     else if (p?.active && this.blinking) { p.setAlpha(1); this.blinking = false; }
     this.remotes.update(delta);
+    if (p?.active && !this.stairs.travel && !this.inLobby) this.footsteps.track(p, true);
+    for (const s of this.remotes.sprites()) this.footsteps.track(s);
+    for (const a of this.actors) if (a.sprite.active) this.footsteps.track(a.sprite);
     this.showers.update(time, delta);
     this.stairs.update(time);
     this.tjApartment.update();
@@ -589,7 +595,7 @@ export class Level extends Phaser.Scene {
     net.setLocal(null);                          // the others stop seeing you while you choose
     this.input.keyboard.disableGlobalCapture();  // so the lobby's fields can take C, X, Z, V, S and the arrows
     this.scene.pause();
-    const { character, cancelled } = await showLobby({ level: this.levelName, character: this.character, session, sound: this.sound });
+    const { character, cancelled } = await showLobby({ level: this.levelName, character: this.character, session });
     this.input.keyboard.enableGlobalCapture();
     this.input.keyboard.resetKeys();
     this.inLobby = false;
