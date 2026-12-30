@@ -157,7 +157,7 @@ try {
   await player.getByRole('button', { name: 'Menu', exact: true }).click();
   await player.getByRole('button', { name: 'Change fighter', exact: true }).click();
   await player.getByRole('button', { name: 'TJ', exact: true }).click();
-  await player.getByRole('button', { name: 'Fight!', exact: true }).click();
+  await player.getByRole('button', { name: 'Ready to fight!', exact: true }).click();
   await player.waitForFunction(() => pixelforgePlay.player.texture.key === 'tj');
   assert.deepEqual(await player.evaluate(() => [pixelforgePlay.scene.levelName, pixelforgePlay.player.x, pixelforgePlay.player.y]), ['brock1', 1704, 148]);
   await bystander.getByRole('button', { name: 'Menu', exact: true }).click();

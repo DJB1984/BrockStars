@@ -4,7 +4,7 @@ import { useEffect, useState, type CSSProperties } from 'react';
 // so the select screen shows the same frames the game does.
 
 type Rect = { x: number; y: number; w: number; h: number };
-type Sheet = {
+export type Sheet = {
   frames: Record<string, { frame: Rect; duration: number }>;
   meta: {
     size: { w: number; h: number };
@@ -20,7 +20,7 @@ export function registerSpriteSheet(id: string, sheet: Sheet) {
   sheets.set(id, Promise.resolve(sheet));
 }
 
-const loadSheet = (id: string) => {
+export const loadSheet = (id: string) => {
   let p = sheets.get(id);
   if (!p) {
     p = fetch(`${import.meta.env.BASE_URL}${id}.json`).then((r) => {
@@ -34,42 +34,6 @@ const loadSheet = (id: string) => {
 
 // Where the character stands in its frame: the feet (origin) and the body box.
 export const spriteFrame = (id: string) => loadSheet(id).then((s) => s.meta.pixelforge);
-
-// Frame the head and torso of the first idle pose, ending at the waist.
-const portraits = new Map<string, Promise<string>>();
-export function spritePortrait(id: string) {
-  let p = portraits.get(id);
-  if (!p) {
-    const img = new Image();
-    img.src = `${import.meta.env.BASE_URL}${id}.png`;
-    p = Promise.all([loadSheet(id), img.decode()]).then(([sheet]) => {
-      const tag = sheet.meta.frameTags.find((t) => t.name === `${id}_idle_down`);
-      const { x, y, w, h } = sheet.frames[String(tag?.from ?? 0)].frame;
-      const canvas = Object.assign(document.createElement('canvas'), { width: w, height: h });
-      const ctx = canvas.getContext('2d')!;
-      ctx.drawImage(img, x, y, w, h, 0, 0, w, h);
-      const pixels = ctx.getImageData(0, 0, w, h);
-      let left = w, top = h, right = 0, bottom = 0;
-      for (let row = 0; row < h; row++) {
-        for (let col = 0; col < w; col++) {
-          if (!pixels.data[(row * w + col) * 4 + 3]) continue;
-          left = Math.min(left, col);
-          top = Math.min(top, row);
-          right = Math.max(right, col + 1);
-          bottom = Math.max(bottom, row + 1);
-        }
-      }
-      if (right > left && bottom > top) {
-        canvas.width = right - left;
-        canvas.height = Math.ceil((bottom - top) * 0.62);
-        ctx.putImageData(pixels, -left, -top);
-      }
-      return canvas.toDataURL();
-    });
-    portraits.set(id, p);
-  }
-  return p;
-}
 
 type Props = {
   id: string;

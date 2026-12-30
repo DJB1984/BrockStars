@@ -31,7 +31,7 @@ try {
   await page.locator('input').first().fill('Spawn test');
   await click('Play');
   await click('Mark');
-  await click('Fight!');
+  await click('Ready to fight!');
   await checkHome('mark');
   assert.equal(requests, 1);
   await page.unroute('**/mark.json');
@@ -40,7 +40,7 @@ try {
     await click('Menu');
     await click('Change fighter');
     await click(name);
-    await click('Fight!');
+    await click('Ready to fight!');
     await checkHome(id);
     await page.evaluate(() => {
       pixelforgePlay.player.body.reset(1000, 450);

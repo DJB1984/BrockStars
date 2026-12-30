@@ -76,6 +76,7 @@ export function FindGame({ level, initialName, onReady }: Props) {
   };
 
   const play = () => run('Heading to Brock…', async (player) => {
+    (document.activeElement as HTMLElement | null)?.blur();   // put a phone's keyboard away: it would cover the trip
     setTrip(tripFighter());
     const minimum = new Promise((done) => setTimeout(done, TRIP_MIN_MS));
     await Promise.all([net.stay({ name: player, level, room: WORLD_ROOM }), minimum]);

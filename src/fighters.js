@@ -1,46 +1,49 @@
 // The playable roster: the game (Level.js) and the fighter select screen (src/ui) both read it, so what the
-// stat card says is what the fighter does. Add a fighter here once its sprite is exported.
+// stat card says is what the fighter does. Add a fighter here once its sprite is exported: the select screen
+// makes room for them by itself.
+//   color    their slice and burst on the select screen
 //   speed    walk speed in px/s (the world is drawn at 2x)
 //   trait    the design doc's word for the speed
-//   special  the design doc's special ability; `ready: false` until it's built
+//   special  the design doc's special ability; `ready: false` until it's built. `anim` and `icon`
+//            (src/ui/Icon.tsx) are how the select screen shows it
 import { CHARACTER_STATS } from './characters.js';
 
 export const FIGHTERS = [
   {
-    id: 'mason', name: 'Mason', fullName: 'Mason Risner', trait: 'Fast',
-    special: { name: 'Grapple', text: 'Traps a foe in a headlock', ready: true },
+    id: 'mason', name: 'Mason', fullName: 'Mason Risner', trait: 'Fast', color: '#ffa31a',
+    special: { name: 'Grapple', anim: 'grapple_down', icon: 'grapple', text: 'Traps a foe in a headlock', ready: true },
   },
   {
-    id: 'titus', name: 'Titus', fullName: 'Titus Webster', trait: 'Normal',
-    special: { name: 'Leg Sweep', text: 'Sweeps a foe to the floor', ready: true },
+    id: 'titus', name: 'Titus', fullName: 'Titus Webster', trait: 'Normal', color: '#14b89c',
+    special: { name: 'Leg Sweep', anim: 'takedown_down', icon: 'takedown', text: 'Sweeps a foe to the floor', ready: true },
   },
   {
-    id: 'james', name: 'James', fullName: 'James Ricci', trait: 'Slow',
-    special: { name: 'Bellow', text: 'Stuns nearby opponents', ready: true },
+    id: 'james', name: 'James', fullName: 'James Ricci', trait: 'Slow', color: '#62c43a',
+    special: { name: 'Bellow', anim: 'bellow_down', icon: 'bellow', text: 'Stuns nearby opponents', ready: true },
   },
   {
-    id: 'clayton', name: 'Clayton', fullName: 'Clayton Stanley', trait: 'Faster',
-    special: { name: 'Enraged', text: 'Boosts speed and power', ready: true },
+    id: 'clayton', name: 'Clayton', fullName: 'Clayton Stanley', trait: 'Faster', color: '#3f8cff',
+    special: { name: 'Enraged', anim: 'enraged_activate_down', icon: 'enraged', text: 'Boosts speed and power', ready: true },
   },
   {
-    id: 'bigred', name: 'Big Red', fullName: 'Nick Marinari', trait: 'Slightly slow',
-    special: { name: 'Sprint Slam', text: 'Rushes in and stuns', ready: true },
+    id: 'bigred', name: 'Big Red', fullName: 'Nick Marinari', trait: 'Slightly slow', color: '#ff5522',
+    special: { name: 'Sprint Slam', anim: 'sprintSlam_down', icon: 'takedown', text: 'Rushes in and stuns', ready: true },
   },
   {
-    id: 'anand', name: 'Anand', fullName: 'Anand Nedungadi', trait: 'Normal',
-    special: { name: 'Random Throw', text: 'Lobs pizza, soda, or a laptop', ready: true },
+    id: 'anand', name: 'Anand', fullName: 'Anand Nedungadi', trait: 'Normal', color: '#ea4c86',
+    special: { name: 'Random Throw', anim: 'randomThrow_down', icon: 'randomThrow', text: 'Lobs pizza, soda, or a laptop', ready: true },
   },
   {
-    id: 'tj', name: 'TJ', fullName: 'TJ', trait: 'Fast',
-    special: { name: 'Personal Conduct', text: 'A purple pulse disables nearby opponents’ attacks and blocks for 30 seconds. 2-tile radius, 45-second cooldown.', ready: true },
+    id: 'tj', name: 'TJ', fullName: 'TJ', trait: 'Fast', color: '#a565ff',
+    special: { name: 'Personal Conduct', anim: 'personalConduct_down', icon: 'personalConduct', text: 'A purple pulse disables nearby opponents’ attacks and blocks for 30 seconds. 2-tile radius, 45-second cooldown.', ready: true },
   },
   {
-    id: 'ben', name: 'Big Ben', fullName: 'Big Ben', trait: 'Slow',
-    special: { name: 'Guzzle', text: 'Drinks a Diet Coke to halve damage from other players for 10s. 30s cooldown.', ready: true },
+    id: 'ben', name: 'Big Ben', fullName: 'Big Ben', trait: 'Slow', color: '#24b9ea',
+    special: { name: 'Guzzle', anim: 'guzzle_down', icon: 'guzzle', text: 'Drinks a Diet Coke to halve damage from other players for 10s. 30s cooldown.', ready: true },
   },
   {
-    id: 'mark', name: 'Mark', fullName: 'Mark', trait: 'Normal',
-    special: { name: 'Squisher', text: '15 damage. Target takes 25% more damage for 10s.', ready: true },
+    id: 'mark', name: 'Mark', fullName: 'Mark', trait: 'Normal', color: '#f2d21f',
+    special: { name: 'Squisher', anim: 'squisher_down', icon: 'squisher', text: '15 damage. Target takes 25% more damage for 10s.', ready: true },
   },
 ].map(f => ({ ...f, ...CHARACTER_STATS[f.id] }));
 
