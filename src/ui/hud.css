@@ -583,6 +583,7 @@
 .touch.is-demo .stick-ring { --ring: 30cqw; opacity: 1; }
 .touch.is-demo .mk-soon { font-size: 10px; top: -5px; right: -8px; padding: 0 3px; }
 .controls-note { margin-top: 10px; font-size: 13px; color: var(--mist); }
+.controls-note.controls-credits { margin-top: 24px; }
 
 /* ---- name tags over other players (objects/HeadBar.js places them every frame) ---------------------- */
 .name-tags { position: fixed; inset: 0; z-index: 4; overflow: hidden; pointer-events: none; }
