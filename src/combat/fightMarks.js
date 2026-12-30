@@ -1,6 +1,6 @@
 import { spawnPixelforgeFx } from '../../export/pixelforge.js';
 import { ATTACKS, DIRECTIONS, PERSONAL_CONDUCT } from './rules.js';
-import { headroom } from '../objects/HeadBar.js';
+import { drawnAt, headroom } from '../objects/HeadBar.js';
 
 // What makes a crowded fight readable at a glance, drawn around every fighter:
 //   a ring at the feet, amber for you and red for everyone else, so you can find yourself in a pile of 8;
@@ -84,7 +84,7 @@ export class FightMarks {
   pop(sprite, word, color = 0xffffff, size = 16) {
     if (!sprite?.active || !sprite.visible) return;
     const y = sprite.y - headroom(this.scene, sprite.texture.key) - 10;
-    const t = this.scene.add.text(Math.round(sprite.x), Math.round(y), word, { ...WORD, fontSize: `${size}px`, strokeThickness: size > 16 ? 4 : 3, color: `#${color.toString(16).padStart(6, '0')}` })
+    const t = this.scene.add.text(drawnAt(sprite.x), Math.round(y), word, { ...WORD, fontSize: `${size}px`, strokeThickness: size > 16 ? 4 : 3, color: `#${color.toString(16).padStart(6, '0')}` })
       .setOrigin(0.5, 1).setDepth(2e5 - 1).setResolution(3);
     this.scene.tweens.add({ targets: t, y: y - 12, duration: 260, ease: 'Back.Out' });
     this.scene.tweens.add({ targets: t, alpha: 0, delay: 420, duration: 200, onComplete: () => t.destroy() });
@@ -95,7 +95,7 @@ export class FightMarks {
     const { sprite, facing, glint } = t;
     if (!glint?.active) return;
     const [fx] = DIRECTIONS[facing];
-    glint.setPosition(Math.round(sprite.x + fx * 5), Math.round(sprite.y - headroom(this.scene, sprite.texture.key) + 9))
+    glint.setPosition(drawnAt(sprite.x + fx * 5), drawnAt(sprite.y - headroom(this.scene, sprite.texture.key) + 9))
       .setDepth(sprite.depth + 2).setVisible(sprite.visible);
   }
 
@@ -113,10 +113,10 @@ export class FightMarks {
     const fighters = this.fighters().filter((f) => f.sprite?.active);
     for (const f of fighters) {
       const { sprite } = f;
-      const color = f.mine ? MINE : OTHER, x = Math.round(sprite.x), y = Math.round(sprite.y) - 1;
+      const color = f.mine ? MINE : OTHER, x = drawnAt(sprite.x), y = drawnAt(sprite.y) - 1;
       if (sprite.visible && f.alive !== false) {
         if (f.attackLocked) {
-          const top = Math.round(sprite.y - headroom(this.scene, sprite.texture.key) + 3);
+          const top = drawnAt(sprite.y - headroom(this.scene, sprite.texture.key) + 3);
           const pulse = 0.7 + 0.3 * Math.sin(now / 240);
           halos.fillStyle(CONDUCT, 0.26 * pulse).fillEllipse(x, top, 24, 10)
             .lineStyle(2, CONDUCT, 0.85).strokeEllipse(x, top, 23, 7)
@@ -154,6 +154,6 @@ export class FightMarks {
     const bounce = Math.floor(now / 90) % 2;
     word.setVisible(true).setDepth(2e5 - 2)
       // Above the name tag, for another player.
-      .setPosition(Math.round(sprite.x) + (Math.floor(now / 45) % 2 ? 1 : -1), Math.round(sprite.y - headroom(this.scene, sprite.texture.key) - (sprite.netId ? 20 : 8) - bounce * 2));
+      .setPosition(drawnAt(sprite.x) + (Math.floor(now / 45) % 2 ? 1 : -1), drawnAt(sprite.y - headroom(this.scene, sprite.texture.key) - (sprite.netId ? 20 : 8) - bounce * 2));
   }
 }
