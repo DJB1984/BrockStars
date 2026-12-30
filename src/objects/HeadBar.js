@@ -73,9 +73,10 @@ export class HeadBar {
       if (this.chipWait > 0) this.chipWait -= delta;
       else this.chip = Math.max(f, this.chip - CHIP_DRAIN * delta);
     } else this.chip = f;
-    const left = Math.round(x - W / 2), y = Math.round(top - H);
+    // Floored like the sprite (see drawnAt), or the bar hops a pixel against a walking fighter.
+    const cx = drawnAt(x), left = cx - W / 2, y = drawnAt(top) - H;
     this.g.setPosition(left, y);
-    this.labelAt = [x, y - 1];
+    this.labelAt = [cx, y - 1];
     this.draw();
   }
 
@@ -129,6 +130,10 @@ function nameTag(scene, name) {
   tagLayer.append(el);
   return el;
 }
+
+// The whole pixel Phaser draws a sprite at: with pixelArt on, it floors a sprite's position (and the camera's).
+// Anything drawn around a fighter has to floor too; rounding puts it a pixel off for half of every step.
+export const drawnAt = (v) => Math.floor(v);
 
 // From the feet (the origin) up to just over the head: the top of the body box.
 export function headroom(scene, char) {
