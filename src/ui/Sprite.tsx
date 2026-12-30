@@ -14,6 +14,12 @@ export type Sheet = {
 };
 
 const sheets = new Map<string, Promise<Sheet>>();
+// The game already loaded these sheets before opening the lobby. Reuse them so
+// confirming a fighter never depends on a second network request for the preview.
+export function registerSpriteSheet(id: string, sheet: Sheet) {
+  sheets.set(id, Promise.resolve(sheet));
+}
+
 export const loadSheet = (id: string) => {
   let p = sheets.get(id);
   if (!p) {

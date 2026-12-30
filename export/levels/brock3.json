@@ -10,7 +10,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 4,
- "nextobjectid": 253,
+ "nextobjectid": 254,
  "layers": [
   {
    "type": "tilelayer",
@@ -23390,6 +23390,20 @@
      "width": 0,
      "height": 0,
      "point": true
+    },
+    {
+     "id": 253,
+     "name": "spawn_mark",
+     "type": "spawn",
+     "class": "spawn",
+     "visible": true,
+     "rotation": 0,
+     "properties": [],
+     "x": 584,
+     "y": 120,
+     "width": 0,
+     "height": 0,
+     "point": true
     }
    ]
   }
@@ -28059,6 +28073,13 @@
     "type": "spawn",
     "x": 1864,
     "y": 784
+   },
+   {
+    "id": 253,
+    "name": "spawn_mark",
+    "type": "spawn",
+    "x": 584,
+    "y": 120
    }
   ],
   "size": [

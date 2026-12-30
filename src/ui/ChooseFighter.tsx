@@ -320,8 +320,10 @@ function RoomBadge({ session, count }: { session: Session; count: number }) {
   if (session.mode === 'world') {
     return (
       <div className="room-badge">
-        <span className="room-badge-code">Brock</span>
-        <span className="room-badge-count">{count} online</span>
+        <div className="pick-online px-panel" role="status">
+          <i className="online-dot" aria-hidden="true" />
+          <span><b>{count}</b> online</span>
+        </div>
       </div>
     );
   }
