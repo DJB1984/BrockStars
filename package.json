@@ -38,7 +38,8 @@
     "server": "wrangler dev -c server/worker/wrangler.jsonc --port 8787 --var ALLOWED_ORIGINS:*",
     "server:deploy": "wrangler deploy -c server/worker/wrangler.jsonc",
     "test:server": "node tests/server-browser.mjs",
-    "test:load": "node tests/room-load.mjs"
+    "test:load": "node tests/room-load.mjs",
+    "test:version": "node tests/version-browser.mjs"
   },
   "dependencies": {
     "@fontsource/dotgothic16": "^5.3.1",

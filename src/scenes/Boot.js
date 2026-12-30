@@ -5,6 +5,7 @@ import index from '../../export/index.json';
 import { registerSpriteSheet } from '../ui/Sprite.tsx';
 import { showLobby } from '../ui/mount.tsx';
 import { net } from '../net/session.js';
+import { ART } from '../art.js';
 import { registerLevelWalls } from '../combat/walls.js';
 
 // The room every tab of the local test server (`npm run local`) shares.
@@ -26,14 +27,10 @@ export class Boot extends Phaser.Scene {
     this.add.rectangle(x, y, w, 6).setOrigin(0, 0.5).setStrokeStyle(1, 0x5a6988);
     const bar = this.add.rectangle(x + 1, y, 0, 4, 0xfeae34).setOrigin(0, 0.5);
     this.load.on('progress', (p) => { bar.width = Math.round((w - 2) * p); });
-    // Bundle the roster and use versioned map URLs so cached exports from an
-    // earlier release can't omit new fighters or their spawn markers.
-    const maps = import.meta.glob('../../export/levels/*.json', { eager: true, query: '?url', import: 'default' });
+    // The roster is bundled, and art and maps come from this build's own folder (art.js), so files a browser
+    // cached from an earlier release can't omit new fighters or their spawn markers.
     this.cache.json.add(PIXELFORGE_INDEX, index);
-    queuePixelforgeIndex(this, { ...index, levels: [] }, '');
-    for (const name of index.levels) {
-      this.load.tilemapTiledJSON(name, maps[`../../export/levels/${name}.json`]);
-    }
+    queuePixelforgeIndex(this, index, ART);
   }
 
   async create() {
