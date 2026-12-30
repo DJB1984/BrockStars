@@ -4,7 +4,8 @@
 //     40-cc0-water-splash-slime-sfx, 25-cc0-bang-firework-sfx, 80-cc0-creature-sfx, 100-cc0-sfx-2 (rubberduck)
 //   freesound.org/s/          418988 can_b (Robotter112), 368711 gulp_a (Mikes-MultiMedia), 538422 whistle_a
 //     (Rosa-Orenes256), 139972 crowd_a (jessepash), 333405 crowd_c (jayfrosting), 843333 roar_a (SPAudiobooks),
-//     560324-560328 punch_<id> (JakeEaton)
+//     punch_<id>: 560324-560328 (JakeEaton), 118513 (thefsoundman), 517744 (danlucaz),
+//     399183 (janbezouska)
 //   PLAYWRIGHT_MODULE=<playwright's index.mjs> LAMEJS_MODULE=<@breezystack/lamejs> node tools/cut-sounds.mjs FOLDER
 // FOLDER holds the unpacked downloads. (Playwright's Chromium decodes them, lamejs makes the .mp3.)
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -17,6 +18,8 @@ const CUTS = {
   punch_1: ['punch_560324.mp3', 0.37, 0.62, 0.12, 0, 2.5], punch_2: ['punch_560325.mp3', 0.34, 0.6, 0.12, 0, 2.5],
   punch_3: ['punch_560326.mp3', 0.31, 0.56, 0.12, 0, 2.5], punch_4: ['punch_560327.mp3', 0.37, 0.62, 0.12, 0, 2.5],
   punch_5: ['punch_560328.mp3', 0.32, 0.57, 0.12, 0, 2.5],
+  body: ['punch_118513.mp3', 0.045, 0.26, 0.12],
+  crack_1: ['punch_517744.mp3', 0.462, 0.72, 0.14, 0, 2.5], crack_2: ['punch_399183.mp3', 0.1, 0.36, 0.14, 0, 2.5],
   hurt_1: ['1yell1.wav', 0.31, 0.62, 0.08], hurt_2: ['1yell9.wav', 0.25, 0.48, 0.08], hurt_3: ['1yell15.wav', 0.28, 0.48, 0.05],
   hurt_4: ['3yell3.wav', 0.25, 0.55, 0.1], hurt_5: ['3yell4.wav', 0.24, 0.6, 0.12], hurt_6: ['3grunt4.wav', 0.26, 0.48, 0.05],
   ko_1: ['yell7.wav', 0.18, 0.78, 0.12], ko_2: ['3yell8.wav', 0.17, 0.8, 0.2], ko_3: ['1yell4.wav', 0.1, 0.7, 0.1],

@@ -4,7 +4,7 @@
 // through the Web Audio context Phaser unlocks (the first tap or key press) and its master mute and volume
 // (scene.sound.destination), so the menu's Volume and Mute reach every one of them.
 //   play(scene, cue, { level })         any cue in CUES
-//   hitSound(scene, move, level)        the hit itself: a punch, a deeper kick, a hollow knock (headbutt); the
+//   hitSound(scene, move, level)        the hit itself: a punch, a deeper kick, a hard crack (headbutt); the
 //                                       Supers land heavier
 //   whoosh(scene, move, level, elapsed) the swing: a swish that peaks as the strike starts. Supers with a voice of
 //                                       their own use it: the Bellow's roar, Guzzle's can, TJ's whistle...
@@ -30,8 +30,9 @@ const cuts = (name, ids) => ids.map((n) => `${name}_${n}`);
 export const CUES = Object.freeze({
   // the fight
   punch: { files: cuts('punch', [1, 2, 3, 4, 5]), gain: 0.5 },
-  kick: { files: all('impactPunch_heavy'), gain: 0.55, rate: 0.9 },
-  knock: { files: all('impactWood_heavy'), gain: 0.5 },
+  kick: { files: cuts('punch', [1, 2, 3, 4, 5]), gain: 0.5, rate: 0.76 },
+  crack: { files: cuts('crack', [1, 2]), gain: 0.55 },
+  body: { files: ['body'], gain: 0.26 },
   thud: { files: all('impactSoft_heavy'), gain: 0.36 },
   slam: { files: all('impactPunch_heavy'), gain: 0.5, rate: 0.7 },
   splat: { files: all('impactSoft_medium'), gain: 0.6 },
@@ -185,7 +186,7 @@ export function play(scene, name, { level = 1, delay = 0, p = pitch() } = {}) {
 
 // Each move's hit: the cues that play together.
 const HITS = {
-  punch: ['punch'], kick: ['kick'], headbutt: ['knock', 'thud'],   // a throw is heard as it lands: landThrow()
+  punch: ['punch'], kick: ['kick', 'body'], headbutt: ['crack', 'body'],   // a throw is heard as it lands: landThrow()
   bellow: ['slam', 'thud'], grapple: ['slam', 'thud'], squisher: ['slam', 'thud'], takedown: ['slam', 'thud'], sprintSlam: ['slam', 'thud'],
 };
 
