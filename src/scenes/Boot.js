@@ -1,6 +1,8 @@
 import { registerLevelShowers } from '../showers.js';
 import Phaser from 'phaser';
-import { loadPixelforgeAll, createPixelforgeAll, PIXELFORGE_INDEX } from '../../export/pixelforge.js';
+import { queuePixelforgeIndex, createPixelforgeAll, PIXELFORGE_INDEX } from '../../export/pixelforge.js';
+import index from '../../export/index.json';
+import { registerSpriteSheet } from '../ui/Sprite.tsx';
 import { showLobby } from '../ui/mount.tsx';
 import { net } from '../net/session.js';
 import { ART } from '../art.js';
@@ -25,11 +27,18 @@ export class Boot extends Phaser.Scene {
     this.add.rectangle(x, y, w, 6).setOrigin(0, 0.5).setStrokeStyle(1, 0x5a6988);
     const bar = this.add.rectangle(x + 1, y, 0, 4, 0xfeae34).setOrigin(0, 0.5);
     this.load.on('progress', (p) => { bar.width = Math.round((w - 2) * p); });
-    loadPixelforgeAll(this, ART);
+    // The roster is bundled, and art and maps come from this build's own folder (art.js), so files a browser
+    // cached from an earlier release can't omit new fighters or their spawn markers.
+    this.cache.json.add(PIXELFORGE_INDEX, index);
+    queuePixelforgeIndex(this, index, ART);
   }
 
   async create() {
     createPixelforgeAll(this);
+    for (const id of index.sprites) {
+      const sheet = this.cache.json.get(id);
+      if (sheet) registerSpriteSheet(id, sheet);
+    }
     const levels = this.cache.json.get(PIXELFORGE_INDEX)?.levels ?? [];
     // every level's walls, for hits: the host resolves fights in levels it isn't standing in
     for (const name of levels) {
@@ -55,7 +64,7 @@ export class Boot extends Phaser.Scene {
     } else if (!asked && !params.has('solo')) {
       ({ character } = await showLobby({ level: first, character, sound: this.sound }));
     }
-    this.scene.start('level', { level: first, character, useFighterSpawn: !asked });
+    this.scene.start('level', { level: first, character, useFighterSpawn: true, restrictToLevel: levels.includes(asked) });
   }
 }
 

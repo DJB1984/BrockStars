@@ -454,6 +454,8 @@ kbd, .key {
   text-shadow: var(--outline-2), 0 3px 0 var(--ink);
 }
 .room-badge-count { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; text-shadow: var(--outline-2); }
+.pick-online { display: inline-flex; align-items: center; gap: 9px; padding: 3px 10px 5px; font-size: 15px; white-space: nowrap; }
+.pick-online b { font: 400 26px/0.8 var(--display); color: var(--amber); }
 .pick-announcement { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 /* one fighter, taking over the screen: fighter on the left, name and stats on the right, banner below */
