@@ -11,12 +11,12 @@ try {
   await page.goto(base+'/?solo&character=james');
   await page.waitForFunction(()=>window.pixelforgePlay?.player.combat);
   assert.deepEqual(await page.evaluate(()=>({speed:pixelforgePlay.player.controller.opts.speed,
-    health:pixelforgePlay.state().health,max:pixelforgePlay.scene.combat.rules.health.max})),{speed:126,health:200,max:200});
+    health:pixelforgePlay.state().health,max:pixelforgePlay.scene.combat.rules.health.max})),{speed:126,health:190,max:190});
   await page.keyboard.press('Escape');
   await page.getByRole('button',{name:'Change fighter'}).click();
   await page.getByRole('button',{name:'James',exact:true}).click();
   const card=page.getByRole('complementary',{name:'James’s stats'});
-  assert.match(await card.innerText(),/200/);
+  assert.match(await card.innerText(),/190/);
   assert.match(await card.innerText(),/126/);
   assert.match(await card.innerText(),/15/);
   await page.getByRole('button',{name:'Fight!'}).click();
@@ -53,11 +53,11 @@ try {
     await page.evaluate(()=>{pixelforgePlay.player.controller.override={punch:true};});
     await host.waitForFunction(()=>pixelforgePlay.state().health===120);
     await host.waitForFunction(()=>[...pixelforgePlay.scene.remotes.shown.values()].some(r=>r.sprite.texture.key==='james'));
-    assert.equal(await page.evaluate(()=>pixelforgePlay.state().health),200);
+    assert.equal(await page.evaluate(()=>pixelforgePlay.state().health),190);
   } finally {
     await page.evaluate(()=>window.brockNet?.leave());await host.evaluate(()=>window.brockNet?.leave());
   }
   assert.deepEqual(errors,[]);
   await page.screenshot({path:'previews/james-merged-game.png'});
-  console.log(JSON.stringify({passed:true,selector:true,health:200,speed:126,animationTiming:true,guestMultiplayer:true,errors}));
+  console.log(JSON.stringify({passed:true,selector:true,health:190,speed:126,animationTiming:true,guestMultiplayer:true,errors}));
 } finally {await browser.close();}

@@ -6,9 +6,9 @@ const profile = (name, health, punch, kick, headbutt, speedMultiplier = 1) => Ob
 
 // Keep upcoming characters separate from the roster with finished game assets.
 export const CHARACTER_STATS = Object.freeze({
-  mason: profile('Mason', 90, 3, 7, 9, 1.1),
+  mason: profile('Mason', 105, 3, 7, 9, 1.1),
   titus: profile('Titus', 125, 4, 9, 10),
-  james: profile('James', 200, 5, 8, 15, 0.9),
+  james: profile('James', 190, 5, 8, 15, 0.9),
   ben: profile('Big Ben', 185, 6, 7, 12, 0.7),
   clayton: profile('Clayton', 115, 5, 7, 9, 1.15),
   anand: profile('Anand', 130, 3, 6, 9),

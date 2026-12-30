@@ -175,7 +175,7 @@ test('Takedown knocks down for 1.5s and interrupts attacks; a front block preven
 test('every balance profile supplies health, damage, speed, and basic cooldowns', async () => {
   const { CHARACTER_STATS, CHARACTERS } = await import('../src/characters.js');
   const expected = {
-    mason: [90,3,7,9,1.1], titus: [125,4,9,10,1], james: [200,5,8,15,0.9],
+    mason: [105,3,7,9,1.1], titus: [125,4,9,10,1], james: [190,5,8,15,0.9],
     ben: [185,6,7,12,0.7], clayton: [115,5,7,9,1.15], anand: [130,3,6,9,1],
     tj: [100,2,4,7,1.15], bigred: [150,5,8,14,0.95],
   };
@@ -197,12 +197,12 @@ test('every balance profile supplies health, damage, speed, and basic cooldowns'
 
 test('character switches preserve health percentage, knockout, regen delay, and cooldowns',()=>{
   const health=new HealthPool(), r=new CombatRules(health,'mason');
-  health.take(45);r.update(0,{kick:true},'right');
-  r.setCharacter('james');assert.equal(health.value,100);assert.equal(health.max,200);
+  health.take(health.max / 2);r.update(0,{kick:true},'right');
+  r.setCharacter('james');assert.equal(health.value,95);assert.equal(health.max,190);
   assert.equal(r.readyAt.kick,5000);assert.equal(health.quiet,0);
-  const next=new CombatRules(health,'james');assert.equal(next.health.value,100);
-  health.update(45000);health.update(100000);assert.equal(health.value,200);
-  health.take(200);r.setCharacter('titus');assert.equal(health.value,0);
+  const next=new CombatRules(health,'james');assert.equal(next.health.value,95);
+  health.update(45000);health.update(100000);assert.equal(health.value,190);
+  health.take(health.max);r.setCharacter('titus');assert.equal(health.value,0);
   health.reset();assert.equal(health.value,125);
 });
 

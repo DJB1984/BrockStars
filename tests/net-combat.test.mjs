@@ -70,7 +70,7 @@ test('Personal Conduct pulses once, interrupts nearby combat, and allows movemen
   assert.deepEqual(impact.hits, []);
   assert.equal(impact.fighters.edge.attackLock, 30000);
   assert.equal(impact.fighters.edge.block, null);
-  assert.equal(impact.fighters.edge.health, 90);
+  assert.equal(impact.fighters.edge.health, 105);
   assert.equal(impact.fighters.diagonal.attackLock, 30000);
   assert.equal(impact.fighters.diagonal.attack, null);
   assert.equal(impact.fighters.diagonal.stun, 0);
@@ -278,7 +278,7 @@ test('host blocks Takedown, consumes its cooldown on misses, and rejects Mason u
 });
 
 test('host uses attacker stats and defender health for each playable fighter',()=>{
-  for (const [char,hp,punch,kick,headbutt] of [['mason',90,3,7,9],['titus',125,4,9,10],['james',200,5,8,15]]) {
+  for (const [char,hp,punch,kick,headbutt] of [['mason',105,3,7,9],['titus',125,4,9,10],['james',190,5,8,15]]) {
     for (const [name,damage,active] of [['punch',punch,120],['kick',kick,200],['headbutt',headbutt,240]]) {
       const room=new RoomCombat(), p={a:{x:100,y:100,level:'brock3',char},b:{x:120,y:100,level:'brock3',char}};
       room.tick(p,0);cmd(room,'a',name,'right',1,0);
@@ -291,11 +291,11 @@ test('host uses attacker stats and defender health for each playable fighter',()
 
 test('host switching characters and respawning retain the correct health ceiling',()=>{
   const room=new RoomCombat(),p={a:{x:100,y:100,level:'brock3',char:'james'}};
-  room.tick(p,0);room.damage('a',null,{damage:100,knockback:0,stagger:0},null,0);
-  p.a.char='mason';assert.equal(room.tick(p,1).fighters.a.health,45);
-  room.damage('a',null,{damage:45,knockback:0,stagger:0},null,2);
-  assert.equal(room.tick(p,KO.respawn+2).fighters.a.health,90);
-  p.a.level='other';assert.equal(room.tick(p,KO.respawn+3).fighters.a.health,90);
+  room.tick(p,0);room.damage('a',null,{damage:95,knockback:0,stagger:0},null,0);
+  p.a.char='mason';assert.equal(room.tick(p,1).fighters.a.health,52.5);
+  room.damage('a',null,{damage:52.5,knockback:0,stagger:0},null,2);
+  assert.equal(room.tick(p,KO.respawn+2).fighters.a.health,105);
+  p.a.level='other';assert.equal(room.tick(p,KO.respawn+3).fighters.a.health,105);
 });
 
 
@@ -334,7 +334,7 @@ test('host: interruption, knockout, doors, character changes, and disconnects re
     const {room,p}=grappleSetup();room.tick(p,460);
     if(change==='interrupt')room.damage('a',null,{damage:1,stagger:350,knockback:0},null,500);
     if(change==='victim-interrupt')room.damage('b',null,{damage:1,stagger:350,knockback:0},null,500);
-    if(change==='death')room.damage('a',null,{damage:90,stagger:350,knockback:0},null,500);
+    if(change==='death')room.damage('a',null,{damage:105,stagger:350,knockback:0},null,500);
     if(change==='door')p.a.level='other';if(change==='victim-door')p.b.level='other';
     if(change==='switch')p.a.char='james';if(change==='victim-switch')p.b.char='james';
     if(change==='disconnect'||change==='quiet')delete p.a;

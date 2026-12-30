@@ -112,7 +112,7 @@ try {
   await host.waitForFunction(id => pixelforgePlay.scene.remotes.sprite(id)?.attackLocked, victimId);
   assert.equal(await caster.evaluate(() => pixelforgePlay.scene.combat.snapshot().attackLockRemaining), 0);
   assert.equal(await host.evaluate(() => pixelforgePlay.scene.combat.snapshot().attackLockRemaining), 0);
-  assert.equal(await victim.evaluate(() => pixelforgePlay.state().health), 90);
+  assert.equal(await victim.evaluate(() => pixelforgePlay.state().health), 105);
   assert.equal(await victim.evaluate(() => pixelforgePlay.scene.combat.snapshot().blocking), false);
   await victim.screenshot({ path: 'previews/tj-personal-conduct-victim.png' });
   await victim.evaluate(() => {

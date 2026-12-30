@@ -37,12 +37,12 @@ test('host resolves 5 damage each second through block; exit and off stop burns'
   let snap = arena.tick(players, 999);
   assert.equal(snap.fighters.a.health, 125);
   snap = arena.tick(players, 1000);
-  assert.equal(snap.fighters.a.health, 120); assert.equal(snap.fighters.b.health, 85);
+  assert.equal(snap.fighters.a.health, 120); assert.equal(snap.fighters.b.health, 100);
   snap = arena.tick(players, 2000); assert.equal(snap.fighters.a.health, 115);
   players.a.y += 32;
   snap = arena.tick(players, 3000); assert.equal(snap.fighters.a.health, 115);
   arena.command('b', {action:'interact',n:2}, 3000);
-  snap = arena.tick(players, 4000); assert.equal(snap.fighters.b.health, 75);
+  snap = arena.tick(players, 4000); assert.equal(snap.fighters.b.health, 90);
   assert.deepEqual(snap.showers.brock3.on, []);
   players.a = {...shower,level:'other',char:'titus'};
   arena.tick(players, 5000); arena.command('a', {action:'interact',n:2}, 5000);

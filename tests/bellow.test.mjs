@@ -59,7 +59,7 @@ function arena() {
 test('host Bellow hits every opponent in range once, bypasses a front block, and leaves the caster and other levels safe',()=>{
   const {r,p}=arena();command(r,'b','block',1,0,'left');command(r,'a','bellow',1,0);
   assert.equal(r.tick(p,349).hits.length,0);const s=r.tick(p,360);
-  assert.equal(s.fighters.a.health,200);assert.equal(s.fighters.b.health,115);assert.equal(s.fighters.c.health,80);assert.equal(s.fighters.d.health,190);
+  assert.equal(s.fighters.a.health,190);assert.equal(s.fighters.b.health,115);assert.equal(s.fighters.c.health,95);assert.equal(s.fighters.d.health,180);
   for(const id of ['b','c','d']) {assert.equal(s.fighters[id].stun,5000);assert.equal(s.fighters[id].healingBlockedFor,5000);}
   for(const id of ['far','corner','other']){assert.equal(s.fighters[id].health,125);assert.equal(s.fighters[id].stun,0);}
   assert.equal(s.hits.length,3);assert.equal(r.tick(p,400).hits.length,0);assert.equal(r.tick(p,900).hits.length,0);

@@ -41,7 +41,7 @@ try {
   await put(host,1574,412); await put(guest,1574,374); await guest.waitForTimeout(300);
   await guest.keyboard.press('e'); await guest.waitForTimeout(2400);
   assert.deepEqual((await snapshot(host)).on,[216]); assert.deepEqual((await snapshot(guest)).on,[216]);
-  assert.equal((await snapshot(guest)).health,80); assert.equal((await snapshot(host)).health,125);
+  assert.equal((await snapshot(guest)).health,95); assert.equal((await snapshot(host)).health,125);
   await put(guest,1574,412);
   // Accelerate only the simulation clock to inspect fully built steam without damaging a fighter.
   await host.evaluate(()=>{brockNet.arena.showers.update(20000);});

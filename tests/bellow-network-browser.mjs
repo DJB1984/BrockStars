@@ -16,8 +16,8 @@ try {
   await host.evaluate(()=>{pixelforgePlay.player.controller.override=null;});await host.keyboard.down('s');await host.waitForTimeout(100);await host.keyboard.up('s');
   for(const p of [mason,titus])await p.waitForFunction(()=>pixelforgePlay.scene.combat.snapshot().stunRemaining>4000);
   console.log('Three connected fighters received the Bellow result.');
-  assert.equal(await host.evaluate(()=>pixelforgePlay.state().health),200);
-  assert.equal(await mason.evaluate(()=>pixelforgePlay.state().health),80);assert.equal(await titus.evaluate(()=>pixelforgePlay.state().health),115);
+  assert.equal(await host.evaluate(()=>pixelforgePlay.state().health),190);
+  assert.equal(await mason.evaluate(()=>pixelforgePlay.state().health),95);assert.equal(await titus.evaluate(()=>pixelforgePlay.state().health),115);
   for(const p of [mason,titus]) {
     assert.ok(await p.evaluate(()=>pixelforgePlay.player.anims.currentAnim.key.includes('stunned')));
     const prevented=await p.evaluate(async()=>{const {heal}=await import('/src/game.js');const before=pixelforgePlay.state().health;heal(10);return pixelforgePlay.state().health===before;});assert.equal(prevented,true);
@@ -35,6 +35,6 @@ try {
   for(const p of [mason,titus])await p.waitForFunction(()=>pixelforgePlay.scene.combat.snapshot().stunRemaining===0);
   await host.waitForTimeout(100);
   for(const p of [mason,titus])assert.ok(await p.evaluate(()=>pixelforgePlay.player.body.velocity.x>0));
-  assert.equal(await mason.evaluate(()=>pixelforgePlay.state().health),80);assert.equal(await titus.evaluate(()=>pixelforgePlay.state().health),115);
+  assert.equal(await mason.evaluate(()=>pixelforgePlay.state().health),95);assert.equal(await titus.evaluate(()=>pixelforgePlay.state().health),115);
   assert.deepEqual(errors,[]);console.log(JSON.stringify({passed:true,threePlayers:true,allTargets:true,damage:10,stun:5000,healingBlocked:true,recovery:true,remotePoses:true,errors}));
 }finally{for(const p of pages)await p.evaluate(()=>brockNet.end('left')).catch(()=>{});await b.close();}

@@ -90,7 +90,7 @@ try {
   assert.ok(Number.isFinite(sent?.seen), 'the punch carries the host time the guest saw');
   assert.ok(sent.snap - sent.seen >= 50 && sent.snap - sent.seen <= 250, `about DELAY_MS behind the newest snapshot (${sent.snap - sent.seen} ms)`);
   assert.equal(punch.hits.length, 1);
-  assert.ok(hostHealth < 200, 'the host (James, 200 HP) took the punch');
+  assert.ok(hostHealth < 190, 'the host (James, 190 HP) took the punch');
   const felt = punch.lands.filter(l => l.move === 'punch' && l.mine);
   assert.equal(felt.length, 1, 'the guest felt its punch once');
   assert.ok(felt[0].at < punch.hits[0].at, 'before the host\'s answer arrived');
