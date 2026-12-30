@@ -7,11 +7,14 @@ import { dodgeTrail } from '../combat/dodge.js';
 import { HeadBar, headroom } from '../objects/HeadBar.js';
 import { KO, holdLying, koAlpha, safeAlpha } from '../combat/match.js';
 
-// Updates arrive ~15 times a second, a little unevenly, so each remote player is drawn DELAY_MS in the
-// past, between the two updates around that moment: smooth walking instead of hops. Each update also
+// Updates arrive ~15 times a second, a little unevenly, so each remote player is drawn a little in the past
+// (net.timeline: DELAY_MS in a hosted game; on the game server, as late as the connection needs), between the
+// two updates around that moment: smooth walking instead of hops. Each update also
 // remembers the host's clock it came from, so seenTime() can tell the host which moment this screen shows
 // (the host judges this player's attacks against it: lag compensation in combat.js).
-export const DELAY_MS = 110;
+const HOLD_MS = 60;     // the game server says nothing while a player stands still: they set off this long before the next update
+const HOLD_GAP = 250;
+const AHEAD_MS = 100;   // an update that's late: keep them walking this long before stopping them
 const TELEPORT = 160;   // farther than this between updates (a respawn, a door) jumps instead of sliding
 
 // The other players in this scene's level, drawn from net.players: a sprite each, playing what they play,
@@ -49,18 +52,26 @@ export class RemotePlayers {
         const last = r.samples.at(-1);
         if (last && Math.hypot(p.x - last.x, p.y - last.y) > TELEPORT) r.samples.length = 0;
         // h: the host's clock for this position (on the host, when it arrived; on a client, the snapshot's).
-        r.samples.push({ t: now, x: p.x, y: p.y, h: this.net.role === 'host' ? (p.heard ?? now) : (this.net.snapTime ?? now) });
+        // From the game server, positions carry when they were true (`at`), so a late message doesn't make them hop.
+        const t = p.at ?? now, h = p.h ?? (this.net.role === 'host' ? (p.heard ?? now) : (this.net.snapTime ?? now));
+        const before = r.samples.at(-1);
+        if (p.at !== undefined && before && t - before.t > HOLD_GAP) r.samples.push({ ...before, t: t - HOLD_MS, h: h - HOLD_MS });
+        r.samples.push({ t, x: p.x, y: p.y, h });
         if (r.samples.length > 10) r.samples.shift();
       }
-      const at = now - DELAY_MS, s = r.samples;
+      const at = this.net.timeline(now), s = r.samples;
       while (s.length > 2 && s[1].t <= at) s.shift();
       let { x, y, h } = s.at(-1);
       if (s.length >= 2 && s[0].t <= at) {
-        const u = Math.min(1, (at - s[0].t) / Math.max(1, s[1].t - s[0].t));
+        const span = Math.max(1, s[1].t - s[0].t);
+        const most = p.at !== undefined && p.anim?.includes('_walk_') && span <= HOLD_GAP ? 1 + AHEAD_MS / span : 1;
+        const u = Math.min(most, (at - s[0].t) / span);
         x = s[0].x + (s[1].x - s[0].x) * u;
         y = s[0].y + (s[1].y - s[0].y) * u;
         h = s[0].h + (s[1].h - s[0].h) * u;
       }
+      // Standing still, nothing new comes from the game server, but the moment you see still moves on.
+      if (p.at !== undefined && s.length && at > s.at(-1).t) h = s.at(-1).h + (at - s.at(-1).t);
       r.seen = h;
       const sprite = r.sprite;
       if (sprite.texture.key !== p.char) sprite.setTexture(p.char);

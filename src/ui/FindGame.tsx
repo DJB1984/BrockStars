@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { FIGHTER_IDS } from '../fighters.js';
-import { listRooms, net, remember, worldPlayers, WORLD_ROOM, type RoomInfo, type Session } from './session';
+import { listRooms, net, remember, worldPlayers, WORLD_REFRESH_MS, WORLD_ROOM, type RoomInfo, type Session } from './session';
 import { HeadingToBrock } from './HeadingToBrock';
 
 // Phase one: a name, then Play: everyone is in one shared game.
@@ -34,9 +34,9 @@ export function FindGame({ level, initialName, onReady }: Props) {
 
   useEffect(() => {
     let live = true;
-    const refresh = () => worldPlayers().then((n) => live && setOnline(n)).catch(() => live && setOnline(null));
+    const refresh = () => { if (!document.hidden) worldPlayers().then((n) => live && setOnline(n)).catch(() => live && setOnline(null)); };
     refresh();
-    const timer = setInterval(refresh, REFRESH_MS);
+    const timer = setInterval(refresh, WORLD_REFRESH_MS);
     return () => { live = false; clearInterval(timer); };
   }, []);
 

@@ -10,7 +10,7 @@
     "build": "vite build",
     "preview": "vite build && php -S 0.0.0.0:8002 -t dist",
     "package": "vite build && node tools/package-site.mjs",
-    "test": "node --test tests/basement.test.mjs tests/controls.test.mjs tests/combat.test.mjs tests/net-combat.test.mjs tests/attack.test.mjs tests/bellow.test.mjs tests/walls.test.mjs tests/showers.test.mjs tests/hit-feel.test.mjs tests/fight-readable.test.mjs tests/match.test.mjs tests/sound.test.mjs tests/anand-throws.test.mjs tests/tj-unlock.test.mjs tests/pick-layout.test.mjs",
+    "test": "node --test tests/basement.test.mjs tests/controls.test.mjs tests/combat.test.mjs tests/net-combat.test.mjs tests/attack.test.mjs tests/bellow.test.mjs tests/walls.test.mjs tests/showers.test.mjs tests/hit-feel.test.mjs tests/fight-readable.test.mjs tests/match.test.mjs tests/sound.test.mjs tests/anand-throws.test.mjs tests/tj-unlock.test.mjs tests/pick-layout.test.mjs tests/room-server.test.mjs",
     "test:anand": "node tests/anand-throws-browser.mjs",
     "test:browser": "node tests/combat-browser.mjs",
     "test:takedown": "node tests/takedown-browser.mjs",
@@ -32,7 +32,12 @@
     "test:controls:multiplayer": "node tests/controls-network-browser.mjs",
     "test:duel-specials": "node tests/duel-specials-browser.mjs",
     "test:basement": "node tests/basement-network-browser.mjs",
-    "test:match": "node tests/match-network-browser.mjs"
+    "test:match": "node tests/match-network-browser.mjs",
+    "dev:server": "vite --mode server",
+    "server": "wrangler dev -c server/worker/wrangler.jsonc --port 8787 --var ALLOWED_ORIGINS:*",
+    "server:deploy": "wrangler deploy -c server/worker/wrangler.jsonc",
+    "test:server": "node tests/server-browser.mjs",
+    "test:load": "node tests/room-load.mjs"
   },
   "dependencies": {
     "@fontsource/dotgothic16": "^5.3.1",
@@ -46,6 +51,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
     "typescript": "^5.9.3",
-    "vite": "8.3.5"
+    "vite": "8.3.5",
+    "wrangler": "^4.177.0"
   }
 }

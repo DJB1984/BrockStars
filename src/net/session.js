@@ -4,6 +4,8 @@ import { isCharacter } from '../characters.js';
 import { RoomCombat } from './combat.js';
 import { DEV_BUILD } from '../devBuild.js';
 import { tjUnlock } from '../tjUnlock.js';
+import { openRoom } from './serverLink.js';
+import { DELAY_MS } from './timing.js';
 
 // One multiplayer game, kept across level restarts (doors, character switches). The host's browser is the
 // hub: every joiner opens a WebRTC data channel to it, sends where it is ~15 times a second, and gets back
@@ -13,6 +15,8 @@ import { tjUnlock } from '../tjUnlock.js';
 //   await net.quick({ name, level, room })  joins `room`, or opens it if nobody has
 //   await net.stay({ name, level, room })   quick, and stays in `room`: when the hub's tab closes, everyone
 //                                           left reconnects and one of them becomes the hub (WORLD_ROOM, LOCAL)
+// With a game server (GAME_SERVER, below), quick() and stay() connect to it instead: nobody's browser is the hub,
+// everyone is a 'client', and serverLink.js does the talking. Private games (host, join) are always hosted.
 //   net.setLocal({ name, char, level, x, y, anim, flip })   this player, every frame
 //   net.players                             everyone else: { id: that same state }
 //   events: 'players' (someone came, went, or the game started/ended), 'ended' (reason)
@@ -30,6 +34,10 @@ const DEV_COOLDOWNS_KEY = 'brockstars.devCooldowns';
 
 // The one game everyone plays in (the lobby's Play button). Its cap is WORLD_MAX in server/net.php.
 export const WORLD_ROOM = 'BROCK';
+
+// The game server's address (server/worker), set at build time by VITE_GAME_SERVER in an .env file, e.g.
+// https://brockstars.example.workers.dev. Empty: a player's browser is the hub, as described above.
+export const GAME_SERVER = (import.meta.env?.VITE_GAME_SERVER ?? '').replace(/\/+$/, '');
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -80,6 +88,7 @@ class NetSession extends Phaser.Events.EventEmitter {
     this.commandNumber = 0;
     this.arena = new RoomCombat({ cooldownsEnabled: () => this.cooldownsEnabled });
     this.combatState = { fighters: {}, hits: [], kos: [], leader: null };
+    this.link = null;        // the game server's connection (serverLink.js), when there is one
     this.snapTime = null;    // client: the host's clock at the latest snapshot
     this.rosterKey = '';
   }
@@ -97,7 +106,13 @@ class NetSession extends Phaser.Events.EventEmitter {
     try { sessionStorage.setItem(DEV_COOLDOWNS_KEY, enabled ? 'on' : 'off'); } catch { /* storage unavailable */ }
   }
 
-  setLocal(state) { this.local = state; }
+  setLocal(state) {
+    this.local = state;
+    this.link?.local(state, performance.now());
+  }
+
+  // Which moment to draw the others at, on the clock their positions are stamped with (remotes.js).
+  timeline(now) { return this.link ? this.link.timeline(now) : now - DELAY_MS; }
 
   every(ms, fn) { this.timers.push(setInterval(fn, ms)); }
 
@@ -253,6 +268,27 @@ class NetSession extends Phaser.Events.EventEmitter {
     }
   }
 
+  // ---- game server ---------------------------------------------------------------------------------
+
+  async connect({ name, room }) {
+    const url = `${GAME_SERVER.replace(/^http/, 'ws')}/room/${encodeURIComponent(room)}`;
+    const { link, id } = await openRoom(url, name, CONNECT_MS, (message, code) => new SignalError(message, code));
+    this.begin('client', { room, peer: id, key: null, ice: [] }, name);
+    this.link = link;
+    link.socket.onmessage = (e) => {
+      const msg = JSON.parse(e.data);
+      if (msg.type !== 'tick') return;
+      const { players, combat } = link.receive(msg, performance.now());
+      this.snapTime = msg.t;
+      this.players = players;
+      combat.showers = combat.here && this.local ? { [this.local.level]: combat.here } : {};
+      this.acceptCombat(combat);
+      this.roster();
+    };
+    link.socket.onclose = (e) => this.end(e.reason || 'Lost the connection to the game server.');
+    return this;
+  }
+
   // ---- both ----------------------------------------------------------------------------------------
 
   acceptCombat(combat) {
@@ -275,7 +311,8 @@ class NetSession extends Phaser.Events.EventEmitter {
   combatCommand(action, facing, seen, limb) {
     if (!this.active) return;
     const command = { action, facing, limb, n: ++this.commandNumber, ...(Number.isFinite(seen) ? { seen } : {}) };
-    if (this.role === 'host') {
+    if (this.link) this.link.command(command, performance.now());
+    else if (this.role === 'host') {
       this.arena.sync(this.roomPlayers(), performance.now(), [this.id,...this.peers.keys()]);
       this.arena.command(this.id, command, performance.now());
     } else {
@@ -285,6 +322,7 @@ class NetSession extends Phaser.Events.EventEmitter {
   }
 
   async quick({ name, level, room }) {
+    if (GAME_SERVER) return this.connect({ name, room });
     for (let attempt = 0; attempt < 8; attempt++) {
       try { return await this.join({ name, room }); } catch (e) { if (!['no-room', 'timeout', 'unreachable'].includes(e.code)) throw e; }
       try { return await this.host({ name, level, room }); } catch (e) { if (e.code !== 'taken') throw e; }
@@ -334,6 +372,7 @@ class NetSession extends Phaser.Events.EventEmitter {
     const auth = { room: this.room, peer: this.id, key: this.key };
     for (const t of this.timers) clearInterval(t);
     for (const { pc } of this.peers.values()) pc.close();
+    this.closeLink();
     if (this.role === 'host') call('leave', auth).catch(() => {});
     this.clear();
     this.roster(true);
@@ -341,9 +380,16 @@ class NetSession extends Phaser.Events.EventEmitter {
     else this.emit('ended', reason);
   }
 
+  closeLink() {
+    if (!this.link) return;
+    this.link.socket.onclose = this.link.socket.onmessage = null;
+    this.link.socket.close();
+  }
+
   // The page is closing: tell the server (a host's room closes) and the other players.
   leave() {
     if (!this.active) return;
+    if (this.link) { this.closeLink(); return; }
     beacon('leave', { room: this.room, peer: this.id, key: this.key });
     for (const { pc } of this.peers.values()) pc.close();
   }

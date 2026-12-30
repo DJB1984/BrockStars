@@ -18,6 +18,50 @@ to bring them back. The home screen shows how many are in the shared game (`net.
 | `src/net/remotes.js` | draws the other players in the level (smoothed, with name tags) |
 | `src/ui/` | the start screen: name and Play (the shared game), then the fighter |
 
+## The game server
+
+With one player's browser as the hub, everyone's game is only as good as that player's upload and Wi-Fi. The game
+server takes the hub's place for the shared game: a Cloudflare Durable Object that runs the same combat rules
+(`RoomCombat`) and talks to every player over a WebSocket. It's used only when the site is built with its address
+(`VITE_GAME_SERVER`); without one, everything works as described above. Private games are always hosted by a player.
+
+| | |
+|---|---|
+| `src/net/roomServer.js` | one room: who's in it, their latest state, the 20-a-second clock, what each player is sent. Knows nothing about Cloudflare |
+| `src/net/wire.js` | the messages: a fighter's state with timers as moments on the server's clock, so only changes are sent. Bump `PROTOCOL` when old tabs can't play with a new server |
+| `src/net/serverLink.js` | the player's side: when to send, the server's clock, how far behind to draw the others |
+| `server/worker/` | the Cloudflare part: addresses, who may connect (`ALLOWED_ORIGINS`), starting and stopping a room's clock |
+
+**On this computer:** `npm run server` in one terminal, `npm run dev:server` in another, then http://localhost:5173.
+No Cloudflare account needed.
+
+**Going live:**
+1. `npx wrangler login` (once per computer), then `npm run server:deploy`. It prints the server's address.
+2. Put `VITE_GAME_SERVER=<that address>` in `.env.production`, then build and upload the site as usual.
+3. Everyone refreshes: tabs on the old build are in a separate, player-hosted game.
+
+Deploy the server first when both change. Deploying it restarts the room: everyone reconnects and scores start over.
+To go back to player hosting, remove the line from `.env.production`, then build and upload.
+
+**Staying free:** the free plan allows 100,000 requests a day, with 20 messages from players counting as one and
+messages to players free. Players send about 10 messages a second walking and 1 standing still. Past the limit the
+server refuses connections until midnight UTC; it never bills. Measured with bots that rarely stand still:
+
+| players | to each player | free play a day |
+|---|---|---|
+| 5 | 0.02 Mbps | ~13 hours |
+| 20 | 0.1 Mbps | ~3.4 hours |
+| 50 | 0.3 Mbps | ~1.5 hours |
+
+**Smoothness:** each position carries when it was true, worked out from the sender's clock, so a late message doesn't
+make anyone hop. The others are drawn 80 to 260 ms behind, as little as the connection allows, and keep walking up to
+100 ms when an update is late. A player who falls 3 seconds behind is sent nothing more until they catch up, then
+everything that changed at once. Only players on your level are sent in full.
+
+**Tests:** `npm test` includes the room (`tests/room-server.test.mjs`). With both servers above running,
+`npm run test:server` plays two browsers from the lobby to a KO, `npm run test:load -- 20` measures a crowd of bots on
+bad connections, and `tests/playwright-via-server.mjs` runs the hosted two-browser tests through the server.
+
 ## Running it
 
 | command | what | URL |
@@ -89,7 +133,7 @@ Any other TURN server works too, with fixed credentials:
 - The host's tab is the game. In the shared game and on `npm run local`, another tab takes over when it
   closes (everyone blinks out for a second or two); a private hosted game ends for everyone. A hidden host tab gets throttled by the browser, so others see it update slowly.
 - Up to 16 players in the shared game and 8 in a private one. The hub sends every player to every other
-  player, so its upload grows with the square of the players: past ~16 it needs a real game server. Players walk through each other; items aren't shared yet.
+  player, so its upload grows with the square of the players. The game server takes 50. Players walk through each other; items aren't shared yet.
 - Rooms close 15 seconds after the host stops checking in.
 
 ## Shared combat

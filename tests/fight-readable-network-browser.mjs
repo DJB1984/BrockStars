@@ -87,8 +87,9 @@ try {
   assert.deepEqual(rings.guest.map(f => f.mine), [true, false]);
   assert.ok(rings.guest[1].superReady && rings.host[1].superReady, 'each sees the other\'s Super ready');
   const sent = punch.commands.find(c => c.action === 'punch');
+  const least = await guest.evaluate(() => (brockNet.link ? 0 : 50));   // the game server's updates come more often
   assert.ok(Number.isFinite(sent?.seen), 'the punch carries the host time the guest saw');
-  assert.ok(sent.snap - sent.seen >= 50 && sent.snap - sent.seen <= 250, `about DELAY_MS behind the newest snapshot (${sent.snap - sent.seen} ms)`);
+  assert.ok(sent.snap - sent.seen >= least && sent.snap - sent.seen <= 250, `about DELAY_MS behind the newest snapshot (${sent.snap - sent.seen} ms)`);
   assert.equal(punch.hits.length, 1);
   assert.ok(hostHealth < 190, 'the host (James, 190 HP) took the punch');
   const felt = punch.lands.filter(l => l.move === 'punch' && l.mine);

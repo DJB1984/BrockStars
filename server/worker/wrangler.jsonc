@@ -1,0 +1,13 @@
+{
+  // The game server. `npm run server` runs it on this computer; `npm run server:deploy` puts it on Cloudflare.
+  "name": "brockstars",
+  "main": "index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  // The free plan needs SQLite-backed Durable Objects ("new_sqlite_classes"), though the room stores nothing.
+  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "Room" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }],
+  "observability": { "enabled": false },
+  // Who may connect. `npm run server` allows everyone, for testing.
+  "vars": { "ALLOWED_ORIGINS": "https://brockstars.brookslanding.com" }
+}

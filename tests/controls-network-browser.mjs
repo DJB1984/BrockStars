@@ -23,6 +23,7 @@ try {
   const room = await host.evaluate(async () => { await brockNet.host({ name: 'Host', level: 'brock3' }); return brockNet.room; });
   await guest.evaluate(async room => { await brockNet.join({ name: 'Guest', room }); }, room);
   for (const page of pages) await page.waitForFunction(() => brockNet.count === 2);
+  const hostId = await host.evaluate(() => brockNet.id);
   for (const page of pages) await page.evaluate(() => {
     window.hits = [];
     brockNet.on('combat', ({ hits }) => { for (const h of hits) window.hits.push({ ...h, at: performance.now() }); });
@@ -92,8 +93,8 @@ try {
   console.log(JSON.stringify({ perfectWords, perfect, mashShown, grapple, stunnedFor, walked, errors }, null, 2));
   assert.deepEqual(errors, []);
   assert.equal(perfect.guestLost, 0, 'a perfect block takes nothing');
-  assert.ok(perfect.hits.some(h => h.target !== 'h' && h.perfect), 'the host saw a perfect block');
-  assert.ok(perfect.hits.some(h => h.target === 'h' && h.parried), 'and staggered its own punch');
+  assert.ok(perfect.hits.some(h => h.target !== hostId && h.perfect), 'the host saw a perfect block');
+  assert.ok(perfect.hits.some(h => h.target === hostId && h.parried), 'and staggered its own punch');
   assert.ok(perfectWords.host.includes('PERFECT') && perfectWords.guest.includes('PERFECT'), 'both screens say PERFECT');
   assert.ok(mashShown.host && mashShown.guest, '"MASH!" over the held host on both screens');
   assert.ok(grapple.heldFor >= 600 && grapple.heldFor < 1800, `mashed out in ${Math.round(grapple.heldFor)} ms of a 2000 ms hold`);
