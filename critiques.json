@@ -1759,6 +1759,63 @@
       "note": "I removed the marked couch to the right of the north entrance."
     },
     {
+      "id": 104,
+      "status": "fixed",
+      "text": "This looks really weird from the side, can you make the idle side look the same as the walk side. The weird bump looks off",
+      "target": {
+        "asset": "tj",
+        "anim": "idle_side",
+        "frame": 0,
+        "region": [
+          18,
+          4,
+          38,
+          47
+        ]
+      },
+      "created": "2026-12-19T00:24:41+00:00",
+      "updated": "2026-12-19T00:55:14+00:00",
+      "note": "TJ now uses the side walk torso and a relaxed arm in both side idle frames."
+    },
+    {
+      "id": 105,
+      "status": "fixed",
+      "text": "Ok his torso also looks weird, the legs look mostly fine, but make the torso more symetric",
+      "target": {
+        "asset": "tj",
+        "anim": "idle_down",
+        "frame": 1,
+        "region": [
+          12,
+          4,
+          38,
+          52
+        ]
+      },
+      "created": "2026-12-19T00:57:30+00:00",
+      "updated": "2026-12-19T01:14:43+00:00",
+      "note": "Balanced the shoulder width and sleeve lengths in both front idle frames while keeping the jeans and stance."
+    },
+    {
+      "id": 106,
+      "status": "fixed",
+      "text": "Ok this looks like he has sculiosis this is bad, please fix his arms, but make them skinnier. The idle down view arms are too thick",
+      "target": {
+        "asset": "tj",
+        "anim": "idle_up",
+        "frame": 1,
+        "region": [
+          8,
+          8,
+          50,
+          56
+        ]
+      },
+      "created": "2026-12-19T01:15:36+00:00",
+      "updated": "2026-12-19T01:44:48+00:00",
+      "note": "Centered the back idle torso and narrowed the sleeves in both front and back idle views."
+    },
+    {
       "id": 107,
       "status": "fixed",
       "text": "Ok these door need to be centralized on the building right now are too far to the right. Please allign the center of the doors with the central axis of the building. This needs to be done to both the southern and northern doors",

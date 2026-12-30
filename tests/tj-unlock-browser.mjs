@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE ?? 'playwright');
 const browser = await chromium.launch({
   headless: true, executablePath: process.env.BROWSER_EXECUTABLE,
-  args: ['--disable-background-timer-throttling', '--disable-renderer-backgrounding'],
+  args: ['--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-features=WebRtcHideLocalIpsWithMdns'],
 });
 const base = process.env.TEST_BASE_URL ?? 'http://127.0.0.1:5173';
 const errors = [], peers = [];
@@ -159,6 +159,7 @@ try {
   await player.getByRole('button', { name: 'TJ', exact: true }).click();
   await player.getByRole('button', { name: 'Fight!', exact: true }).click();
   await player.waitForFunction(() => pixelforgePlay.player.texture.key === 'tj');
+  assert.deepEqual(await player.evaluate(() => [pixelforgePlay.scene.levelName, pixelforgePlay.player.x, pixelforgePlay.player.y]), ['brock1', 1704, 148]);
   await bystander.getByRole('button', { name: 'Menu', exact: true }).click();
   await bystander.getByRole('button', { name: 'Change fighter', exact: true }).click();
   await bystander.getByRole('button', { name: 'TJ (locked)', exact: true }).click();

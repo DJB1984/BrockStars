@@ -79,7 +79,7 @@ export class Level extends Phaser.Scene {
     const previous = this.character;
     const requested = data.character ?? previous ?? new URLSearchParams(location.search).get('character');
     this.character = FIGHTER_IDS.includes(requested) && !isTjLocked(requested) ? requested : FIGHTER_IDS[0];
-    if (data.useFighterSpawn) this.homeSpawn = this.findFighterSpawn();
+    if (data.useFighterSpawn) this.homeSpawn = this.findFighterSpawn(data.restrictToLevel ? data.level : undefined);
     else if (data.useFighterSpawn === false || this.character !== previous) this.homeSpawn = null;
     const entry = data.useFighterSpawn ? this.homeSpawn : null;
     this.levelName = entry?.level ?? data.level;
@@ -89,10 +89,11 @@ export class Level extends Phaser.Scene {
     this.respawnSafeUntil = data.respawnSafeUntil;
   }
 
-  findFighterSpawn() {
+  findFighterSpawn(onlyLevel) {
     // PixelForge level objects named spawn_<fighter id> designate a fighter's home floor and position.
     const name = `spawn_${this.character}`;
     for (const level of this.cache.json.get(PIXELFORGE_INDEX)?.levels ?? []) {
+      if (onlyLevel && level !== onlyLevel) continue;
       const objects = this.cache.tilemap.get(level)?.data.pixelforge?.objects ?? [];
       if (objects.some(object => object.type === 'spawn' && object.name === name)) return { level, name };
     }

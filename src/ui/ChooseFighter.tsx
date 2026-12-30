@@ -147,8 +147,8 @@ export function ChooseFighter({ session, initialId, onFight, onBack }: Props) {
 
       <section className="pick-preview" aria-labelledby={`pick-name-${f.id}`}>
         <div className="pick-stage" ref={stage} aria-hidden="true">
-          <FighterBurst key={burst} color={ACCENT[f.id]} />
-          <FighterPreview key={burst} id={f.id} scale={scale} fighting={fighting} onEnd={() => onFight(f.id)} />
+          <FighterBurst key={`burst-${burst}`} color={ACCENT[f.id]} />
+          <FighterPreview key={`preview-${burst}`} id={f.id} scale={scale} fighting={fighting} onEnd={() => onFight(f.id)} />
         </div>
 
         <div className="pick-profile">
