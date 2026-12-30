@@ -9,7 +9,7 @@ import { Icon } from './Icon';
 
 const ACCENT: Record<string, string> = {
   mason: '#f0a040', titus: '#e8d0a8', james: '#a4c47c', clayton: '#a8b7df',
-  bigred: '#ef8536', anand: '#d3a47e', tj: '#c4a1ed', ben: '#a1b8df',
+  bigred: '#ef8536', anand: '#d3a47e', tj: '#c4a1ed', ben: '#a1b8df', mark: '#a5bff5',
 };
 const BASIC_MOVES = [
   { id: 'punch', label: 'Punch' },
@@ -118,7 +118,8 @@ export function ChooseFighter({ session, initialId, onFight, onBack }: Props) {
         <RoomBadge session={session} count={count} />
       </header>
 
-      <ol className="roster" aria-label="Fighter roster" ref={roster}>
+      <ol className="roster" aria-label="Fighter roster" ref={roster}
+        style={{ '--fighter-count': FIGHTERS.length } as CSSProperties}>
         {FIGHTERS.map((fighter, i) => {
           const unavailable = isTjLocked(fighter.id);
           return (

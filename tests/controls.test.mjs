@@ -68,9 +68,10 @@ test('a press older than the buffer is dropped, and a held key never repeats', (
   r.finishAttack();
   r.update(160 + BUFFER_MS + 1, {}, 'right');        // free just too late
   assert.equal(r.attack, null);
-  r.update(400, { punch: true }, 'right');
+  r.update(ATTACKS.punch.cooldown, { punch: true }, 'right');
+  assert.equal(r.attack?.name, 'punch');
   r.finishAttack();
-  r.update(1000, { punch: true }, 'right');          // held all along
+  r.update(2 * ATTACKS.punch.cooldown, { punch: true }, 'right');          // held all along
   assert.equal(r.attack, null, 'holding punch through the end of a punch does not throw another');
 });
 
@@ -156,7 +157,7 @@ test('the host: a perfect block staggers the attacker and tells both screens', (
   room.command('b', { action: 'block', facing: 'up', n: 1 }, 0);      // facing up: a punch from the side is covered
   room.command('a', { action: 'punch', facing: 'right', n: 1 }, 0);
   const { hits } = room.tick(p, 80);
-  assert.equal(room.fighters.get('b').rules.health.value, 125);
+  assert.equal(room.fighters.get('b').rules.health.value, room.fighters.get('b').rules.health.max);
   assert.deepEqual(hits.map(h => [h.target, h.move, !!h.perfect, !!h.parried]), [['b', 'punch', true, false], ['a', 'parry', false, true]]);
   assert.equal(room.fighters.get('a').action, null);
   room.command('a', { action: 'kick', facing: 'right', n: 2 }, 200);
@@ -170,7 +171,7 @@ test('the host judges the perfect window when the swing connected, not when its 
   room.command('a', { action: 'punch', facing: 'right', n: 1 }, 0);
   const { hits } = room.tick(p, 150);   // a slow tick: the punch went live at 70, inside the window
   assert.ok(hits.some(h => h.target === 'b' && h.perfect));
-  assert.equal(room.fighters.get('b').rules.health.value, 125);
+  assert.equal(room.fighters.get('b').rules.health.value, room.fighters.get('b').rules.health.max);
 });
 
 // ---- P1: dodge --------------------------------------------------------------------------------------
@@ -191,7 +192,7 @@ test('the dodge goes where the arrows point, is untouchable for 150 ms and cools
   r.update(0, { dodge: true, up: true, right: true }, 'down');
   assert.ok(Math.abs(r.dodge.dx - Math.SQRT1_2) < 1e-9 && Math.abs(r.dodge.dy + Math.SQRT1_2) < 1e-9);
   assert.equal(r.receive(ATTACKS.headbutt, 'left', DODGE.invulnerable - 1).dodged, true);
-  assert.equal(r.health.value, 125);
+  assert.equal(r.health.value, r.health.max);
   r.update(DODGE.duration, {}, 'down');
   assert.equal(r.dodge, null);
   r.update(DODGE.duration + 10, { dodge: true }, 'down');
@@ -211,7 +212,7 @@ test('a dodge gets you out of a block, and the host honours it', { skip: !DODGE.
   room.command('b', { action: 'dodge', facing: 'down', n: 1 }, 0);
   room.command('a', { action: 'punch', facing: 'right', n: 1 }, 0);
   room.tick(p, 100);
-  assert.equal(room.fighters.get('b').rules.health.value, 125);
+  assert.equal(room.fighters.get('b').rules.health.value, room.fighters.get('b').rules.health.max);
 });
 
 // ---- P1: mash out ------------------------------------------------------------------------------------

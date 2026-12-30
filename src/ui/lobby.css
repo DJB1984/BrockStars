@@ -428,7 +428,7 @@ kbd, .key {
 .room-badge-count { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; text-shadow: var(--outline-2); }
 
 .roster {
-  --roster-columns: 8;
+  --roster-columns: var(--fighter-count);
   display: grid;
   grid-template-columns: repeat(var(--roster-columns), minmax(0, 1fr));
   gap: clamp(4px, 0.8vw, 10px);
@@ -657,7 +657,7 @@ kbd, .key {
 @media (orientation: landscape) and (max-height: 740px) {
   .pick-head { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
   .pick-title { grid-column: auto; grid-row: auto; }
-  .roster { --roster-columns: 8; }
+  .roster { --roster-columns: var(--fighter-count); }
   .roster-slot { block-size: clamp(51px, 18vh, 80px); }
   .pick-preview { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); }
   .pick-stage { min-height: clamp(168px, 50vh, 230px); }

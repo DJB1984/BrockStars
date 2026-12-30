@@ -1,7 +1,32 @@
 import { characterStats } from '../characters.js';
 import { drawPower, drawThrows, specialStatus } from './duelEffects.js';
 import { CENTER, LANE, laneX } from './basementRing.js';
+import { BRUISE_TINT } from './enragedVisuals.js';
 import './duel.css';
+
+// The ring uses Canvas2D instead of Phaser's sprite renderer. Cache the same
+// multiplicative tint per frame, including the hands drawn over a captive.
+const bruisedFrames = new WeakMap();
+function drawFrame(g, sprite, frame, bruised) {
+  const { cutX, cutY, cutWidth: w, cutHeight: h } = frame;
+  const x = -sprite.displayOriginX, y = -sprite.displayOriginY;
+  if (!bruised) return g.drawImage(frame.source.image, cutX, cutY, w, h, x, y, w, h);
+  let canvas = bruisedFrames.get(frame);
+  if (!canvas) {
+    canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(frame.source.image, cutX, cutY, w, h, 0, 0, w, h);
+    ctx.globalCompositeOperation = 'multiply';
+    ctx.fillStyle = '#' + BRUISE_TINT.toString(16).padStart(6, '0');
+    ctx.fillRect(0, 0, w, h);
+    ctx.globalCompositeOperation = 'destination-in';
+    ctx.drawImage(frame.source.image, cutX, cutY, w, h, 0, 0, w, h);
+    bruisedFrames.set(frame, canvas);
+  }
+  g.drawImage(canvas, x, y);
+}
 
 // Project the live Phaser frames onto the ring apron. Combat, cooldowns and
 // network prediction continue to run in the level, including for spectators.
@@ -178,10 +203,17 @@ export class DuelView {
     const clock = Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
     this.text(clock,320,34,29,'#ffcf58');
     this.text('KO',320,49,15,'#fff');
-    pair.forEach((s,i) => {
+    // Draw the far arm behind the captive on either side of the ring.
+    const order = snap.fighters[this.ids[0]]?.held?.move === 'squisher' ? [1,0] : [0,1];
+    order.forEach(i => {
+      const s = pair[i];
       const id = this.ids[i], f = snap.fighters[id];
       if (!f) return;
-      const x = project(positions[i]), key = s.texture.key;
+      // Keep the captive between Mark's palms at sprite scale, even though the ring compresses distances.
+      const x = f.held?.move === 'squisher'
+        ? project(positions[1-i]) + (positions[i] - positions[1-i]) * scale
+        : project(positions[i]);
+      const key = s.texture.key;
       const ratio = f.health/f.maxHealth;
       const color = i?'#35e6ff':'#ff4166';
       const frame = this.frozen ? this.scene.anims.get(key+'_idle_side').frames[0].frame : s.frame;
@@ -189,8 +221,7 @@ export class DuelView {
       drawPower(g,f,x,now);
       const flip = f.held ? f.held.facing === 'left' : i === 1;
       g.save(); g.translate(x,291); g.scale(flip?-scale:scale,scale);
-      g.drawImage(frame.source.image,frame.cutX,frame.cutY,frame.cutWidth,frame.cutHeight,
-        -s.displayOriginX,-s.displayOriginY,frame.cutWidth,frame.cutHeight);
+      drawFrame(g, s, frame, f.bruise);
       g.restore();
       const bx = i?353:55, px=i?586:8;
       g.fillStyle=color; g.fillRect(px,9,46,46);
@@ -215,14 +246,15 @@ export class DuelView {
       const status = specialStatus(sprite.texture.key,f,gap,snap.cooldownsEnabled);
       const color = f.stun || f.held || f.attackLock ? '#ffe17b' : i ? '#6cfaff' : '#ff91a3';
       this.text(status,i?626:14,97,16,color,i?'right':'left',174);
+      if (f.bruise) this.text('BRUISED +25%  /  ' + Math.ceil(f.bruise/1000) + 's',
+        i?626:14,116,15,'#ff92c7',i?'right':'left',174);
       const overlay = sprite.grappleOverlay;
       if (f.grapple && overlay?.visible) {
         const frame=overlay.frame;
         g.save();
         g.translate(project(positions[i]),291);
         g.scale(i?-scale:scale,scale);
-        g.drawImage(frame.source.image,frame.cutX,frame.cutY,frame.cutWidth,frame.cutHeight,
-          -sprite.displayOriginX,-sprite.displayOriginY,frame.cutWidth,frame.cutHeight);
+        drawFrame(g, sprite, frame, f.bruise);
         g.restore();
       }
     });

@@ -4,7 +4,7 @@ import { ATTACKS, BLOCK, BODY, DIRECTIONS, DODGE, ENRAGED, MASH, CombatRules, ai
 import { GrappleHold, grapplePosition } from './grapple.js';
 import { showGrappleOverlay } from './grappleVisuals.js';
 import { updateBellowVisuals } from './bellowVisuals.js';
-import { updateEnragedTint } from './enragedVisuals.js';
+import { updateFighterTint } from './enragedVisuals.js';
 import { dodgeTrail } from './dodge.js';
 import { touch } from './touch.js';
 import { levelWalls } from './walls.js';
@@ -104,13 +104,13 @@ export class TitusCombat {
       if (this.networkHeld) sprite.body.reset(this.networkHeld.x, this.networkHeld.y);
       if (this.rules.heldBy) {
         const input = c.readInput();
-        this.mash(time, input);
+        if (this.rules.canMashHold) this.mash(time, input);
         this.rules.watch(time, input);
         c.busy = null;
         c.facing = this.rules.heldBy.attack.facing;
         sprite.body.setVelocity(0, 0);
         sprite.setDepth(sprite.y);
-        playFacing(sprite, 'grappled', c.facing);
+        playFacing(sprite, 'grappled', this.rules.heldBy.attack.name === 'squisher' ? 'down' : c.facing);
         return;
       }
       if (this.networkGrapple) sprite.body.reset(this.networkGrapple.x, this.networkGrapple.y);
@@ -260,11 +260,11 @@ export class TitusCombat {
   checkHits() {
     this.updateGrapple();
     const heldFacing = this.grapple?.hold.attack.facing ?? this.networkGrapple?.facing;
-    showGrappleOverlay(this.sprite, heldFacing, !!heldFacing);
     const attack = this.rules.attack;
     const now = this.scene.time.now;
     updateBellowVisuals(this.scene, this.sprite, attack, Math.max(0, this.rules.stunUntil-now));
-    updateEnragedTint(this.sprite, this.rules.isEnraged(now));
+    updateFighterTint(this.sprite, this.rules.isEnraged(now), this.rules.bruiseRemaining(now));
+    showGrappleOverlay(this.sprite, heldFacing, !!heldFacing);
     if (!attack || !this.sprite.active || this.rules.health.value <= 0) { this.swing = null; return; }
     const base = this.rules.attackSpec(attack.name, now);
     const spec = this.sprite.scene.duel?.facing ? duelSpec(base) : base;
@@ -372,20 +372,20 @@ export class TitusCombat {
     if (state !== 'holding') {
       this.cancelGrapple();
       if (state === 'damage') {
-        const spec = this.rules.attackSpec('grapple');
+        const spec = this.rules.attackSpec(hold.attack.name);
         const result = target.combat ? target.combat.receive(this.sprite, spec) : target.actor?.hit(this.sprite, spec);
-        this.onHit(target, 'grapple', result);
+        this.onHit(target, hold.attack.name, result);
         this.sprite.emit('pixelforge-hit', target);
       }
       return;
     }
     this.sprite.body.reset(anchor.x, anchor.y);
-    const p = grapplePosition(anchor, hold.attack.facing);
+    const p = grapplePosition(anchor, hold.attack.facing, hold.attack.name);
     target.body.reset(p.x, p.y);
     if (target.combat) {
       target.combat.controller.busy = null;
       target.combat.controller.facing = hold.attack.facing;
-      playFacing(target, 'grappled', hold.attack.facing);
+      playFacing(target, 'grappled', hold.attack.name === 'squisher' ? 'down' : hold.attack.facing);
     }
     target.setDepth(p.y);
     this.sprite.setDepth(anchor.y - 0.5);
@@ -507,6 +507,7 @@ export class TitusCombat {
       attackLockRemaining: this.rules.attackLockRemaining(now),
       knockdownRemaining: Math.max(0, this.rules.knockedDownUntil - now),
       enragedRemaining: this.rules.enragedRemaining(now),
+      bruiseRemaining: this.rules.bruiseRemaining(now),
       guzzleRemaining: this.rules.guzzleRemaining(now),
       dodging: !!this.rules.dodge, buffered: this.rules.buffered?.name ?? null,
       cooldowns: Object.fromEntries([...Object.keys(ATTACKS), 'dodge'].map(name => [name, this.rules.cooldownRemaining(name, now)])) };

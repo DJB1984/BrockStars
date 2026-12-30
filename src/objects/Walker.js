@@ -5,6 +5,9 @@
 //
 // Make your own enemy the same way: a class taking (scene, sprite, level) with an update(time), and
 // hit(from) if the player can hurt it. Add it to TYPES under its object type.
+import { SQUISHER } from '../combat/rules.js';
+import { updateFighterTint } from '../combat/enragedVisuals.js';
+
 export class Walker {
   constructor(scene, sprite, level) {
     const props = sprite.pixelforgeObject?.props ?? {};
@@ -35,6 +38,7 @@ export class Walker {
 
   update(time) {
     const s = this.sprite, b = s.body;
+    if (s.active) updateFighterTint(s, false, time < this.bruisedUntil);
     if (time < (this.stunUntil ?? 0)) { b.setVelocity(0, 0); return; }
     if (!s.active || s.grappledBy || time < this.recoverAt) return;
     const front = s.x + this.dir * (b.width / 2 + 1);
@@ -50,7 +54,10 @@ export class Walker {
   // Struck by the player's attack (`from` is the player). Returns what happened, for the hit's feel.
   hit(from, spec = { damage: 4, stagger: 250, knockback: 30 }) {
     const s = this.sprite;
-    this.hp -= spec.damage;
+    const now = this.scene.time.now;
+    const damage = spec.damage * (now < this.bruisedUntil ? SQUISHER.damageTaken : 1);
+    this.hp -= damage;
+    if (spec.bruise) this.bruisedUntil = now + spec.bruise;
     if (spec.stagger) this.recoverAt = Math.max(this.recoverAt, this.scene.time.now + Math.max(80, spec.stagger));
     if (spec.stun) this.stunUntil = Math.max(this.stunUntil ?? 0, this.scene.time.now + spec.stun);
     this.scene.feel.flash(s);
@@ -60,7 +67,7 @@ export class Walker {
       s.body.enable = false;
       this.scene.tweens.add({ targets: s, alpha: 0, duration: 200, onComplete: () => s.destroy() });
     }
-    return { damage: spec.damage, ko: this.hp <= 0 };
+    return { damage, ko: this.hp <= 0 };
   }
 
   // Its touch was stopped by a perfect block (`by` is the player): it reels back and stands still a moment.

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { CHARACTERS } from '../src/characters.js';
 
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE ?? 'playwright');
 const browser = await chromium.launch({
@@ -61,9 +62,9 @@ try {
       }
       return { atImpact };
     }, kind);
-    if (kind === 'soda') assert.deepEqual(landed, { atImpact: 125, afterThree: 107, afterReentry: 104 });
-    else if (kind === 'macbook') assert.deepEqual(landed, { atImpact: 110, explosion: true, final: 85 });
-    else assert.deepEqual(landed, { atImpact: 105 });
+    if (kind === 'soda') assert.deepEqual(landed, { atImpact: CHARACTERS.titus.health, afterThree: CHARACTERS.titus.health - 18, afterReentry: CHARACTERS.titus.health - 21 });
+    else if (kind === 'macbook') assert.deepEqual(landed, { atImpact: CHARACTERS.titus.health - 15, explosion: true, final: CHARACTERS.titus.health - 40 });
+    else assert.deepEqual(landed, { atImpact: CHARACTERS.titus.health - 20 });
     await page.close();
   }
 
@@ -95,7 +96,7 @@ try {
   await anand.keyboard.down('s');
   await anand.waitForFunction(() => pixelforgePlay.scene.combat.snapshot().attack === 'randomThrow');
   await anand.keyboard.up('s');
-  await host.waitForFunction(() => pixelforgePlay.state().health === 110);
+  await host.waitForFunction(hp => pixelforgePlay.state().health === hp, CHARACTERS.titus.health - 15);
   for (const page of players) {
     assert.equal(await page.evaluate(() => window.objects.length > 0 && window.objects.every(kind => kind === 'macbook')), true);
   }

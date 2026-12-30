@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { CHARACTERS } from '../src/characters.js';
 
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE ?? 'playwright');
 const browser = await chromium.launch({
@@ -51,7 +52,7 @@ try {
   assert.ok(cast.windup.target.blocking);
   assert.ok(cast.after.attackLockRemaining > 29500 && cast.after.attackLockRemaining <= 30000);
   assert.equal(cast.after.blocking, false);
-  assert.equal(cast.health, 125);
+  assert.equal(cast.health, CHARACTERS.titus.health);
   assert.equal(cast.pulses, 1);
   assert.ok(cast.halo);
   await practice.screenshot({ path: 'previews/tj-personal-conduct-practice.png' });

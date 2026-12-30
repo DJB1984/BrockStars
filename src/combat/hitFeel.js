@@ -11,6 +11,7 @@ export const HIT_FEEL = Object.freeze({
   kick: { freeze: 90, shake: [80, 1], spark: 'fx_hit' },
   headbutt: { freeze: 130, shake: [100, 2], spark: 'fx_hit_heavy' },
   bellow: { freeze: 160, shake: [100, 2], spark: 'fx_hit_heavy' },
+  squisher: { freeze: 120, shake: [90, 2], spark: 'fx_hit_heavy' },
   grapple: { freeze: 160, shake: [100, 2], spark: 'fx_hit_heavy' },
   takedown: { freeze: 160, shake: [100, 2], spark: 'fx_hit_heavy' },
   sprintSlam: { freeze: 140, shake: [110, 2], spark: 'fx_hit_heavy' },
@@ -56,11 +57,17 @@ export class HitFeel {
   land(attacker, victim, move, result, { freezeAttacker = true, origin = null } = {}) {
     const ranged = move === 'pizza' || move === 'macbook';
     if (result?.perfect) return this.parry(victim, attacker, ranged ? origin : null);
+    if (move === 'squisher' && victim?.active && result?.blocked) {
+      this.scene.feel?.flash(victim, 80, 0x77bbff);
+      clank(this.scene, hearing(this.scene, victim, victim === this.me()));
+      return;
+    }
     if (!victim?.active || !result?.damage) return;
     const blocked = !!result.blocked, feel = HIT_FEEL[move];
     if (!result.knockdown) this.scene.feel?.flash(victim, 90, blocked ? 0x77bbff : 0xffffff);
     const ko = !!result.ko, me = this.me(), mine = !!me && (attacker === me || victim === me);
     const loud = hearing(this.scene, victim, mine);
+    if (move === 'squisher' && !ko) this.scene.marks?.pop(victim, 'BRUISED', 0xff92c7);
     if (ko) {
       this.scene.marks?.pop(victim, 'KO!', 0xe43b44, 24);   // a shower's KO too
       koSting(this.scene, mine ? 1 : loud * 0.6);            // loudest for the one KO'd and the one who did it

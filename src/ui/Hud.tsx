@@ -180,7 +180,7 @@ function TjConversation({ dialog }: { dialog: TjDialog }) {
   );
 }
 
-const SUPER_ICONS: Record<string, IconName> = { mason: 'grapple', james: 'bellow', clayton: 'enraged', anand: 'randomThrow', tj: 'personalConduct', ben: 'guzzle' };
+const SUPER_ICONS: Record<string, IconName> = { mason: 'grapple', james: 'bellow', clayton: 'enraged', anand: 'randomThrow', tj: 'personalConduct', ben: 'guzzle', mark: 'squisher' };
 const superIcon = (s: HudState): IconName => SUPER_ICONS[s.character] ?? 'takedown';
 
 function shieldTimer(s: HudState): Timer {
@@ -216,7 +216,7 @@ type MoveKeyProps = {
 // badge's sunset rises inside it (brick, ember, amber), and it pops back up with a flash when it's ready.
 // Block held up drains a cream bar instead, over the three seconds a block can last. Pressed while it's down,
 // it shakes its head: a quick side-to-side wiggle (the game clicks at the same time).
-// Short cooldowns (a punch's 300 ms) come back without the pop, which would flash on every mashed punch.
+// Short cooldowns like punch come back without the pop, which would flash on every mashed punch.
 function MoveKey({ icon, tone, label, keyLabel, timer, count, hold, dud = 0, style, className = '' }: MoveKeyProps) {
   const phase = usePhase(timer);
   const [pops, setPops] = useState(0);

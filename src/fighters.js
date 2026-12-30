@@ -38,6 +38,10 @@ export const FIGHTERS = [
     id: 'ben', name: 'Big Ben', fullName: 'Big Ben', trait: 'Slow',
     special: { name: 'Guzzle', text: 'Drinks a Diet Coke to halve damage from other players for 10s. 30s cooldown.', ready: true },
   },
+  {
+    id: 'mark', name: 'Mark', fullName: 'Mark', trait: 'Normal',
+    special: { name: 'Squisher', text: '15 damage. Target takes 25% more damage for 10s.', ready: true },
+  },
 ].map(f => ({ ...f, ...CHARACTER_STATS[f.id] }));
 
 export const FIGHTER_IDS = FIGHTERS.map((f) => f.id);

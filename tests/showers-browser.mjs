@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { CHARACTERS } from '../src/characters.js';
 const {chromium} = await import(process.env.PLAYWRIGHT_MODULE ?? 'playwright');
 const browser = await chromium.launch({headless:true,executablePath:process.env.BROWSER_EXECUTABLE,args:['--disable-background-timer-throttling','--disable-renderer-backgrounding']});
 const errors = [], pages = [];
@@ -16,8 +17,8 @@ try {
   assert.equal((await snapshot(host)).bubble,true);
   await host.keyboard.press('e');
   await host.waitForTimeout(2200);
-  let s=await snapshot(host); assert.equal(s.health,115); assert.deepEqual(s.on,[216]);
-  await put(host,1574,412); await host.waitForTimeout(1100); assert.equal((await snapshot(host)).health,115);
+  let s=await snapshot(host); assert.equal(s.health,CHARACTERS.titus.health - 10); assert.deepEqual(s.on,[216]);
+  await put(host,1574,412); await host.waitForTimeout(1100); assert.equal((await snapshot(host)).health,CHARACTERS.titus.health - 10);
   await put(host,1574,374); await host.keyboard.press('e'); await host.waitForTimeout(120);
   assert.deepEqual((await snapshot(host)).on,[]);
   // Walk into every bottom shower until wall collision stops the fighter.
@@ -41,7 +42,7 @@ try {
   await put(host,1574,412); await put(guest,1574,374); await guest.waitForTimeout(300);
   await guest.keyboard.press('e'); await guest.waitForTimeout(2400);
   assert.deepEqual((await snapshot(host)).on,[216]); assert.deepEqual((await snapshot(guest)).on,[216]);
-  assert.equal((await snapshot(guest)).health,95); assert.equal((await snapshot(host)).health,125);
+  assert.equal((await snapshot(guest)).health,95); assert.equal((await snapshot(host)).health,CHARACTERS.titus.health);
   await put(guest,1574,412);
   // Accelerate only the simulation clock to inspect fully built steam without damaging a fighter.
   await host.evaluate(()=>{brockNet.arena.showers.update(20000);});

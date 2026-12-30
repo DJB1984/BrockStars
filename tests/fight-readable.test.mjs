@@ -1,7 +1,10 @@
+import { CHARACTERS } from '../src/characters.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RoomCombat, positionAt, HISTORY_MS, MAX_REWIND } from '../src/net/combat.js';
 import { CombatRules, HealthPool, ATTACKS } from '../src/combat/rules.js';
+
+const TITUS_HP = CHARACTERS.titus.health;
 
 // b walks right out of a's punch: in range (x 120) until t=264, gone (x 200) from t=330. a's punch reaches the\n// host at t=300, so its active frames (370-460 host time) only find b where a's screen showed them.
 function walkAway() {
@@ -17,7 +20,7 @@ test('a punch at someone who has since walked away misses without lag compensati
   const { room, p } = walkAway();
   punch(room, undefined, 300);
   room.tick(p, 396); room.tick(p, 462);
-  assert.equal(room.fighters.get('b').rules.health.value, 125);
+  assert.equal(room.fighters.get('b').rules.health.value, TITUS_HP);
 });
 
 test('the host judges the punch against where the attacker saw them', () => {
@@ -27,7 +30,7 @@ test('the host judges the punch against where the attacker saw them', () => {
   const hits = [room.tick(p, 396), room.tick(p, 462)].flatMap(s => s.hits);
   assert.equal(hits.length, 1);
   assert.equal(hits[0].target, 'b');
-  assert.equal(room.fighters.get('b').rules.health.value, 121);
+  assert.equal(room.fighters.get('b').rules.health.value, TITUS_HP - 4);
 });
 
 test('an old claim is only believed MAX_REWIND back', () => {
@@ -38,7 +41,7 @@ test('an old claim is only believed MAX_REWIND back', () => {
   // "I saw b at t=66" from t=900: 834 ms ago, rewound only 300 ms, to where b had long gone.
   punch(room, 66, 900);
   room.tick(p, 966); room.tick(p, 1032);
-  assert.equal(room.fighters.get('b').rules.health.value, 125);
+  assert.equal(room.fighters.get('b').rules.health.value, TITUS_HP);
   assert.equal(room.fighters.get('a').action?.rewind ?? MAX_REWIND, MAX_REWIND);
 });
 
@@ -47,7 +50,7 @@ test('a claim from the future rewinds nothing', () => {
   punch(room, 5000, 300);
   assert.equal(room.fighters.get('a').action.rewind, 0);
   room.tick(p, 396); room.tick(p, 462);
-  assert.equal(room.fighters.get('b').rules.health.value, 125);
+  assert.equal(room.fighters.get('b').rules.health.value, TITUS_HP);
 });
 
 test('position history interpolates, keeps about a second, and resets at a door', () => {
@@ -74,7 +77,7 @@ test('pressing a move that is cooling down is a dud; mashing punch is not', () =
   rules.update(700, {}, 'right');
   rules.update(800, { punch: true }, 'right');
   rules.update(816, {}, 'right');
-  rules.update(900, { punch: true }, 'right');   // still mid-punch, 300 ms cooldown
+  rules.update(900, { punch: true }, 'right');   // still mid-punch, 750 ms cooldown
   assert.equal(rules.dud, null);
 });
 

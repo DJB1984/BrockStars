@@ -8,6 +8,7 @@ const errors = [], failed = [];
 const cases = [
   ['bigred','sprintSlam',48,900],
   ['mason','grapple',23,3150],
+  ['mark','squisher',20,2000],
   ['james','bellow',110,950],
   ['titus','takedown',25,1200],
   ['ben','guzzle',65,1200],
@@ -72,6 +73,7 @@ try {
         if(a.guzzle) r.guzzle=true;
         if(b.stun) r.stun=true;
         if(b.held) r.held=true;
+        if(b.bruise) r.bruised=true;
         if(b.knockdown) r.down=true;
         if(b.attackLock) r.lock=true;
         if(s.anandThrows?.impacts.length) r.impact=s.anandThrows.impacts[0].kind;
@@ -88,6 +90,7 @@ try {
     console.log(move,JSON.stringify(results));
     for (const r of results) {
       const ok={sprintSlam:r.stun && r.damage>0,grapple:r.held && r.damage>0,bellow:r.stun && r.damage>0,
+        squisher:r.held && r.bruised && r.damage===15,
         takedown:r.down && r.damage>0,guzzle:r.guzzle,enraged:r.enraged,randomThrow:r.impact===['pizza','soda','macbook'][Math.floor(roll*3)] && r.damage>0,personalConduct:r.lock};
       if (r.attack!==move || !ok[move]) failed.push(move);
     }

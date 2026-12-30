@@ -1,5 +1,6 @@
 // James in the current React fighter selector, solo play, and as a multiplayer guest.
 import assert from 'node:assert/strict';
+import { CHARACTERS } from '../src/characters.js';
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE ?? 'playwright');
 const base=process.env.TEST_BASE_URL ?? 'http://127.0.0.1:5173';
 const browser=await chromium.launch({headless:true,executablePath:process.env.BROWSER_EXECUTABLE,
@@ -51,7 +52,7 @@ try {
     await page.evaluate(()=>{const p=pixelforgePlay.player;p.controller.override={};p.body.reset(1220,650);p.controller.facing='left';});
     await page.waitForTimeout(250);
     await page.evaluate(()=>{pixelforgePlay.player.controller.override={punch:true};});
-    await host.waitForFunction(()=>pixelforgePlay.state().health===120);
+    await host.waitForFunction(hp=>pixelforgePlay.state().health===hp, CHARACTERS.titus.health - 5);
     await host.waitForFunction(()=>[...pixelforgePlay.scene.remotes.shown.values()].some(r=>r.sprite.texture.key==='james'));
     assert.equal(await page.evaluate(()=>pixelforgePlay.state().health),190);
   } finally {

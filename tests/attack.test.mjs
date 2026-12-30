@@ -6,6 +6,8 @@ import { characterAttack, ATTACKS, BODY, CombatRules, DIRECTIONS, attackAnim, at
 import { RoomCombat } from '../src/net/combat.js';
 import { TitusCombat } from '../src/combat/TitusCombat.js';
 
+const TITUS_HP = CHARACTERS.titus.health;
+
 const at = (x, y, name = `${x},${y}`) => ({ x, y, name });
 const names = (list) => list.map(t => t.name);
 
@@ -108,13 +110,13 @@ test('host: every attack lands on a defender the lunge carried the attacker past
     const { r, p, attack } = room(100, 104);
     attack(name);
     // Snapshots every 66ms, as the host sends them; the attacker lunges 250px/s through windup+active.
-    let health = 125;
+    let health = TITUS_HP;
     for (let now = 66; now <= 1200; now += 66) {
       if (now <= spec.frames[0] + spec.frames[1]) p.a.x = 100 + 0.25 * now;
       health = r.tick(p, now).fighters.b.health;
     }
     assert.ok(p.a.x - p.b.x > BODY, `${name}: the attacker really ended up past the defender`);
-    assert.equal(health, 125 - spec.damage, name);
+    assert.equal(health, TITUS_HP - spec.damage, name);
   }
 });
 
@@ -123,7 +125,7 @@ test('host: a lunge cannot tunnel through a defender between two snapshots', () 
   attack('headbutt');
   r.tick(p, 140);                 // still winding up at 100
   p.a.x = 200;                    // the next snapshot is already 70px further on
-  assert.equal(r.tick(p, 206).fighters.b.health, 115);
+  assert.equal(r.tick(p, 206).fighters.b.health, TITUS_HP - 10);
 });
 
 test('host: stepping out of the swept zone during the wind-up still dodges', () => {
@@ -131,23 +133,25 @@ test('host: stepping out of the swept zone during the wind-up still dodges', () 
   attack('kick');
   p.b.y = 150; r.tick(p, 66);     // sidestep before the strike
   p.a.x = 130; r.tick(p, 132);
-  assert.equal(r.tick(p, 198).fighters.b.health, 125);
+  assert.equal(r.tick(p, 198).fighters.b.health, TITUS_HP);
   const back = room(100, 120);
   back.attack('kick');
   back.p.b.x = 200; back.r.tick(back.p, 66);   // backstep out of reach
-  assert.equal(back.r.tick(back.p, 198).fighters.b.health, 125);
+  assert.equal(back.r.tick(back.p, 198).fighters.b.health, TITUS_HP);
 });
 
 test('host: a swept hit lands once, and the path starts fresh each swing', () => {
   const { r, p, attack } = room(100, 104);
   attack('punch');
   p.a.x = 130; r.tick(p, 66);
-  assert.equal(r.tick(p, 132).fighters.b.health, 121);
-  assert.equal(r.tick(p, 198).fighters.b.health, 121);
+  assert.equal(r.tick(p, 132).fighters.b.health, TITUS_HP - 4);
+  assert.equal(r.tick(p, 198).fighters.b.health, TITUS_HP - 4);
   // Next punch starts at 130, so the defender at 104 is now behind the whole swing.
-  attack('punch', 'right', 2, 400);
-  r.tick(p, 466); r.tick(p, 532);
-  assert.equal(r.tick(p, 600).fighters.b.health, 121);
+  const next = ATTACKS.punch.cooldown;
+  attack('punch', 'right', 2, next);
+  assert.equal(r.tick(p, next + 66).fighters.a.attack.name, 'punch');
+  r.tick(p, next + 132);
+  assert.equal(r.tick(p, next + 200).fighters.b.health, TITUS_HP - 4);
 });
 
 // ---- local client (TitusCombat on a fake scene, stepped one 60fps frame at a time) ---------------
@@ -277,6 +281,29 @@ test('each fighter has a timed punch and kick for each limb in every facing', ()
     }
   }
   assert.equal(attackAnim('mason', 'punch', 'down', 'right', () => false), 'mason_punch_down');
+});
+
+test('Mark’s basic attacks have hitboxes only during the shared contact window', () => {
+  const { frames, meta } = JSON.parse(readFileSync(new URL('../export/mark.json', import.meta.url)));
+  for (const dir of ['down', 'up', 'side']) {
+    for (const move of ['punch', 'punch_alt', 'kick', 'kick_alt', 'headbutt']) {
+      const key = `mark_${move}_${dir}`;
+      const tag = meta.frameTags.find(t => t.name === key);
+      assert.ok(tag, key);
+      const [start, active, recoil, recovery] = ATTACKS[move.split('_')[0]].frames;
+      let time = 0, contact = 0;
+      for (let i = tag.from; i <= tag.to; i++) {
+        const { duration, pixelforge } = frames[i];
+        if (pixelforge.hit.length) {
+          assert.ok(time >= start && time + duration <= start + active, key);
+          contact += duration;
+        }
+        time += duration;
+      }
+      assert.equal(contact, active, key);
+      assert.equal(time, start + active + recoil + recovery, key);
+    }
+  }
 });
 
 test('punches and kicks alternate independently as they start, including after a level change', () => {

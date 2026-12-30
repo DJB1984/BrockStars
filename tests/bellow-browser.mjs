@@ -14,24 +14,24 @@ try {
       s.player.body.reset(300,220);s.partner.body.reset(300+dx,220+dy);s.player.controller.facing='right';s.partner.controller.override={};play.step(17,{});
     };
     for(const [dx,dy] of [[80,0],[-80,0],[0,70],[0,-70],[112,50]]){
-      resetBellow(dx,dy);play.step(300,{bellow:true});check('windup '+dx+','+dy,s.partnerHealth.value===125);
-      play.step(150,{bellow:true});check('10 damage '+dx+','+dy,s.partnerHealth.value===115);
+      resetBellow(dx,dy);play.step(300,{bellow:true});check('windup '+dx+','+dy,s.partnerHealth.value === s.partnerHealth.max);
+      play.step(150,{bellow:true});check('10 damage '+dx+','+dy,s.partnerHealth.value === s.partnerHealth.max - 10);
       check('stunned animation '+dx+','+dy,s.partner.anims.currentAnim.key.includes('stunned'));
       const start=[s.partner.hitFreeze?.x??s.partner.x,s.partner.hitFreeze?.y??s.partner.y],read=s.partner.controller.readInput;
       s.partner.controller.readInput=()=>({...read(),right:true,punch:true,block:true});s.partnerHealth.quiet=45000;
       check('direct healing blocked '+dx+','+dy,s.partnerHealth.heal(10)===0);
       play.step(4700,{bellow:true});check('rooted for five seconds '+dx+','+dy,s.partner.x===start[0]&&s.partner.y===start[1]&&!s.partnerCombat.rules.attack&&!s.partnerCombat.rules.block);
-      check('regen blocked '+dx+','+dy,s.partnerHealth.value===115);
+      check('regen blocked '+dx+','+dy,s.partnerHealth.value === s.partnerHealth.max - 10);
       play.step(400,{});check('movement resumes '+dx+','+dy,s.partner.x>start[0]);s.partner.controller.readInput=read;
       check('cooldown running '+dx+','+dy,s.combat.snapshot().cooldowns.bellow>19000);
     }
-    resetBellow(161,0);play.step(1100,{bellow:true});check('outside ten blocks misses',s.partnerHealth.value===125&&!s.partnerCombat.snapshot().stunRemaining);
-    resetBellow(160,0);play.step(700,{bellow:true});check('ten-block boundary hits',s.partnerHealth.value===115);
+    resetBellow(161,0);play.step(1100,{bellow:true});check('outside ten blocks misses',s.partnerHealth.value === s.partnerHealth.max&&!s.partnerCombat.snapshot().stunRemaining);
+    resetBellow(160,0);play.step(700,{bellow:true});check('ten-block boundary hits',s.partnerHealth.value === s.partnerHealth.max - 10);
     resetBellow(50,0);const read=s.partner.controller.readInput;s.partner.controller.readInput=()=>({...read(),block:true});s.partner.controller.facing='left';
-    play.step(17,{});play.step(500,{bellow:true});check('block cannot prevent stun',s.partnerHealth.value===115&&s.partnerCombat.snapshot().stunRemaining>4700);s.partner.controller.readInput=read;
-    play.step(25000,{bellow:true});check('holding S does not repeat',s.combat.rules.attack===null&&s.partnerHealth.value===115);
+    play.step(17,{});play.step(500,{bellow:true});check('block cannot prevent stun',s.partnerHealth.value === s.partnerHealth.max - 10&&s.partnerCombat.snapshot().stunRemaining>4700);s.partner.controller.readInput=read;
+    play.step(25000,{bellow:true});check('holding S does not repeat',s.combat.rules.attack===null&&s.partnerHealth.value === s.partnerHealth.max - 10);
     resetBellow();play.step(150,{bellow:true});s.combat.receive(s.partner,{damage:1,stagger:350,knockback:0});play.step(900,{});
-    check('windup can be interrupted',s.partnerHealth.value===125);
+    check('windup can be interrupted',s.partnerHealth.value === s.partnerHealth.max);
     resetBellow();return out;
   });
   await p.evaluate(()=>pixelforgePlay.release());await p.keyboard.down('s');await p.waitForTimeout(100);

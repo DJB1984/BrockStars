@@ -12,7 +12,7 @@ import { TitusCombat } from '../combat/TitusCombat.js';
 import { HitFeel } from '../combat/hitFeel.js';
 import { FightMarks } from '../combat/fightMarks.js';
 import { AnandThrowEffects } from '../combat/anandThrowEffects.js';
-import { ATTACKS, BLOCK, DODGE, ENRAGED, GUZZLE, OPPOSITE, attackTargets, characterAttack, damageMultiplier, directionTo } from '../combat/rules.js';
+import { ATTACKS, BLOCK, DODGE, ENRAGED, GUZZLE, SQUISHER, OPPOSITE, attackTargets, characterAttack, damageMultiplier, directionTo } from '../combat/rules.js';
 import { KO, koAlpha, safeAlpha } from '../combat/match.js';
 import { dudClick } from '../sound.js';
 import { releaseTouch } from '../combat/touch.js';
@@ -196,6 +196,7 @@ export class Level extends Phaser.Scene {
         this.combat.networkHeld = null;
         this.combat.networkGrapple = null;
         playerHealth.attackLockedUntil = 0;
+        playerHealth.bruisedSince = playerHealth.bruisedUntil = 0;
         if (!player?.grappledBy) this.combat.rules.heldBy = null;
       }
       if (reason !== 'left') this.toast(reason);
@@ -249,9 +250,14 @@ export class Level extends Phaser.Scene {
           playerHealth.healingBlockedFor = self.healingBlockedFor ?? 0;
           if (self.stun) { this.combat.rules.attack = null; this.combat.controller.busy = null; }
           this.combat.rules.readyAt.grapple = this.time.now + (self.grappleCooldown ?? 0);
+          if (r.attack?.name !== 'squisher' || self.squisherCooldown) {
+            r.readyAt.squisher = now + (self.squisherCooldown ?? 0);
+          }
+          playerHealth.bruisedUntil = self.bruise ? now + self.bruise : 0;
+          playerHealth.bruisedSince = playerHealth.bruisedUntil - SQUISHER.bruise;
           this.combat.networkHeld = self.held;
           this.combat.networkGrapple = self.grapple;
-          this.combat.rules.heldBy = self.held ? { attack: { facing: self.held.facing } } : null;
+          this.combat.rules.heldBy = self.held ? { attack: { name: self.held.move, facing: self.held.facing } } : null;
           if (self.held) { this.combat.rules.attack = null; this.combat.controller.busy = null; }
           this.combat.rules.readyAt.takedown = this.time.now + (self.takedownCooldown ?? 0);
           if (!r.attack || r.attack.name !== 'sprintSlam' || self.sprintSlamCooldown) {
@@ -435,7 +441,7 @@ export class Level extends Phaser.Scene {
     const blocked = !spec.unblockable && !!state.block && directionTo(player.x - other.x, player.y - other.y) !== OPPOSITE[state.block];
     // The last of their health: the KO is felt now too.
     const ko = this.combat.rules.attackSpec(move, this.time.now).damage
-      * damageMultiplier(blocked, other.texture.key === 'clayton' && !!state.enraged, other.texture.key === 'ben' && !!state.guzzle) >= state.health;
+      * damageMultiplier(blocked, other.texture.key === 'clayton' && !!state.enraged, other.texture.key === 'ben' && !!state.guzzle, !!state.bruise) >= state.health;
     this.hitFeel.land(player, other, move, { damage: 1, blocked, knockdown: blocked ? 0 : spec.knockdown ?? 0, ...(ko ? { ko } : {}) });
     this.predicted.set(other.netId, { move, at: this.time.now, ko });
   }
@@ -519,7 +525,7 @@ export class Level extends Phaser.Scene {
         superReady: alive && !attackLocked && !!special && !r.isCoolingDown(special, this.time.now)
           && !(special === 'enraged' && (r.attack?.name === special || r.isEnraged(this.time.now)))
           && !(special === 'guzzle' && (r.attack?.name === special || guzzling)),
-        mash: !!r.heldBy || this.time.now < r.stunUntil });
+        mash: r.canMashHold || this.time.now < r.stunUntil });
     }
     for (const s of this.remotes.sprites()) out.push({ sprite: s, mine: false, alive: s.alive, superReady: s.superReady, mash: s.mash, attackLocked: s.attackLocked, guzzling: s.guzzling });
     for (const a of this.actors) if (a.hp !== undefined && a.sprite.active) out.push({ sprite: a.sprite, mine: false, alive: a.hp > 0,

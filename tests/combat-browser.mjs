@@ -110,7 +110,7 @@ try {
     await page.keyboard.down('s');
     await page.waitForFunction(() => window.pixelforgePlay.state().combat.attack === 'sprintSlam');
     await page.keyboard.up('s');
-    await page.waitForFunction(() => window.pixelforgePlay.scene.partnerHealth.value === 110);
+    await page.waitForFunction(() => window.pixelforgePlay.scene.partnerHealth.value === window.pixelforgePlay.scene.partnerHealth.max - 15);
     const impact = await page.evaluate(() => {
       const { player, scene } = window.pixelforgePlay;
       return { x: player.x, stun: scene.partnerCombat.rules.stunUntil - scene.time.now };

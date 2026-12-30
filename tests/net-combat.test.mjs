@@ -1,8 +1,11 @@
+import { CHARACTERS } from '../src/characters.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RoomCombat } from '../src/net/combat.js';
 import { KO } from '../src/combat/match.js';
 import { ATTACKS, GUZZLE } from '../src/combat/rules.js';
+
+const TITUS_HP = CHARACTERS.titus.health;
 
 const positions = () => ({a:{x:100,y:100,level:'brock3'}, b:{x:120,y:100,level:'brock3'}});
 function setup() { const room=new RoomCombat(), p=positions(); room.tick(p,0); return {room,p}; }
@@ -177,7 +180,7 @@ test('the host applies Enraged to Clayton only and starts cooldown after the buf
   assert.equal(started.hits.length, 0);
   room.tick(p, 510);
   cmd(room, 'a', 'punch', 'right', 2, 600);
-  assert.equal(room.tick(p, 720).fighters.b.health, 119.25);
+  assert.equal(room.tick(p, 720).fighters.b.health, TITUS_HP - 5.75);
   cmd(room, 'b', 'punch', 'left', 2, 1000);
   const defense = room.tick(p, 1100);
   assert.ok(Math.abs(defense.fighters.a.health - 111.4) < 1e-9);
@@ -195,10 +198,10 @@ test('host resolves a short active frame between ticks once; duplicate commands 
   cmd(room,'a','punch','right',1,0);
   room.tick(p,60);
   const first=room.tick(p,180);
-  assert.equal(first.fighters.b.health,121); assert.equal(first.hits.length,1);
+  assert.equal(first.fighters.b.health,TITUS_HP - 4); assert.equal(first.hits.length,1);
   cmd(room,'a','punch','right',1,170);
   assert.equal(room.tick(p,190).hits.length,0);
-  assert.equal(room.tick(p,500).fighters.b.health,121);
+  assert.equal(room.tick(p,500).fighters.b.health,TITUS_HP - 4);
 });
 
 test('range, facing, and level isolate hits',()=>{
@@ -206,23 +209,37 @@ test('range, facing, and level isolate hits',()=>{
   for(const [x,y,level] of [[144,100,'brock3'],[90,100,'brock3'],[120,131,'brock3'],[120,100,'elsewhere']]) {
     const {room,p}=setup(); Object.assign(p.b,{x,y,level}); room.tick(p,1);
     cmd(room,'a','punch','right',1,1);
-    assert.equal(room.tick(p,120).fighters.b.health,125);
+    assert.equal(room.tick(p,120).fighters.b.health,TITUS_HP);
   }
+});
+
+test('host holds a buffered second punch until exactly 750 ms after the first', () => {
+  const { room, p } = setup();
+  cmd(room, 'a', 'punch', 'right', 1, 0);
+  room.tick(p, 120);
+  room.tick(p, 320);
+  cmd(room, 'a', 'punch', 'right', 2, 500);
+  assert.equal(room.tick(p, 500).fighters.a.attack, null);
+  assert.equal(room.tick(p, 651).fighters.a.attack, null);
+  cmd(room, 'a', 'punch', 'right', 3, 680);
+  assert.equal(room.tick(p, 749).fighters.a.attack, null);
+  assert.equal(room.tick(p, 750).fighters.a.attack.name, 'punch');
+  assert.equal(room.tick(p, 830).fighters.b.health, TITUS_HP - 8);
 });
 
 test('directional block reduces damage and release restores full damage',()=>{
   const {room,p}=setup();
   cmd(room,'b','block','left',1,0);cmd(room,'a','punch','right',1,200);   // after the perfect-block window
-  assert.equal(room.tick(p,320).fighters.b.health,124);
-  cmd(room,'b','release',undefined,2,601);cmd(room,'a','punch','right',2,601);
-  assert.equal(room.tick(p,720).fighters.b.health,120);
+  assert.equal(room.tick(p,320).fighters.b.health,TITUS_HP - 1);
+  cmd(room,'b','release',undefined,2,951);cmd(room,'a','punch','right',2,951);
+  assert.equal(room.tick(p,1070).fighters.b.health,TITUS_HP - 5);
 });
 
 test('host enforces cooldowns, block timeout, and stagger interruption',()=>{
   const {room,p}=setup();
   cmd(room,'a','headbutt','right',1,0);
   cmd(room,'b','headbutt','left',1,100);
-  const s=room.tick(p,240);assert.equal(s.fighters.b.health,115);assert.equal(s.fighters.b.attack,null);
+  const s=room.tick(p,240);assert.equal(s.fighters.b.health,TITUS_HP - 10);assert.equal(s.fighters.b.attack,null);
   cmd(room,'b','punch','left',2,241);assert.equal(room.fighters.get('b').action,null);
   room.tick(p,701);cmd(room,'a','headbutt','right',2,701);assert.equal(room.fighters.get('a').action,null);
   cmd(room,'b','block','left',3,1600);assert.equal(room.tick(p,4601).fighters.b.block,null);
@@ -230,14 +247,14 @@ test('host enforces cooldowns, block timeout, and stagger interruption',()=>{
 
 test('health regenerates on host and knockout respawns exactly once',()=>{
   const {room,p}=setup(),R=KO.respawn,S=R+KO.safe;
-  room.damage('b','a',{damage:125,knockback:0,stagger:0},null,0);
+  room.damage('b','a',{damage:TITUS_HP,knockback:0,stagger:0},null,0);
   assert.equal(room.tick(p,R-1).fighters.b.health,0);
   const respawn=room.tick(p,R).fighters.b;
-  assert.equal(respawn.life,1);assert.equal(respawn.health,125);
+  assert.equal(respawn.life,1);assert.equal(respawn.health,TITUS_HP);
   assert.equal(room.tick(p,R+100).fighters.b.life,1);
   cmd(room,'a','punch','right',1,S+1);room.tick(p,S+120);
-  assert.equal(room.tick(p,S+45120).fighters.b.health,121);
-  assert.equal(room.tick(p,S+46120).fighters.b.health,123);
+  assert.equal(room.tick(p,S+45120).fighters.b.health,TITUS_HP - 4);
+  assert.equal(room.tick(p,S+46120).fighters.b.health,TITUS_HP - 2);
   delete p.b;assert.equal(room.tick(p,S+47000).fighters.b,undefined);
 });
 
@@ -245,31 +262,31 @@ test('a connected player becoming temporarily quiet cannot reset their health',(
   const {room,p}=setup();cmd(room,'a','punch','right',1,0);room.tick(p,120);
   const quiet={a:p.a};
   room.tick(quiet,5000,['a','b']);
-  assert.equal(room.fighters.get('b').rules.health.value,121);
-  assert.equal(room.tick(p,5001,['a','b']).fighters.b.health,121);
+  assert.equal(room.fighters.get('b').rules.health.value,TITUS_HP - 4);
+  assert.equal(room.tick(p,5001,['a','b']).fighters.b.health,TITUS_HP - 4);
   room.tick(quiet,5002,['a']);assert.equal(room.fighters.has('b'),false);
 });
 
 test('Takedown has a 500ms wind-up, narrow reach, and hits only the nearest opponent once',()=>{
   const {room,p}=setup(); p.c={x:123,y:100,level:'brock3'};
   room.tick(p,0); cmd(room,'a','takedown','right',1,0);
-  assert.equal(room.tick(p,499).fighters.b.health,125);
+  assert.equal(room.tick(p,499).fighters.b.health,TITUS_HP);
   const hit=room.tick(p,510);
-  assert.equal(hit.fighters.b.health,95); assert.equal(hit.fighters.b.knockdown,1500);
+  assert.equal(hit.fighters.b.health,TITUS_HP - 30); assert.equal(hit.fighters.b.knockdown,1500);
   assert.equal(hit.fighters.b.knockdownFacing,'left');
   assert.equal(hit.hits[0].knockdownFacing,'left');
-  assert.equal(hit.fighters.c.health,125); assert.equal(hit.hits.length,1);
+  assert.equal(hit.fighters.c.health,TITUS_HP); assert.equal(hit.hits.length,1);
   p.b.x=200;
-  assert.equal(room.tick(p,550).fighters.c.health,125);
+  assert.equal(room.tick(p,550).fighters.c.health,TITUS_HP);
   for(const [x,y] of [[134,100],[120,120],[90,100]]) {
     const {room:r,p:pos}=setup(); Object.assign(pos.b,{x,y});r.tick(pos,0);
-    cmd(r,'a','takedown','right',1,0); assert.equal(r.tick(pos,520).fighters.b.health,125);
+    cmd(r,'a','takedown','right',1,0); assert.equal(r.tick(pos,520).fighters.b.health,TITUS_HP);
   }
 });
 
 test('host blocks Takedown, consumes its cooldown on misses, and rejects Mason using it',()=>{
   const {room,p}=setup(); cmd(room,'b','block','left',1,0);cmd(room,'a','takedown','right',1,0);
-  const hit=room.tick(p,520); assert.equal(hit.fighters.b.health,117.5); assert.equal(hit.fighters.b.knockdown,0);
+  const hit=room.tick(p,520); assert.equal(hit.fighters.b.health,TITUS_HP - 7.5); assert.equal(hit.fighters.b.knockdown,0);
   room.tick(p,1100);cmd(room,'a','takedown','right',2,1101);assert.equal(room.fighters.get('a').action,null);
   p.b.x=200;room.tick(p,20000);cmd(room,'a','takedown','right',3,20000);room.tick(p,21100);
   cmd(room,'a','takedown','right',4,22000);assert.equal(room.fighters.get('a').action,null);
@@ -278,7 +295,7 @@ test('host blocks Takedown, consumes its cooldown on misses, and rejects Mason u
 });
 
 test('host uses attacker stats and defender health for each playable fighter',()=>{
-  for (const [char,hp,punch,kick,headbutt] of [['mason',105,3,7,9],['titus',125,4,9,10],['james',190,5,8,15]]) {
+  for (const [char,hp,punch,kick,headbutt] of [['mason',105,3,7,9],['titus',135,4,9,10],['james',190,5,8,15]]) {
     for (const [name,damage,active] of [['punch',punch,120],['kick',kick,200],['headbutt',headbutt,240]]) {
       const room=new RoomCombat(), p={a:{x:100,y:100,level:'brock3',char},b:{x:120,y:100,level:'brock3',char}};
       room.tick(p,0);cmd(room,'a',name,'right',1,0);
@@ -299,6 +316,87 @@ test('host switching characters and respawning retain the correct health ceiling
 });
 
 
+function squisherSetup() {
+  const room = new RoomCombat(), p = positions();
+  p.a.char = 'mark';
+  room.tick(p, 0);
+  cmd(room, 'a', 'squisher', 'right', 1, 0);
+  return {room, p};
+}
+
+test('Squisher holds one fighter for a full second, then amplifies all fighters for ten seconds', () => {
+  const {room, p} = squisherSetup();
+  p.c = {...p.b, x:144};
+  assert.equal(room.tick(p, 319).fighters.b.held, null);
+  const caught = room.tick(p, 320).fighters;
+  assert.equal(caught.b.held.move, 'squisher');
+  assert.equal(caught.a.grapple.target, 'b');
+  assert.equal(caught.b.bruise, 0);
+  for (let t=400; t<1200; t+=100) room.mash(room.fighters.get('b'), t);
+  assert.equal(room.tick(p, 1319).fighters.b.health, TITUS_HP);
+  const release = room.tick(p, 1320);
+  assert.equal(release.fighters.b.held, null);
+  assert.equal(release.fighters.b.health, TITUS_HP - 15);
+  assert.equal(release.fighters.b.bruise, 10000);
+  assert.equal(release.fighters.a.squisherCooldown, 25000-1320);
+  assert.equal(release.hits.length, 1);
+  cmd(room,'c','punch','left',1,1500);
+  assert.equal(room.tick(p,1570).hits[0].damage, 5);
+  cmd(room,'a','punch','right',2,1800);
+  assert.equal(room.tick(p,1870).hits[0].damage, 5);
+  cmd(room,'b','hazard','left',1,2000);
+  assert.equal(room.tick(p,2000).hits[0].damage, 4);
+  assert.equal(room.tick(p,11319).fighters.b.bruise, 1);
+  assert.equal(room.tick(p,11320).fighters.b.bruise, 0);
+  cmd(room,'a','punch','right',3,11400);
+  assert.equal(room.tick(p,11470).hits[0].damage, 4);
+});
+
+test('normal and perfect blocks stop Squisher without chip damage, a hold or a bruise', () => {
+  for (const start of [1,300]) {
+    const {room,p} = squisherSetup();
+    cmd(room,'b','block','left',1,start);
+    const contact = room.tick(p,320);
+    assert.ok(contact.hits[0].blocked);
+    assert.equal(!!contact.hits[0].perfect, start === 300);
+    assert.equal(contact.fighters.b.held, null);
+    const b = room.tick(p,1500).fighters.b;
+    assert.equal(b.bruise, 0);
+    assert.equal(b.health, TITUS_HP);
+  }
+});
+
+test('a block at the rewound point of contact stops Squisher even if the target has crossed behind Mark', () => {
+  const room = new RoomCombat(), p = positions();
+  p.a.char = 'mark';
+  room.tick(p, 0);
+  cmd(room,'b','block','left',1,0);
+  room.command('a',{action:'squisher',facing:'right',n:1,seen:100},400);
+  room.tick(p,450);
+  p.b.x = 90;
+  const contact = room.tick(p,720);
+  assert.equal(contact.hits[0].blocked, true);
+  assert.equal(contact.fighters.b.held, null);
+  assert.equal(contact.fighters.b.bruise, 0);
+  assert.equal(contact.fighters.b.health, TITUS_HP);
+});
+
+test('a missed or interrupted Squisher spends its cooldown without applying a bruise', () => {
+  for (const miss of [true,false]) {
+    const {room,p} = squisherSetup();
+    if (miss) p.b.x = 200;
+    const contact = room.tick(p,320).fighters;
+    assert.equal(!!contact.b.held, !miss);
+    if (!miss) room.damage('a', 'c', ATTACKS.punch, {x:80,y:100}, 650, 'punch');
+    const result = room.tick(p,1500).fighters;
+    assert.equal(result.b.held, null);
+    assert.equal(result.b.bruise, 0);
+    assert.equal(result.b.health, TITUS_HP);
+    assert.equal(result.a.squisherCooldown, 23500);
+    assert.equal(room.tick(p,25000).fighters.a.squisherCooldown, 0);
+  }
+});
+
 function grappleSetup(facing='right') {
   const room=new RoomCombat(),d={right:[20,0],left:[-20,0],up:[0,-20],down:[0,20]}[facing];
   const p={a:{x:100,y:100,char:'mason',level:'brock3'},b:{x:100+d[0],y:100+d[1],char:'titus',level:'brock3'}};
@@ -309,14 +407,14 @@ test('host Grapple holds one opponent in all directions, rejects captive inputs/
   for(const facing of ['right','left','up','down']) {
     const {room,p}=grappleSetup(facing);p.c={...p.b,x:100+(p.b.x-100)*1.2,y:100+(p.b.y-100)*1.2};
     assert.equal(room.tick(p,449).fighters.b.held,null);
-    const grab=room.tick(p,460);assert.equal(grab.fighters.b.health,125);assert.equal(grab.fighters.b.held.source,'a');
+    const grab=room.tick(p,460);assert.equal(grab.fighters.b.health,TITUS_HP);assert.equal(grab.fighters.b.held.source,'a');
     assert.equal(grab.fighters.c.held,null);assert.equal(grab.hits.length,0);
     p.a.x=600;p.b.x=800;room.tick(p,1000);cmd(room,'b','punch','left',1,1001);
     const captive=room.tick(p,2000);assert.equal(captive.fighters.b.attack,null);
     assert.equal(captive.fighters.a.grapple.x,100);assert.ok(captive.fighters.b.held.x<120);
-    assert.equal(captive.fighters.b.health,125);
-    const done=room.tick(p,2571);assert.equal(done.fighters.b.held,null);assert.equal(done.fighters.b.health,100);
-    assert.equal(done.hits.length,1);assert.equal(done.fighters.c.health,125);
+    assert.equal(captive.fighters.b.health,TITUS_HP);
+    const done=room.tick(p,2571);assert.equal(done.fighters.b.held,null);assert.equal(done.fighters.b.health,TITUS_HP - 25);
+    assert.equal(done.hits.length,1);assert.equal(done.fighters.c.health,TITUS_HP);
     assert.equal(room.tick(p,3000).hits.length,0);
     cmd(room,'a','grapple',facing,2,3001);assert.equal(room.fighters.get('a').action,null);
   }
@@ -324,8 +422,8 @@ test('host Grapple holds one opponent in all directions, rejects captive inputs/
 
 test('host: front block prevents a headlock and reduces Grapple to 6.25 damage; misses still cost 20s',()=>{
   const {room,p}=grappleSetup();cmd(room,'b','block','left',1,1);
-  const s=room.tick(p,460);assert.equal(s.fighters.b.health,118.75);assert.equal(s.fighters.b.held,null);
-  const miss=grappleSetup();miss.p.b.x=200;assert.equal(miss.room.tick(miss.p,460).fighters.b.health,125);
+  const s=room.tick(p,460);assert.equal(s.fighters.b.health,TITUS_HP - 6.25);assert.equal(s.fighters.b.held,null);
+  const miss=grappleSetup();miss.p.b.x=200;assert.equal(miss.room.tick(miss.p,460).fighters.b.health,TITUS_HP);
   assert.equal(miss.room.tick(miss.p,3000).fighters.a.grappleCooldown,17000);
 });
 
@@ -343,6 +441,6 @@ test('host: interruption, knockout, doors, character changes, and disconnects re
     if(s.fighters.b)assert.equal(s.fighters.b.held,null,change);
     assert.equal(room.fighters.get('a')?.hold??null,null,change);
     room.tick(p,3000,change==='quiet'?['a','b']:undefined);
-    if(p.b)assert.ok(room.fighters.get('b').rules.health.value>=124,change);
+    if(p.b)assert.ok(room.fighters.get('b').rules.health.value>=TITUS_HP - 1,change);
   }
 });

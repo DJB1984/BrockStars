@@ -1,0 +1,3212 @@
+{
+  "name": "mark",
+  "class": "topdown",
+  "palette": {
+    "k": "#211a28",
+    "z": "#18142555",
+    "a": "#ffdaab",
+    "s": "#ffb686",
+    "S": "#da805e",
+    "r": "#9d5040",
+    "B": "#593324",
+    "b": "#905531",
+    "h": "#c68645",
+    "H": "#edb961",
+    "L": "#ffdf92",
+    "v": "#35436f",
+    "d": "#53679d",
+    "m": "#788fc6",
+    "c": "#9fb9e6",
+    "C": "#c9e2ff",
+    "p": "#53402f",
+    "P": "#796040",
+    "t": "#998154",
+    "n": "#b39967",
+    "w": "#fffdf3",
+    "g": "#c4c5d3",
+    "G": "#7e7f98"
+  },
+  "roles": {
+    "shadow": "none",
+    "hit_*": "hit",
+    "fx_*": "none"
+  },
+  "hurt_pad": -1,
+  "groups": {
+    "Movement": [
+      "idle_*",
+      "walk_*"
+    ],
+    "Poses": [
+      "flex_down"
+    ],
+    "Punch": [
+      "punch_*"
+    ],
+    "Kick": [
+      "kick_*"
+    ],
+    "Headbutt": [
+      "headbutt_*"
+    ],
+    "Block": [
+      "block_*"
+    ],
+    "Reactions": [
+      "hurt_*",
+      "stunned_*",
+      "grappled_*",
+      "knockdown_*"
+    ],
+    "Squisher": [
+      "squisher_*",
+      "grapple_overlay_*"
+    ]
+  },
+  "animations": {
+    "idle_down": {
+      "loop": true,
+      "frames": [
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"leg","at":[22,35]},
+            {"part":"leg","at":[32,35],"replace":{"n":"t"},"flip":"h"},
+            {"part":"front_torso","at":[22,23]},
+            {"part":"sleeve","at":[16,23]},
+            {"part":"sleeve","at":[38,23],"replace":{"a":"s","C":"c"},"flip":"h"},
+            {"part":"front_head","at":[23,10]}
+          ],
+          "duration": 600
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"leg","at":[22,35]},
+            {"part":"leg","at":[32,35],"replace":{"n":"t"},"flip":"h"},
+            {"part":"front_torso","at":[22,23]},
+            {"part":"sleeve","at":[16,23]},
+            {"part":"sleeve","at":[38,23],"replace":{"a":"s","C":"c"},"flip":"h"},
+            {"part":"front_head","at":[23,11]}
+          ],
+          "duration": 420
+        }
+      ]
+    },
+    "walk_down": {
+      "fps": 8,
+      "loop": true,
+      "frames": [
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"leg","at":[31,33],"replace":{"g":"G","w":"g","P":"p","t":"P","n":"t"},"flip":"h"},
+            {"part":"leg","at":[23,35]},
+            {"part":"front_torso","at":[22,23]},
+            {"part":"sleeve","at":[16,23]},
+            {"part":"swing","at":[38,23],"flip":"h"},
+            {"part":"front_head","at":[23,10]}
+          ]
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"leg","at":[30,32],"replace":{"g":"G","w":"g","P":"p","t":"P","n":"t"},"flip":"h"},
+            {"part":"leg","at":[24,35]},
+            {"part":"front_torso","at":[22,22]},
+            {"part":"sleeve","at":[16,22]},
+            {"part":"sleeve","at":[38,22],"replace":{"a":"s","C":"c"},"flip":"h"},
+            {"part":"front_head","at":[23,9]}
+          ]
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"leg","at":[23,33],"replace":{"g":"G","w":"g","P":"p","t":"P","n":"t"}},
+            {"part":"leg","at":[31,35],"replace":{"n":"t"},"flip":"h"},
+            {"part":"front_torso","at":[22,23]},
+            {"part":"swing","at":[16,23]},
+            {"part":"sleeve","at":[38,23],"replace":{"a":"s","C":"c"},"flip":"h"},
+            {"part":"front_head","at":[23,10]}
+          ]
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"leg","at":[24,32],"replace":{"g":"G","w":"g","P":"p","t":"P","n":"t"}},
+            {"part":"leg","at":[30,35],"replace":{"n":"t"},"flip":"h"},
+            {"part":"front_torso","at":[22,22]},
+            {"part":"sleeve","at":[16,22]},
+            {"part":"sleeve","at":[38,22],"replace":{"a":"s","C":"c"},"flip":"h"},
+            {"part":"front_head","at":[23,9]}
+          ]
+        }
+      ]
+    },
+    "idle_up": {
+      "loop": true,
+      "frames": [
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"heel","at":[22,35]},
+            {
+              "part": "heel",
+              "at": [
+                32,
+                35
+              ],
+              "replace": {},
+              "flip": "h"
+            },
+            {"part":"back_torso","at":[22,23]},
+            {"part":"sleeve_back","at":[16,23]},
+            {"part":"sleeve_back","at":[38,23],"replace":{"a":"s","C":"c"},"flip":"h"},
+            {"part":"back_head","at":[23,10]}
+          ],
+          "duration": 600
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"heel","at":[22,35]},
+            {
+              "part": "heel",
+              "at": [
+                32,
+                35
+              ],
+              "replace": {},
+              "flip": "h"
+            },
+            {"part":"back_torso","at":[22,23]},
+            {"part":"sleeve_back","at":[16,23]},
+            {"part":"sleeve_back","at":[38,23],"replace":{"a":"s","C":"c"},"flip":"h"},
+            {"part":"back_head","at":[23,11]}
+          ],
+          "duration": 420
+        }
+      ]
+    },
+    "walk_up": {
+      "fps": 8,
+      "loop": true,
+      "frames": [
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"heel","at":[31,33],"replace":{"g":"G","w":"g","P":"p","t":"P"},"flip":"h"},
+            {"part":"heel","at":[23,35]},
+            {"part":"back_torso","at":[22,23]},
+            {"part":"swing","at":[16,23]},
+            {"part":"sleeve_back","at":[38,23],"replace":{"a":"s","C":"c"},"flip":"h"},
+            {"part":"back_head","at":[23,10]}
+          ]
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"heel","at":[30,32],"replace":{"g":"G","w":"g","P":"p","t":"P"},"flip":"h"},
+            {"part":"heel","at":[24,35]},
+            {"part":"back_torso","at":[22,22]},
+            {"part":"sleeve_back","at":[16,22]},
+            {"part":"sleeve_back","at":[38,22],"replace":{"a":"s","C":"c"},"flip":"h"},
+            {"part":"back_head","at":[23,9]}
+          ]
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"heel","at":[23,33],"replace":{"g":"G","w":"g","P":"p","t":"P"}},
+            {
+              "part": "heel",
+              "at": [
+                31,
+                35
+              ],
+              "replace": {},
+              "flip": "h"
+            },
+            {"part":"back_torso","at":[22,23]},
+            {"part":"sleeve_back","at":[16,23]},
+            {"part":"swing","at":[38,23],"flip":"h"},
+            {"part":"back_head","at":[23,10]}
+          ]
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"heel","at":[24,32],"replace":{"g":"G","w":"g","P":"p","t":"P"}},
+            {
+              "part": "heel",
+              "at": [
+                30,
+                35
+              ],
+              "replace": {},
+              "flip": "h"
+            },
+            {"part":"back_torso","at":[22,22]},
+            {"part":"sleeve_back","at":[16,22]},
+            {"part":"sleeve_back","at":[38,22],"replace":{"a":"s","C":"c"},"flip":"h"},
+            {"part":"back_head","at":[23,9]}
+          ]
+        }
+      ]
+    },
+    "idle_side": {
+      "loop": true,
+      "frames": [
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"side_leg","at":[26,35],"replace":{"g":"G","w":"g","P":"p","t":"P"}},
+            {"part":"side_leg","at":[28,35]},
+            {"part":"side_arm","at":[30,23],"replace":{"s":"S","a":"s","m":"d","c":"m","C":"c"}},
+            {"part":"side_torso","at":[25,23]},
+            {"part":"side_arm","at":[26,23]},
+            {"part":"side_head","at":[24,10]}
+          ],
+          "duration": 600
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"side_leg","at":[26,35],"replace":{"g":"G","w":"g","P":"p","t":"P"}},
+            {"part":"side_leg","at":[28,35]},
+            {"part":"side_arm","at":[30,23],"replace":{"s":"S","a":"s","m":"d","c":"m","C":"c"}},
+            {"part":"side_torso","at":[25,23]},
+            {"part":"side_arm","at":[26,23]},
+            {"part":"side_head","at":[24,11]}
+          ],
+          "duration": 420
+        }
+      ]
+    },
+    "walk_side": {
+      "fps": 16,
+      "loop": true,
+      "frames": [
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"push","at":[22,35],"replace":{"g":"G","w":"g","P":"p","t":"P"}},
+            {"part":"stride","at":[28,35]},
+            {"part":"reach","at":[27,23],"replace":{"s":"S","a":"s","m":"d","c":"m","C":"c"}},
+            {"part":"side_torso","at":[25,23]},
+            {"part":"trail","at":[22,23]},
+            {"part":"side_head","at":[24,10]}
+          ]
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"lift","at":[21,34],"replace":{"g":"G","w":"g","P":"p","t":"P"}},
+            {"part":"side_leg","at":[30,35]},
+            {"part":"arm_ahead","at":[29,23],"replace":{"s":"S","a":"s","m":"d","c":"m","C":"c"}},
+            {"part":"side_torso","at":[25,23]},
+            {"part":"arm_behind","at":[24,23]},
+            {"part":"side_head","at":[24,10]}
+          ]
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"lift","at":[23,34],"replace":{"g":"G","w":"g","P":"p","t":"P"}},
+            {"part":"side_leg","at":[28,35]},
+            {"part":"side_arm","at":[30,22],"replace":{"s":"S","a":"s","m":"d","c":"m","C":"c"}},
+            {"part":"side_torso","at":[25,22]},
+            {"part":"side_arm","at":[26,22]},
+            {"part":"side_head","at":[24,9]}
+          ]
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"advance","at":[29,34],"replace":{"g":"G","w":"g","P":"p","t":"P"}},
+            {"part":"plant","at":[22,35]},
+            {"part":"arm_behind","at":[26,22],"replace":{"s":"S","a":"s","m":"d","c":"m","C":"c"}},
+            {"part":"side_torso","at":[25,22]},
+            {"part":"arm_ahead","at":[27,22]},
+            {"part":"side_head","at":[24,9]}
+          ]
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"stride","at":[28,35],"replace":{"g":"G","w":"g","P":"p","t":"P"}},
+            {"part":"push","at":[22,35]},
+            {"part":"trail","at":[22,23],"replace":{"s":"S","a":"s","m":"d","c":"m","C":"c"}},
+            {"part":"side_torso","at":[25,23]},
+            {"part":"reach","at":[27,23]},
+            {"part":"side_head","at":[24,10]}
+          ]
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"side_leg","at":[30,35],"replace":{"g":"G","w":"g","P":"p","t":"P"}},
+            {"part":"lift","at":[21,34]},
+            {"part":"arm_behind","at":[26,23],"replace":{"s":"S","a":"s","m":"d","c":"m","C":"c"}},
+            {"part":"side_torso","at":[25,23]},
+            {"part":"arm_ahead","at":[27,23]},
+            {"part":"side_head","at":[24,10]}
+          ]
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"side_leg","at":[28,35],"replace":{"g":"G","w":"g","P":"p","t":"P"}},
+            {"part":"lift","at":[23,34]},
+            {"part":"side_arm","at":[30,22],"replace":{"s":"S","a":"s","m":"d","c":"m","C":"c"}},
+            {"part":"side_torso","at":[25,22]},
+            {"part":"side_arm","at":[26,22]},
+            {"part":"side_head","at":[24,9]}
+          ]
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"plant","at":[22,35],"replace":{"g":"G","w":"g","P":"p","t":"P"}},
+            {"part":"advance","at":[29,34]},
+            {"part":"arm_ahead","at":[29,22],"replace":{"s":"S","a":"s","m":"d","c":"m","C":"c"}},
+            {"part":"side_torso","at":[25,22]},
+            {"part":"arm_behind","at":[24,22]},
+            {"part":"side_head","at":[24,9]}
+          ]
+        }
+      ]
+    },
+    "flex_down": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"leg","at":[22,35]},
+            {"part":"leg","at":[32,35],"replace":{"n":"t"},"flip":"h"},
+            {"part":"front_torso","at":[22,23]},
+            {"part":"flex","at":[6,15]},
+            {"part":"flex","at":[39,15],"replace":{"a":"s","C":"c"},"flip":"h"},
+            {"part":"front_head","at":[23,10]}
+          ],
+          "duration": 800
+        }
+      ]
+    },
+    "block_down": {
+      "loop": true,
+      "frames": [
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"leg","at":[22,35]},
+            {"part":"leg","at":[32,35],"replace":{"n":"t"},"flip":"h"},
+            {"part":"front_torso","at":[22,23]},
+            {"part":"front_head","at":[23,10]},
+            {
+              "layers": [
+                {"part":"guard","at":[35,24]},
+                {"part":"fist","at":[34,22]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[35,24]},
+            {"part":"fist","at":[34,22]}
+          ],
+          "duration": 300
+        }
+      ]
+    },
+    "punch_down": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"leg","at":[22,35]},
+            {"part":"leg","at":[32,35],"replace":{"n":"t"},"flip":"h"},
+            {"part":"front_torso","at":[22,22]},
+            {"part":"front_head","at":[23,9]},
+            {
+              "layers": [
+                {"part":"guard","at":[35,23]},
+                {"part":"fist","at":[34,21]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[35,23]},
+            {"part":"fist","at":[39,23]}
+          ],
+          "duration": 70
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"leg","at":[22,35]},
+            {"part":"leg","at":[32,35],"replace":{"n":"t"},"flip":"h"},
+            {"part":"front_torso","at":[22,25]},
+            {"part":"front_head","at":[23,12]},
+            {
+              "layers": [
+                {"part":"guard","at":[35,26]},
+                {"part":"fist","at":[34,24]}
+              ],
+              "flip": "h"
+            },
+            {"part":"fx_vertical","at":[48,30]},
+            {"part":"drive_down","at":[37,25]},
+            {"part":"hit_fist","at":[35,38]}
+          ],
+          "duration": 40,
+          "active": true
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"leg","at":[22,35]},
+            {"part":"leg","at":[32,35],"replace":{"n":"t"},"flip":"h"},
+            {"part":"front_torso","at":[22,25]},
+            {"part":"front_head","at":[23,12]},
+            {
+              "layers": [
+                {"part":"guard","at":[35,26]},
+                {"part":"fist","at":[34,24]}
+              ],
+              "flip": "h"
+            },
+            {"part":"drive_down","at":[37,25]},
+            {"part":"hit_fist","at":[35,38]}
+          ],
+          "duration": 50,
+          "active": true
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"leg","at":[22,35]},
+            {"part":"leg","at":[32,35],"replace":{"n":"t"},"flip":"h"},
+            {"part":"front_torso","at":[22,23]},
+            {"part":"front_head","at":[23,10]},
+            {
+              "layers": [
+                {"part":"guard","at":[35,24]},
+                {"part":"fist","at":[34,22]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[36,24]},
+            {"part":"fist","at":[37,30]}
+          ],
+          "duration": 60
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"leg","at":[22,35]},
+            {"part":"leg","at":[32,35],"replace":{"n":"t"},"flip":"h"},
+            {"part":"front_torso","at":[22,23]},
+            {"part":"front_head","at":[23,10]},
+            {
+              "layers": [
+                {"part":"guard","at":[35,24]},
+                {"part":"fist","at":[34,22]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[35,24]},
+            {"part":"fist","at":[34,22]}
+          ],
+          "duration": 100
+        }
+      ]
+    },
+    "kick_down": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"leg","at":[22,35]},
+            {"part":"front_torso","at":[21,23]},
+            {"part":"front_head","at":[22,10]},
+            {
+              "layers": [
+                {"part":"guard","at":[36,24]},
+                {"part":"fist","at":[35,22]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[34,24]},
+            {"part":"fist","at":[33,22]},
+            {"part":"knee","at":[32,33]},
+            {"part":"boot","at":[33,42]}
+          ],
+          "duration": 110
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"leg","at":[22,35]},
+            {"part":"front_torso","at":[18,24]},
+            {"part":"front_head","at":[19,11]},
+            {
+              "layers": [
+                {"part":"guard","at":[39,25]},
+                {"part":"fist","at":[38,23]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[31,25]},
+            {"part":"fist","at":[30,23]},
+            {"part":"extend_down","at":[32,34]},
+            {"part":"hit_sole","at":[33,46]}
+          ],
+          "duration": 120,
+          "active": true
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"leg","at":[22,35]},
+            {"part":"front_torso","at":[21,23]},
+            {"part":"front_head","at":[22,10]},
+            {
+              "layers": [
+                {"part":"guard","at":[36,24]},
+                {"part":"fist","at":[35,22]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[34,24]},
+            {"part":"fist","at":[33,22]},
+            {"part":"knee","at":[32,35]},
+            {"part":"boot","at":[33,44]}
+          ],
+          "duration": 80
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"leg","at":[22,35]},
+            {"part":"leg","at":[32,35],"replace":{"n":"t"},"flip":"h"},
+            {"part":"front_torso","at":[22,23]},
+            {"part":"front_head","at":[23,10]},
+            {
+              "layers": [
+                {"part":"guard","at":[35,24]},
+                {"part":"fist","at":[34,22]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[35,24]},
+            {"part":"fist","at":[34,22]}
+          ],
+          "duration": 150
+        }
+      ]
+    },
+    "punch_alt_down": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"leg","at":[22,35]},
+            {"part":"leg","at":[32,35],"replace":{"n":"t"},"flip":"h"},
+            {"part":"front_torso","at":[22,22]},
+            {"part":"front_head","at":[23,9]},
+            {
+              "layers": [
+                {"part":"guard","at":[35,23]},
+                {"part":"fist","at":[39,23]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[35,23]},
+            {"part":"fist","at":[34,21]}
+          ],
+          "duration": 70
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"leg","at":[22,35]},
+            {"part":"leg","at":[32,35],"replace":{"n":"t"},"flip":"h"},
+            {"part":"front_torso","at":[22,25]},
+            {"part":"front_head","at":[23,12]},
+            {
+              "layers": [
+                {"part":"fx_vertical","at":[48,30]},
+                {"part":"drive_down","at":[37,25]},
+                {"part":"hit_fist","at":[35,38]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[35,26]},
+            {"part":"fist","at":[34,24]}
+          ],
+          "duration": 40,
+          "active": true
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"leg","at":[22,35]},
+            {"part":"leg","at":[32,35],"replace":{"n":"t"},"flip":"h"},
+            {"part":"front_torso","at":[22,25]},
+            {"part":"front_head","at":[23,12]},
+            {
+              "layers": [
+                {"part":"drive_down","at":[37,25]},
+                {"part":"hit_fist","at":[35,38]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[35,26]},
+            {"part":"fist","at":[34,24]}
+          ],
+          "duration": 50,
+          "active": true
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"leg","at":[22,35]},
+            {"part":"leg","at":[32,35],"replace":{"n":"t"},"flip":"h"},
+            {"part":"front_torso","at":[22,23]},
+            {"part":"front_head","at":[23,10]},
+            {
+              "layers": [
+                {"part":"guard","at":[36,24]},
+                {"part":"fist","at":[37,30]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[35,24]},
+            {"part":"fist","at":[34,22]}
+          ],
+          "duration": 60
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"leg","at":[22,35]},
+            {"part":"leg","at":[32,35],"replace":{"n":"t"},"flip":"h"},
+            {"part":"front_torso","at":[22,23]},
+            {"part":"front_head","at":[23,10]},
+            {
+              "layers": [
+                {"part":"guard","at":[35,24]},
+                {"part":"fist","at":[34,22]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[35,24]},
+            {"part":"fist","at":[34,22]}
+          ],
+          "duration": 100
+        }
+      ]
+    },
+    "kick_alt_down": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"leg","at":[32,35],"replace":{"n":"t"},"flip":"h"},
+            {"part":"front_torso","at":[23,23]},
+            {"part":"front_head","at":[24,10]},
+            {
+              "layers": [
+                {"part":"guard","at":[34,24]},
+                {"part":"fist","at":[33,22]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[36,24]},
+            {"part":"fist","at":[35,22]},
+            {
+              "layers": [
+                {"part":"knee","at":[32,33]},
+                {"part":"boot","at":[33,42]}
+              ],
+              "flip": "h"
+            }
+          ],
+          "duration": 110
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"leg","at":[32,35],"replace":{"n":"t"},"flip":"h"},
+            {"part":"front_torso","at":[26,24]},
+            {"part":"front_head","at":[27,11]},
+            {
+              "layers": [
+                {"part":"guard","at":[31,25]},
+                {"part":"fist","at":[30,23]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[39,25]},
+            {"part":"fist","at":[38,23]},
+            {
+              "layers": [
+                {"part":"extend_down","at":[32,34]},
+                {"part":"hit_sole","at":[33,46]}
+              ],
+              "flip": "h"
+            }
+          ],
+          "duration": 120,
+          "active": true
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"leg","at":[32,35],"replace":{"n":"t"},"flip":"h"},
+            {"part":"front_torso","at":[23,23]},
+            {"part":"front_head","at":[24,10]},
+            {
+              "layers": [
+                {"part":"guard","at":[34,24]},
+                {"part":"fist","at":[33,22]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[36,24]},
+            {"part":"fist","at":[35,22]},
+            {
+              "layers": [
+                {"part":"knee","at":[32,35]},
+                {"part":"boot","at":[33,44]}
+              ],
+              "flip": "h"
+            }
+          ],
+          "duration": 80
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"leg","at":[22,35]},
+            {"part":"leg","at":[32,35],"replace":{"n":"t"},"flip":"h"},
+            {"part":"front_torso","at":[22,23]},
+            {"part":"front_head","at":[23,10]},
+            {
+              "layers": [
+                {"part":"guard","at":[35,24]},
+                {"part":"fist","at":[34,22]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[35,24]},
+            {"part":"fist","at":[34,22]}
+          ],
+          "duration": 150
+        }
+      ]
+    },
+    "headbutt_down": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"leg","at":[22,35]},
+            {"part":"leg","at":[32,35],"replace":{"n":"t"},"flip":"h"},
+            {"part":"front_torso","at":[22,23]},
+            {
+              "layers": [
+                {"part":"guard","at":[35,24]},
+                {"part":"fist","at":[34,22]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[35,24]},
+            {"part":"fist","at":[34,22]},
+            {"part":"front_head","at":[23,8]}
+          ],
+          "duration": 150
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"leg","at":[22,35]},
+            {"part":"leg","at":[32,35],"replace":{"n":"t"},"flip":"h"},
+            {"part":"front_torso","at":[22,23]},
+            {
+              "layers": [
+                {"part":"guard","at":[37,24]},
+                {"part":"fist","at":[36,22]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[37,24]},
+            {"part":"fist","at":[36,22]},
+            {"part":"hit_front_head","at":[23,19]}
+          ],
+          "duration": 110,
+          "active": true
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"leg","at":[22,35]},
+            {"part":"leg","at":[32,35],"replace":{"n":"t"},"flip":"h"},
+            {"part":"front_torso","at":[22,23]},
+            {
+              "layers": [
+                {"part":"guard","at":[35,24]},
+                {"part":"fist","at":[34,22]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[35,24]},
+            {"part":"fist","at":[34,22]},
+            {"part":"front_head","at":[23,12]}
+          ],
+          "duration": 90
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"leg","at":[22,35]},
+            {"part":"leg","at":[32,35],"replace":{"n":"t"},"flip":"h"},
+            {"part":"front_torso","at":[22,23]},
+            {"part":"front_head","at":[23,10]},
+            {
+              "layers": [
+                {"part":"guard","at":[35,24]},
+                {"part":"fist","at":[34,22]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[35,24]},
+            {"part":"fist","at":[34,22]}
+          ],
+          "duration": 200
+        }
+      ]
+    },
+    "hurt_down": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"leg","at":[22,35]},
+            {"part":"leg","at":[32,35],"replace":{"n":"t"},"flip":"h"},
+            {"part":"front_torso","at":[22,22]},
+            {"part":"sleeve","at":[16,22]},
+            {"part":"sleeve","replace":{"a":"s","C":"c"},"flip":"h","at":[38,22]},
+            {"part":"front_head","at":[23,7]}
+          ],
+          "duration": 90
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"leg","at":[22,35]},
+            {"part":"leg","at":[32,35],"replace":{"n":"t"},"flip":"h"},
+            {"part":"front_torso","at":[22,23]},
+            {"part":"sleeve","at":[16,23]},
+            {"part":"sleeve","replace":{"a":"s","C":"c"},"flip":"h","at":[38,23]},
+            {"part":"front_head","at":[23,8]}
+          ],
+          "duration": 260
+        }
+      ]
+    },
+    "stunned_down": {
+      "loop": true,
+      "frames": [
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"leg","at":[22,35]},
+            {"part":"leg","at":[32,35],"replace":{"n":"t"},"flip":"h"},
+            {"part":"front_torso","at":[22,23]},
+            {"part":"sleeve","at":[16,23]},
+            {"part":"sleeve","replace":{"a":"s","C":"c"},"flip":"h","at":[38,23]},
+            {"part":"front_head","at":[24,11]}
+          ],
+          "duration": 220
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"leg","at":[22,35]},
+            {"part":"leg","at":[32,35],"replace":{"n":"t"},"flip":"h"},
+            {"part":"front_torso","at":[22,23]},
+            {"part":"sleeve","at":[16,23]},
+            {"part":"sleeve","replace":{"a":"s","C":"c"},"flip":"h","at":[38,23]},
+            {"part":"front_head","at":[22,12]}
+          ],
+          "duration": 220
+        }
+      ]
+    },
+    "grappled_down": {
+      "loop": true,
+      "frames": [
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"leg","at":[22,35]},
+            {"part":"leg","at":[32,35],"replace":{"n":"t"},"flip":"h"},
+            {"part":"front_torso","at":[22,25]},
+            {"part":"sleeve","at":[16,25]},
+            {"part":"sleeve","replace":{"a":"s","C":"c"},"flip":"h","at":[38,25]},
+            {"part":"front_head","at":[23,17]}
+          ],
+          "duration": 180
+        }
+      ]
+    },
+    "block_up": {
+      "loop": true,
+      "frames": [
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"heel","at":[22,35]},
+            {
+              "part": "heel",
+              "at": [
+                32,
+                35
+              ],
+              "replace": {},
+              "flip": "h"
+            },
+            {
+              "layers": [
+                {"part":"guard","at":[36,23]},
+                {"part":"fist","at":[39,18]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[36,23]},
+            {"part":"fist","at":[39,18]},
+            {"part":"back_torso","at":[22,23]},
+            {"part":"back_head","at":[23,10]}
+          ],
+          "duration": 300
+        }
+      ]
+    },
+    "punch_up": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"heel","at":[22,35]},
+            {
+              "part": "heel",
+              "at": [
+                32,
+                35
+              ],
+              "replace": {},
+              "flip": "h"
+            },
+            {
+              "layers": [
+                {"part":"guard","at":[36,24]},
+                {"part":"fist","at":[39,19]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[35,26]},
+            {"part":"fist","at":[39,23]},
+            {"part":"back_torso","at":[22,24]},
+            {"part":"back_head","at":[23,11]}
+          ],
+          "duration": 70
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"heel","at":[22,35]},
+            {
+              "part": "heel",
+              "at": [
+                32,
+                35
+              ],
+              "replace": {},
+              "flip": "h"
+            },
+            {
+              "layers": [
+                {"part":"guard","at":[36,22]},
+                {"part":"fist","at":[39,17]}
+              ],
+              "flip": "h"
+            },
+            {"part":"fx_vertical","flip":"v","at":[48,11]},
+            {"part":"drive_up","at":[39,13]},
+            {"part":"hit_fist","at":[39,8]},
+            {"part":"back_torso","at":[22,22]},
+            {"part":"back_head","at":[23,9]}
+          ],
+          "duration": 40,
+          "active": true
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"heel","at":[22,35]},
+            {
+              "part": "heel",
+              "at": [
+                32,
+                35
+              ],
+              "replace": {},
+              "flip": "h"
+            },
+            {
+              "layers": [
+                {"part":"guard","at":[36,22]},
+                {"part":"fist","at":[39,17]}
+              ],
+              "flip": "h"
+            },
+            {"part":"drive_up","at":[39,13]},
+            {"part":"hit_fist","at":[39,8]},
+            {"part":"back_torso","at":[22,22]},
+            {"part":"back_head","at":[23,9]}
+          ],
+          "duration": 50,
+          "active": true
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"heel","at":[22,35]},
+            {
+              "part": "heel",
+              "at": [
+                32,
+                35
+              ],
+              "replace": {},
+              "flip": "h"
+            },
+            {
+              "layers": [
+                {"part":"guard","at":[36,23]},
+                {"part":"fist","at":[39,18]}
+              ],
+              "flip": "h"
+            },
+            {"part":"drive_up","at":[39,19]},
+            {"part":"fist","at":[39,15]},
+            {"part":"back_torso","at":[22,23]},
+            {"part":"back_head","at":[23,10]}
+          ],
+          "duration": 60
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"heel","at":[22,35]},
+            {
+              "part": "heel",
+              "at": [
+                32,
+                35
+              ],
+              "replace": {},
+              "flip": "h"
+            },
+            {
+              "layers": [
+                {"part":"guard","at":[36,23]},
+                {"part":"fist","at":[39,18]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[36,23]},
+            {"part":"fist","at":[39,18]},
+            {"part":"back_torso","at":[22,23]},
+            {"part":"back_head","at":[23,10]}
+          ],
+          "duration": 100
+        }
+      ]
+    },
+    "kick_up": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"heel","at":[22,35]},
+            {"part":"knee","at":[32,33]},
+            {"part":"boot","at":[33,42]},
+            {
+              "layers": [
+                {"part":"guard","at":[37,23]},
+                {"part":"fist","at":[40,18]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[35,23]},
+            {"part":"fist","at":[38,18]},
+            {"part":"back_torso","at":[21,23]},
+            {"part":"back_head","at":[22,10]}
+          ],
+          "duration": 110
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"heel","at":[22,35]},
+            {"part":"extend_up","at":[34,26]},
+            {"part":"hit_heel","at":[42,21]},
+            {
+              "layers": [
+                {"part":"guard","at":[40,24]},
+                {"part":"fist","at":[43,19]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[27,23]},
+            {"part":"fist","at":[30,18]},
+            {"part":"back_torso","at":[18,24]},
+            {"part":"back_head","at":[19,11]}
+          ],
+          "duration": 120,
+          "active": true
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"heel","at":[22,35]},
+            {"part":"knee","at":[32,35]},
+            {"part":"boot","at":[33,44]},
+            {
+              "layers": [
+                {"part":"guard","at":[37,23]},
+                {"part":"fist","at":[40,18]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[35,23]},
+            {"part":"fist","at":[38,18]},
+            {"part":"back_torso","at":[21,23]},
+            {"part":"back_head","at":[22,10]}
+          ],
+          "duration": 80
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"heel","at":[22,35]},
+            {
+              "part": "heel",
+              "at": [
+                32,
+                35
+              ],
+              "replace": {},
+              "flip": "h"
+            },
+            {
+              "layers": [
+                {"part":"guard","at":[36,23]},
+                {"part":"fist","at":[39,18]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[36,23]},
+            {"part":"fist","at":[39,18]},
+            {"part":"back_torso","at":[22,23]},
+            {"part":"back_head","at":[23,10]}
+          ],
+          "duration": 150
+        }
+      ]
+    },
+    "punch_alt_up": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"heel","at":[22,35]},
+            {
+              "part": "heel",
+              "at": [
+                32,
+                35
+              ],
+              "replace": {},
+              "flip": "h"
+            },
+            {
+              "layers": [
+                {"part":"guard","at":[35,26]},
+                {"part":"fist","at":[39,23]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[36,24]},
+            {"part":"fist","at":[39,19]},
+            {"part":"back_torso","at":[22,24]},
+            {"part":"back_head","at":[23,11]}
+          ],
+          "duration": 70
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"heel","at":[22,35]},
+            {
+              "part": "heel",
+              "at": [
+                32,
+                35
+              ],
+              "replace": {},
+              "flip": "h"
+            },
+            {
+              "layers": [
+                {"part":"fx_vertical","flip":"v","at":[48,11]},
+                {"part":"drive_up","at":[39,13]},
+                {"part":"hit_fist","at":[39,8]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[36,22]},
+            {"part":"fist","at":[39,17]},
+            {"part":"back_torso","at":[22,22]},
+            {"part":"back_head","at":[23,9]}
+          ],
+          "duration": 40,
+          "active": true
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"heel","at":[22,35]},
+            {
+              "part": "heel",
+              "at": [
+                32,
+                35
+              ],
+              "replace": {},
+              "flip": "h"
+            },
+            {
+              "layers": [
+                {"part":"drive_up","at":[39,13]},
+                {"part":"hit_fist","at":[39,8]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[36,22]},
+            {"part":"fist","at":[39,17]},
+            {"part":"back_torso","at":[22,22]},
+            {"part":"back_head","at":[23,9]}
+          ],
+          "duration": 50,
+          "active": true
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"heel","at":[22,35]},
+            {
+              "part": "heel",
+              "at": [
+                32,
+                35
+              ],
+              "replace": {},
+              "flip": "h"
+            },
+            {
+              "layers": [
+                {"part":"drive_up","at":[39,19]},
+                {"part":"fist","at":[39,15]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[36,23]},
+            {"part":"fist","at":[39,18]},
+            {"part":"back_torso","at":[22,23]},
+            {"part":"back_head","at":[23,10]}
+          ],
+          "duration": 60
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"heel","at":[22,35]},
+            {
+              "part": "heel",
+              "at": [
+                32,
+                35
+              ],
+              "replace": {},
+              "flip": "h"
+            },
+            {
+              "layers": [
+                {"part":"guard","at":[36,23]},
+                {"part":"fist","at":[39,18]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[36,23]},
+            {"part":"fist","at":[39,18]},
+            {"part":"back_torso","at":[22,23]},
+            {"part":"back_head","at":[23,10]}
+          ],
+          "duration": 100
+        }
+      ]
+    },
+    "kick_alt_up": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {
+              "part": "heel",
+              "at": [
+                32,
+                35
+              ],
+              "replace": {},
+              "flip": "h"
+            },
+            {
+              "layers": [
+                {"part":"knee","at":[32,33]},
+                {"part":"boot","at":[33,42]}
+              ],
+              "flip": "h"
+            },
+            {
+              "layers": [
+                {"part":"guard","at":[35,23]},
+                {"part":"fist","at":[38,18]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[37,23]},
+            {"part":"fist","at":[40,18]},
+            {"part":"back_torso","at":[23,23]},
+            {"part":"back_head","at":[24,10]}
+          ],
+          "duration": 110
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {
+              "part": "heel",
+              "at": [
+                32,
+                35
+              ],
+              "replace": {},
+              "flip": "h"
+            },
+            {
+              "layers": [
+                {"part":"extend_up","at":[34,26]},
+                {"part":"hit_heel","at":[42,21]}
+              ],
+              "flip": "h"
+            },
+            {
+              "layers": [
+                {"part":"guard","at":[27,23]},
+                {"part":"fist","at":[30,18]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[40,24]},
+            {"part":"fist","at":[43,19]},
+            {"part":"back_torso","at":[26,24]},
+            {"part":"back_head","at":[27,11]}
+          ],
+          "duration": 120,
+          "active": true
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {
+              "part": "heel",
+              "at": [
+                32,
+                35
+              ],
+              "replace": {},
+              "flip": "h"
+            },
+            {
+              "layers": [
+                {"part":"knee","at":[32,35]},
+                {"part":"boot","at":[33,44]}
+              ],
+              "flip": "h"
+            },
+            {
+              "layers": [
+                {"part":"guard","at":[35,23]},
+                {"part":"fist","at":[38,18]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[37,23]},
+            {"part":"fist","at":[40,18]},
+            {"part":"back_torso","at":[23,23]},
+            {"part":"back_head","at":[24,10]}
+          ],
+          "duration": 80
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"heel","at":[22,35]},
+            {
+              "part": "heel",
+              "at": [
+                32,
+                35
+              ],
+              "replace": {},
+              "flip": "h"
+            },
+            {
+              "layers": [
+                {"part":"guard","at":[36,23]},
+                {"part":"fist","at":[39,18]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[36,23]},
+            {"part":"fist","at":[39,18]},
+            {"part":"back_torso","at":[22,23]},
+            {"part":"back_head","at":[23,10]}
+          ],
+          "duration": 150
+        }
+      ]
+    },
+    "headbutt_up": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"heel","at":[22,35]},
+            {
+              "part": "heel",
+              "at": [
+                32,
+                35
+              ],
+              "replace": {},
+              "flip": "h"
+            },
+            {"part":"neck","at":[28,20]},
+            {
+              "layers": [
+                {"part":"guard","at":[36,23]},
+                {"part":"fist","at":[39,18]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[36,23]},
+            {"part":"fist","at":[39,18]},
+            {"part":"back_torso","at":[22,23]},
+            {"part":"back_head","at":[23,13]}
+          ],
+          "duration": 150
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"heel","at":[22,35]},
+            {
+              "part": "heel",
+              "at": [
+                32,
+                35
+              ],
+              "replace": {},
+              "flip": "h"
+            },
+            {"part":"neck","at":[28,20]},
+            {
+              "layers": [
+                {"part":"guard","at":[36,21]},
+                {"part":"fist","at":[39,16]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[36,21]},
+            {"part":"fist","at":[39,16]},
+            {"part":"back_torso","at":[22,21]},
+            {"part":"hit_back_head","at":[23,5]}
+          ],
+          "duration": 110,
+          "active": true
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"heel","at":[22,35]},
+            {
+              "part": "heel",
+              "at": [
+                32,
+                35
+              ],
+              "replace": {},
+              "flip": "h"
+            },
+            {"part":"neck","at":[28,20]},
+            {
+              "layers": [
+                {"part":"guard","at":[36,23]},
+                {"part":"fist","at":[39,18]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[36,23]},
+            {"part":"fist","at":[39,18]},
+            {"part":"back_torso","at":[22,23]},
+            {"part":"back_head","at":[23,8]}
+          ],
+          "duration": 90
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"heel","at":[22,35]},
+            {
+              "part": "heel",
+              "at": [
+                32,
+                35
+              ],
+              "replace": {},
+              "flip": "h"
+            },
+            {
+              "layers": [
+                {"part":"guard","at":[36,23]},
+                {"part":"fist","at":[39,18]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[36,23]},
+            {"part":"fist","at":[39,18]},
+            {"part":"back_torso","at":[22,23]},
+            {"part":"back_head","at":[23,10]}
+          ],
+          "duration": 200
+        }
+      ]
+    },
+    "hurt_up": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"heel","at":[22,35]},
+            {
+              "part": "heel",
+              "at": [
+                32,
+                35
+              ],
+              "replace": {},
+              "flip": "h"
+            },
+            {"part":"back_torso","at":[22,22]},
+            {"part":"sleeve_back","at":[16,22]},
+            {"part":"sleeve_back","replace":{"a":"s","C":"c"},"flip":"h","at":[38,22]},
+            {"part":"back_head","at":[23,7]}
+          ],
+          "duration": 90
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"heel","at":[22,35]},
+            {
+              "part": "heel",
+              "at": [
+                32,
+                35
+              ],
+              "replace": {},
+              "flip": "h"
+            },
+            {"part":"back_torso","at":[22,23]},
+            {"part":"sleeve_back","at":[16,23]},
+            {"part":"sleeve_back","replace":{"a":"s","C":"c"},"flip":"h","at":[38,23]},
+            {"part":"back_head","at":[23,8]}
+          ],
+          "duration": 260
+        }
+      ]
+    },
+    "stunned_up": {
+      "loop": true,
+      "frames": [
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"heel","at":[22,35]},
+            {
+              "part": "heel",
+              "at": [
+                32,
+                35
+              ],
+              "replace": {},
+              "flip": "h"
+            },
+            {"part":"back_torso","at":[22,23]},
+            {"part":"sleeve_back","at":[16,23]},
+            {"part":"sleeve_back","replace":{"a":"s","C":"c"},"flip":"h","at":[38,23]},
+            {"part":"back_head","at":[24,11]}
+          ],
+          "duration": 220
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"heel","at":[22,35]},
+            {
+              "part": "heel",
+              "at": [
+                32,
+                35
+              ],
+              "replace": {},
+              "flip": "h"
+            },
+            {"part":"back_torso","at":[22,23]},
+            {"part":"sleeve_back","at":[16,23]},
+            {"part":"sleeve_back","replace":{"a":"s","C":"c"},"flip":"h","at":[38,23]},
+            {"part":"back_head","at":[22,12]}
+          ],
+          "duration": 220
+        }
+      ]
+    },
+    "grappled_up": {
+      "loop": true,
+      "frames": [
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"heel","at":[22,35]},
+            {
+              "part": "heel",
+              "at": [
+                32,
+                35
+              ],
+              "replace": {},
+              "flip": "h"
+            },
+            {"part":"back_torso","at":[22,25]},
+            {"part":"sleeve_back","at":[16,25]},
+            {"part":"sleeve_back","replace":{"a":"s","C":"c"},"flip":"h","at":[38,25]},
+            {"part":"back_head","at":[23,17]}
+          ],
+          "duration": 180
+        }
+      ]
+    },
+    "block_side": {
+      "loop": true,
+      "frames": [
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"side_leg","at":[26,35],"replace":{"g":"G","w":"g","P":"p","t":"P"}},
+            {"part":"side_leg","at":[28,35]},
+            {
+              "layers": [
+                {"part":"side_guard","at":[27,25]},
+                {"part":"fist","at":[39,22]}
+              ],
+              "replace": {
+                "g": "G",
+                "w": "g",
+                "P": "p",
+                "t": "P",
+                "s": "S",
+                "a": "s",
+                "m": "d",
+                "c": "m",
+                "C": "c"
+              }
+            },
+            {"part":"side_torso","at":[25,23]},
+            {"part":"side_head","at":[24,10]},
+            {"part":"side_guard","at":[28,25]},
+            {"part":"fist","at":[40,22]}
+          ],
+          "duration": 300
+        }
+      ]
+    },
+    "punch_side": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"side_leg","at":[26,35],"replace":{"g":"G","w":"g","P":"p","t":"P"}},
+            {"part":"side_leg","at":[28,35]},
+            {
+              "layers": [
+                {"part":"side_guard","at":[25,24]},
+                {"part":"fist","at":[37,21]}
+              ],
+              "replace": {
+                "g": "G",
+                "w": "g",
+                "P": "p",
+                "t": "P",
+                "s": "S",
+                "a": "s",
+                "m": "d",
+                "c": "m",
+                "C": "c"
+              }
+            },
+            {"part":"side_torso","at":[23,22]},
+            {"part":"side_head","at":[22,9]},
+            {"part":"cock","at":[22,23]},
+            {"part":"fist","at":[29,23]}
+          ],
+          "duration": 70
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"side_leg","at":[26,35],"replace":{"g":"G","w":"g","P":"p","t":"P"}},
+            {"part":"side_leg","at":[28,35]},
+            {
+              "layers": [
+                {"part":"side_guard","at":[29,25]},
+                {"part":"fist","at":[41,22]}
+              ],
+              "replace": {
+                "g": "G",
+                "w": "g",
+                "P": "p",
+                "t": "P",
+                "s": "S",
+                "a": "s",
+                "m": "d",
+                "c": "m",
+                "C": "c"
+              }
+            },
+            {"part":"side_torso","at":[27,23]},
+            {"part":"side_head","at":[26,10]},
+            {"part":"fx_cross","at":[38,23]},
+            {"part":"cross","at":[28,24]},
+            {"part":"hit_cross","at":[50,25]}
+          ],
+          "duration": 40,
+          "active": true
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"side_leg","at":[26,35],"replace":{"g":"G","w":"g","P":"p","t":"P"}},
+            {"part":"side_leg","at":[28,35]},
+            {
+              "layers": [
+                {"part":"side_guard","at":[29,25]},
+                {"part":"fist","at":[41,22]}
+              ],
+              "replace": {
+                "g": "G",
+                "w": "g",
+                "P": "p",
+                "t": "P",
+                "s": "S",
+                "a": "s",
+                "m": "d",
+                "c": "m",
+                "C": "c"
+              }
+            },
+            {"part":"side_torso","at":[27,23]},
+            {"part":"side_head","at":[26,10]},
+            {"part":"cross","at":[28,24]},
+            {"part":"hit_cross","at":[50,25]}
+          ],
+          "duration": 50,
+          "active": true
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"side_leg","at":[26,35],"replace":{"g":"G","w":"g","P":"p","t":"P"}},
+            {"part":"side_leg","at":[28,35]},
+            {
+              "layers": [
+                {"part":"side_guard","at":[27,25]},
+                {"part":"fist","at":[39,22]}
+              ],
+              "replace": {
+                "g": "G",
+                "w": "g",
+                "P": "p",
+                "t": "P",
+                "s": "S",
+                "a": "s",
+                "m": "d",
+                "c": "m",
+                "C": "c"
+              }
+            },
+            {"part":"side_torso","at":[25,23]},
+            {"part":"side_head","at":[24,10]},
+            {"part":"retract","at":[26,24]},
+            {"part":"fist","at":[42,26]}
+          ],
+          "duration": 60
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"side_leg","at":[26,35],"replace":{"g":"G","w":"g","P":"p","t":"P"}},
+            {"part":"side_leg","at":[28,35]},
+            {
+              "layers": [
+                {"part":"side_guard","at":[27,25]},
+                {"part":"fist","at":[39,22]}
+              ],
+              "replace": {
+                "g": "G",
+                "w": "g",
+                "P": "p",
+                "t": "P",
+                "s": "S",
+                "a": "s",
+                "m": "d",
+                "c": "m",
+                "C": "c"
+              }
+            },
+            {"part":"side_torso","at":[25,23]},
+            {"part":"side_head","at":[24,10]},
+            {"part":"side_guard","at":[28,25]},
+            {"part":"fist","at":[40,22]}
+          ],
+          "duration": 100
+        }
+      ]
+    },
+    "kick_side": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"side_leg","at":[26,35],"replace":{"g":"G","w":"g","P":"p","t":"P"}},
+            {
+              "layers": [
+                {"part":"side_guard","at":[26,25]},
+                {"part":"fist","at":[38,22]}
+              ],
+              "replace": {
+                "g": "G",
+                "w": "g",
+                "P": "p",
+                "t": "P",
+                "s": "S",
+                "a": "s",
+                "m": "d",
+                "c": "m",
+                "C": "c"
+              }
+            },
+            {"part":"side_torso","at":[24,23]},
+            {"part":"side_head","at":[23,10]},
+            {"part":"side_guard","at":[27,25]},
+            {"part":"fist","at":[39,22]},
+            {"part":"high_knee","at":[28,30]},
+            {"part":"boot","at":[38,39]}
+          ],
+          "duration": 110
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"side_leg","at":[26,35],"replace":{"g":"G","w":"g","P":"p","t":"P"}},
+            {
+              "layers": [
+                {"part":"side_guard","at":[23,26]},
+                {"part":"fist","at":[35,23]}
+              ],
+              "replace": {
+                "g": "G",
+                "w": "g",
+                "P": "p",
+                "t": "P",
+                "s": "S",
+                "a": "s",
+                "m": "d",
+                "c": "m",
+                "C": "c"
+              }
+            },
+            {"part":"side_torso","at":[21,24]},
+            {"part":"side_head","at":[20,11]},
+            {"part":"side_guard","at":[24,26]},
+            {"part":"fist","at":[36,23]},
+            {"part":"high_kick","at":[28,30]},
+            {"part":"hit_toe","at":[51,28]}
+          ],
+          "duration": 120,
+          "active": true
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"side_leg","at":[26,35],"replace":{"g":"G","w":"g","P":"p","t":"P"}},
+            {
+              "layers": [
+                {"part":"side_guard","at":[26,25]},
+                {"part":"fist","at":[38,22]}
+              ],
+              "replace": {
+                "g": "G",
+                "w": "g",
+                "P": "p",
+                "t": "P",
+                "s": "S",
+                "a": "s",
+                "m": "d",
+                "c": "m",
+                "C": "c"
+              }
+            },
+            {"part":"side_torso","at":[24,23]},
+            {"part":"side_head","at":[23,10]},
+            {"part":"side_guard","at":[27,25]},
+            {"part":"fist","at":[39,22]},
+            {"part":"high_knee","at":[28,32]},
+            {"part":"boot","at":[38,41]}
+          ],
+          "duration": 80
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"side_leg","at":[26,35],"replace":{"g":"G","w":"g","P":"p","t":"P"}},
+            {"part":"side_leg","at":[28,35]},
+            {
+              "layers": [
+                {"part":"side_guard","at":[27,25]},
+                {"part":"fist","at":[39,22]}
+              ],
+              "replace": {
+                "g": "G",
+                "w": "g",
+                "P": "p",
+                "t": "P",
+                "s": "S",
+                "a": "s",
+                "m": "d",
+                "c": "m",
+                "C": "c"
+              }
+            },
+            {"part":"side_torso","at":[25,23]},
+            {"part":"side_head","at":[24,10]},
+            {"part":"side_guard","at":[28,25]},
+            {"part":"fist","at":[40,22]}
+          ],
+          "duration": 150
+        }
+      ]
+    },
+    "punch_alt_side": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"side_leg","at":[26,35],"replace":{"g":"G","w":"g","P":"p","t":"P"}},
+            {"part":"side_leg","at":[28,35]},
+            {
+              "layers": [
+                {"part":"cock","at":[23,20]},
+                {"part":"fist","at":[30,20]}
+              ],
+              "replace": {
+                "g": "G",
+                "w": "g",
+                "P": "p",
+                "t": "P",
+                "s": "S",
+                "a": "s",
+                "m": "d",
+                "c": "m",
+                "C": "c"
+              }
+            },
+            {"part":"side_torso","at":[23,22]},
+            {"part":"side_head","at":[22,9]},
+            {"part":"cock","at":[23,23]},
+            {"part":"fist","at":[32,24]}
+          ],
+          "duration": 70
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"side_leg","at":[26,35],"replace":{"g":"G","w":"g","P":"p","t":"P"}},
+            {"part":"side_leg","at":[28,35]},
+            {
+              "layers": [
+                {"part":"fx_cross","at":[39,20]},
+                {"part":"cross","at":[29,21]},
+                {"part":"hit_cross","at":[51,22]}
+              ],
+              "replace": {
+                "g": "G",
+                "w": "g",
+                "P": "p",
+                "t": "P",
+                "s": "S",
+                "a": "s",
+                "m": "d",
+                "c": "m",
+                "C": "c"
+              }
+            },
+            {"part":"side_torso","at":[27,23]},
+            {"part":"side_head","at":[26,10]},
+            {"part":"cock","at":[27,24]},
+            {"part":"fist","at":[36,25]}
+          ],
+          "duration": 40,
+          "active": true
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"side_leg","at":[26,35],"replace":{"g":"G","w":"g","P":"p","t":"P"}},
+            {"part":"side_leg","at":[28,35]},
+            {
+              "layers": [
+                {"part":"cross","at":[29,21]},
+                {"part":"hit_cross","at":[51,22]}
+              ],
+              "replace": {
+                "g": "G",
+                "w": "g",
+                "P": "p",
+                "t": "P",
+                "s": "S",
+                "a": "s",
+                "m": "d",
+                "c": "m",
+                "C": "c"
+              }
+            },
+            {"part":"side_torso","at":[27,23]},
+            {"part":"side_head","at":[26,10]},
+            {"part":"cock","at":[27,24]},
+            {"part":"fist","at":[36,25]}
+          ],
+          "duration": 50,
+          "active": true
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"side_leg","at":[26,35],"replace":{"g":"G","w":"g","P":"p","t":"P"}},
+            {"part":"side_leg","at":[28,35]},
+            {
+              "layers": [
+                {"part":"retract","at":[27,21]},
+                {"part":"fist","at":[43,23]}
+              ],
+              "replace": {
+                "g": "G",
+                "w": "g",
+                "P": "p",
+                "t": "P",
+                "s": "S",
+                "a": "s",
+                "m": "d",
+                "c": "m",
+                "C": "c"
+              }
+            },
+            {"part":"side_torso","at":[25,23]},
+            {"part":"side_head","at":[24,10]},
+            {"part":"cock","at":[25,24]},
+            {"part":"fist","at":[34,25]}
+          ],
+          "duration": 60
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"side_leg","at":[26,35],"replace":{"g":"G","w":"g","P":"p","t":"P"}},
+            {"part":"side_leg","at":[28,35]},
+            {
+              "layers": [
+                {"part":"side_guard","at":[27,25]},
+                {"part":"fist","at":[39,22]}
+              ],
+              "replace": {
+                "g": "G",
+                "w": "g",
+                "P": "p",
+                "t": "P",
+                "s": "S",
+                "a": "s",
+                "m": "d",
+                "c": "m",
+                "C": "c"
+              }
+            },
+            {"part":"side_torso","at":[25,23]},
+            {"part":"side_head","at":[24,10]},
+            {"part":"side_guard","at":[28,25]},
+            {"part":"fist","at":[40,22]}
+          ],
+          "duration": 100
+        }
+      ]
+    },
+    "kick_alt_side": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {
+              "layers": [
+                {"part":"high_knee","at":[27,27]},
+                {"part":"boot","at":[37,36]}
+              ],
+              "replace": {
+                "g": "G",
+                "w": "g",
+                "P": "p",
+                "t": "P",
+                "s": "S",
+                "a": "s",
+                "m": "d",
+                "c": "m",
+                "C": "c"
+              }
+            },
+            {"part":"side_leg","at":[28,35]},
+            {
+              "layers": [
+                {"part":"side_guard","at":[26,25]},
+                {"part":"fist","at":[38,22]}
+              ],
+              "replace": {
+                "g": "G",
+                "w": "g",
+                "P": "p",
+                "t": "P",
+                "s": "S",
+                "a": "s",
+                "m": "d",
+                "c": "m",
+                "C": "c"
+              }
+            },
+            {"part":"side_torso","at":[24,23]},
+            {"part":"side_head","at":[23,10]},
+            {"part":"side_guard","at":[27,25]},
+            {"part":"fist","at":[39,22]}
+          ],
+          "duration": 110
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {
+              "layers": [
+                {"part":"high_kick","at":[27,27]},
+                {"part":"hit_toe","at":[50,25]}
+              ],
+              "replace": {
+                "g": "G",
+                "w": "g",
+                "P": "p",
+                "t": "P",
+                "s": "S",
+                "a": "s",
+                "m": "d",
+                "c": "m",
+                "C": "c"
+              }
+            },
+            {"part":"side_leg","at":[28,35]},
+            {
+              "layers": [
+                {"part":"side_guard","at":[23,26]},
+                {"part":"fist","at":[35,23]}
+              ],
+              "replace": {
+                "g": "G",
+                "w": "g",
+                "P": "p",
+                "t": "P",
+                "s": "S",
+                "a": "s",
+                "m": "d",
+                "c": "m",
+                "C": "c"
+              }
+            },
+            {"part":"side_torso","at":[21,24]},
+            {"part":"side_head","at":[20,11]},
+            {"part":"side_guard","at":[24,26]},
+            {"part":"fist","at":[36,23]}
+          ],
+          "duration": 120,
+          "active": true
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {
+              "layers": [
+                {"part":"high_knee","at":[27,29]},
+                {"part":"boot","at":[37,38]}
+              ],
+              "replace": {
+                "g": "G",
+                "w": "g",
+                "P": "p",
+                "t": "P",
+                "s": "S",
+                "a": "s",
+                "m": "d",
+                "c": "m",
+                "C": "c"
+              }
+            },
+            {"part":"side_leg","at":[28,35]},
+            {
+              "layers": [
+                {"part":"side_guard","at":[26,25]},
+                {"part":"fist","at":[38,22]}
+              ],
+              "replace": {
+                "g": "G",
+                "w": "g",
+                "P": "p",
+                "t": "P",
+                "s": "S",
+                "a": "s",
+                "m": "d",
+                "c": "m",
+                "C": "c"
+              }
+            },
+            {"part":"side_torso","at":[24,23]},
+            {"part":"side_head","at":[23,10]},
+            {"part":"side_guard","at":[27,25]},
+            {"part":"fist","at":[39,22]}
+          ],
+          "duration": 80
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"side_leg","at":[26,35],"replace":{"g":"G","w":"g","P":"p","t":"P"}},
+            {"part":"side_leg","at":[28,35]},
+            {
+              "layers": [
+                {"part":"side_guard","at":[27,25]},
+                {"part":"fist","at":[39,22]}
+              ],
+              "replace": {
+                "g": "G",
+                "w": "g",
+                "P": "p",
+                "t": "P",
+                "s": "S",
+                "a": "s",
+                "m": "d",
+                "c": "m",
+                "C": "c"
+              }
+            },
+            {"part":"side_torso","at":[25,23]},
+            {"part":"side_head","at":[24,10]},
+            {"part":"side_guard","at":[28,25]},
+            {"part":"fist","at":[40,22]}
+          ],
+          "duration": 150
+        }
+      ]
+    },
+    "headbutt_side": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"side_leg","at":[26,35],"replace":{"g":"G","w":"g","P":"p","t":"P"}},
+            {"part":"side_leg","at":[28,35]},
+            {"part":"side_torso","at":[24,23]},
+            {"part":"side_arm","at":[25,23]},
+            {"part":"side_head","at":[20,9]}
+          ],
+          "duration": 150
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"side_leg","at":[26,35],"replace":{"g":"G","w":"g","P":"p","t":"P"}},
+            {"part":"side_leg","at":[28,35]},
+            {"part":"side_torso","at":[27,23]},
+            {"part":"trail","at":[24,23]},
+            {"part":"hit_side_head","at":[33,14]}
+          ],
+          "duration": 110,
+          "active": true
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"side_leg","at":[26,35],"replace":{"g":"G","w":"g","P":"p","t":"P"}},
+            {"part":"side_leg","at":[28,35]},
+            {"part":"side_torso","at":[25,23]},
+            {"part":"side_arm","at":[26,23]},
+            {"part":"side_head","at":[25,11]}
+          ],
+          "duration": 90
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"side_leg","at":[26,35],"replace":{"g":"G","w":"g","P":"p","t":"P"}},
+            {"part":"side_leg","at":[28,35]},
+            {"part":"side_arm","at":[30,23],"replace":{"s":"S","a":"s","m":"d","c":"m","C":"c"}},
+            {"part":"side_torso","at":[25,23]},
+            {"part":"side_arm","at":[26,23]},
+            {"part":"side_head","at":[24,10]}
+          ],
+          "duration": 200
+        }
+      ]
+    },
+    "hurt_side": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"side_leg","at":[26,35],"replace":{"g":"G","w":"g","P":"p","t":"P"}},
+            {"part":"side_leg","at":[28,35]},
+            {"part":"side_arm","replace":{"s":"S","a":"s","m":"d","c":"m","C":"c"},"at":[28,22]},
+            {"part":"side_torso","at":[23,22]},
+            {"part":"side_arm","at":[24,22]},
+            {"part":"side_head","at":[20,7]}
+          ],
+          "duration": 90
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"side_leg","at":[26,35],"replace":{"g":"G","w":"g","P":"p","t":"P"}},
+            {"part":"side_leg","at":[28,35]},
+            {"part":"side_arm","replace":{"s":"S","a":"s","m":"d","c":"m","C":"c"},"at":[30,23]},
+            {"part":"side_torso","at":[25,23]},
+            {"part":"side_arm","at":[26,23]},
+            {"part":"side_head","at":[22,8]}
+          ],
+          "duration": 260
+        }
+      ]
+    },
+    "stunned_side": {
+      "loop": true,
+      "frames": [
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"side_leg","at":[26,35],"replace":{"g":"G","w":"g","P":"p","t":"P"}},
+            {"part":"side_leg","at":[28,35]},
+            {"part":"side_arm","replace":{"s":"S","a":"s","m":"d","c":"m","C":"c"},"at":[30,23]},
+            {"part":"side_torso","at":[25,23]},
+            {"part":"side_arm","at":[26,23]},
+            {"part":"side_head","at":[25,11]}
+          ],
+          "duration": 220
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"side_leg","at":[26,35],"replace":{"g":"G","w":"g","P":"p","t":"P"}},
+            {"part":"side_leg","at":[28,35]},
+            {"part":"side_arm","replace":{"s":"S","a":"s","m":"d","c":"m","C":"c"},"at":[30,23]},
+            {"part":"side_torso","at":[25,23]},
+            {"part":"side_arm","at":[26,23]},
+            {"part":"side_head","at":[23,12]}
+          ],
+          "duration": 220
+        }
+      ]
+    },
+    "grappled_side": {
+      "loop": true,
+      "frames": [
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"side_leg","at":[26,35],"replace":{"g":"G","w":"g","P":"p","t":"P"}},
+            {"part":"side_leg","at":[28,35]},
+            {"part":"side_arm","replace":{"s":"S","a":"s","m":"d","c":"m","C":"c"},"at":[30,25]},
+            {"part":"side_torso","at":[25,25]},
+            {"part":"side_arm","at":[26,25]},
+            {"part":"side_head","at":[28,17]}
+          ],
+          "duration": 180
+        }
+      ]
+    },
+    "squisher_down": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"leg","at":[22,35]},
+            {"part":"leg","at":[32,35],"replace":{"n":"t"},"flip":"h"},
+            {"part":"front_torso","at":[22,23]},
+            {"part":"front_head","at":[23,10]},
+            {
+              "layers": [
+                {"part":"guard","at":[35,24]},
+                {"part":"fist","at":[34,22]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[35,24]},
+            {"part":"fist","at":[34,22]}
+          ],
+          "duration": 160
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"leg","at":[22,35]},
+            {"part":"leg","at":[32,35],"replace":{"n":"t"},"flip":"h"},
+            {"part":"front_torso","at":[22,23]},
+            {"part":"squeeze_arm","at":[13,21],"flip":"v"},
+            {"part":"hit_palm","at":[12,16]},
+            {
+              "layers": [
+                {"part":"squeeze_arm","at":[13,21],"flip":"v"},
+                {"part":"hit_palm","at":[12,16]}
+              ],
+              "flip": "h"
+            },
+            {"part":"front_head","at":[23,10]}
+          ],
+          "duration": 160
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"leg","at":[22,35]},
+            {"part":"leg","at":[32,35],"replace":{"n":"t"},"flip":"h"},
+            {"part":"front_torso","at":[22,23]},
+            {"part":"squeeze_arm","at":[15,26]},
+            {
+              "layers": [
+                {"part":"squeeze_arm","at":[15,26]}
+              ],
+              "flip": "h"
+            },
+            {"part":"front_head","at":[23,10]},
+            {"part":"hit_palm","at":[16,39]},
+            {
+              "layers": [
+                {"part":"hit_palm","at":[16,39]}
+              ],
+              "flip": "h"
+            }
+          ],
+          "duration": 100,
+          "active": true
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"leg","at":[22,35]},
+            {"part":"leg","at":[32,35],"replace":{"n":"t"},"flip":"h"},
+            {"part":"front_torso","at":[22,23]},
+            {"part":"squeeze_arm","at":[15,26]},
+            {
+              "layers": [
+                {"part":"squeeze_arm","at":[15,26]}
+              ],
+              "flip": "h"
+            },
+            {"part":"front_head","at":[23,10]},
+            {"part":"hit_palm","at":[18,39]},
+            {
+              "layers": [
+                {"part":"hit_palm","at":[18,39]}
+              ],
+              "flip": "h"
+            }
+          ],
+          "duration": 1000
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"leg","at":[22,35]},
+            {"part":"leg","at":[32,35],"replace":{"n":"t"},"flip":"h"},
+            {"part":"front_torso","at":[22,23]},
+            {"part":"front_head","at":[23,10]},
+            {
+              "layers": [
+                {"part":"guard","at":[35,24]},
+                {"part":"fist","at":[34,22]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[35,24]},
+            {"part":"fist","at":[34,22]}
+          ],
+          "duration": 250
+        }
+      ]
+    },
+    "grapple_overlay_down": {
+      "loop": true,
+      "frames": [
+        {
+          "layers": [
+            {"part":"squeeze_arm","at":[15,26]},
+            {
+              "layers": [
+                {"part":"squeeze_arm","at":[15,26]}
+              ],
+              "flip": "h"
+            },
+            {"part":"hit_palm","at":[16,39]},
+            {
+              "layers": [
+                {"part":"hit_palm","at":[16,39]}
+              ],
+              "flip": "h"
+            }
+          ],
+          "duration": 250
+        },
+        {
+          "layers": [
+            {"part":"squeeze_arm","at":[15,26]},
+            {
+              "layers": [
+                {"part":"squeeze_arm","at":[15,26]}
+              ],
+              "flip": "h"
+            },
+            {"part":"hit_palm","at":[18,39]},
+            {
+              "layers": [
+                {"part":"hit_palm","at":[18,39]}
+              ],
+              "flip": "h"
+            },
+            {"part":"fx_press","at":[17,37]},
+            {
+              "layers": [
+                {"part":"fx_press","at":[17,37]}
+              ],
+              "flip": "h"
+            }
+          ],
+          "duration": 250
+        }
+      ]
+    },
+    "knockdown_down": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            {"part":"front_fall_22","at":[17,12]}
+          ],
+          "duration": 80
+        },
+        {
+          "layers": [
+            {"part":"front_fall_58","at":[12,22]}
+          ],
+          "duration": 70
+        },
+        {
+          "layers": [
+            {"part":"front_fall_90","at":[11,26]}
+          ],
+          "duration": 70
+        },
+        {
+          "layers": [
+            {"part":"front_fall_90","at":[11,25]}
+          ],
+          "duration": 80
+        },
+        {
+          "layers": [
+            {"part":"front_fall_90","at":[11,26]}
+          ],
+          "duration": 900
+        },
+        {
+          "layers": [
+            {"part":"front_fall_22","at":[17,12]}
+          ],
+          "duration": 150
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"leg","at":[22,35]},
+            {"part":"leg","at":[32,35],"replace":{"n":"t"},"flip":"h"},
+            {"part":"front_torso","at":[22,23]},
+            {"part":"sleeve","at":[16,23]},
+            {"part":"sleeve","at":[38,23],"replace":{"a":"s","C":"c"},"flip":"h"},
+            {"part":"front_head","at":[23,10]}
+          ],
+          "duration": 150
+        }
+      ]
+    },
+    "squisher_up": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"heel","at":[22,35]},
+            {
+              "part": "heel",
+              "at": [
+                32,
+                35
+              ],
+              "replace": {},
+              "flip": "h"
+            },
+            {
+              "layers": [
+                {"part":"guard","at":[36,23]},
+                {"part":"fist","at":[39,18]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[36,23]},
+            {"part":"fist","at":[39,18]},
+            {"part":"back_torso","at":[22,23]},
+            {"part":"back_head","at":[23,10]}
+          ],
+          "duration": 160
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"heel","at":[22,35]},
+            {
+              "part": "heel",
+              "at": [
+                32,
+                35
+              ],
+              "replace": {},
+              "flip": "h"
+            },
+            {"part":"back_torso","at":[22,23]},
+            {"part":"squeeze_arm","at":[13,21],"flip":"v"},
+            {"part":"hit_palm","at":[12,16]},
+            {
+              "layers": [
+                {"part":"squeeze_arm","at":[13,21],"flip":"v"},
+                {"part":"hit_palm","at":[12,16]}
+              ],
+              "flip": "h"
+            },
+            {"part":"back_head","at":[23,10]}
+          ],
+          "duration": 160
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"heel","at":[22,35]},
+            {
+              "part": "heel",
+              "at": [
+                32,
+                35
+              ],
+              "replace": {},
+              "flip": "h"
+            },
+            {"part":"back_torso","at":[22,23]},
+            {"part":"squeeze_arm","at":[15,16],"flip":"v"},
+            {
+              "layers": [
+                {"part":"squeeze_arm","at":[15,16],"flip":"v"}
+              ],
+              "flip": "h"
+            },
+            {"part":"back_head","at":[23,10]},
+            {"part":"hit_palm","at":[16,13]},
+            {
+              "layers": [
+                {"part":"hit_palm","at":[16,13]}
+              ],
+              "flip": "h"
+            }
+          ],
+          "duration": 100,
+          "active": true
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"heel","at":[22,35]},
+            {
+              "part": "heel",
+              "at": [
+                32,
+                35
+              ],
+              "replace": {},
+              "flip": "h"
+            },
+            {"part":"back_torso","at":[22,23]},
+            {"part":"squeeze_arm","at":[15,16],"flip":"v"},
+            {
+              "layers": [
+                {"part":"squeeze_arm","at":[15,16],"flip":"v"}
+              ],
+              "flip": "h"
+            },
+            {"part":"back_head","at":[23,10]},
+            {"part":"hit_palm","at":[18,13]},
+            {
+              "layers": [
+                {"part":"hit_palm","at":[18,13]}
+              ],
+              "flip": "h"
+            }
+          ],
+          "duration": 1000
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"heel","at":[22,35]},
+            {
+              "part": "heel",
+              "at": [
+                32,
+                35
+              ],
+              "replace": {},
+              "flip": "h"
+            },
+            {
+              "layers": [
+                {"part":"guard","at":[36,23]},
+                {"part":"fist","at":[39,18]}
+              ],
+              "flip": "h"
+            },
+            {"part":"guard","at":[36,23]},
+            {"part":"fist","at":[39,18]},
+            {"part":"back_torso","at":[22,23]},
+            {"part":"back_head","at":[23,10]}
+          ],
+          "duration": 250
+        }
+      ]
+    },
+    "grapple_overlay_up": {
+      "loop": true,
+      "frames": [
+        {
+          "layers": [
+            {"part":"squeeze_arm","at":[15,16],"flip":"v"},
+            {
+              "layers": [
+                {"part":"squeeze_arm","at":[15,16],"flip":"v"}
+              ],
+              "flip": "h"
+            },
+            {"part":"hit_palm","at":[16,13]},
+            {
+              "layers": [
+                {"part":"hit_palm","at":[16,13]}
+              ],
+              "flip": "h"
+            }
+          ],
+          "duration": 250
+        },
+        {
+          "layers": [
+            {"part":"squeeze_arm","at":[15,16],"flip":"v"},
+            {
+              "layers": [
+                {"part":"squeeze_arm","at":[15,16],"flip":"v"}
+              ],
+              "flip": "h"
+            },
+            {"part":"hit_palm","at":[18,13]},
+            {
+              "layers": [
+                {"part":"hit_palm","at":[18,13]}
+              ],
+              "flip": "h"
+            },
+            {"part":"fx_press","at":[17,11]},
+            {
+              "layers": [
+                {"part":"fx_press","at":[17,11]}
+              ],
+              "flip": "h"
+            }
+          ],
+          "duration": 250
+        }
+      ]
+    },
+    "knockdown_up": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            {"part":"back_fall_22","at":[15,12]}
+          ],
+          "duration": 80
+        },
+        {
+          "layers": [
+            {"part":"back_fall_58","at":[11,21]}
+          ],
+          "duration": 70
+        },
+        {
+          "layers": [
+            {"part":"back_fall_90","at":[12,25]}
+          ],
+          "duration": 70
+        },
+        {
+          "layers": [
+            {"part":"back_fall_90","at":[12,24]}
+          ],
+          "duration": 80
+        },
+        {
+          "layers": [
+            {"part":"back_fall_90","at":[12,25]}
+          ],
+          "duration": 900
+        },
+        {
+          "layers": [
+            {"part":"back_fall_22","at":[15,12]}
+          ],
+          "duration": 150
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"heel","at":[22,35]},
+            {
+              "part": "heel",
+              "at": [
+                32,
+                35
+              ],
+              "replace": {},
+              "flip": "h"
+            },
+            {"part":"back_torso","at":[22,23]},
+            {"part":"sleeve_back","at":[16,23]},
+            {"part":"sleeve_back","at":[38,23],"replace":{"a":"s","C":"c"},"flip":"h"},
+            {"part":"back_head","at":[23,10]}
+          ],
+          "duration": 150
+        }
+      ]
+    },
+    "squisher_side": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"side_leg","at":[26,35],"replace":{"g":"G","w":"g","P":"p","t":"P"}},
+            {"part":"side_leg","at":[28,35]},
+            {
+              "layers": [
+                {"part":"side_guard","at":[27,25]},
+                {"part":"fist","at":[39,22]}
+              ],
+              "replace": {
+                "g": "G",
+                "w": "g",
+                "P": "p",
+                "t": "P",
+                "s": "S",
+                "a": "s",
+                "m": "d",
+                "c": "m",
+                "C": "c"
+              }
+            },
+            {"part":"side_torso","at":[25,23]},
+            {"part":"side_head","at":[24,10]},
+            {"part":"side_guard","at":[28,25]},
+            {"part":"fist","at":[40,22]}
+          ],
+          "duration": 160
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"side_leg","at":[26,35],"replace":{"g":"G","w":"g","P":"p","t":"P"}},
+            {"part":"side_leg","at":[28,35]},
+            {
+              "layers": [
+                {"part":"cross","at":[27,20]},
+                {"part":"hit_palm","at":[47,16]}
+              ],
+              "replace": {
+                "g": "G",
+                "w": "g",
+                "P": "p",
+                "t": "P",
+                "s": "S",
+                "a": "s",
+                "m": "d",
+                "c": "m",
+                "C": "c"
+              }
+            },
+            {"part":"side_torso","at":[25,23]},
+            {"part":"side_head","at":[24,10]},
+            {"part":"cock","at":[24,24]},
+            {"part":"hit_palm","at":[33,21]}
+          ],
+          "duration": 160
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"side_leg","at":[26,35],"replace":{"g":"G","w":"g","P":"p","t":"P"}},
+            {"part":"side_leg","at":[28,35]},
+            {
+              "layers": [
+                {"part":"cross","at":[28,23]},
+                {"part":"cross","at":[38,25]}
+              ],
+              "replace": {
+                "g": "G",
+                "w": "g",
+                "P": "p",
+                "t": "P",
+                "s": "S",
+                "a": "s",
+                "m": "d",
+                "c": "m",
+                "C": "c"
+              }
+            },
+            {"part":"side_torso","at":[25,23]},
+            {"part":"side_head","at":[24,10]},
+            {"part":"squeeze_side","at":[26,26]},
+            {"part":"hit_palm","at":[35,27]},
+            {"part":"hit_palm","at":[56,27],"flip":"h"}
+          ],
+          "duration": 100,
+          "active": true
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"side_leg","at":[26,35],"replace":{"g":"G","w":"g","P":"p","t":"P"}},
+            {"part":"side_leg","at":[28,35]},
+            {
+              "layers": [
+                {"part":"cross","at":[28,23]},
+                {"part":"cross","at":[38,25]}
+              ],
+              "replace": {
+                "g": "G",
+                "w": "g",
+                "P": "p",
+                "t": "P",
+                "s": "S",
+                "a": "s",
+                "m": "d",
+                "c": "m",
+                "C": "c"
+              }
+            },
+            {"part":"side_torso","at":[25,23]},
+            {"part":"side_head","at":[24,10]},
+            {"part":"squeeze_side","at":[26,26]},
+            {"part":"hit_palm","at":[37,27]},
+            {"part":"hit_palm","at":[54,27],"flip":"h"}
+          ],
+          "duration": 1000
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"side_leg","at":[26,35],"replace":{"g":"G","w":"g","P":"p","t":"P"}},
+            {"part":"side_leg","at":[28,35]},
+            {
+              "layers": [
+                {"part":"side_guard","at":[27,25]},
+                {"part":"fist","at":[39,22]}
+              ],
+              "replace": {
+                "g": "G",
+                "w": "g",
+                "P": "p",
+                "t": "P",
+                "s": "S",
+                "a": "s",
+                "m": "d",
+                "c": "m",
+                "C": "c"
+              }
+            },
+            {"part":"side_torso","at":[25,23]},
+            {"part":"side_head","at":[24,10]},
+            {"part":"side_guard","at":[28,25]},
+            {"part":"fist","at":[40,22]}
+          ],
+          "duration": 250
+        }
+      ]
+    },
+    "grapple_overlay_side": {
+      "loop": true,
+      "frames": [
+        {
+          "layers": [
+            {"part":"squeeze_side","at":[26,26]},
+            {"part":"hit_palm","at":[35,27]},
+            {"part":"hit_palm","at":[56,27],"flip":"h"}
+          ],
+          "duration": 250
+        },
+        {
+          "layers": [
+            {"part":"squeeze_side","at":[26,26]},
+            {"part":"hit_palm","at":[37,27]},
+            {"part":"hit_palm","at":[54,27],"flip":"h"},
+            {"part":"fx_press","at":[38,25]},
+            {"part":"fx_press","at":[54,25]}
+          ],
+          "duration": 250
+        }
+      ]
+    },
+    "knockdown_side": {
+      "loop": false,
+      "frames": [
+        {
+          "layers": [
+            {"part":"side_fall_22","at":[18,12]}
+          ],
+          "duration": 80
+        },
+        {
+          "layers": [
+            {"part":"side_fall_58","at":[13,21]}
+          ],
+          "duration": 70
+        },
+        {
+          "layers": [
+            {"part":"side_fall_90","at":[11,32]}
+          ],
+          "duration": 70
+        },
+        {
+          "layers": [
+            {"part":"side_fall_90","at":[11,31]}
+          ],
+          "duration": 80
+        },
+        {
+          "layers": [
+            {"part":"side_fall_90","at":[11,32]}
+          ],
+          "duration": 900
+        },
+        {
+          "layers": [
+            {"part":"side_fall_22","at":[18,12]}
+          ],
+          "duration": 150
+        },
+        {
+          "layers": [
+            {"part":"shadow","at":[18,49]},
+            {"part":"side_leg","at":[26,35],"replace":{"g":"G","w":"g","P":"p","t":"P"}},
+            {"part":"side_leg","at":[28,35]},
+            {"part":"side_arm","at":[30,23],"replace":{"s":"S","a":"s","m":"d","c":"m","C":"c"}},
+            {"part":"side_torso","at":[25,23]},
+            {"part":"side_arm","at":[26,23]},
+            {"part":"side_head","at":[24,10]}
+          ],
+          "duration": 150
+        }
+      ]
+    }
+  },
+  "hit_pad": 1
+}

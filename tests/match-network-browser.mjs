@@ -8,6 +8,7 @@
 // Screenshots go to previews/match-*.png.
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE ?? 'playwright');
 import assert from 'node:assert/strict';
+import { CHARACTERS } from '../src/characters.js';
 import fs from 'node:fs';
 const browser = await chromium.launch({ headless: true, executablePath: process.env.BROWSER_EXECUTABLE,
   args: ['--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-features=WebRtcHideLocalIpsWithMdns'] });
@@ -44,7 +45,7 @@ try {
   assert.equal(soloBack.koed, false);
   assert.equal(soloBack.mark, 'same', 'solo: respawned in the same scene');
   assert.deepEqual([Math.round(soloBack.x), Math.round(soloBack.y)], [Math.round(spawn.x), Math.round(spawn.y)]);
-  assert.equal(soloBack.health, 125);
+  assert.equal(soloBack.health, CHARACTERS.titus.health);
   await solo.close();
   console.log('Solo KO: down, dimmed, back at the spawn in the same scene');
 
@@ -110,7 +111,7 @@ try {
   await guest.screenshot({ path: 'previews/match-respawn-guest.png' });
   assert.equal(back.mark, 'same', 'respawned in the same scene');
   assert.deepEqual([Math.round(back.x), Math.round(back.y)], [Math.round(guestSpawn.x), Math.round(guestSpawn.y)]);
-  assert.equal(back.health, 125);
+  assert.equal(back.health, CHARACTERS.titus.health);
   assert.deepEqual(back.screen, []);
   const safe = (await snap()).fighters[ids.guest].safe;
   assert.ok(safe > 1000, `safe after respawn: ${safe}`);
@@ -119,7 +120,7 @@ try {
   await wait(250);
   await hold(host, { punch: true }); await wait(200); await hold(host, {});
   await wait(300);
-  assert.equal((await snap()).fighters[ids.guest].health, 125, 'no damage while safe');
+  assert.equal((await snap()).fighters[ids.guest].health, CHARACTERS.titus.health, 'no damage while safe');
   const alphas = await guest.evaluate(async () => { const out = []; for (let i = 0; i < 12; i++) { out.push(window.pixelforgePlay.player.alpha); await new Promise(r => setTimeout(r, 30)); } return out; });
   assert.ok(new Set(alphas).size > 1, `blinking while safe: ${alphas}`);
   await wait(KO.safe);

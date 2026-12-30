@@ -51,8 +51,8 @@ test('the host doesn\'t resolve hits through walls', () => {
   assert.equal(through.fighters.b.health, full);
   // step into the same room: the next punch lands
   p.b.x = 600; p.a.x = 568;
-  room.tick(p, 500);
-  room.command('a', { action: 'punch', facing: 'right', n: 2 }, 500);
-  room.tick(p, 560);
-  assert.equal(room.tick(p, 700).fighters.b.health, full - characterStats('titus').punch);
+  room.tick(p, 750);
+  room.command('a', { action: 'punch', facing: 'right', n: 2 }, 750);
+  room.tick(p, 810);
+  assert.equal(room.tick(p, 950).fighters.b.health, full - characterStats('titus').punch);
 });

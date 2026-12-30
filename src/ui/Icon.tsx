@@ -49,6 +49,16 @@ const ICONS = {
     '.x....x.',
     '..xxxx..',
   ],
+  squisher: [
+    '..x.....x..',
+    '.xx..o..xx.',
+    'xxx.x.x.xxx',
+    'xoox.x.xoox',
+    'xxox.x.xoxx',
+    'xxx.x.x.xxx',
+    '.xx..o..xx.',
+    '..x.....x..',
+  ],
   guzzle: [
     '..xxxxx..',
     '.xoxooox.',

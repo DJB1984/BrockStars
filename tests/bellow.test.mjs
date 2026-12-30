@@ -1,7 +1,10 @@
+import { CHARACTERS } from '../src/characters.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ATTACKS, CombatRules, HealthPool, attackTargets } from '../src/combat/rules.js';
 import { RoomCombat } from '../src/net/combat.js';
+
+const TITUS_HP = CHARACTERS.titus.health;
 
 test('Bellow covers a 10-tile circle in every direction, ignoring facing and old movement paths',()=>{
   const inside=[{x:160,y:0},{x:-160,y:0},{x:0,y:160},{x:0,y:-160},{x:112,y:112}];
@@ -36,10 +39,10 @@ test('Bellow always does 10 damage and stuns for 5s through every block; scene c
 
 test('stun prevents direct healing and regeneration for exactly 5s, including a timestep crossing its end',()=>{
   const r=new CombatRules();r.receive(ATTACKS.bellow,'right',0);const h=r.health;
-  h.quiet=45000;assert.equal(h.heal(10),0);assert.equal(h.value,115);
-  h.update(4999);assert.equal(h.value,115);assert.equal(h.heal(10),0);
-  h.update(1001);assert.equal(h.value,117);assert.equal(h.healingBlockedFor,0);
-  assert.equal(h.heal(3),3);assert.equal(h.value,120);
+  h.quiet=45000;assert.equal(h.heal(10),0);assert.equal(h.value,TITUS_HP - 10);
+  h.update(4999);assert.equal(h.value,TITUS_HP - 10);assert.equal(h.heal(10),0);
+  h.update(1001);assert.equal(h.value,TITUS_HP - 8);assert.equal(h.healingBlockedFor,0);
+  assert.equal(h.heal(3),3);assert.equal(h.value,TITUS_HP - 5);
   h.reset();assert.equal(h.healingBlockedFor,0);assert.equal(h.stunUntil,0);
 });
 
@@ -59,9 +62,9 @@ function arena() {
 test('host Bellow hits every opponent in range once, bypasses a front block, and leaves the caster and other levels safe',()=>{
   const {r,p}=arena();command(r,'b','block',1,0,'left');command(r,'a','bellow',1,0);
   assert.equal(r.tick(p,349).hits.length,0);const s=r.tick(p,360);
-  assert.equal(s.fighters.a.health,190);assert.equal(s.fighters.b.health,115);assert.equal(s.fighters.c.health,95);assert.equal(s.fighters.d.health,180);
+  assert.equal(s.fighters.a.health,190);assert.equal(s.fighters.b.health,TITUS_HP - 10);assert.equal(s.fighters.c.health,95);assert.equal(s.fighters.d.health,180);
   for(const id of ['b','c','d']) {assert.equal(s.fighters[id].stun,5000);assert.equal(s.fighters[id].healingBlockedFor,5000);}
-  for(const id of ['far','corner','other']){assert.equal(s.fighters[id].health,125);assert.equal(s.fighters[id].stun,0);}
+  for(const id of ['far','corner','other']){assert.equal(s.fighters[id].health,TITUS_HP);assert.equal(s.fighters[id].stun,0);}
   assert.equal(s.hits.length,3);assert.equal(r.tick(p,400).hits.length,0);assert.equal(r.tick(p,900).hits.length,0);
   assert.equal(r.tick(p,1000).fighters.a.bellowCooldown,24000);
 });

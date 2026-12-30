@@ -15,7 +15,8 @@ export class CombatPractice extends Phaser.Scene {
   create() {
     const requested = new URLSearchParams(location.search).get('character');
     const character = isCharacter(requested) && !isTjLocked(requested) ? requested : 'titus';
-    this.characterLabel = CHARACTERS[character].name;
+    const stats = CHARACTERS[character];
+    this.characterLabel = stats.name;
     this.physics.world.setBounds(24, 100, 592, 200);
     this.cameras.main.setBackgroundColor('#171c29');
     const floor = this.add.graphics().setDepth(-5000);   // under the rings fightMarks.js draws at the feet
@@ -26,7 +27,6 @@ export class CombatPractice extends Phaser.Scene {
     floor.lineStyle(2,0x52657c).strokeRoundedRect(24,90,592,220,8);
     const text = (x,y,value,size=12,color='#edf0f5') => this.add.text(x,y,value,{fontFamily:'monospace',fontSize:`${size}px`,color}).setDepth(200000);
     text(24,14,`${this.characterLabel.toUpperCase()} / COMBAT PRACTICE`,16,'#f0bb7e');
-    const stats = CHARACTERS[character];
     this.special = Object.entries(ATTACKS).find(([, spec]) => spec.character === character);
     const spec = this.special?.[1];
     const specialText = spec ? `  S ${spec.label ?? this.special[0]}${spec.damage ? ` ${spec.damage}` : ''}` : '';
@@ -43,7 +43,7 @@ export class CombatPractice extends Phaser.Scene {
     this.message=text(24,320,'Approach the partner to test your attacks.',11,'#aabbd1');
     text(24,340,'Arrows Move   P Sparring on/off   R Reset   B Hitboxes',10,'#aabbd1');
     this.feel=pixelforgeFeel(this);
-    this.player=addPixelforgePlayer(this,280,220,character,{speed:CHARACTERS[character].speed});
+    this.player=addPixelforgePlayer(this,280,220,character,{speed:stats.speed});
     this.partner=addPixelforgePlayer(this,character === 'tj' ? 308 : 345,220,'titus',{speed:CHARACTERS.titus.speed});
     this.partner.controller.override={};
     this.health=new HealthPool();
@@ -77,7 +77,7 @@ export class CombatPractice extends Phaser.Scene {
     };
     const marked=(c,mine)=>({sprite:c.sprite,mine,alive:c.rules.health.value>0,superReady:superReady(c),
       guzzling:c.rules.guzzleRemaining(this.time.now)>0,
-      attackLocked:!!c.rules.attackLockRemaining(this.time.now),mash:!!c.rules.heldBy||this.time.now<c.rules.stunUntil});
+      attackLocked:!!c.rules.attackLockRemaining(this.time.now),mash:c.rules.canMashHold||this.time.now<c.rules.stunUntil});
     this.marks=new FightMarks(this,()=>[marked(this.combat,true),marked(this.partnerCombat,false)]);
     this.marks.follow(this.combat);this.marks.follow(this.partnerCombat);
     this.player.controller.facing='right';
@@ -116,7 +116,9 @@ export class CombatPractice extends Phaser.Scene {
     const special = c.guzzleRemaining ? ` | Guzzle active ${(c.guzzleRemaining/1000).toFixed(1)}s`
       : this.special ? ` | S ${left ? `${(left/1000).toFixed(1)}s` : 'Ready'}` : '';
     const attack = ATTACKS[c.attack]?.label ?? c.attack;
-    this.status.setText(`${block} | Sparring ${this.sparring?'ON':'OFF'} | ${c.stunRemaining ? `Stunned ${(c.stunRemaining/1000).toFixed(1)}s / healing blocked` : c.held ? 'In headlock' : c.knockdownRemaining ? 'Knocked down' : attack??'Ready'}${special}`);
+    const bruise = this.partnerCombat.rules.bruiseRemaining(time);
+    const status = bruise ? '  |  Bruised +25% ' + (bruise/1000).toFixed(1) + 's' : '';
+    this.status.setText(`${block} | Sparring ${this.sparring?'ON':'OFF'} | ${c.stunRemaining ? `Stunned ${(c.stunRemaining/1000).toFixed(1)}s / healing blocked` : c.held ? 'In headlock' : c.knockdownRemaining ? 'Knocked down' : attack??'Ready'}${special}${status}`);
     [this.combat,this.partnerCombat].forEach(({rules},i)=>{
       const {health}=rules, locked=rules.attackLockRemaining(time);
       this.labels[i].setText(`${i?'Partner':this.characterLabel} ${Math.round(health.value*10)/10}/${health.max}${locked ? ` | PC ${Math.ceil(locked/1000)}s` : ''}`);

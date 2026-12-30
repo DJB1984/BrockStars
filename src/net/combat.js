@@ -190,10 +190,11 @@ export class RoomCombat {
 
   // `move` names the attack (punch, grapple...) so clients can make the hit feel right; null for hazards.
   // `contact`: the earliest moment in this tick the swing could have connected (for the perfect-block window).
-  damage(targetId, sourceId, spec, from, now, move = null, contact = now) {
+  damage(targetId, sourceId, spec, from, now, move = null, contact = now, hitPosition = null) {
     const f = this.fighters.get(targetId);
     if (now < f.safeUntil) return;   // just back from a KO
-    const p = f.position;
+    // A blocked grab must use the same contact position for both block checks, even after rewind.
+    const p = hitPosition ?? f.position;
     const fromPlayer = sourceId != null && sourceId !== targetId;
     const result = f.rules.receive(spec, from ? directionTo(from.x-p.x, from.y-p.y) : null, now, contact, fromPlayer);
     // A perfect block: no damage, and the attacker is staggered (both told, so both screens feel it).
@@ -206,7 +207,10 @@ export class RoomCombat {
       this.events.push({ target: sourceId, source: targetId, from: { x: p.x, y: p.y }, move: 'parry', ...parry });
       return result;
     }
-    if (!result.damage) return result;
+    if (!result.damage) {
+      if (result.blocked && spec.bruise) this.events.push({ target: targetId, source: sourceId, from, move, ...result });
+      return result;
+    }
     if (result.stun) f.stunAnchor = { x:p.x, y:p.y, level:f.level };
     if (result.stagger) { f.action = null; f.rules.heldBy?.cancel(now); }
     this.events.push({ target: targetId, source: sourceId, from, move, ...result });
@@ -246,10 +250,13 @@ export class RoomCombat {
       const state = hold.update(now);
       if (state === 'holding') {
         Object.assign(f.position, anchor);
-        Object.assign(victim.position, grapplePosition(anchor, hold.attack.facing));
+        Object.assign(victim.position, grapplePosition(anchor, hold.attack.facing, hold.attack.name));
       } else {
         f.hold = null;
-        if (state === 'damage') this.damage(targetId, id, f.rules.attackSpec('grapple'), anchor, now, 'grapple');
+        if (state === 'damage') {
+          const move = hold.attack.name;
+          this.damage(targetId, id, f.rules.attackSpec(move), anchor, now, move, move === 'squisher' ? hold.until : now);
+        }
         // Mashed out early: the holder goes straight to the recovery instead of choking the air.
         const frames = ATTACKS.grapple.frames, total = frames.reduce((a, b) => a + b, 0);
         if (hold.mashed && f.action?.name === 'grapple') f.action.start = Math.min(f.action.start, now - (total - frames[3]));
@@ -329,7 +336,7 @@ export class RoomCombat {
               victim.action = null;
               victim.heldSource = id;
               f.hold = { hold, targetId: target, anchor: { x:p.x, y:p.y }, level: f.level, character: victim.rules.character };
-            } else this.damage(target, id, spec, attackOrigin({x:p.x,y:p.y}, victim.position, a.facing, spec), now, a.name, contact);
+            } else this.damage(target, id, spec, attackOrigin({x:p.x,y:p.y}, victim.position, a.facing, spec), now, a.name, contact, spec.hold ? other : null);
           }
         }
         a.checked = now;
@@ -358,9 +365,11 @@ export class RoomCombat {
       knockdown: Math.max(0, f.rules.knockedDownUntil-now),
       knockdownFacing: f.rules.knockdownFacing ?? null,
       hurtFacing: f.rules.hurtFacing ?? null,
+      bruise: f.rules.bruiseRemaining(now),
+      squisherCooldown: f.rules.cooldownRemaining('squisher', now, true),
       grappleCooldown: Math.max(0, (f.rules.readyAt.grapple ?? 0)-now),
       grapple: f.hold ? { target: f.hold.targetId, ...f.hold.anchor, facing: f.hold.hold.attack.facing } : null,
-      held: f.rules.heldBy ? { source: f.heldSource, ...f.position, facing: f.rules.heldBy.attack.facing } : null,
+      held: f.rules.heldBy ? { move: f.rules.heldBy.attack.name, source: f.heldSource, ...f.position, facing: f.rules.heldBy.attack.facing } : null,
       takedownCooldown: Math.max(0, (f.rules.readyAt.takedown ?? 0)-now),
       enraged: f.rules.health.value > 0 ? Math.max(0, (f.rules.health.enragedUntil ?? 0) - now) : 0,
       enragedCooldown: f.rules.cooldownRemaining('enraged', now, true),

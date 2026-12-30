@@ -10,6 +10,7 @@ const seconds = ms => Math.ceil(ms / 1000) + 's';
 // the target's body for directional attacks and the run-up for Sprint Slam.
 export function specialStatus(character, state, gap, cooldowns) {
   if (state.ko) return '';
+  if (state.held?.move === 'squisher') return 'SQUEEZED!';
   if (state.held) return 'HELD  /  MASH TO ESCAPE';
   if (state.stun) return 'STUNNED  /  MASH  ' + seconds(state.stun);
   if (state.knockdown) return 'DOWN  ' + seconds(state.knockdown);

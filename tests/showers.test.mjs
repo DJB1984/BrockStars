@@ -1,3 +1,4 @@
+import { CHARACTERS } from '../src/characters.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -6,6 +7,8 @@ import { RoomCombat } from '../src/net/combat.js';
 registerLevelShowers('brock3', JSON.parse(readFileSync(new URL('../export/levels/brock3.json', import.meta.url))));
 registerLevelShowers('brock1', JSON.parse(readFileSync(new URL('../export/levels/brock1.json', import.meta.url))));
 const def = levelShowers('brock3'), shower = def.showers[0];
+
+const TITUS_HP = CHARACTERS.titus.health;
 
 test('map has 12 individually toggled showers in two isolated bathrooms', () => {
   assert.equal(def.showers.length, 12); assert.equal(def.rooms.length, 2);
@@ -35,12 +38,12 @@ test('host resolves 5 damage each second through block; exit and off stop burns'
   arena.command('a', {action:'interact',n:1}, 0);
   arena.command('b', {action:'block',facing:'down',n:1}, 0);
   let snap = arena.tick(players, 999);
-  assert.equal(snap.fighters.a.health, 125);
+  assert.equal(snap.fighters.a.health, TITUS_HP);
   snap = arena.tick(players, 1000);
-  assert.equal(snap.fighters.a.health, 120); assert.equal(snap.fighters.b.health, 100);
-  snap = arena.tick(players, 2000); assert.equal(snap.fighters.a.health, 115);
+  assert.equal(snap.fighters.a.health, TITUS_HP - 5); assert.equal(snap.fighters.b.health, 100);
+  snap = arena.tick(players, 2000); assert.equal(snap.fighters.a.health, TITUS_HP - 10);
   players.a.y += 32;
-  snap = arena.tick(players, 3000); assert.equal(snap.fighters.a.health, 115);
+  snap = arena.tick(players, 3000); assert.equal(snap.fighters.a.health, TITUS_HP - 10);
   arena.command('b', {action:'interact',n:2}, 3000);
   snap = arena.tick(players, 4000); assert.equal(snap.fighters.b.health, 90);
   assert.deepEqual(snap.showers.brock3.on, []);
@@ -72,7 +75,7 @@ test('dead, stunned, held and distant players cannot toggle; duplicate commands 
   a.command('a', {action:'interact',n:2}, 0); assert.deepEqual(a.showers.state('brock3').on, []);
   f.rules.heldBy = null; f.rules.health.value = 0;
   a.command('a', {action:'interact',n:3}, 0); assert.deepEqual(a.showers.state('brock3').on, []);
-  f.rules.health.value = 125;
+  f.rules.health.value = f.rules.health.max;
   a.command('a', {action:'interact',n:4}, 0);
   a.command('a', {action:'interact',n:4}, 1000); assert.deepEqual(a.showers.state('brock3').on, [shower.id]);
   p.a.x = 0; p.a.y = 0; a.sync(p, 1000);
@@ -92,8 +95,8 @@ test('all six bottom showers toggle and burn at the back wall, without reaching 
     assert.equal(w.burning('brock3', {x:s.x,y:545}), false);
     const arena = new RoomCombat(), players = {a:{...feet,level:'brock3',char:'titus'}};
     arena.tick(players,0); arena.command('a',{action:'interact',n:1},0);
-    assert.equal(arena.tick(players,1000).fighters.a.health,120);
-    assert.equal(arena.tick(players,2000).fighters.a.health,115);
+    assert.equal(arena.tick(players,1000).fighters.a.health,TITUS_HP - 5);
+    assert.equal(arena.tick(players,2000).fighters.a.health,TITUS_HP - 10);
   }
 });
 

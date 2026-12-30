@@ -1,5 +1,5 @@
 import { updateBellowVisuals } from '../combat/bellowVisuals.js';
-import { updateEnragedTint } from '../combat/enragedVisuals.js';
+import { updateFighterTint } from '../combat/enragedVisuals.js';
 import { characterStats } from '../characters.js';
 import { showGrappleOverlay } from '../combat/grappleVisuals.js';
 import { ATTACKS, DODGE, attackAnim } from '../combat/rules.js';
@@ -75,7 +75,7 @@ export class RemotePlayers {
       let anim = p.anim;
       if (ko) anim = `${p.char}_knockdown_${dir ?? 'down'}`;
       else if (combat?.stun) anim = `${p.char}_stunned_${dir ?? 'down'}`;
-      else if (combat?.held) anim = `${p.char}_grappled_${dir ?? 'down'}`;
+      else if (combat?.held) anim = `${p.char}_grappled_${combat.held.move === 'squisher' ? 'down' : dir ?? 'down'}`;
       else if (combat?.knockdown) anim = `${p.char}_knockdown_${dir ?? 'down'}`;
       else if (combat?.attack) {
         const { name, facing, elapsed, limb } = combat.attack;
@@ -91,7 +91,7 @@ export class RemotePlayers {
         // Its active frames are over and it touched nobody since it started: a whiff.
         const [windup, active] = ATTACKS[combat.attack.name].frames;
         const spec = ATTACKS[combat.attack.name];
-        if (!spec.self && !spec.projectile && !spec.disarm && !r.whiffed && combat.attack.elapsed >= windup + active && !((r.landedAt ?? -Infinity) >= r.swingStart)) {
+        if (!combat.grapple && !spec.self && !spec.projectile && !spec.disarm && !r.whiffed && combat.attack.elapsed >= windup + active && !((r.landedAt ?? -Infinity) >= r.swingStart)) {
           r.whiffed = true;
           scene.hitFeel?.whiff(sprite, combat.attack.name, combat.attack.facing);
         }
@@ -108,7 +108,7 @@ export class RemotePlayers {
       const special = Object.keys(ATTACKS).find(name => ATTACKS[name].character === p.char);
       sprite.alive = (combat?.health ?? 1) > 0;
       sprite.attackLocked = !!combat?.attackLock;
-      sprite.mash = !!(combat?.held || combat?.stun);   // fightMarks.js: "MASH!" over them
+      sprite.mash = !!((combat?.held && combat.held.move !== 'squisher') || combat?.stun);   // fightMarks.js: "MASH!" over them
       // A new dodge (each carries its own start): the same afterimages as yours.
       if (p.dodge && p.dodge !== r.dodge) dodgeTrail(scene, sprite, DODGE.duration);
       r.dodge = p.dodge;
@@ -134,7 +134,7 @@ export class RemotePlayers {
           }
         }
       }
-      if (!frozen) sprite.setPosition(x, y).setDepth(y - 0.5);
+      if (!frozen) sprite.setPosition(x, y).setDepth(combat?.held?.move === 'squisher' ? y + 0.5 : y - 0.5);
       // Down: lying there, then fading (timed from the KO, however late this screen heard of it). Back: blinking.
       if (ko) r.koStart ??= now - (KO.respawn - ko.left);
       else r.koStart = undefined;
@@ -146,7 +146,7 @@ export class RemotePlayers {
       r.bar.update((combat?.health ?? characterStats(p.char).health) / (combat?.maxHealth ?? characterStats(p.char).health), x, y - headroom(scene, p.char), delta);
       const seen = scene.rooms?.canSee(x, y) ?? true;   // hidden in a room you aren't in
       sprite.setVisible(seen);
-      updateEnragedTint(sprite, enraged);
+      updateFighterTint(sprite, enraged, combat?.bruise);
       updateBellowVisuals(scene, sprite, combat?.attack ? { ...combat.attack, start:scene.time.now-combat.attack.elapsed } : null, combat?.stun ?? 0);
       showGrappleOverlay(sprite, combat?.grapple?.facing, !!combat?.grapple);
       r.bar.setVisible(seen && !(ko && koAlpha(now - r.koStart) <= 0));   // the tag goes with the body

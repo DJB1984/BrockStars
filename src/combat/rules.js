@@ -6,6 +6,7 @@ export const ENRAGED = Object.freeze({
   speed: 1.1, damage: 1.15, damageTaken: 0.9,
 });
 export const GUZZLE = Object.freeze({ windup: 600, duration: 10000, cooldown: 30000, damageTaken: 0.5 });
+export const SQUISHER = Object.freeze({ hold: 1000, bruise: 10000, damageTaken: 1.25 });
 export const PERSONAL_CONDUCT = Object.freeze({ radius: 2 * 16, duration: 30000, cooldown: 45000 });
 
 // frames = [windup, active, return, recovery] ms; the build scripts bake them into both sprites'
@@ -15,10 +16,13 @@ export const PERSONAL_CONDUCT = Object.freeze({ radius: 2 * 16, duration: 30000,
 // interrupts, so a clean hit wins the exchange instead of both fighters trading.
 // knockback = px the victim slides away, over `slide` ms, fast at first and easing out.
 export const ATTACKS = Object.freeze({
-  punch: { key: 'C', damage: 4, cooldown: 300, frames: [70, 90, 60, 100], reach: 34, width: 20, lunge: 60, knockback: 7, slide: 120, stagger: 210 },
+  punch: { key: 'C', damage: 4, cooldown: 750, frames: [70, 90, 60, 100], reach: 34, width: 20, lunge: 60, knockback: 7, slide: 120, stagger: 210 },
   kick: { key: 'X', damage: 9, cooldown: 5000, frames: [110, 120, 80, 150], reach: 50, width: 22, lunge: 80, knockback: 15, slide: 160, stagger: 340 },
   headbutt: { key: 'Z', damage: 10, cooldown: 10000, frames: [150, 110, 90, 200], reach: 30, width: 20, lunge: 110, knockback: 49, slide: 300, stagger: 350 },
   bellow: { key: 'S', character: 'james', damage: 10, cooldown: 25000, frames: [350, 120, 180, 250], radial: true, reach: 10 * 16, speed: 0, knockback: 0, stagger: 5000, stun: 5000, unblockable: true },
+  squisher: { key: 'S', label: 'Squisher', character: 'mark', damage: 15, cooldown: 25000,
+    frames: [320, 100, SQUISHER.hold, 250], reach: 22, width: 10, maxTargets: 1, speed: 0,
+    knockback: 9, slide: 170, stagger: 280, hold: true, bruise: SQUISHER.bruise },
   grapple: { key: 'S', character: 'mason', damage: 25, cooldown: 20000, frames: [450, 120, 2000, 300], reach: 22, width: 10, maxTargets: 1, speed: 0, knockback: 11, slide: 200, stagger: 250, hold: true },
   takedown: { key: 'S', character: 'titus', damage: 30, cooldown: 20000, frames: [500, 100, 180, 320], reach: 24, width: 10, maxTargets: 1, speed: 0, knockback: 4, slide: 80, stagger: 1500, knockdown: 1500 },
   enraged: { key: 'S', character: 'clayton', self: true, damage: 0, speed: 0, cooldown: ENRAGED.cooldown, frames: [ENRAGED.windup, 100, 120, 60] },
@@ -174,6 +178,7 @@ export class HealthPool {
   reset() {
     this.value = this.max; this.quiet = 0; this.stunUntil = 0; this.healingBlockedFor = 0;
     this.attackLockedUntil = 0;
+    this.bruisedSince = this.bruisedUntil = 0;
     this.enragedSince = this.enragedUntil = 0;
     this.guzzleSince = this.guzzleUntil = 0;
     for (const name of Object.keys(this.readyAt ?? {})) delete this.readyAt[name];
@@ -223,6 +228,7 @@ export class CombatRules {
     this.character = character;
     this.health.setMax(characterStats(character).health);
   }
+  get canMashHold() { return !!this.heldBy && this.heldBy.attack.name !== 'squisher'; }
   get stunUntil() { return this.health.stunUntil ?? 0; }
   attackLockRemaining(now) {
     return this.health.value > 0 ? Math.max(0, (this.health.attackLockedUntil ?? 0) - now) : 0;
@@ -240,6 +246,10 @@ export class CombatRules {
   }
   enragedRemaining(now) {
     return this.isEnraged(now) ? this.health.enragedUntil - now : 0;
+  }
+  bruiseRemaining(now) {
+    return this.health.value > 0 && now >= this.health.bruisedSince
+      ? Math.max(0, this.health.bruisedUntil - now) : 0;
   }
   guzzleRemaining(now) {
     return this.character === 'ben' && this.health.value > 0
@@ -375,8 +385,17 @@ export class CombatRules {
     if (blocked && contact - this.block.start < BLOCK.perfect) {
       return { damage: 0, blocked: true, perfect: true, stagger: 0, stun: 0, knockdown: 0, knockdownFacing: null, knockback: 0, slide: 0 };
     }
+    if (blocked && spec.bruise) {
+      return { damage: 0, blocked: true, stagger: 0, stun: 0, knockdown: 0, knockback: 0, slide: 0 };
+    }
     const protectedByGuzzle = fromPlayer && this.guzzleRemaining(contact) > 0;
-    const damage = this.health.take(spec.damage * damageMultiplier(blocked, this.isEnraged(contact), protectedByGuzzle));
+    const bruised = fromPlayer && this.bruiseRemaining(contact) > 0;
+    const damage = this.health.take(spec.damage * damageMultiplier(blocked, this.isEnraged(contact), protectedByGuzzle, bruised));
+    // Resolve the squeeze before applying its vulnerability. A repeat refreshes the timer.
+    if (damage && spec.bruise && this.health.value > 0) {
+      if (!bruised) this.health.bruisedSince = contact;
+      this.health.bruisedUntil = contact + spec.bruise;
+    }
     const stun = blocked ? 0 : (spec.stun ?? 0);
     if (damage && stun) {
       if (now >= this.stunUntil) this.health.stunSince = now;
@@ -401,7 +420,7 @@ export class CombatRules {
   }
 }
 
-export function damageMultiplier(blocked, enraged, guzzling = false) {
+export function damageMultiplier(blocked, enraged, guzzling = false, bruised = false) {
   const guard = blocked ? 1 - BLOCK.reduction : guzzling ? GUZZLE.damageTaken : 1;
-  return guard * (enraged ? ENRAGED.damageTaken : 1);
+  return guard * (enraged ? ENRAGED.damageTaken : 1) * (bruised ? SQUISHER.damageTaken : 1);
 }

@@ -2,6 +2,18 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CombatRules, HealthPool, ATTACKS, ENRAGED, GUZZLE, directionTo } from '../src/combat/rules.js';
 
+test('a second Squisher refreshes the bruise without stacking, and a reset clears it', () => {
+  const health = new HealthPool();
+  const target = new CombatRules(health, 'titus');
+  assert.equal(target.receive(ATTACKS.squisher, 'left', 1000, 1000, true).damage, 15);
+  assert.equal(target.receive(ATTACKS.squisher, 'left', 5000, 5000, true).damage, 18.75);
+  const afterDoor = new CombatRules(health, 'titus');
+  assert.equal(afterDoor.bruiseRemaining(11000), 4000);
+  assert.equal(afterDoor.receive(ATTACKS.punch, 'left', 11000, 11000, true).damage, 5);
+  health.reset();
+  assert.equal(afterDoor.bruiseRemaining(11001), 0);
+});
+
 test('Enraged starts at the tap, lasts ten seconds through a scene change, then cools for 25 seconds', () => {
   const health = new HealthPool();
   const clayton = new CombatRules(health, 'clayton');
@@ -175,7 +187,8 @@ test('Takedown knocks down for 1.5s and interrupts attacks; a front block preven
 test('every balance profile supplies health, damage, speed, and basic cooldowns', async () => {
   const { CHARACTER_STATS, CHARACTERS } = await import('../src/characters.js');
   const expected = {
-    mason: [105,3,7,9,1.1], titus: [125,4,9,10,1], james: [190,5,8,15,0.9],
+    mason: [105,3,7,9,1.1], titus: [135,4,9,10,1], james: [190,5,8,15,0.9],
+    mark: [125,4,7,10,145/140],
     ben: [185,6,7,12,0.7], clayton: [115,5,7,9,1.15], anand: [130,3,6,9,1],
     tj: [100,2,4,7,1.15], bigred: [150,5,8,14,0.95],
   };
@@ -183,7 +196,7 @@ test('every balance profile supplies health, damage, speed, and basic cooldowns'
     const r = new CombatRules(undefined,id), stats=CHARACTER_STATS[id];
     assert.equal(r.health.value,hp);assert.equal(r.health.max,hp);
     assert.equal(stats.speed,Math.round(140*speed));
-    for (const [name,damage,cooldown] of [['punch',p,300],['kick',k,5000],['headbutt',h,10000]]) {
+    for (const [name,damage,cooldown] of [['punch',p,750],['kick',k,5000],['headbutt',h,10000]]) {
       assert.equal(r.attackSpec(name).damage,damage);
       r.update(0,{[name]:true},'right');r.finishAttack();r.update(1,{},'right');
       r.update(cooldown-1,{[name]:true},'right');assert.equal(r.attack,null);
@@ -192,7 +205,7 @@ test('every balance profile supplies health, damage, speed, and basic cooldowns'
     }
     r.update(20000,{block:true},'right');assert.equal(r.block.until,23000);
   }
-  assert.deepEqual(Object.keys(CHARACTERS),['titus','mason','james','clayton','bigred','anand','tj','ben']);
+  assert.deepEqual(Object.keys(CHARACTERS),['titus','mason','james','clayton','bigred','anand','tj','ben','mark']);
 });
 
 test('character switches preserve health percentage, knockout, regen delay, and cooldowns',()=>{
@@ -203,7 +216,7 @@ test('character switches preserve health percentage, knockout, regen delay, and 
   const next=new CombatRules(health,'james');assert.equal(next.health.value,95);
   health.update(45000);health.update(100000);assert.equal(health.value,190);
   health.take(health.max);r.setCharacter('titus');assert.equal(health.value,0);
-  health.reset();assert.equal(health.value,125);
+  health.reset();assert.equal(health.value,135);
 });
 
 
