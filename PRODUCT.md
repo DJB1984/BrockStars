@@ -27,7 +27,7 @@ A fighting game made by and about one friend group. The roster is real people wi
 ## Operating Context
 
 - **Phase 1, find or make a game:** enter a name, then host a room (gets a join code), join by code, join a game listed on the same network, or play solo. Rooms hold up to 8 players and close 15 s after the host leaves.
-- **Phase 2, pick a fighter:** after joining, each player picks on their own and drops straight into the level. There is no shared waiting room and no host "start" step. The pick screen shows the fighter on the left with arrows to cycle through the roster, and a stat card on the right.
+- **Phase 2, pick a fighter:** after joining, each player picks on their own and drops straight into the level. There is no shared waiting room and no host "start" step. The pick screen is a wall of diagonal slices, one per fighter (stacked on an upright phone, where sliding a finger previews and letting go picks). The picked fighter takes over the whole screen with their name, special and stats, and the Ready to fight! banner drops them in (decided 2026-12-30). It makes room for new fighters by itself: add them to `src/fighters.js`.
 - Players often sit in the same room on the same Wi-Fi. Campus networks can block direct connections; TURN relay covers that (`MULTIPLAYER.md`).
 - The existing lobby (`src/lobby.js`, `src/lobby.css`) is the incumbent version of phase 1 and the fighter choice. The new UI replaces it, keeping its functions: remembered name and character, URL options (`?solo`, `?level=`, `?character=`, `?quick`), and the status and error messages.
 

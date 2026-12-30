@@ -157,7 +157,7 @@ try {
   await player.getByRole('button', { name: 'Menu', exact: true }).click();
   await player.getByRole('button', { name: 'Change fighter', exact: true }).click();
   await player.getByRole('button', { name: 'TJ', exact: true }).click();
-  await player.getByRole('button', { name: 'Fight!', exact: true }).click();
+  await player.getByRole('button', { name: 'Ready to fight!', exact: true }).click();
   await player.waitForFunction(() => pixelforgePlay.player.texture.key === 'tj');
   await bystander.getByRole('button', { name: 'Menu', exact: true }).click();
   await bystander.getByRole('button', { name: 'Change fighter', exact: true }).click();

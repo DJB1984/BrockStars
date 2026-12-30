@@ -14,10 +14,11 @@ type Props = {
   level: string;
   initialCharacter?: string;
   initialSession?: Session;   // already in a game (the in-game menu's Change fighter): start on the pick
+  sound?: unknown;            // Phaser's sound manager
   onDone: (result: { character: string; cancelled?: boolean }) => void;
 };
 
-export function Lobby({ level, initialCharacter, initialSession, onDone }: Props) {
+export function Lobby({ level, initialCharacter, initialSession, sound, onDone }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const [session, setSession] = useState<Session | null>(initialSession ?? null);
   const fromGame = useRef(!!initialSession);
@@ -64,7 +65,7 @@ export function Lobby({ level, initialCharacter, initialSession, onDone }: Props
     <div ref={root} className="bs">
       <Sky />
       {session ? (
-        <ChooseFighter session={session} initialId={character} onFight={fight} onBack={back} />
+        <ChooseFighter session={session} sound={sound} initialId={character} onFight={fight} onBack={back} />
       ) : (
         <FindGame level={level} initialName={remembered('brockstars.name', '')} onReady={ready} />
       )}

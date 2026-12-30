@@ -219,3 +219,33 @@ export function dudClick(scene) {
   const o = out(scene);
   if (o) tone(o, o.t, { type: 'square', from: 190, to: 95, glide: 0.05, peak: 0.05, attack: 0.001, decay: 0.06 });
 }
+
+// ---- the fighter pick (src/ui/ChooseFighter.tsx) -----------------------------------------------------------
+// It has no scene of its own, so it passes `{ sound }`: Phaser's sound manager.
+
+// A dry tick: another fighter highlighted.
+export function pickTick(scene) {
+  const o = out(scene);
+  if (o) tone(o, o.t, { type: 'square', from: 520 * pitch(), to: 390, glide: 0.03, peak: 0.045, attack: 0.001, decay: 0.035 });
+}
+
+// A slam with air rushing past it: a fighter takes over the screen.
+export function pickSlam(scene) {
+  const o = out(scene);
+  if (!o) return;
+  const p = pitch();
+  hiss(o, o.t, { freq: 500 * p, to: 2600 * p, q: 1.1, peak: 0.16, attack: 0.07, decay: 0.09 });
+  tone(o, o.t + 0.07, { from: 170 * p, to: 48 * p, glide: 0.12, peak: 0.42, decay: 0.17 });
+  hiss(o, o.t + 0.07, { filter: 'lowpass', freq: 1500 * p, to: 260 * p, peak: 0.22, decay: 0.09 });
+}
+
+// Ready to fight: two rising brass-like notes, then the punch lands.
+export function pickReady(scene) {
+  const o = out(scene);
+  if (!o) return;
+  for (const [at, freq] of [[0, 392], [0.07, 587]]) {
+    tone(o, o.t + at, { type: 'square', from: freq, peak: 0.07, decay: at ? 0.22 : 0.06 });
+    tone(o, o.t + at, { type: 'triangle', from: freq / 2, peak: 0.12, decay: at ? 0.22 : 0.06 });
+  }
+  HITS.heavy({ ...o, t: o.t + 0.09 }, pitch(), 0.8);
+}

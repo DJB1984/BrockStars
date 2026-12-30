@@ -4,6 +4,7 @@ import { KO } from '../combat/match.js';
 import { hud, touch, actions, releaseTouch, type Basic, type DevCooldowns, type HudState, type HitArrow, type KillLine, type KnockedOut, type NetBadge, type ScoreRow, type TjDialog, type TouchButton } from './bridge';
 import { CROWN, FLAME, badgePixels } from './badges.js';
 import { installFrames } from './pixel';
+import { fighter } from '../fighters.js';
 import { Icon, type IconName } from './Icon';
 import { canFullscreen, toggleFullscreen, useFullscreen } from './fullscreen';
 import { LAYOUTS, keyLabel, layoutId, onLayout, setLayout } from '../controls.js';
@@ -180,8 +181,7 @@ function TjConversation({ dialog }: { dialog: TjDialog }) {
   );
 }
 
-const SUPER_ICONS: Record<string, IconName> = { mason: 'grapple', james: 'bellow', clayton: 'enraged', anand: 'randomThrow', tj: 'personalConduct', ben: 'guzzle', mark: 'squisher' };
-const superIcon = (s: HudState): IconName => SUPER_ICONS[s.character] ?? 'takedown';
+const superIcon = (s: HudState) => (fighter(s.character).special.icon ?? 'star') as IconName;
 
 function shieldTimer(s: HudState): Timer {
   return s.shield.phase === 'ready' ? { phase: 'ready', endsAt: 0, duration: 1 } : s.shield;

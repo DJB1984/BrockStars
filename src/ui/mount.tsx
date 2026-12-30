@@ -13,7 +13,8 @@ export type LobbyResult = { character: string; cancelled?: boolean };
 // solo); the multiplayer session is already set up by then.
 // From inside a level, pass the `session` the player is in: the lobby opens on the fighter pick, and its
 // Back button returns to the fight with nothing changed (`cancelled`).
-export function showLobby({ level, character, session }: { level: string; character?: string; session?: Session }): Promise<LobbyResult> {
+// `sound` is Phaser's sound manager, for the pick screen's effects.
+export function showLobby({ level, character, session, sound }: { level: string; character?: string; session?: Session; sound?: unknown }): Promise<LobbyResult> {
   const host = document.createElement('div');
   document.body.append(host);
   const root = createRoot(host);
@@ -23,6 +24,7 @@ export function showLobby({ level, character, session }: { level: string; charac
         level={level}
         initialCharacter={character}
         initialSession={session}
+        sound={sound}
         onDone={(result) => {
           root.unmount();
           host.remove();

@@ -588,7 +588,7 @@ export class Level extends Phaser.Scene {
     net.setLocal(null);                          // the others stop seeing you while you choose
     this.input.keyboard.disableGlobalCapture();  // so the lobby's fields can take C, X, Z, V, S and the arrows
     this.scene.pause();
-    const { character, cancelled } = await showLobby({ level: this.levelName, character: this.character, session });
+    const { character, cancelled } = await showLobby({ level: this.levelName, character: this.character, session, sound: this.sound });
     this.input.keyboard.enableGlobalCapture();
     this.input.keyboard.resetKeys();
     this.inLobby = false;

@@ -52,7 +52,7 @@ export class Boot extends Phaser.Scene {
     if (import.meta.env.MODE === 'quick' || params.has('quick')) {
       autoJoin(first);
     } else if (!asked && !params.has('solo')) {
-      ({ character } = await showLobby({ level: first, character }));
+      ({ character } = await showLobby({ level: first, character, sound: this.sound }));
     }
     this.scene.start('level', { level: first, character, useFighterSpawn: !asked });
   }
