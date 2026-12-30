@@ -12,6 +12,7 @@
 //   dudClick(scene)                     a soft, low blip: a move pressed while it's still cooling down
 //   footstep(scene, surface, level)     a foot landing on 'carpet', 'wood' or 'concrete' (footsteps.js)
 //   uiSound(name)                       the menus: see uiClicks() below
+//   music(name)                         the 'lobby' song (heading to Brock, picking) or the 'fight' one (a level)
 // `level` (0..1) is how loud the sound is where this player stands: audibility() below. Every sound takes a
 // different recording each time and varies its pitch by up to PITCH, so thirty punches don't sound like one
 // punch on a loop.
@@ -284,6 +285,88 @@ export function uiClicks(doc = document) {
     if (cue !== 'none') uiSound(cue);
   });
   doc.addEventListener('input', (event) => { if (event.target.type === 'range') uiSound('tick'); });
+}
+
+// ---- the music ----------------------------------------------------------------------------------------------
+// Two songs by Kevin MacLeod (incompetech.com, CC BY 4.0: the menu's Controls page credits him), cut to loop, in
+// src/music. Each file is the part that repeats and half a second more, faded into a copy of where the loop goes
+// back to. So jumping back exactly `bars` bars from anywhere in that last half second lands on the same sound,
+// whatever silence a browser's MP3 decoder adds at the start. `from`: the bar the loop goes back to.
+//   lobby: Zap Beat's one 8-bar phrase (the full track repeats it six times), for the trip to Brock and the pick
+//   fight: District Four up to where its opening groove comes round again, for the levels
+export const SONGS = Object.freeze({
+  lobby: { key: 'music/zap-beat', gain: 0.3, bpm: 98, from: 0, bars: 8 },
+  fight: { key: 'music/district-four', gain: 0.18, bpm: 176, from: 4, bars: 120 },
+});
+const SONG_FADE = 0.6;
+const barsLong = (song, bars) => bars * 240 / song.bpm;
+export const songLoop = (song) => {
+  const start = barsLong(song, song.from) + 0.25;
+  return [start, start + barsLong(song, song.bars)];
+};
+
+// MP3 compression leaves the two ends a little apart, a faint tick each time round: blends the last 20 ms before the
+// loop's end into the 20 ms before its start, once per decoded song. Returns the loop's ends, on whole samples.
+const SEAMLESS = new WeakSet();
+export function seamless(buffer, song) {
+  const rate = buffer.sampleRate, [start, end] = songLoop(song).map((t) => Math.round(t * rate)), n = Math.round(0.02 * rate);
+  if (!SEAMLESS.has(buffer)) {
+    for (let c = 0; c < buffer.numberOfChannels; c++) {
+      const data = buffer.getChannelData(c);
+      for (let i = 1; i <= n; i++) data[end - n + i - 1] += (data[start - n + i - 1] - data[end - n + i - 1]) * i / n;
+    }
+    SEAMLESS.add(buffer);
+  }
+  return [start / rate, end / rate];
+}
+
+const asking = { lobby: 0, fight: 0 }, resumeAt = { lobby: 0, fight: 0 };
+let playing = null;
+
+// Plays a song until the function it returns is called. Screens that follow each other (the trip to Brock, then
+// the fighter pick; one level, then the next) each ask for it, and it carries on between them. When nobody's
+// asking, it fades out. The fight's song picks up where it left off, the lobby's starts over.
+export function music(name) {
+  let asked = true;
+  asking[name]++;
+  startMusic();
+  return () => {
+    if (!asked) return;
+    asked = false;
+    asking[name]--;
+    setTimeout(startMusic, 250);
+  };
+}
+
+// Puts on whatever is asked for now (the lobby opens over a level, so it goes first). Also called once a song
+// has loaded.
+export function startMusic() {
+  const name = asking.lobby ? 'lobby' : asking.fight ? 'fight' : null;
+  if (playing?.name === name) return;
+  stopMusic();
+  const song = SONGS[name], { sound } = ui, ctx = sound?.context, buffer = song && sound?.game?.cache.audio.get(song.key);
+  if (!ctx || !buffer) return;
+  const src = ctx.createBufferSource(), volume = ctx.createGain(), offset = resumeAt[name];
+  src.buffer = buffer;
+  src.loop = true;
+  [src.loopStart, src.loopEnd] = seamless(buffer, song);
+  volume.gain.value = song.gain;
+  src.connect(volume).connect(sound.destination);
+  src.start(0, offset);   // still locked, it waits, and begins with the press that unlocks the audio
+  playing = { name, ctx, src, volume, offset, at: ctx.currentTime };
+}
+
+function stopMusic() {
+  if (!playing) return;
+  const { name, ctx, src, volume, offset, at } = playing, now = ctx.currentTime, [start, end] = songLoop(SONGS[name]);
+  playing = null;
+  if (name === 'fight') {
+    const t = offset + now - at;
+    resumeAt.fight = t < end ? t : start + (t - start) % (end - start);
+  }
+  volume.gain.setValueAtTime(SONGS[name].gain, now);
+  volume.gain.linearRampToValueAtTime(0, now + SONG_FADE);
+  src.stop(now + SONG_FADE);
 }
 
 // ---- the fighter pick (src/ui/ChooseFighter.tsx) -----------------------------------------------------------

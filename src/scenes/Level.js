@@ -14,7 +14,7 @@ import { FightMarks } from '../combat/fightMarks.js';
 import { AnandThrowEffects } from '../combat/anandThrowEffects.js';
 import { ATTACKS, BLOCK, DODGE, ENRAGED, GUZZLE, SQUISHER, OPPOSITE, attackTargets, characterAttack, damageMultiplier, directionTo } from '../combat/rules.js';
 import { KO, koAlpha, safeAlpha } from '../combat/match.js';
-import { dudClick } from '../sound.js';
+import { dudClick, music } from '../sound.js';
 import { Footsteps } from '../footsteps.js';
 import { releaseTouch } from '../combat/touch.js';
 import { showHud } from './Hud.js';
@@ -143,6 +143,8 @@ export class Level extends Phaser.Scene {
     this.feel = pixelforgeFeel(this);
     this.hitFeel = new HitFeel(this, { me: () => this.level.player, crowd: () => this.fightersOnScreen() });
     this.footsteps = new Footsteps(this);
+    this.stopMusic = music('fight');
+    this.events.once('shutdown', () => this.stopMusic());
     this.hud = showHud(this);
     mountHud();
     this.superMove = superMove(this.character);

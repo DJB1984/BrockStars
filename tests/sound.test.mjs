@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
-import { CUES, HEAR, PITCH, SOUND_FILES, audibility, soundKey, uiSound, hearing, hitSound, whoosh, clank, koSting, setSound, soundSettings, onSound, followSoundSettings } from '../src/sound.js';
+import { CUES, HEAR, PITCH, SOUND_FILES, audibility, soundKey, uiSound, music, SONGS, songLoop, hearing, hitSound, whoosh, clank, koSting, setSound, soundSettings, onSound, followSoundSettings } from '../src/sound.js';
 import { HitFeel } from '../src/combat/hitFeel.js';
 import { Footsteps, surfaceAt } from '../src/footsteps.js';
 
@@ -166,6 +166,32 @@ test('volume and mute: remembered, and applied to Phaser\'s sound manager', () =
   setSound({ volume: 7, muted: false });
   assert.deepEqual(soundSettings(), { volume: 1, muted: false }, 'clamped');
   stop(); off();
+});
+
+test('the music loops whole bars, carries on between screens, and the fight\'s song resumes after the lobby\'s', async () => {
+  const a = fakeAudio(), stop = followSoundSettings(a.sound), made = [], settle = () => new Promise((r) => setTimeout(r, 300));
+  for (const song of Object.values(SONGS)) a.sound.game.cache.audio.set(song.key, { key: song.key, sampleRate: 44100, numberOfChannels: 0 });
+  a.ctx.createGain = () => ({ gain: { value: 0, setValueAtTime() {}, linearRampToValueAtTime() {} }, connect: (n) => n });
+  a.ctx.createBufferSource = () => { const s = { connect: (n) => n, start(_, at) { this.from = at; }, stop() { this.stopped = true; } }; made.push(s); return s; };
+  const trip = music('lobby');
+  trip(); const pick = music('lobby');
+  await settle();
+  assert.equal(made.length, 1, 'one song, not restarted');
+  assert.ok(made[0].loop && !made[0].stopped);
+  assert.ok(Math.abs((made[0].loopEnd - made[0].loopStart) * 98 / 240 - 8) < 1e-4, '8 bars');
+  pick(); pick(); const level = music('fight');
+  await settle();
+  assert.ok(made[0].stopped);
+  assert.equal(made[1].buffer.key, SONGS.fight.key);
+  const [start, end] = songLoop(SONGS.fight);
+  a.ctx.currentTime = end + 10;   // ten seconds into its second time round
+  const change = music('lobby');
+  assert.ok(made[1].stopped && made[2].buffer.key === SONGS.lobby.key, 'Change fighter: the lobby\'s song takes over');
+  change(); await settle();
+  assert.ok(Math.abs(made[3].from - (start + 10)) < 1e-3, 'back in the fight, where it was');
+  level(); await settle();
+  assert.ok(made[3].stopped);
+  stop();
 });
 
 function sprite(x) {

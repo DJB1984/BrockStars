@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProp
 import { FIGHTERS } from '../fighters.js';
 import { isTjLocked } from '../tjUnlock.js';
 import { characterAttack, BLOCK } from '../combat/rules.js';
-import { pickTick, pickSlam, pickReady, uiSound } from '../sound.js';
+import { music, pickTick, pickSlam, pickReady, uiSound } from '../sound.js';
 import { net, type Session } from './session';
 import { PickCanvas } from './PickCanvas';
 import { pickLayout, sliceAt, sliceShape, type PickBox } from './pickLayout';
@@ -49,6 +49,8 @@ export function ChooseFighter({ session, initialId, onFight, onBack }: Props) {
   const f = FIGHTERS[active];
   const locked = isTjLocked(f.id);
   const layout = box && pickLayout(box, FIGHTERS.length, active);
+
+  useEffect(() => music('lobby'), []);
 
   useEffect(() => {
     const update = () => setCount(net.count);

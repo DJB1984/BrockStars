@@ -6,7 +6,7 @@ import { registerSpriteSheet } from '../ui/Sprite.tsx';
 import { showLobby } from '../ui/mount.tsx';
 import { net } from '../net/session.js';
 import { ART } from '../art.js';
-import { queueSounds } from '../soundFiles.js';
+import { loadFightSong, queueSounds } from '../soundFiles.js';
 import { registerLevelWalls } from '../combat/walls.js';
 
 // The room every tab of the local test server (`npm run local`) shares.
@@ -37,6 +37,7 @@ export class Boot extends Phaser.Scene {
 
   async create() {
     createPixelforgeAll(this);
+    loadFightSong(this);
     for (const id of index.sprites) {
       const sheet = this.cache.json.get(id);
       if (sheet) registerSpriteSheet(id, sheet);

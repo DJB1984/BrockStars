@@ -798,6 +798,10 @@ function Menu({ character, view, onView, onClose, superName, superLocked, superI
             <p className="controls-note">Move: put your left thumb anywhere on the left half and drag. Fight: right thumb on the moves, with Punch in the corner. A tap swings at the nearest fighter.</p>
           </section>
         </div>
+        <p className="controls-note controls-credits">
+          Music: “Zap Beat” and “District Four” by Kevin MacLeod (incompetech.com), licensed under Creative Commons:
+          By Attribution 4.0 (creativecommons.org/licenses/by/4.0), cut to loop. Sound effects: Kenney (kenney.nl).
+        </p>
         </div>
       )}
     </section>
