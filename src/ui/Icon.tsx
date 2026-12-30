@@ -103,18 +103,21 @@ const ICONS = {
     '.xxxxxxxx',
     'oooooooo.',
   ],
-  // a head in profile, forehead first into a bonk
+  // an angry head from the front, like the fist: half-tone hair, brows down, a gritted mouth
+  // (drawn in dark lines, which the keys' 3px outline fills in; any gap under ~3 cells fills the same way)
   headbutt: [
-    '..xxxxx.....x',
-    '.xxxxxxx..x..',
-    'xxxxxxxxx....',
-    'xxxxxx.xx.xxx',
-    'xxxxxxxxx....',
-    'xxxxxxxx..x..',
-    '.xxxxxxx....x',
-    '..xxxxx......',
-    '...xxx.......',
-    '...xxx.......',
+    '...oooooo...',
+    '.oooooooooo.',
+    'oooooooooooo',
+    'xxxxxxxxxxxx',
+    'x..xxxxxx..x',
+    'xxx..xx..xxx',
+    'xxxx.xx.xxxx',
+    'xxxxxxxxxxxx',
+    'xxx......xxx',
+    '.xxxxxxxxxx.',
+    '..xxxxxxxx..',
+    '...xxxxxx...',
   ],
   block: [
     'xxxxxxxxx',

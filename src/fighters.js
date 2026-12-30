@@ -35,11 +35,11 @@ export const FIGHTERS = [
   },
   {
     id: 'tj', name: 'TJ', fullName: 'TJ', trait: 'Fast', color: '#a565ff',
-    special: { name: 'Personal Conduct', anim: 'personalConduct_down', icon: 'personalConduct', text: 'A purple pulse disables nearby opponents’ attacks and blocks for 30 seconds. 2-tile radius, 45-second cooldown.', ready: true },
+    special: { name: 'Personal Conduct', anim: 'personalConduct_down', icon: 'personalConduct', text: 'A purple pulse disables attacks and blocks within 2 tiles for 30 seconds.', ready: true },
   },
   {
     id: 'ben', name: 'Big Ben', fullName: 'Big Ben', trait: 'Slow', color: '#24b9ea',
-    special: { name: 'Guzzle', anim: 'guzzle_down', icon: 'guzzle', text: 'Drinks a Diet Coke to halve damage from other players for 10s. 30s cooldown.', ready: true },
+    special: { name: 'Guzzle', anim: 'guzzle_down', icon: 'guzzle', text: 'Drinks a Diet Coke to halve damage from other players for 10s.', ready: true },
   },
   {
     id: 'mark', name: 'Mark', fullName: 'Mark', trait: 'Normal', color: '#f2d21f',
