@@ -4,7 +4,7 @@
 //   and his screen dims with "KO'd by Mason"; the kill feed says "Mason KO'd Titus". Titus is back at the spawn
 //   in the same scene, blinking, and a punch in his safe time does nothing. Mason leads: a crown on his name tag.
 //   With a streak of 3, Mason's name tag shows it, small; Titus ending it earns 2 KOs and "Streak ended!".
-//   The scores show on a held Tab and in the menu.
+//   The scores show on a held Tab and behind the online count, not in the menu.
 // Screenshots go to previews/match-*.png.
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE ?? 'playwright');
 import assert from 'node:assert/strict';
@@ -75,6 +75,7 @@ try {
   // Titus one hit from a KO; Mason punches.
   await guest.evaluate(() => { const p = window.pixelforgePlay.player; p.__mark = 'same'; });
   const guestSpawn = await guest.evaluate(() => { const s = window.pixelforgePlay.scene, sp = s.level.spawns; const at = sp[s.spawnName] ?? sp.player ?? Object.values(sp)[0]; return { x: at.x, y: at.y }; });
+  await host.waitForFunction(id => brockNet.arena.fighters.get(id)?.rules, ids.guest);   // the guest's fighter has reached the host
   await host.evaluate(id => { const h = brockNet.arena.fighters.get(id).rules.health; h.take(h.value - 1); }, ids.guest);
   await guest.waitForFunction(() => window.pixelforgePlay.scene.combat.rules.health.value === 1);
   await place(24);
@@ -158,7 +159,7 @@ try {
   assert.equal(endedSnap.leader, ids.host);   // Mason's 3 still lead
   console.log('Streak: shown small on the name tag; ending it is worth 2 KOs and "Streak ended!"');
 
-  // The scores: on a held Tab, and in the menu.
+  // The scores: on a held Tab, and on a click on the online count. The menu has none.
   await wait(KO.respawn);
   await guest.keyboard.down('Tab');
   await wait(150);
@@ -168,13 +169,20 @@ try {
   await wait(100);
   assert.deepEqual(board, [['Mason', '3', '1'], ['Titus', '2', '1']]);
   assert.equal(await guest.evaluate(() => !!document.querySelector('.hud-board')), false, 'Tab let go hides the scores');
+  await guest.click('.hud-online');
+  await wait(300);
+  const opened = await guest.evaluate(() => document.querySelectorAll('.hud-dialog .board tbody tr').length);
+  await guest.screenshot({ path: 'previews/match-leaderboard-guest.png' });
+  await guest.keyboard.press('Escape');
+  await wait(100);
+  assert.equal(opened, 2);
+  assert.equal(await guest.evaluate(() => !!document.querySelector('.board')), false, 'Esc closes the leaderboard');
   await guest.keyboard.press('Escape');
   await wait(300);
-  const menuBoard = await guest.evaluate(() => [...document.querySelectorAll('.hud-dialog .board tbody tr')].length);
+  assert.deepEqual(await guest.evaluate(() => [!!document.querySelector('.pause'), !!document.querySelector('.board')]), [true, false], 'the menu has no scores');
   await guest.screenshot({ path: 'previews/match-menu-guest.png' });
   await guest.keyboard.press('Escape');
-  assert.equal(menuBoard, 2);
-  console.log('Scores: on a held Tab and in the menu');
+  console.log('Scores: on a held Tab and behind the online count, not in the menu');
 
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({ passed: true }, null, 2));

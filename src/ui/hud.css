@@ -46,15 +46,8 @@
 .hud-menu, .hud-online { pointer-events: auto; }
 .hud-menu .btn-face { gap: 10px; padding: 3px 12px 5px; font-size: 24px; }
 .hud-menu svg { filter: drop-shadow(0 2px 0 var(--ink)); }
-
-.hud-online {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding: 3px 10px 5px;
-  font-size: 15px;
-  white-space: nowrap;
-}
+.hud-online .btn-face { gap: 9px; min-height: 28px; padding: 2px 10px 4px; font: 400 15px/1 var(--ui); letter-spacing: 0; text-transform: none; white-space: nowrap; }
+.hud-online svg { width: 21px; height: 15px; filter: none; }
 .hud-online b { font: 400 26px/0.8 var(--display); color: var(--amber); }
 .hud-online .hud-code { margin-right: 4px; letter-spacing: 0.14em; color: var(--white); }
 
@@ -121,31 +114,51 @@
 .ko-secs { color: var(--white); }
 @keyframes ko-in { from { opacity: 0; } }
 
-/* The scores: in the menu, and over the level while Tab is held. */
+/* The leaderboard: over the level while Tab is held, or opened from the online count. */
 .hud-board {
   position: absolute;
   top: calc(var(--gt) + 62px);
   left: 50%;
-  width: min(420px, calc(100% - 32px));
-  max-height: calc(100% - var(--gt) - 92px);
-  padding: 10px 16px 14px;
-  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(520px, calc(100% - 32px));
+  max-height: calc(100% - var(--gt) - 62px - 118px);   /* clear of the move keys */
+  padding: 12px 16px 16px;
+  pointer-events: auto;   /* the wheel scrolls a long list while Tab is held */
   translate: -50% 0;
 }
-.board { width: 100%; border-collapse: collapse; font-size: 16px; }
-.board thead th { padding: 0 6px 6px; font: 400 18px/1 var(--display); color: var(--mist); text-transform: uppercase; text-align: right; }
+/* the list scrolls, its column names and your row stay */
+.board-scroll {
+  --row: clamp(27px, 7.6vh, 40px);
+  --names: 26px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--sage) var(--ink);
+}
+.board-scroll.is-crowd { --row: 32px; }
+.hud .board-scroll:focus-visible { outline-offset: 0; }
+.board { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 17px; counter-reset: place; }
+.board thead th { position: sticky; top: 0; z-index: 2; height: var(--names); padding: 0 10px 4px; background: var(--pine); font: 400 18px/1 var(--display); color: var(--mist); text-transform: uppercase; text-align: right; }
 .board thead th:first-child { text-align: left; }
-.board tbody th, .board td { padding: 3px 6px; border-top: 2px solid var(--pine-deep); }
-.board tbody th { font-weight: 400; text-align: left; }
-.board-who { display: flex; align-items: center; gap: 6px; }
-.board td { width: 56px; text-align: right; font: 400 24px/0.9 var(--display); }
-.board tr.is-me .board-name, .board tr.is-me td { color: var(--amber); }
-.board-crown { flex: none; display: flex; width: 14px; }
-.board-crown svg { width: 14px; height: 10px; }
+.board tbody tr { counter-increment: place; }
+.board tbody th, .board td { height: var(--row); padding: 0 10px; border-top: var(--px) solid var(--pine); background: var(--pine-deep); }
+.board tbody th { max-width: 0; width: 100%; font-weight: 400; text-align: left; }
+.board-who { display: flex; align-items: center; gap: 10px; }
+.board td { text-align: right; font: 400 28px/0.9 var(--display); }
+.board tr.is-me > * { position: sticky; top: var(--names); bottom: 0; z-index: 1; background: var(--amber); color: var(--ink); }
+/* their place, or the crown for the leader */
+.board-crown { flex: none; display: grid; place-items: center; width: 21px; font: 400 24px/0.9 var(--display); color: var(--mist); }
+.board-crown:empty::before { content: counter(place); }
+.board tr.is-me .board-crown { color: inherit; }
+.board-crown svg { width: 21px; height: 15px; }
 .board-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.board-streak { display: inline-flex; align-items: center; gap: 2px; font: 400 15px/1 var(--display); color: var(--cream); opacity: 0.75; }
-.board-streak svg { width: 8px; height: 8px; }
-.hud-dialog .board { margin-top: -4px; }
+.board-streak { flex: none; display: inline-flex; align-items: center; gap: 4px; font: 400 20px/1 var(--display); color: var(--cream); }
+.board tr.is-me .board-streak { color: inherit; }
+.board-streak svg { width: 15px; height: 15px; }
+.hud .board-empty { padding: 20px 0; text-align: center; }
 
 .hud-toast {
   position: absolute;
@@ -383,7 +396,7 @@
   z-index: 11;
   animation: dialog-in 200ms steps(4) both;
 }
-.hud-dialog.is-controls { width: min(780px, calc(100% - 32px)); }
+.hud-dialog.is-scores { display: flex; flex-direction: column; width: min(520px, calc(100% - 32px)); overflow: hidden; }
 @keyframes dialog-in { from { transform: scale(0.9); opacity: 0; } }
 .hud-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .hud-title {
@@ -393,15 +406,123 @@
 }
 .hud-close .btn-face { padding: 7px 9px 8px; }
 .hud-close svg { filter: drop-shadow(0 2px 0 var(--ink)); }
-.hud-nav { display: grid; gap: 12px; }
-.hud-nav .btn { width: 100%; }
-.hud-back { justify-self: start; }
+
+/* The full-screen menu. --k is how far everything leans: the stage's edge, each bar's ends and the steps between
+   the bars all follow the same slope. */
+.pause {
+  --k: 0.25;
+  --row: clamp(48px, 7.6vh, 60px);
+  --gap: 10px;
+  --lean: calc(var(--row) * var(--k));
+  --step: calc((var(--row) + var(--gap)) * var(--k));
+  --side: clamp(16px, 4vw, 64px);
+  position: fixed;
+  inset: 0;
+  z-index: 11;
+  display: grid;
+  grid-template: 'stage head' auto 'stage nav' minmax(0, 1fr) / minmax(0, 1.05fr) minmax(0, 1fr);
+  pointer-events: auto;
+  background:
+    repeating-linear-gradient(0deg, rgb(18 33 42 / 0.3) 0 3px, rgb(18 33 42 / 0) 3px 6px),
+    rgb(12 23 28 / 0.86);
+  animation: fade-in 160ms steps(3) both;
+}
+.pause:focus { outline: none; }
+/* the level shows behind the menu, the HUD's own buttons don't */
+.hud.is-paused :is(.hud-top, .hud-keys, .touch:not(.is-demo)) { visibility: hidden; }
+.pause-stage {
+  grid-area: stage;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 100vh * var(--k)) 100%, 0 100%);
+  animation: stage-in 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes stage-in { from { transform: translateX(-60px); } }
+.pause-burst { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.pause-fighter { position: absolute; left: 47%; bottom: 17%; translate: -50% 0; }
+.pause-name {
+  position: absolute;
+  left: 47%;
+  bottom: 3.5%;
+  translate: -50% 0;
+  font: 400 clamp(40px, 13vh, 112px)/0.8 var(--display);
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: var(--outline-3), 0 6px 0 var(--ink);
+}
+.pause-head {
+  grid-area: head;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 8px var(--side);
+}
+.pause-head .hud-close { margin-left: auto; }
+.pause-nav {
+  grid-area: nav;
+  align-self: center;
+  display: grid;
+  gap: var(--gap);
+  max-width: 560px;
+  max-height: 100%;
+  padding: 8px max(var(--side), env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) 16px;
+  overflow-y: auto;
+}
+
+/* a choice: a slanted bar that fills with the fighter's color when you're on it */
+.choice {
+  min-width: 0;
+  min-height: var(--row);
+  padding: 0 calc(var(--lean) + 12px) 3px;
+  border: 0;
+  background: var(--pine);
+  clip-path: polygon(var(--lean) 0, 100% 0, calc(100% - var(--lean)) 100%, 0 100%);
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.hud .choice { font: 400 clamp(26px, 4.4vh, 36px)/1 var(--display); letter-spacing: 0.03em; }
+.choice.is-resume {
+  min-height: calc(var(--row) * 1.4);
+  background: linear-gradient(180deg, var(--amber) 0 6px, var(--ember) 6px calc(100% - 6px), var(--brick) calc(100% - 6px));
+  text-shadow: var(--outline-3), 0 5px 0 var(--ink);
+}
+.hud .choice.is-resume { font-size: clamp(38px, 7vh, 58px); }
+.choice.is-leave { background: var(--brick); }
+.hud .choice:focus-visible, .choice.is-on { outline: none; background: var(--accent); color: var(--ink); }
+.hud .choice.is-resume:focus-visible { color: var(--white); background: linear-gradient(180deg, var(--white) 0 6px, var(--ember) 6px calc(100% - 6px), var(--brick) calc(100% - 6px)); }
+@media (hover: hover) {
+  .choice:not(.is-resume):hover:not(:disabled) { background: var(--accent); color: var(--ink); }
+  .choice.is-resume:hover { filter: brightness(1.08); }
+}
+.choice:active:not(:disabled) { transform: translateY(3px); }
+.choice:disabled { color: var(--mist); cursor: default; }
+
+/* each bar steps along the stage's edge */
+@media (min-aspect-ratio: 1/1) and (min-height: 501px) {
+  .pause-nav > * { margin-left: calc((7 - var(--n, 7)) * var(--step)); }
+  .pause-nav > :nth-child(1) { --n: 1; }
+  .pause-nav > :nth-child(2) { --n: 2; }
+  .pause-nav > :nth-child(3) { --n: 3; }
+  .pause-nav > :nth-child(4) { --n: 4; }
+  .pause-nav > :nth-child(5) { --n: 5; }
+  .pause-nav > :nth-child(6) { --n: 6; }
+}
+
+.pause.is-controls { grid-template: 'head' auto 'body' minmax(0, 1fr) / minmax(0, 1fr); background-color: rgb(12 23 28 / 0.94); }
+.is-controls .pause-head, .pause-body { width: 100%; max-width: 948px; margin: 0 auto; }
+.pause-body { grid-area: body; padding: 12px var(--side) max(20px, env(safe-area-inset-bottom)); overflow-y: auto; }
 
 /* the menu's Volume: a pixel slider (an amber fill on an ink track) and the Mute switch beside it */
-.hud-sound { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; grid-column: 1 / -1; }
-.hud-nav .hud-sound .btn { width: auto; }
+.hud-mute { --row: 44px; }
+.hud-sound { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; }
 .hud-sound-label { font: 400 28px/1 var(--display); text-transform: uppercase; text-shadow: var(--outline-2), 0 3px 0 var(--ink); }
-.hud-volume { -webkit-appearance: none; appearance: none; width: 100%; height: 32px; margin: 0; background: transparent; cursor: pointer; }
+.hud-volume { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: transparent; cursor: pointer; }
 .hud-volume::-webkit-slider-runnable-track {
   height: 12px;
   background: linear-gradient(var(--amber), var(--amber)) 0 0 / var(--fill, 0%) 100% no-repeat, var(--pine-deep);
@@ -487,50 +608,67 @@
 .nt-streak svg { width: 8px; height: 8px; }
 .nt-streak b { font: 400 15px/1 'Jersey 10', monospace; color: #f8d890; text-shadow: 1px 1px 0 #12212a, -1px 0 0 #12212a, 0 -1px 0 #12212a; }
 
+/* on a touch screen, only the controls you're holding */
+.controls.is-touch-first { grid-template-columns: minmax(0, 1fr); max-width: 620px; margin: 0 auto; }
+.controls.is-touch-first .controls-keys { display: none; }
+
 /* ---- narrow screens ----------------------------------------------------------------------------- */
 @media (max-width: 640px) {
   .controls { grid-template-columns: 1fr; gap: 18px; }
-  .hud-title { font-size: 48px; }
+  .hud-title { font-size: 44px; }
+  .is-scores .hud-title { font-size: min(11vw, 44px); }
   .hud-menu .btn-face { font-size: 22px; padding: 2px 10px 4px; }
 }
 
-/* ---- phones on their side: the menu and the controls fit the screen, nothing to scroll ------------- */
-@media (orientation: landscape) and (max-height: 500px) {
-  .hud-dialog { gap: 10px; max-height: calc(100% - 16px); padding: 8px 14px 12px; }
-  .hud-title { font-size: clamp(36px, 11vh, 48px); }
-  .hud-close .btn-face { padding: 3px 6px 4px; }
-
-  /* Resume across the top, the rest two by two under it (three in a row without the full screen switch) */
-  .hud-dialog.is-main { width: min(600px, calc(100% - 32px)); }
-  .hud-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-  .hud-nav:has(.hud-fullscreen) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hud-nav .hud-resume { grid-column: 1 / -1; }
-  .hud-nav .btn-big .btn-face { padding: 6px 18px; font-size: 34px; }
-  .hud-nav .btn:not(.btn-big) .btn-face { padding: 4px 6px 6px; font-size: 22px; white-space: nowrap; }
-
-  /* Back beside the title; only the controls you're holding (touch on a phone, keys on a keyboard) */
-  .hud-dialog.is-controls {
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-areas: "back head" "body body";
-    column-gap: 14px;
-    width: min(820px, calc(100% - 32px));
+/* ---- a phone held upright: the fighter on top, the choices under the thumb ------------------------- */
+@media (max-aspect-ratio: 1/1) {
+  .pause {
+    --row: clamp(44px, 6.6vh, 60px);
+    --gap: 8px;
+    --side: max(16px, env(safe-area-inset-left));
+    grid-template: 'stage' minmax(0, 1fr) 'nav' auto / minmax(0, 1fr);
   }
-  .is-controls .hud-dialog-head { grid-area: head; }
-  .is-controls .controls { grid-area: body; display: block; }
-  .is-controls .hud-back { grid-area: back; align-self: center; }
-  .controls-sub { display: none; }
-  .controls.is-touch-first .controls-keys, .controls:not(.is-touch-first) .controls-touch { display: none; }
+  .pause.is-main .pause-head { grid-area: stage; z-index: 1; align-self: start; }
+  .pause-stage { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 36px), 0 100%); }
+  .pause-fighter { left: 50%; bottom: calc(17% + 18px); }
+  .pause-name { left: 50%; bottom: 26px; font-size: clamp(36px, 9vh, 88px); }
+  .pause-nav { width: 100%; max-width: 620px; margin: 0 auto; padding: 4px 16px max(16px, env(safe-area-inset-bottom)); }
+}
 
+/* ---- a phone on its side: everything fits, nothing to scroll --------------------------------------- */
+@media (min-aspect-ratio: 1/1) and (max-height: 500px) {
+  .hud-title { font-size: clamp(34px, 11vh, 44px); }
+  .hud-close .btn-face { padding: 5px 7px 6px; }
+  .hud-dialog { gap: 6px; max-height: calc(100% - 12px); padding: 4px 12px 8px; }
+  .board { font-size: 16px; }
+  .board td { font-size: 24px; }
+  .board-scroll { --names: 20px; }
+  .board-scroll.is-crowd { --row: 30px; }
+  .board thead th { padding-bottom: 3px; font-size: 16px; }
+
+  .pause { --row: clamp(44px, 13vh, 52px); --gap: 8px; --side: 20px; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr); }
+  .pause-head { padding-top: max(8px, env(safe-area-inset-top)); padding-bottom: 2px; }
+  .pause-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 4px max(16px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) 0; }
+  .pause-nav .is-resume, .pause-nav .hud-sound { grid-column: 1 / -1; }
+  .pause-nav .is-leave:nth-child(even) { grid-column: 1 / -1; }   /* alone on its row */
+  .pause-nav .is-resume { min-height: calc(var(--row) * 1.15); }
+  .hud .choice { font-size: clamp(20px, 3.6vw, 24px); }
+  .hud .choice.is-resume { font-size: 38px; }
+  .pause-nav > .choice:not(.is-resume) { padding-inline: calc(var(--lean) + 4px); }
+
+  .controls-sub { display: none; }
+  .controls { display: block; }
+  .controls.is-touch-first { max-width: none; }
+  .controls:not(.is-touch-first) .controls-touch { display: none; }
   .controls-touch { display: flex; align-items: center; gap: 18px; }
   .phone { flex: none; width: min(56%, calc((100vh - 120px) * 2.1)); }
-  .controls-note { margin: 0; font-size: 13px; line-height: 1.5; }
-
+  .controls-note { margin: 0; font-size: 14px; line-height: 1.5; }
   .keymap { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px 24px; }
   .keymap-row { grid-template-columns: 112px minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hud .mk-cap.is-pop, .hud .mk-flash, .hud .mk-cap::before, .hud .mk-cap::after, .hud .mk-icon,
-  .hud-toast, .hud-dialog, .hud-scrim, .kf-line, .hud-ko { animation: none !important; }
+  .hud-toast, .hud-dialog, .hud-scrim, .pause, .pause-stage, .kf-line, .hud-ko { animation: none !important; }
   .hud .mk-flash, .hud .mk-cap.is-pop::before, .hud .mk-cap.is-pop::after { display: none; }
 }

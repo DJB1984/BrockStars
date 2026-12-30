@@ -390,6 +390,20 @@ kbd, .key {
 }
 @keyframes trip-line-in { from { transform: translateY(6px); opacity: 0; } }
 
+/* a phone on its side: the words beside the road, so neither runs off the screen */
+@media (min-aspect-ratio: 1/1) and (max-height: 560px) {
+  .trip {
+    grid-template: 'title road' auto 'bar road' auto 'line road' auto / auto auto;
+    column-gap: clamp(20px, 4vw, 48px);
+    padding: 12px max(16px, env(safe-area-inset-right)) 12px max(16px, env(safe-area-inset-left));
+  }
+  .trip-title { grid-area: title; }
+  .trip-word { font-size: min(17vw, 38vh); }
+  .trip-road { grid-area: road; align-self: center; width: min(480px, 46vw); }
+  .trip-bar { grid-area: bar; }
+  .trip-line { grid-area: line; }
+}
+
 /* ---- phase 2: choose your fighter ---------------------------------------------------------------
    PickCanvas.ts paints the slices, fighters and names; these are the controls and stats over it. */
 .pick {

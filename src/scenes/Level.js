@@ -65,7 +65,7 @@ const NAMES = new Map();
 // A KO (combat/match.js) lands harder (hitFeel.js), and the fighter goes down in the knockdown pose and fades
 // out while the screen dims and says who did it. KO.respawn later they're back at their fighter's spawn,
 // blinking and untouchable for KO.safe or until they swing.
-// Online the host credits each KO: a kill feed under the online count, and the session's scores in the menu
+// Online the host credits each KO: a kill feed under the online count, and the session's scores behind it
 // and on a held Tab (the HUD), with a crown and KO streaks on the name tags (net/remotes.js).
 // Rooms (roomShadows.js) are dark from the hall, with whoever's inside hidden; from a room you see out.
 // Dev only: B toggles the hit/hurt boxes, and window.pixelforgePlay drives the game for `pixelforge play`.
