@@ -31,6 +31,8 @@
   "Q": "wall_cap_new",
   "R": "wall_face_hi_e",
   "T": "wall_face_hi_w",
+  "1": "win_side_top",
+  "2": "win_side_bottom",
   "U": "win_hi_l",
   "V": "win_hi_m",
   "W": "win_hi_r",
@@ -72,8 +74,8 @@
     "                                   IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIwwwwwwwwwwwwwwwwwwwwwwIrrrrrrrrrrrrrrrrrrIssssssssI                              ",
     "                                   IBJrrrKBBIBJrrrKBBIBJrrrKBBIBJrrrKBBIwwwwwwwwwwwwwwwwwwwwwwIrrrrrrrrrrrrrrrrrrIssssssssI                              ",
     "                                   AFMrrrNFFAFMrrrNFFAFMrrrNFFAFMrrrNFFIwwwwwwwwwwwwwwwwwwwwwwcrrrrrrrrrrrrrrrrrrrssssssssI                              ",
-    "                                  EccccccccccccccccccccccccccccccccccccwwwwwwwwwwwwwwwwwwwwwwwcrrrrrrrrrrrrrrrrrrrssssssssI                              ",
-    "                                  EccccccccccccccccccccccccccccccccccccwwwwwwwwwwwwwwwwwwwwwwwcrrrrrrrrrrrrrrrrrrrssssssssI                              ",
+    "                                   IcccccccccccccccccccccccccccccccccccwwwwwwwwwwwwwwwwwwwwwwwcrrrrrrrrrrrrrrrrrrrssssssssI                              ",
+    "                                   IcccccccccccccccccccccccccccccccccccwwwwwwwwwwwwwwwwwwwwwwwcrrrrrrrrrrrrrrrrrrrssssssssI                              ",
     "ABBBBBBBBABBBBBBBBABBBBBBBBABBBBBBBBDccccccccccccccccccccccccccccccccccwwwwwwwwwwwwwwwACCCCCCCDCCCCCCCCCCCCCCCCCCCCCABBBBBBBBABBBBBBBBABBBBBBBBABBBBBBBBD",
     "IFFFFFFFFIFFFFFFFFIFFFFFFFFIFFFFFFFFIcccABBBBBBBBBBBBBBBBBBBBBBBBBBBBBDCCCCCCcccccccccIFFFFFFFABBBBBBBBBBBBBBBBBBBBBDFFFFFFFFIFFFFFFFFIFFFFFFFFIFFFFFFFFI",
     "IrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrIcccIFFFFFFFFFFFFFFFFFFFFFFFFFFFFFIcccccccccccccccIkkkkSSSIFFFFFFFFFFFFFFFFFFFFFIrrrrrrrrIrrrrrrrrIrrrrrrrrIrrrrrrrrI",
@@ -132,8 +134,8 @@
     ".........................................................................................................................................................",
     ".........................................................................................................................................................",
     ".........................................................................................................................................................",
-    ".........................................................................................................................................................",
-    ".........................................................................................................................................................",
+    "...................................1.....................................................................................................................",
+    "...................................2.....................................................................................................................",
     "...UVW......UVW......UVW......UVW............................................f.......h.................................UVW......UVW......UVW......UVW....",
     "...XYZ......XYZ......XYZ......XYZ......................................................................................XYZ......XYZ......XYZ......XYZ....",
     ".........................................................................................................................................................",
@@ -1884,6 +1886,11 @@
      1704,
      148
     ]
+   },
+   {
+    "name": "spawn_mark",
+    "type": "spawn",
+    "at": [512, 380]
    }
   ]
  },

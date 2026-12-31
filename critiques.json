@@ -1,5 +1,5 @@
 {
-  "next": 121,
+  "next": 124,
   "critiques": [
     {
       "id": 1,
@@ -2066,6 +2066,60 @@
       "created": "2026-12-27T00:18:15+00:00",
       "updated": "2026-12-27T00:20:57+00:00",
       "note": "The neon board now shows multiplayer names and each player's KO and death totals from the room scoreboard."
+    },
+    {
+      "id": 121,
+      "status": "fixed",
+      "text": "This is Mark's room and where he is going to spawn. You can set his character spawn and death at this spot.",
+      "target": {
+        "asset": "brock1",
+        "level": true,
+        "region": [
+          446,
+          276,
+          132,
+          208
+        ]
+      },
+      "created": "2026-12-31T22:44:57+00:00",
+      "updated": "2026-12-31T22:47:50+00:00",
+      "note": "Mark now starts and respawns between the red beds in his first-floor room."
+    },
+    {
+      "id": 122,
+      "status": "fixed",
+      "text": "There should be a window here that lines up with the hallway.",
+      "target": {
+        "asset": "brock1",
+        "level": true,
+        "region": [
+          511,
+          200,
+          80,
+          58
+        ]
+      },
+      "created": "2026-12-31T22:45:46+00:00",
+      "updated": "2026-12-31T22:48:46+00:00",
+      "note": "Added a blue window in the west wall at the end of the first-floor hallway."
+    },
+    {
+      "id": 123,
+      "status": "fixed",
+      "text": "Can you line the window up with the wall",
+      "target": {
+        "asset": "brock1",
+        "level": true,
+        "region": [
+          534,
+          202,
+          85,
+          74
+        ]
+      },
+      "created": "2026-12-31T22:51:50+00:00",
+      "updated": "2026-12-31T22:52:13+00:00",
+      "note": "Moved the window and its wall one tile east to line up with the wall above."
     }
   ]
 }

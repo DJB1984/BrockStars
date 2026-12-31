@@ -274,31 +274,36 @@ function FighterStats({ fighter, locked }: { fighter: (typeof FIGHTERS)[number];
   return (
     <aside className="take-stats" aria-label={`${fighter.name}’s stats`}>
       <div className="take-special">
-        <h2><Icon name={locked ? 'lock' : (special.icon ?? 'star') as IconName} size={3} /> {special.name}</h2>
+        <h2><Icon name={locked ? 'lock' : (special.icon ?? 'star') as IconName} size={3} /> {locked ? '???' : special.name}</h2>
         <p>{locked ? 'Unlock TJ in his Floor 1 apartment.' : special.text}</p>
       </div>
       <dl className="take-meters">
-        <Meter label="Health" value={fighter.health} top={TOP_HEALTH} />
-        <Meter label="Speed" value={fighter.speed} top={TOP_SPEED} />
+        <Meter label="Health" value={locked ? null : fighter.health} top={TOP_HEALTH} />
+        <Meter label="Speed" value={locked ? null : fighter.speed} top={TOP_SPEED} />
       </dl>
       <dl className="take-moves">
         {BASIC_MOVES.map((move) => (
           <div key={move.id}>
             <dt><Icon name={move.id} size={2} /> {move.label}</dt>
-            <dd>{characterAttack(fighter.id, move.id).damage}</dd>
+            <dd>{locked ? '??' : characterAttack(fighter.id, move.id).damage}</dd>
           </div>
         ))}
-        <div><dt><Icon name="block" size={2} /> Block</dt><dd>{Math.round(BLOCK.reduction * 100)}%</dd></div>
+        <div><dt><Icon name="block" size={2} /> Block</dt><dd>{locked ? '??' : Math.round(BLOCK.reduction * 100) + '%'}</dd></div>
       </dl>
     </aside>
   );
 }
 
-function Meter({ label, value, top }: { label: string; value: number; top: number }) {
+function Meter({ label, value, top }: { label: string; value: number | null; top: number }) {
   return (
     <div>
       <dt>{label}</dt>
-      <dd><span className="take-bar" style={{ '--fill': value / top } as CSSProperties} aria-hidden="true" />{value}</dd>
+      <dd>
+        {value === null
+          ? <span className="take-bar mystery" aria-hidden="true" />
+          : <span className="take-bar" style={{ '--fill': value / top } as CSSProperties} aria-hidden="true" />}
+        {value ?? '???'}
+      </dd>
     </div>
   );
 }

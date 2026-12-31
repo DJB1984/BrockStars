@@ -2217,11 +2217,6 @@
     "name": "spawn_ben",
     "type": "spawn",
     "at": [1864, 784]
-   },
-   {
-    "name": "spawn_mark",
-    "type": "spawn",
-    "at": [584, 120]
    }
   ]
  },

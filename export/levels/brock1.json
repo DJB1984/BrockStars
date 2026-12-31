@@ -10,7 +10,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 4,
- "nextobjectid": 213,
+ "nextobjectid": 214,
  "layers": [
   {
    "type": "tilelayer",
@@ -2199,8 +2199,8 @@
     0,
     0,
     0,
-    10,
-    48,
+    0,
+    13,
     48,
     48,
     48,
@@ -2352,8 +2352,8 @@
     0,
     0,
     0,
-    10,
-    48,
+    0,
+    13,
     48,
     48,
     48,
@@ -10635,6 +10635,7 @@
     0,
     0,
     0,
+    50,
     0,
     0,
     0,
@@ -10787,8 +10788,7 @@
     0,
     0,
     0,
-    0,
-    0,
+    51,
     0,
     0,
     0,
@@ -22039,6 +22039,20 @@
      "width": 0,
      "height": 0,
      "point": true
+    },
+    {
+     "id": 213,
+     "name": "spawn_mark",
+     "type": "spawn",
+     "class": "spawn",
+     "visible": true,
+     "rotation": 0,
+     "properties": [],
+     "x": 512,
+     "y": 380,
+     "width": 0,
+     "height": 0,
+     "point": true
     }
    ]
   }
@@ -22055,7 +22069,7 @@
    "margin": 0,
    "spacing": 1,
    "columns": 8,
-   "tilecount": 49,
+   "tilecount": 51,
    "tiles": [
     {
      "id": 0,
@@ -22944,6 +22958,26 @@
        "name": "showerRoom",
        "type": "bool",
        "value": true
+      }
+     ]
+    },
+    {
+     "id": 49,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "win_side_top"
+      }
+     ]
+    },
+    {
+     "id": 50,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "win_side_bottom"
       }
      ]
     }
@@ -26071,6 +26105,13 @@
     "type": "spawn",
     "x": 1704,
     "y": 148
+   },
+   {
+    "id": 213,
+    "name": "spawn_mark",
+    "type": "spawn",
+    "x": 512,
+    "y": 380
    }
   ],
   "size": [

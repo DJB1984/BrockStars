@@ -10,7 +10,7 @@ import { CHARACTER_STATS } from './characters.js';
 
 export const FIGHTERS = [
   {
-    id: 'mason', name: 'Mason', fullName: 'Mason Risner', trait: 'Fast', color: '#ffa31a',
+    id: 'mason', name: 'Mason', fullName: 'Mason Risner', trait: 'Faster', color: '#ffa31a',
     special: { name: 'Grapple', anim: 'grapple_down', icon: 'grapple', text: 'Traps a foe in a headlock', ready: true },
   },
   {
@@ -22,7 +22,7 @@ export const FIGHTERS = [
     special: { name: 'Bellow', anim: 'bellow_down', icon: 'bellow', text: 'Stuns nearby opponents', ready: true },
   },
   {
-    id: 'clayton', name: 'Clayton', fullName: 'Clayton Stanley', trait: 'Faster', color: '#3f8cff',
+    id: 'clayton', name: 'Clayton', fullName: 'Clayton Stanley', trait: 'Fast', color: '#3f8cff',
     special: { name: 'Enraged', anim: 'enraged_activate_down', icon: 'enraged', text: 'Boosts speed and power', ready: true },
   },
   {

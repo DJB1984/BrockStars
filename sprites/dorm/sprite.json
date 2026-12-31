@@ -256,7 +256,9 @@
   {
    "name": "bathroom_carpet",
    "from": "rug"
-  }
+  },
+  "win_side_top",
+  "win_side_bottom"
  ],
  "properties": {
   "wall*": {

@@ -48,12 +48,12 @@ try {
     });
     await checkHome(id);
   }
-  await page.goto(base + '/?level=brock3&character=mark');
+  await page.goto(base + '/?level=brock1&character=mark');
   await checkHome('mark');
   await page.evaluate(() => { pixelforgePlay.scene.scene.restart({ level: 'brock2' }); });
   await page.waitForFunction(() => pixelforgePlay.scene.levelName === 'brock2');
   await page.evaluate(() => pixelforgePlay.scene.knockedOut(null, 'down'));
-  await page.waitForFunction(() => pixelforgePlay.scene.levelName === 'brock3');
+  await page.waitForFunction(() => pixelforgePlay.scene.levelName === 'brock1');
   await checkHome('mark');
   assert.deepEqual(errors, []);
   console.log('Mark joined, fighter changes and respawns matched room markers, and a cross-floor KO returned Mark home.');

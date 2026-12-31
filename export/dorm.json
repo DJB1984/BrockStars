@@ -11,7 +11,7 @@
   "margin": 0,
   "spacing": 1,
   "columns": 8,
-  "tilecount": 49,
+  "tilecount": 51,
   "tiles": [
     {
       "id": 0,
@@ -902,6 +902,26 @@
           "value": true
         }
       ]
+    },
+    {
+      "id": 49,
+      "properties": [
+        {
+          "name": "name",
+          "type": "string",
+          "value": "win_side_top"
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "properties": [
+        {
+          "name": "name",
+          "type": "string",
+          "value": "win_side_bottom"
+        }
+      ]
     }
   ],
   "pixelforge": {
@@ -955,7 +975,9 @@
       "wall_cap_e_jw",
       "bathroom_floor",
       "hall",
-      "bathroom_carpet"
+      "bathroom_carpet",
+      "win_side_top",
+      "win_side_bottom"
     ],
     "properties": [
       {},
@@ -1116,7 +1138,9 @@
       },
       {
         "showerRoom": true
-      }
+      },
+      {},
+      {}
     ],
     "animations": {},
     "sample": [

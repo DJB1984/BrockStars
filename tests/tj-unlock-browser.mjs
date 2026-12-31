@@ -157,6 +157,9 @@ try {
   await player.getByRole('button', { name: 'Menu', exact: true }).click();
   await player.getByRole('button', { name: 'Change fighter', exact: true }).click();
   await player.getByRole('button', { name: 'TJ', exact: true }).click();
+  assert.equal(await player.locator('.take-special h2').innerText().then(text => text.trim().toLowerCase()), 'personal conduct');
+  assert.deepEqual(await player.locator('.take-meters dd').allTextContents(), ['100', '161']);
+  assert.equal(await player.locator('.take-stats').textContent().then(text => text.includes('?')), false);
   await player.getByRole('button', { name: 'Ready to fight!', exact: true }).click();
   await player.waitForFunction(() => pixelforgePlay.player.texture.key === 'tj');
   assert.deepEqual(await player.evaluate(() => [pixelforgePlay.scene.levelName, pixelforgePlay.player.x, pixelforgePlay.player.y]), ['brock1', 1704, 148]);
@@ -164,6 +167,9 @@ try {
   await bystander.getByRole('button', { name: 'Change fighter', exact: true }).click();
   await bystander.getByRole('button', { name: 'TJ (locked)', exact: true }).click();
   assert.ok(await bystander.getByRole('button', { name: 'Locked', exact: true }).isDisabled());
+  assert.equal((await bystander.locator('.take-special h2').textContent()).trim(), '???');
+  assert.deepEqual(await bystander.locator('.take-stats dd').allTextContents(), ['???', '???', '??', '??', '??', '??']);
+  assert.equal(await bystander.locator('.take-bar.mystery:not([style])').count(), 2);
   await player.goto(`${base}/?solo&character=tj`);
   await player.waitForFunction(() => !!window.pixelforgePlay?.player?.combat);
   assert.notEqual(await player.evaluate(() => pixelforgePlay.player.texture.key), 'tj');

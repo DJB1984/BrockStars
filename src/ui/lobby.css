@@ -502,7 +502,8 @@ kbd, .key {
 .take-meters dt { color: var(--mist); font-size: 16px; }
 .take-meters dd { display: grid; grid-template-columns: 1fr 1.7em; align-items: center; gap: 12px; font: 400 clamp(26px, 2.6vw, 34px)/0.8 var(--display); text-align: right; }
 .take-bar { position: relative; height: 16px; background: var(--pine); }
-.take-bar::before {
+.take-bar.mystery { background: repeating-linear-gradient(-45deg, #53397a 0 5px, #392951 5px 10px); }
+.take-bar:not(.mystery)::before {
   content: '';
   position: absolute;
   inset: 0 calc((1 - var(--fill)) * 100%) 0 0;
