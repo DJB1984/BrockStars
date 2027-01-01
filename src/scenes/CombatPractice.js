@@ -103,9 +103,10 @@ export class CombatPractice extends Phaser.Scene {
     if (Phaser.Input.Keyboard.JustDown(this.controls.R)) { this.scene.restart(); return; }
     if (Phaser.Input.Keyboard.JustDown(this.controls.B)) this.showBoxes=!this.showBoxes;
     const dx=this.player.x-this.partner.x,dy=this.player.y-this.partner.y;
-    if (!this.partnerCombat.rules.attack && !this.partnerCombat.rules.block) this.partner.controller.facing=directionTo(dx,dy)??'left';
+    const invisible = this.combat.rules.smokeRemaining(time) > 0;
+    if (!invisible && !this.partnerCombat.rules.attack && !this.partnerCombat.rules.block) this.partner.controller.facing=directionTo(dx,dy)??'left';
     const input={};
-    if (this.sparring && this.health.value>0 && this.partnerHealth.value>0 && time>=this.nextStrike && Math.hypot(dx,dy)<42) {
+    if (this.sparring && !invisible && this.health.value>0 && this.partnerHealth.value>0 && time>=this.nextStrike && Math.hypot(dx,dy)<42) {
       input[['punch','kick','headbutt'][this.strikeIndex++%3]]=true;
       this.nextStrike=time+2000;
     }
@@ -113,7 +114,8 @@ export class CombatPractice extends Phaser.Scene {
     const c=this.combat.snapshot();
     const block=c.blocking?`Blocking ${c.blockFacing} ${(c.blockRemaining/1000).toFixed(1)}s`:c.blockCooldown?`Block ready in ${(c.blockCooldown/1000).toFixed(1)}s`:'Block ready';
     const left = this.special ? c.cooldowns[this.special[0]] : 0;
-    const special = c.guzzleRemaining ? ` | Guzzle active ${(c.guzzleRemaining/1000).toFixed(1)}s`
+    const special = c.smokeRemaining ? ` | Invisible ${(c.smokeRemaining/1000).toFixed(1)}s`
+      : c.guzzleRemaining ? ` | Guzzle active ${(c.guzzleRemaining/1000).toFixed(1)}s`
       : this.special ? ` | S ${left ? `${(left/1000).toFixed(1)}s` : 'Ready'}` : '';
     const attack = ATTACKS[c.attack]?.label ?? c.attack;
     const bruise = this.partnerCombat.rules.bruiseRemaining(time);

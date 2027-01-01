@@ -4,12 +4,61 @@ import assert from 'node:assert/strict';
 import { RoomCombat } from '../src/net/combat.js';
 import { KO } from '../src/combat/match.js';
 import { ATTACKS, GUZZLE } from '../src/combat/rules.js';
+import { encodeFighter, decodeFighter } from '../src/net/wire.js';
 
 const TITUS_HP = CHARACTERS.titus.health;
 
 const positions = () => ({a:{x:100,y:100,level:'brock3'}, b:{x:120,y:100,level:'brock3'}});
 function setup() { const room=new RoomCombat(), p=positions(); room.tick(p,0); return {room,p}; }
 const cmd=(room,id,action,facing,n,time)=>room.command(id,{action,facing,n},time);
+
+test('Smoke Bomb lasts ten seconds through combat and doors, then cools for fifty seconds', () => {
+  const room = new RoomCombat(), p = positions();
+  p.a.char = 'davis';
+  room.tick(p,0);
+  cmd(room,'a','smokeBomb','right',1,0);
+  cmd(room,'b','smokeBomb','left',1,0);
+  const start = ATTACKS.smokeBomb.frames[0];
+  assert.equal(room.tick(p,start-1).fighters.a.smokeBomb,0);
+  const cast = room.tick(p,start);
+  assert.equal(cast.fighters.b.attack,null);
+  assert.equal(cast.fighters.a.smokeBomb,10000);
+  assert.equal(cast.fighters.a.smokeBombCooldown,0);
+  assert.deepEqual(cast.hits,[]);
+  assert.equal(decodeFighter(encodeFighter(cast.fighters.a,start),start+90).smokeBomb,9910);
+  cmd(room,'b','punch','left',2,1000);
+  const hit = room.tick(p,1070).fighters.a;
+  assert.equal(hit.health,116);
+  assert.equal(hit.smokeBomb,start+10000-1070);
+  cmd(room,'a','kick','right',2,1600);
+  const counter = room.tick(p,1710);
+  assert.equal(counter.fighters.b.health,TITUS_HP-7);
+  assert.equal(counter.fighters.a.smokeBomb,start+10000-1710);
+  p.a.level = 'brock2';
+  assert.equal(room.tick(p,start+9999).fighters.a.smokeBomb,1);
+  const end = room.tick(p,start+10000).fighters.a;
+  assert.equal(end.smokeBomb,0);
+  assert.equal(end.smokeBombCooldown,50000);
+  assert.equal(decodeFighter(encodeFighter(end,start+10000),start+11000).smokeBombCooldown,49000);
+  cmd(room,'a','smokeBomb','right',3,start+59000);
+  assert.equal(room.tick(p,start+59000).fighters.a.attack,null);
+  cmd(room,'a','smokeBomb','right',4,start+60000);
+  assert.equal(room.tick(p,start+60000).fighters.a.attack.name,'smokeBomb');
+});
+
+test('a blow before the bomb lands interrupts the throw without spending the cooldown', () => {
+  const room = new RoomCombat(), p = positions();
+  p.a.char = 'davis';
+  const start = ATTACKS.smokeBomb.frames[0];
+  room.tick(p,0);
+  cmd(room,'a','smokeBomb','right',1,0);
+  cmd(room,'b','punch','left',1,start-ATTACKS.punch.frames[0]-1);
+  const { fighters: { a } } = room.tick(p,start+20);
+  assert.equal(a.health,116);
+  assert.equal(a.attack,null);
+  assert.equal(a.smokeBomb,0);
+  assert.equal(a.smokeBombCooldown,0);
+});
 
 test('the host applies Guzzle to player hits only and expires it through a door', () => {
   const room = new RoomCombat();

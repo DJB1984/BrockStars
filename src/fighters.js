@@ -1,7 +1,8 @@
 // The playable roster: the game (Level.js) and the fighter select screen (src/ui) both read it, so what the
 // stat card says is what the fighter does. Add a fighter here once its sprite is exported: the select screen
 // makes room for them by itself.
-//   color    their slice and burst on the select screen
+//   color    UI accent and default fighter select background
+//   selectBackground  optional slice and burst color independent of the UI accent
 //   speed    walk speed in px/s (the world is drawn at 2x)
 //   trait    the design doc's word for the speed
 //   special  the design doc's special ability; `ready: false` until it's built. `anim` and `icon`
@@ -44,6 +45,10 @@ export const FIGHTERS = [
   {
     id: 'mark', name: 'Mark', fullName: 'Mark', trait: 'Normal', color: '#f2d21f',
     special: { name: 'Squisher', anim: 'squisher_down', icon: 'squisher', text: '15 damage. Target takes 25% more damage for 10s.', ready: true },
+  },
+  {
+    id: 'davis', name: 'Davis', fullName: 'Davis Brooks', trait: 'Normal', color: '#798be8', selectBackground: '#000000',
+    special: { name: 'Smoke Bomb', anim: 'smokeBomb_down', icon: 'smokeBomb', text: 'Drops a smoke bomb and turns invisible for 10s.', ready: true },
   },
 ].map(f => ({ ...f, ...CHARACTER_STATS[f.id] }));
 

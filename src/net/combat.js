@@ -68,7 +68,7 @@ export class RoomCombat {
       f.rules.setCharacter(position.char ?? 'titus');
       f.present = true;
       if (f.level !== position.level) {
-        f.rules.advanceGuzzle(now);
+        f.rules.advanceSelfCast(now);
         f.rules.attack = null; f.action = null; f.rules.block = null;
         f.level = position.level;
       }
@@ -139,7 +139,7 @@ export class RoomCombat {
     this.releaseConduct(f, now);
     this.releaseThrow(f, now);
     if (f.action && now >= f.action.start + ATTACKS[f.action.name].frames.reduce((a,b) => a+b, 0)) {
-      f.rules.advanceGuzzle(now);
+      f.rules.advanceSelfCast(now);
       f.rules.finishAttack(); f.action = null;
     }
     if (f.rules.block && now >= f.rules.block.until) f.rules.endBlock(now);
@@ -345,7 +345,7 @@ export class RoomCombat {
     this.updateGrapples(now);
     for (const f of this.fighters.values()) this.expire(f, now);
     this.advanceThrows(now);
-    for (const f of this.fighters.values()) f.rules.advanceGuzzle(now);
+    for (const f of this.fighters.values()) f.rules.advanceSelfCast(now);
     const fighters = Object.fromEntries([...this.fighters].map(([id,f]) => [id, {
       health: f.rules.health.value, maxHealth: f.rules.health.max, life: f.life,
       attack: f.action ? { name: f.action.name, facing: f.action.facing, elapsed: now - f.action.start, limb: f.action.limb } : null,
@@ -361,6 +361,8 @@ export class RoomCombat {
       personalConductCooldown: f.rules.cooldownRemaining('personalConduct', now, true),
       guzzle: f.rules.guzzleRemaining(now),
       guzzleCooldown: f.rules.cooldownRemaining('guzzle', now, true),
+      smokeBomb: f.rules.smokeRemaining(now),
+      smokeBombCooldown: f.rules.cooldownRemaining('smokeBomb', now, true),
       stagger: Math.max(0, f.rules.staggerUntil-now),
       knockdown: Math.max(0, f.rules.knockedDownUntil-now),
       knockdownFacing: f.rules.knockdownFacing ?? null,

@@ -2,6 +2,28 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CombatRules, HealthPool, ATTACKS, ENRAGED, GUZZLE, directionTo } from '../src/combat/rules.js';
 
+test('Smoke Bomb cannot stack with cooldowns off or carry over to another fighter or round', () => {
+  const health = new HealthPool();
+  const davis = new CombatRules(health, 'davis', () => false);
+  davis.update(0, { smokeBomb: true }, 'down');
+  davis.advanceSelfCast(400);
+  davis.finishAttack();
+  davis.update(800, {}, 'down');
+  davis.update(1000, { smokeBomb: true }, 'down');
+  assert.equal(davis.attack, null);
+  assert.ok(davis.smokeRemaining(1000) > 0);
+  davis.setCharacter('titus');
+  davis.setCharacter('davis');
+  assert.equal(davis.smokeRemaining(1000), 0);
+  davis.update(2000, {}, 'down');
+  davis.update(2100, { smokeBomb: true }, 'down');
+  davis.advanceSelfCast(2500);
+  assert.ok(davis.smokeRemaining(2500) > 0);
+  health.reset();
+  assert.equal(davis.smokeRemaining(2500), 0);
+  assert.equal(davis.cooldownDeadline('smokeBomb'), 0);
+});
+
 test('a second Squisher refreshes the bruise without stacking, and a reset clears it', () => {
   const health = new HealthPool();
   const target = new CombatRules(health, 'titus');
@@ -187,8 +209,8 @@ test('Takedown knocks down for 1.5s and interrupts attacks; a front block preven
 test('every balance profile supplies health, damage, speed, and basic cooldowns', async () => {
   const { CHARACTER_STATS, CHARACTERS } = await import('../src/characters.js');
   const expected = {
-    mason: [105,3,7,9,1.15], titus: [135,4,9,10,1], james: [190,5,8,15,0.9],
-    mark: [125,4,7,10,145/140],
+    mason: [105,3,7,9,1.15], titus: [135,4,9,10,1], james: [190,5,8,15,115/140],
+    mark: [125,4,7,10,145/140], davis: [120,3,7,10,1],
     ben: [185,6,7,12,0.7], clayton: [115,5,7,9,1.1], anand: [130,3,6,9,1],
     tj: [100,2,4,7,1.15], bigred: [150,5,8,14,0.95],
   };
@@ -205,7 +227,7 @@ test('every balance profile supplies health, damage, speed, and basic cooldowns'
     }
     r.update(20000,{block:true},'right');assert.equal(r.block.until,23000);
   }
-  assert.deepEqual(Object.keys(CHARACTERS),['titus','mason','james','clayton','bigred','anand','tj','ben','mark']);
+  assert.deepEqual(Object.keys(CHARACTERS),['titus','mason','james','clayton','bigred','anand','tj','ben','mark','davis']);
 });
 
 test('character switches preserve health percentage, knockout, regen delay, and cooldowns',()=>{

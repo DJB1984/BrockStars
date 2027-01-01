@@ -198,6 +198,7 @@ export function hitSound(scene, move, level = 1) {
 // strike starts, so a miss is heard too and the hit has something to land on.
 const HEAVY = [['swishHeavy']], PEAK = 30;
 const SWINGS = {
+  smokeBomb: [['swishLight', 130], ['swishHeavy', ATTACKS.smokeBomb.frames[0]]],
   punch: [['swishLight']], kick: [['swish']], headbutt: HEAVY, randomThrow: [['swish']],
   grapple: HEAVY, squisher: HEAVY, takedown: HEAVY, sprintSlam: HEAVY,
   bellow: [['roar', 200]], enraged: [['rage', 60]], personalConduct: [['whistle', 200]], guzzle: [['can', 0], ['gulp', 420], ['gulp', 760]],

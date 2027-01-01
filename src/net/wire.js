@@ -16,7 +16,7 @@ export const CLOSE = Object.freeze({ full: 4003, old: 4009, flood: 4008, lost: 4
 // Time left (ms) in RoomCombat's snapshot. 0 (not running) isn't sent at all.
 const TIMERS = ['stun', 'attackLock', 'healingBlockedFor', 'bellowCooldown', 'sprintSlamCooldown', 'randomThrowCooldown',
   'personalConductCooldown', 'guzzle', 'guzzleCooldown', 'stagger', 'knockdown', 'bruise', 'squisherCooldown', 'grappleCooldown',
-  'takedownCooldown', 'enraged', 'enragedCooldown', 'safe'];
+  'takedownCooldown', 'enraged', 'enragedCooldown', 'smokeBomb', 'smokeBombCooldown', 'safe'];
 const FACTS = ['maxHealth', 'life', 'block', 'stunFacing', 'knockdownFacing', 'hurtFacing'];
 const JITTER_MS = 20;            // a timer that moved less than this is the same timer
 

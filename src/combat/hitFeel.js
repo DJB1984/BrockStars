@@ -165,7 +165,7 @@ export class HitFeel {
 
   // The effect is loaded, and the spot isn't in a dark room the player can't see into.
   visible(name, sprite) {
-    return !!this.scene.cache.json.get(name)?.meta?.pixelforge && (this.scene.rooms?.canSee(sprite.x, sprite.y) ?? true);
+    return !sprite.smoked && !!this.scene.cache.json.get(name)?.meta?.pixelforge && (this.scene.rooms?.canSee(sprite.x, sprite.y) ?? true);
   }
 }
 

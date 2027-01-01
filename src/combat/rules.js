@@ -6,6 +6,7 @@ export const ENRAGED = Object.freeze({
   speed: 1.1, damage: 1.15, damageTaken: 0.9,
 });
 export const GUZZLE = Object.freeze({ windup: 600, duration: 10000, cooldown: 30000, damageTaken: 0.5 });
+export const SMOKE_BOMB = Object.freeze({ windup: 360, duration: 10000, cooldown: 50000 });
 export const SQUISHER = Object.freeze({ hold: 1000, bruise: 10000, damageTaken: 1.25 });
 export const PERSONAL_CONDUCT = Object.freeze({ radius: 2 * 16, duration: 30000, cooldown: 45000 });
 
@@ -33,6 +34,8 @@ export const ATTACKS = Object.freeze({
     frames: [260, 120, 100, 120], speed: 0 },
   guzzle: { key: 'S', label: 'Guzzle', character: 'ben', self: true, damage: 0, speed: 0,
     cooldown: GUZZLE.cooldown, frames: [GUZZLE.windup, 110, 100, 100] },
+  smokeBomb: { key: 'S', label: 'Smoke Bomb', character: 'davis', self: true, damage: 0, speed: 0,
+    cooldown: SMOKE_BOMB.cooldown, frames: [SMOKE_BOMB.windup, 90, 100, 110] },
 });
 // A knockback's starting speed (px/s): sliding `knockback` px over `slide` ms, slowing evenly to a stop.
 export const pushSpeed = (knockback, slide) => slide > 0 ? 2 * knockback * 1000 / slide : 0;
@@ -181,6 +184,7 @@ export class HealthPool {
     this.bruisedSince = this.bruisedUntil = 0;
     this.enragedSince = this.enragedUntil = 0;
     this.guzzleSince = this.guzzleUntil = 0;
+    this.smokeSince = this.smokeUntil = 0;
     for (const name of Object.keys(this.readyAt ?? {})) delete this.readyAt[name];
     this.onChange(this.value);
   }
@@ -225,6 +229,7 @@ export class CombatRules {
     this.dodge = null;
   }
   setCharacter(character) {
+    if (character !== 'davis' && this.health.smokeUntil) this.health.smokeSince = this.health.smokeUntil = 0;
     this.character = character;
     this.health.setMax(characterStats(character).health);
   }
@@ -255,11 +260,16 @@ export class CombatRules {
     return this.character === 'ben' && this.health.value > 0
       && now >= this.health.guzzleSince && now < this.health.guzzleUntil ? this.health.guzzleUntil - now : 0;
   }
+  smokeRemaining(now) {
+    return this.character === 'davis' && this.health.value > 0
+      && now >= this.health.smokeSince && now < this.health.smokeUntil ? this.health.smokeUntil - now : 0;
+  }
   cooldownDeadline(name) { return name === 'block' ? this.blockReadyAt : this.readyAt[name] ?? 0; }
   isCoolingDown(name, now) { return this.cooldownsEnabled() && now < this.cooldownDeadline(name); }
   cooldownRemaining(name, now, enabled = this.cooldownsEnabled()) {
     if (!enabled || (name === 'enraged' && now < this.health.enragedUntil)
-      || (name === 'guzzle' && now < this.health.guzzleUntil)) return 0;
+      || (name === 'guzzle' && now < this.health.guzzleUntil)
+      || (name === 'smokeBomb' && now < this.health.smokeUntil)) return 0;
     return Math.max(0, this.cooldownDeadline(name) - now);
   }
   // The tap completes at the end of the windup. A hit that interrupts before
@@ -283,6 +293,18 @@ export class CombatRules {
     this.health.guzzleSince = starts;
     this.health.guzzleUntil = starts + GUZZLE.duration;
     this.readyAt.guzzle = this.health.guzzleUntil + GUZZLE.cooldown;
+  }
+  // The bomb goes off at his feet. Its effect outlives the casting animation.
+  advanceSelfCast(now) {
+    if (this.attack?.name === 'guzzle') return this.advanceGuzzle(now);
+    const attack = this.attack;
+    if (attack?.name !== 'smokeBomb' || attack.released || this.health.value <= 0) return;
+    const starts = attack.start + SMOKE_BOMB.windup;
+    if (now < starts) return;
+    attack.released = true;
+    this.health.smokeSince = starts;
+    this.health.smokeUntil = starts + SMOKE_BOMB.duration;
+    this.readyAt.smokeBomb = this.health.smokeUntil + SMOKE_BOMB.cooldown;
   }
   attackSpec(name, now) {
     const spec = characterAttack(this.character, name);
@@ -337,20 +359,26 @@ export class CombatRules {
       this.invulnerableUntil = now + DODGE.invulnerable;
       this.readyAt.dodge = now + DODGE.cooldown;
     } else {
-      if (this.isCoolingDown(name, now) || (name === 'guzzle' && this.guzzleRemaining(now))) return false;
+      if (this.isCoolingDown(name, now) || (name === 'guzzle' && this.guzzleRemaining(now))
+        || (name === 'smokeBomb' && this.smokeRemaining(now))) return false;
       this.attack = { name, facing, start: now };
       if (name === 'punch' || name === 'kick') {
         const limb = requestedLimb === 'left' || requestedLimb === 'right' ? requestedLimb : this.nextLimb[name];
         this.attack.limb = limb;
         this.nextLimb[name] = limb === 'right' ? 'left' : 'right';
       }
-      if (name !== 'enraged' && name !== 'guzzle') this.readyAt[name] = now + this.attackSpec(name).cooldown;
+      if (!ATTACKS[name].self) this.readyAt[name] = now + this.attackSpec(name).cooldown;
     }
     return true;
   }
   finishAttack() { this.attack = null; }
   interruptAttack(contact) {
-    this.advanceGuzzle(contact);
+    this.advanceSelfCast(contact);
+    const burst = this.health.smokeSince;
+    if (burst && contact < burst && contact >= burst - SMOKE_BOMB.windup) {
+      this.health.smokeSince = this.health.smokeUntil = 0;
+      delete this.readyAt.smokeBomb;
+    }
     // A host tick can resolve an interruption just before the sip after advancing the cast clock.
     const sip = this.health.guzzleSince;
     if (sip && contact < sip && contact >= sip - GUZZLE.windup) {

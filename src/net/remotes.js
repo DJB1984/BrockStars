@@ -1,5 +1,6 @@
 import { updateBellowVisuals } from '../combat/bellowVisuals.js';
 import { updateFighterTint } from '../combat/enragedVisuals.js';
+import { updateSmoke } from '../combat/smokeVisuals.js';
 import { characterStats } from '../characters.js';
 import { showGrappleOverlay } from '../combat/grappleVisuals.js';
 import { ATTACKS, DODGE, attackAnim } from '../combat/rules.js';
@@ -91,7 +92,7 @@ export class RemotePlayers {
       else if (combat?.attack) {
         const { name, facing, elapsed, limb } = combat.attack;
         const started = !r.attack || combat.attack.elapsed < r.attack.elapsed;
-        if (started) {
+        if (started && !combat.smokeBomb) {
           r.swingStart = now - combat.attack.elapsed; r.whiffed = false;
           // A heavy move winding up glints, and a Super draws its reach on the floor (fightMarks.js).
           const start = r.swingStart;
@@ -155,7 +156,9 @@ export class RemotePlayers {
       r.bar.setName(p.name || 'Player');
       r.bar.setBadges({ crown: this.net.combatState.leader === id, streak: (combat?.score?.streak ?? 0) >= KO.streak ? combat.score.streak : 0 });
       r.bar.update((combat?.health ?? characterStats(p.char).health) / (combat?.maxHealth ?? characterStats(p.char).health), x, y - headroom(scene, p.char), delta);
-      const seen = scene.rooms?.canSee(x, y) ?? true;   // hidden in a room you aren't in
+      const inSight = scene.rooms?.canSee(x, y) ?? true;
+      updateSmoke(sprite, p.char === 'davis' ? combat?.smokeBomb : 0, false, inSight);
+      const seen = inSight && !sprite.smoked;
       sprite.setVisible(seen);
       updateFighterTint(sprite, enraged, combat?.bruise);
       updateBellowVisuals(scene, sprite, combat?.attack ? { ...combat.attack, start:scene.time.now-combat.attack.elapsed } : null, combat?.stun ?? 0);

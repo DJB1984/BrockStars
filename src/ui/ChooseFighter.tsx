@@ -60,7 +60,7 @@ export function ChooseFighter({ session, initialId, onFight, onBack }: Props) {
 
   useEffect(() => {
     const p = new PickCanvas(canvas.current!, FIGHTERS.map((fighter) => ({
-      id: fighter.id, name: fighter.name, accent: fighter.color ?? '#f0a040',
+      id: fighter.id, name: fighter.name, accent: fighter.selectBackground ?? fighter.color ?? '#f0a040',
       special: fighter.special.anim ?? 'punch_down', locked: isTjLocked(fighter.id),
     })));
     painter.current = p;

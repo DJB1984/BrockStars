@@ -17,7 +17,7 @@ import { drawnAt, headroom } from '../objects/HeadBar.js';
 //   this.marks.pop(sprite, 'PERFECT', color);   // or 'KO!' bigger: pop(sprite, 'KO!', color, 24)
 // Nothing is drawn for a sprite that's hidden (a dark room you aren't in).
 
-export const GLINT = ['headbutt', 'bellow', 'grapple', 'takedown', 'sprintSlam', 'randomThrow', 'personalConduct', 'guzzle', 'squisher'];
+export const GLINT = ['headbutt', 'bellow', 'grapple', 'takedown', 'sprintSlam', 'randomThrow', 'personalConduct', 'guzzle', 'squisher', 'smokeBomb'];
 const WORD = { fontFamily: '"Jersey 10", monospace', fontSize: '16px', color: '#ffffff', stroke: '#12212a', strokeThickness: 3 };
 const FLOOR_DEPTH = -3900;   // over the tile layers (-5000 + i) and room shadows (-4000), under every fighter
 const MINE = 0xfeae34, OTHER = 0xe43b44;
@@ -70,7 +70,7 @@ export class FightMarks {
   // move is interrupted or over. Fast moves aren't telegraphed: a 70 ms punch can't be seen in time anyway.
   telegraph(sprite, move, facing, elapsed = 0, alive = () => true, mine = false) {
     const spec = ATTACKS[move], windup = spec?.frames[0] ?? 0;
-    if (!GLINT.includes(move) || elapsed >= windup || !sprite?.active) return;
+    if (!GLINT.includes(move) || elapsed >= windup || !sprite?.active || sprite.smoked) return;
     const t = { sprite, move, facing, start: this.scene.time.now - elapsed, windup, alive, mine, glint: null };
     if (sprite.visible && this.scene.cache.json.get('fx_glint')?.meta?.pixelforge) {
       t.glint = spawnPixelforgeFx(this.scene, sprite.x, sprite.y, 'fx_glint');
@@ -96,7 +96,7 @@ export class FightMarks {
     if (!glint?.active) return;
     const [fx] = DIRECTIONS[facing];
     glint.setPosition(drawnAt(sprite.x + fx * 5), drawnAt(sprite.y - headroom(this.scene, sprite.texture.key) + 9))
-      .setDepth(sprite.depth + 2).setVisible(sprite.visible);
+      .setDepth(sprite.depth + 2).setVisible(sprite.visible && !sprite.smoked);
   }
 
   draw() {
@@ -114,7 +114,7 @@ export class FightMarks {
     for (const f of fighters) {
       const { sprite } = f;
       const color = f.mine ? MINE : OTHER, x = drawnAt(sprite.x), y = drawnAt(sprite.y) - 1;
-      if (sprite.visible && f.alive !== false) {
+      if (sprite.visible && !sprite.smoked && f.alive !== false) {
         if (f.attackLocked) {
           const top = drawnAt(sprite.y - headroom(this.scene, sprite.texture.key) + 3);
           const pulse = 0.7 + 0.3 * Math.sin(now / 240);

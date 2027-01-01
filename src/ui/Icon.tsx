@@ -59,6 +59,18 @@ const ICONS = {
     '.xx..o..xx.',
     '..x.....x..',
   ],
+  smokeBomb: [
+    '........x..',
+    '......xx..x',
+    '.....x..x..',
+    '....xxx....',
+    '..xxxxxxx..',
+    '.xxooxxxxx.',
+    '.xxoxxxxxx.',
+    '.xxxxxxxxx.',
+    '..xxxxxxx..',
+    '....xxx....',
+  ],
   guzzle: [
     '..xxxxx..',
     '.xoxooox.',

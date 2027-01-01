@@ -11,7 +11,7 @@ import { TitusCombat } from '../combat/TitusCombat.js';
 import { HitFeel } from '../combat/hitFeel.js';
 import { FightMarks } from '../combat/fightMarks.js';
 import { AnandThrowEffects } from '../combat/anandThrowEffects.js';
-import { ATTACKS, BLOCK, DODGE, ENRAGED, GUZZLE, SQUISHER, OPPOSITE, attackTargets, characterAttack, damageMultiplier, directionTo } from '../combat/rules.js';
+import { ATTACKS, BLOCK, DODGE, ENRAGED, GUZZLE, SMOKE_BOMB, SQUISHER, OPPOSITE, attackTargets, characterAttack, damageMultiplier, directionTo } from '../combat/rules.js';
 import { KO, koAlpha, safeAlpha } from '../combat/match.js';
 import { dudClick, music, play } from '../sound.js';
 import { Footsteps } from '../footsteps.js';
@@ -290,6 +290,10 @@ export class Level extends Phaser.Scene {
           playerHealth.guzzleSince = guzzle ? now + guzzle - GUZZLE.duration : 0;
           playerHealth.guzzleUntil = guzzle ? now + guzzle : 0;
           r.readyAt.guzzle = now + (guzzle ? guzzle + GUZZLE.cooldown : self.guzzleCooldown ?? 0);
+          const smoke = self.smokeBomb ?? 0;
+          playerHealth.smokeSince = smoke ? now + smoke - SMOKE_BOMB.duration : 0;
+          playerHealth.smokeUntil = smoke ? now + smoke : 0;
+          r.readyAt.smokeBomb = now + (smoke ? smoke + SMOKE_BOMB.cooldown : self.smokeBombCooldown ?? 0);
           if (!this.koed) this.safeUntil = Math.min(this.safeUntil, now + (self.safe ?? 0));   // only ever shortened (by your swing)
           if (playerHealth.value !== self.health) {
             playerHealth.value = self.health;
@@ -338,7 +342,7 @@ export class Level extends Phaser.Scene {
         const victim = hit.target === net.id ? player : this.remotes.sprite(hit.target);
         const attacker = hit.source === net.id ? player : this.remotes.sprite(hit.source);
         if (hit.source === net.id && hit.move === 'sprintSlam') this.combat?.stopDash();
-        if (hit.target === net.id && hit.source && hit.source !== net.id && hit.from) this.pointAtHitter(attacker, hit.from);
+        if (hit.target === net.id && hit.source && hit.source !== net.id && hit.from && !fighters[hit.source]?.smokeBomb) this.pointAtHitter(attacker, hit.from);
         // Already felt the moment your swing reached them: the host's answer only brings the damage.
         // A perfect block always shows: it couldn't be predicted.
         const felt = hit.source === net.id && !hit.perfect && this.predicted.get(hit.target);
@@ -574,7 +578,7 @@ export class Level extends Phaser.Scene {
     const left = this.superMove.move ? snap.cooldowns[this.superMove.move] : 0;
     if (this.superLeft > 0 && !left && !this.koed) play(this, 'ready');
     this.superLeft = left;
-    const active = this.superMove.move === 'enraged' ? snap.enragedRemaining : snap.guzzleRemaining;
+    const active = snap.smokeRemaining || snap.enragedRemaining || snap.guzzleRemaining;
     const special = { ...this.superMove, endsAt: left ? now + left : 0, activeUntil: active ? now + active : 0 };
     const moves = Object.fromEntries(['punch', 'kick', 'headbutt'].map((name) => [name,
       { endsAt: snap.cooldowns[name] ? now + snap.cooldowns[name] : 0, duration: characterAttack(this.character, name).cooldown }]));
@@ -677,7 +681,7 @@ function superMove(character) {
   const built = Object.entries(ATTACKS).find(([, spec]) => spec.character === character);
   if (built) {
     const [move, spec] = built;
-    const activeDuration = move === 'enraged' ? ENRAGED.duration : move === 'guzzle' ? GUZZLE.duration : undefined;
+    const activeDuration = { enraged: ENRAGED.duration, guzzle: GUZZLE.duration, smokeBomb: SMOKE_BOMB.duration }[move];
     return { move, name: spec.label ?? move[0].toUpperCase() + move.slice(1), key: spec.key, locked: false, duration: spec.cooldown, activeDuration };
   }
   return { move: null, name: fighter(character).special.name || 'Special', key: '', locked: true, duration: 1 };

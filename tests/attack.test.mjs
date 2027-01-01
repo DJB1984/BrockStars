@@ -23,6 +23,19 @@ test('TJ’s Personal Conduct cast matches the combat clock in every facing', ()
   }
 });
 
+test('Smoke Bomb reaches the floor at the end of windup in every facing and never deals damage', () => {
+  const { frames, meta } = JSON.parse(readFileSync(new URL('../export/davis.json', import.meta.url)));
+  const tags = new Map(meta.frameTags.map(t => [t.name, t]));
+  for (const facing of Object.keys(DIRECTIONS)) {
+    const key = attackAnim('davis', 'smokeBomb', facing, undefined, name => tags.has(name));
+    const { from, to } = tags.get(key);
+    const cast = Object.values(frames).slice(from, to + 1);
+    const windup = cast.slice(0, 4).reduce((ms, f) => ms + f.duration, 0);
+    assert.deepEqual([windup, ...cast.slice(4).map(f => f.duration)], ATTACKS.smokeBomb.frames);
+    assert.ok(cast.every(f => f.pixelforge.hit.length === 0));
+  }
+});
+
 test('Big Ben’s drink animation covers the complete cast in every facing with no hitboxes', () => {
   const atlas = JSON.parse(readFileSync(new URL('../export/ben.json', import.meta.url)));
   const tags = new Map(atlas.meta.frameTags.map(tag => [tag.name, tag]));

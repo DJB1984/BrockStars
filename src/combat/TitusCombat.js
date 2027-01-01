@@ -5,6 +5,7 @@ import { GrappleHold, grapplePosition } from './grapple.js';
 import { showGrappleOverlay } from './grappleVisuals.js';
 import { updateBellowVisuals } from './bellowVisuals.js';
 import { updateFighterTint } from './enragedVisuals.js';
+import { updateSmoke } from './smokeVisuals.js';
 import { dodgeTrail } from './dodge.js';
 import { touch } from './touch.js';
 import { levelWalls } from './walls.js';
@@ -74,7 +75,7 @@ export class TitusCombat {
     c.update = (time) => {
       if (!this.online) {
         this.rules.advanceEnraged(time);
-        this.rules.advanceGuzzle(time);
+        this.rules.advanceSelfCast(time);
       }
       if (!acceptsInput()) return;
       c.opts.speed = baseSpeed * (this.rules.isEnraged(time) ? ENRAGED.speed : 1);
@@ -213,7 +214,7 @@ export class TitusCombat {
       // Pixel Forge's own completion listener may clear busy first.
       const busy = animation.key === c.busy;
       if (!busy && !animation.key.startsWith(`${sprite.texture.key}_${attack.name}_`)) return;
-      if (!this.online) this.rules.advanceGuzzle(scene.time.now);
+      if (!this.online) this.rules.advanceSelfCast(scene.time.now);
       this.rules.finishAttack();
       if (busy) c.busy = null;
     };
@@ -230,7 +231,7 @@ export class TitusCombat {
   }
   // Everyone this fighter could swing at: the hittable targets here and the online players it can see.
   opponents() {
-    const alive = t => t.active && t !== this.sprite && t.visible !== false && !t.safe && (t.combat ? t.combat.rules.health.value > 0 : t.alive !== false);
+    const alive = t => t.active && t !== this.sprite && t.visible !== false && !t.smoked && !t.safe && (t.combat ? t.combat.rules.health.value > 0 : t.alive !== false);
     return [...this.targets(), ...this.others()].filter(alive);
   }
   // Held or stunned: any fresh press (an arrow or a button) mashes. Online the host does the shortening; offline
@@ -262,6 +263,7 @@ export class TitusCombat {
     const heldFacing = this.grapple?.hold.attack.facing ?? this.networkGrapple?.facing;
     const attack = this.rules.attack;
     const now = this.scene.time.now;
+    updateSmoke(this.sprite, this.rules.smokeRemaining(now), true);
     updateBellowVisuals(this.scene, this.sprite, attack, Math.max(0, this.rules.stunUntil-now));
     updateFighterTint(this.sprite, this.rules.isEnraged(now), this.rules.bruiseRemaining(now));
     showGrappleOverlay(this.sprite, heldFacing, !!heldFacing);
@@ -509,6 +511,7 @@ export class TitusCombat {
       enragedRemaining: this.rules.enragedRemaining(now),
       bruiseRemaining: this.rules.bruiseRemaining(now),
       guzzleRemaining: this.rules.guzzleRemaining(now),
+      smokeRemaining: this.rules.smokeRemaining(now),
       dodging: !!this.rules.dodge, buffered: this.rules.buffered?.name ?? null,
       cooldowns: Object.fromEntries([...Object.keys(ATTACKS), 'dodge'].map(name => [name, this.rules.cooldownRemaining(name, now)])) };
   }

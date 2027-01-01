@@ -68,7 +68,7 @@ export class RingsideBenches {
     // Draw bent knees and boots below the side-facing idle pose for every seated avatar.
     const sitting = new Set();
     const pose = (sprite, seat) => {
-      if (!seat || !sprite?.active || !sprite.visible) return;
+      if (!seat || !sprite?.active || !sprite.visible || sprite.smoked) return;
       sitting.add(sprite);
       if (!this.poses.has(sprite)) {
         const legs = scene.add.graphics();

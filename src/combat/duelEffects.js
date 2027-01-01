@@ -15,6 +15,7 @@ export function specialStatus(character, state, gap, cooldowns) {
   if (state.stun) return 'STUNNED  /  MASH  ' + seconds(state.stun);
   if (state.knockdown) return 'DOWN  ' + seconds(state.knockdown);
   if (state.attackLock) return 'DISARMED  ' + seconds(state.attackLock);
+  if (state.smokeBomb) return 'INVISIBLE  /  ' + seconds(state.smokeBomb);
   if (state.guzzle) return 'GUZZLE  /  HALF DAMAGE  ' + seconds(state.guzzle);
   if (state.enraged) return 'ENRAGED  ' + seconds(state.enraged);
   const entry = specials.find(([,spec]) => spec.character === character);
@@ -25,7 +26,8 @@ export function specialStatus(character, state, gap, cooldowns) {
   const remaining = state[name+'Cooldown'];
   if (cooldowns && remaining > 0) return label + '  /  ' + seconds(remaining);
   const reach = spec.projectile ? ANAND_THROW.range : spec.reach + (spec.radial ? 0 : BODY) + (spec.dash ?? 0);
-  return label + (spec.self || gap <= reach ? '  /  READY' : '  /  MOVE CLOSER');
+  // Hide range hints when the opponent is invisible.
+  return label + (spec.self || gap === null || gap <= reach ? '  /  READY' : '  /  MOVE CLOSER');
 }
 
 export function drawPower(g, f, x, now) {

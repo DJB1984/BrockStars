@@ -19,7 +19,7 @@ export type NetBadge = { active: boolean; world: boolean; room: string | null; c
 export type Basic = 'punch' | 'kick' | 'headbutt';
 
 // A move pressed while it was still cooling down (`id` counts up, so the same move twice wiggles twice).
-export type Dud = { move: Basic | 'block' | 'bellow' | 'grapple' | 'takedown' | 'enraged' | 'sprintSlam' | 'personalConduct' | 'guzzle' | 'squisher'; id: number };
+export type Dud = { move: Basic | 'block' | 'bellow' | 'grapple' | 'takedown' | 'enraged' | 'sprintSlam' | 'personalConduct' | 'guzzle' | 'smokeBomb' | 'squisher'; id: number };
 
 // Hit by someone you can't see: `angle` (radians, screen axes) from you toward them, `from` where you are on
 // the screen (fractions of its width and height).

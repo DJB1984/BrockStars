@@ -1,5 +1,5 @@
 {
-  "next": 124,
+  "next": 128,
   "critiques": [
     {
       "id": 1,
@@ -2120,6 +2120,76 @@
       "created": "2026-12-31T22:51:50+00:00",
       "updated": "2026-12-31T22:52:13+00:00",
       "note": "Moved the window and its wall one tile east to line up with the wall above."
+    },
+    {
+      "id": 124,
+      "status": "fixed",
+      "text": "Ok so his appearance is way too stocky. Davis is alot skinnier than this. He needs to be less beefy. He also could be wearing a green shirt",
+      "target": {
+        "asset": "davis",
+        "anim": "idle_down",
+        "frame": 0,
+        "region": [
+          4,
+          0,
+          55,
+          54
+        ]
+      },
+      "created": "2026-12-31T23:39:39+00:00",
+      "updated": "2026-12-31T23:41:27+00:00",
+      "note": "Davis now wears a green shirt and has narrower shoulders, leaner arms, a slimmer waist and closer-set legs throughout his animations."
+    },
+    {
+      "id": 125,
+      "status": "fixed",
+      "text": "#6fb37c should be the color of his shirt.",
+      "target": {
+        "asset": "davis",
+        "anim": "idle_down",
+        "frame": 0
+      },
+      "created": "2026-12-31T23:41:39+00:00",
+      "updated": "2026-12-31T23:42:08+00:00",
+      "note": "Set the shirt to #6fb37c throughout and adjusted its highlights and shadows to match."
+    },
+    {
+      "id": 126,
+      "status": "fixed",
+      "text": "His hat should be black with white marking, you can reverse the coloring you have right now actually",
+      "target": {
+        "asset": "davis",
+        "anim": "punch_down",
+        "frame": 4,
+        "region": [
+          19,
+          2,
+          26,
+          9
+        ]
+      },
+      "created": "2026-12-31T23:43:06+00:00",
+      "updated": "2026-12-31T23:43:36+00:00",
+      "note": "Changed Davis\u2019s cap to black with a white mountain logo and subtle charcoal highlights in every pose."
+    },
+    {
+      "id": 127,
+      "status": "fixed",
+      "text": "ok I think that his hair could be darker. #2e1e1e use this color for his hair",
+      "target": {
+        "asset": "davis",
+        "anim": "walk_up",
+        "frame": 1,
+        "region": [
+          21,
+          11,
+          25,
+          6
+        ]
+      },
+      "created": "2026-12-31T23:45:43+00:00",
+      "updated": "2026-12-31T23:46:03+00:00",
+      "note": "Darkened Davis\u2019s hair to #2e1e1e with subtle highlights beneath the cap in every view."
     }
   ]
 }

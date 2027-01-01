@@ -2,6 +2,7 @@ import { characterStats } from '../characters.js';
 import { drawPower, drawThrows, specialStatus } from './duelEffects.js';
 import { CENTER, LANE, laneX } from './basementRing.js';
 import { BRUISE_TINT } from './enragedVisuals.js';
+import { smokeOutline } from './smokeVisuals.js';
 import './duel.css';
 
 // The ring uses Canvas2D instead of Phaser's sprite renderer. Cache the same
@@ -217,12 +218,24 @@ export class DuelView {
       const ratio = f.health/f.maxHealth;
       const color = i?'#35e6ff':'#ff4166';
       const frame = this.frozen ? this.scene.anims.get(key+'_idle_side').frames[0].frame : s.frame;
-      g.fillStyle='#25244188'; g.beginPath(); g.ellipse(x,291,14*scale,3*scale,0,0,Math.PI*2); g.fill();
-      drawPower(g,f,x,now);
       const flip = f.held ? f.held.facing === 'left' : i === 1;
-      g.save(); g.translate(x,291); g.scale(flip?-scale:scale,scale);
-      drawFrame(g, s, frame, f.bruise);
-      g.restore();
+      if (!f.smokeBomb) {
+        g.fillStyle='#25244188'; g.beginPath(); g.ellipse(x,291,14*scale,3*scale,0,0,Math.PI*2); g.fill();
+        drawPower(g,f,x,now);
+        g.save(); g.translate(x,291); g.scale(flip?-scale:scale,scale);
+        drawFrame(g, s, frame, f.bruise);
+        g.restore();
+      } else if (id === this.net.id) {
+        g.save(); g.translate(x,291); g.scale(flip?-scale:scale,scale);
+        g.fillStyle = '#ff3838b3';
+        for (const [dx,dy] of smokeOutline(s)) g.fillRect(dx,dy,1,1);
+        g.restore();
+      }
+      if (s.smokeCloud?.active) {
+        g.save(); g.translate(project(s.smokeCloud.x),291); g.scale(scale,scale);
+        drawFrame(g, s.smokeCloud, s.smokeCloud.frame, false);
+        g.restore();
+      }
       const bx = i?353:55, px=i?586:8;
       g.fillStyle=color; g.fillRect(px,9,46,46);
       g.fillStyle='#161528'; g.fillRect(px+2,11,42,42);
@@ -243,7 +256,8 @@ export class DuelView {
     pair.forEach((sprite,i) => {
       const f = snap.fighters[this.ids[i]];
       if (!f) return;
-      const status = specialStatus(sprite.texture.key,f,gap,snap.cooldownsEnabled);
+      const hidden = snap.fighters[this.ids[1-i]]?.smokeBomb;
+      const status = specialStatus(sprite.texture.key,f,hidden ? null : gap,snap.cooldownsEnabled);
       const color = f.stun || f.held || f.attackLock ? '#ffe17b' : i ? '#6cfaff' : '#ff91a3';
       this.text(status,i?626:14,97,16,color,i?'right':'left',174);
       if (f.bruise) this.text('BRUISED +25%  /  ' + Math.ceil(f.bruise/1000) + 's',
@@ -262,7 +276,7 @@ export class DuelView {
     this.effects = this.effects.filter(h=>now-h.at<220);
     for (const hit of this.effects) {
       const i = this.ids.indexOf(hit.target);
-      if (i<0) continue;
+      if (i<0 || snap.fighters[hit.target]?.smokeBomb) continue;
       const x=project(pair[i].x)+(i?-16:16), t=(now-hit.at)/220;
       g.save();g.globalAlpha=1-t;
       g.translate(x,206);g.fillStyle=hit.damage?'#fff98b':'#63faff';

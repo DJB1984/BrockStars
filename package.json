@@ -18,6 +18,7 @@
     "test:rooms": "node tests/rooms-browser.mjs",
     "test:showers": "node tests/showers-browser.mjs",
     "test:squisher": "node tests/squisher-browser.mjs",
+    "test:smoke-bomb": "node tests/smoke-bomb-browser.mjs",
     "test:grapple": "node tests/grapple-browser.mjs",
     "test:grapple:multiplayer": "node tests/grapple-network-browser.mjs",
     "test:bellow": "node tests/bellow-browser.mjs",
