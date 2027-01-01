@@ -23,6 +23,7 @@ import { net, WORLD_ROOM } from '../net/session.js';
 import { RemotePlayers } from '../net/remotes.js';
 import { FIGHTER_IDS, fighter } from '../fighters.js';
 import { enableCornerSlide } from '../cornerSlide.js';
+import { smoothCamera } from '../smoothCamera.js';
 import { RoomShadows } from '../roomShadows.js';
 import { hud, actions } from '../ui/bridge.ts';
 import { showLobby, mountHud } from '../ui/mount.tsx';
@@ -119,6 +120,7 @@ export class Level extends Phaser.Scene {
     }));
     const player = level.player;
     if (player && this.playerPosition) player.body.reset(...this.playerPosition);
+    if (player) smoothCamera(this, player);
     this.rooms = new RoomShadows(this, level, player ? [player.x, player.y] : undefined, {
       opaqueAt: level.objects.filter(object => object.type === 'tj_meeting'),
     });
